@@ -821,6 +821,9 @@ def _row_shape(text):
     return {'required': required, 'allowed': allowed, 'pair': pair, 'sep': sep, 'rows': len(spans)}
 
 
+ADMITTED_NEW_ROW_FIELDS = frozenset({'_v0_blend'})
+
+
 def _row_order(shape, keys):
     """The order the majority of rows use for THESE keys, from the measured pairwise precedence.
     -> [keys in order]. Refuses a pair with no precedent or an even split, and an order that
@@ -880,7 +883,11 @@ def _apply_add_row(cur, i, e, shape):
             'An add never overwrites and the lane never writes "the second one". This is an ABORT: '
             'if the row the store carries is wrong, declare its fields with `old`/`new`.' % key)
     keys = set(value)
-    unknown = sorted(keys - shape['allowed'])
+    # FIELDS ADMITTED BY OWNER RULING BEFORE ANY ROW CARRIES THEM, appended LAST (no row gives them an order):
+    # `_v0_blend`, the fixed drafted positional blend the v0 reads (owner 2026-12-04, "Positional splits weighted
+    # v0 ideally we can implement from here on"; engine _merged_recover._blend_of).
+    fresh = sorted(k for k in keys if k in ADMITTED_NEW_ROW_FIELDS and k not in shape['allowed'])
+    unknown = sorted(keys - shape['allowed'] - set(fresh))
     if unknown:
         raise StepError('edit %d: row %r carries key(s) %s that NO store row carries (the %d allowed '
                         'keys are the union of every row\'s); an unknown key is refused'
@@ -907,7 +914,7 @@ def _apply_add_row(cur, i, e, shape):
     if years != sorted(years) or len(set(years)) != len(years):
         raise StepError('edit %d: row %r seasons must be in ascending year order without a repeat '
                         '(%s)' % (i, key, years))
-    order = _row_order(shape, list(keys))
+    order = _row_order(shape, [k for k in keys if k not in fresh]) + fresh
     ordered = {k: (seasons if k == 'scoring' else value[k]) for k in order}
     row_text = json.dumps(ordered) if cur.isascii() else json.dumps(ordered, ensure_ascii=False)
     # THE END OF THE LIST IS MEASURED ON THE TEXT AS IT NOW STANDS, not on the input: an earlier edit
