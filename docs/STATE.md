@@ -21,7 +21,7 @@ measurement made while this file was written, not a claim carried over from the 
 |---|---|---|---|---|
 | board | `32660fb4cef76b1d543ab45d54d75bf1` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
 | store | `98e1573f4290e374e202c6e8dad7c4e7` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
-| engine_head | `b8152511821fd710b4b7b530b822213e` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
+| engine_head | `d28de45467113fa7293cc884c8b6ed79` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
 | rl_model | `ad48eb299b01639b62d397c4c0016dd4` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
 | balanced_board_md5 | `f4126b629ea4d4135b4c0ad0f1b29508` | data/expected_boot.json | (no in-tree artifact) | not in tree |
 | register | `652d83e87780e415a01a2de6d8b3cc57` | data/expected_boot.json | (no in-tree artifact) | not in tree |
@@ -29,7 +29,7 @@ measurement made while this file was written, not a claim carried over from the 
 
 | release fact | value | carrier |
 |---|---|---|
-| contract seal | `2eab9dcea626ce03512c14e3ecb07c10e3cc97d1afaeb317ee906a1e4a302cc3` | data/release_contract.json:contract_sha256 |
+| contract seal | `80ff04704ea719eef0a8773ea1420d3816ca60cb84f3663bfe71b85af32cbd6b` | data/release_contract.json:contract_sha256 |
 | config seal | `d4f3c3cf8707350dd4c48d7a78ed85c4207cd33d274daf74bb9b99760afadae4` | data/release_contract.json:config_sha256 |
 | release version | v2.11-final-rc1-PROVISIONAL | data/release_contract.json:release_version |
 | round (as_of_round) | 24 | data/release_contract.json:as_of_round |
@@ -72,7 +72,7 @@ gate claimed by name (process law P5).
 
 | field | value |
 |---|---|
-| generated at commit | `a5be382fc55b24ede7279e76c045a361716c8f05` |
+| generated at commit | `a306a75c79dd518e496555309ea5a7e5b4684c65` |
 | tool | `tools/landing/state.py` |
 | written by | land lever (step `state`) · land round (step `state`) · python3 -m tools.landing.state write |
 | freshness gate | `acceptance::state_file` — regenerates this file on the current tree and compares byte-for-byte |
