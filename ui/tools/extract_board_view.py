@@ -423,6 +423,9 @@ def main():
             "ty": p.get("ty"),
             "v": p.get("v"),
             "lens": [p.get("vM2"), p.get("vM1"), p.get("v"), p.get("vP1"), p.get("vP2")],
+            # {season: value as of its end} from the draft year (year 0) to the season before the live one,
+            # the engine's own past re-values (rl_export YEAR-BY-YEAR); passed through verbatim, never derived.
+            "vYears": p.get("vYears"),
             "track": p.get("track") or [],
             "owner_rule": bool(p.get("brodieBase")),
             # vPrev / vRaw are §7.3 export fields the v2.8 board does not yet carry; passed through

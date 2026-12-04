@@ -186,6 +186,16 @@ val=g['val']; proj_from_peak=g['proj_from_peak']; gfut=g['gfut']; futblend=g['fu
 # level_now/track/...) read the engine objects, never these caches. _raw2026 keeps the pre-rebase 2026 ev
 # for the order/ratio verification (below) and the numéraire parity gate.
 _nb = lambda x: int(round(x / _F))
+def _vyears(p):
+    """{season: value as of its end} from the draft year to the season before the live one (see YEAR-BY-YEAR)."""
+    if p.get('_vYearsOld') is None:
+        return None
+    out = {str(y): v for y, v in sorted(p['_vYearsOld'].items())}
+    _y0 = int(p.get('year') or _LIVE)
+    for _Y, _f in ((_LIVE - 2, '_vM2'), (_LIVE - 1, '_vM1')):
+        if _Y >= _y0 and p.get(_f) is not None:
+            out[str(_Y)] = p[_f]
+    return out
 _raw2026 = {}
 with _ctx.redirect_stdout(_io.StringIO()):
     for _p in players:
@@ -270,6 +280,20 @@ with _ctx.redirect_stdout(_io.StringIO()):
         g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()   # THE BACK-ROWS REPAIR — price these rows on the declared present, not on the residue the players loop left standing
         _p['_v'] = _p['_vM2'] = _p['_vM1'] = _p['_vP1'] = _p['_vP2'] = _nb(_ev(_p, _LIVE))
         _p['_cvx'] = 1.0
+# ==== YEAR-BY-YEAR VALUES (owner word 2026-12-04: "ideally the players year by year ratings and of year from their
+# year 0 are visible on their pocket profile"). Each active player's value AS OF THE END OF EVERY SEASON from his draft
+# year (year 0: the day-0 entry price) to the season before the live one, by the SAME call the -1/-2 lenses use
+# (ev(p, Y): the real past re-valued, demonstrated form truncated at Y). A SEPARATE pass after every board value is
+# formed, the clock re-pinned per call, so no board value can move; the last two seasons are the emitted -1/-2 lens
+# values themselves (merged at emission), so the card's lens and its year-by-year table can never disagree.
+_YEAR0_FLOOR = 2003                                   # the walk-forward's first as-of year (s4_matrix range)
+with _ctx.redirect_stdout(_io.StringIO()):
+    for _p in players:
+        _yrs = {}
+        for _Y in range(max(int(_p.get('year') or _LIVE), _YEAR0_FLOOR), _LIVE - 2):
+            g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+            _yrs[_Y] = _nb(_ev(_p, _Y))
+        _p['_vYearsOld'] = _yrs
 g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()  # the ev loop advanced the clock to the last as-of year; re-pin to the present so the DISPLAY layer (peak_est/level_now/track/...) reads 2026, as the prior 2-instance display did
 # ==== SURVIVAL HAZARD ON THE FORWARD LENSES — owner ruling SURVIVAL_H2_2026-10-14 (D-H = "H2"), CAPPED; F1 ==
 # THE RULE: exit risk on +1/+2 is probability-based survival, spread across each age cohort by EVIDENCE, the
@@ -430,7 +454,7 @@ def player_rec(p):
             'surv':1.0,'pedDecay':round(max(0.0,1-(seasons(p)-1)/4.5),6),'losd':round(los_decay(p),6),
             'g':p['games'],'cg':cg,'yr':p['year'],'pk':p['pick'],'ty':p['type'],'unpl':bool(p.get('_unplayed')),
             'lnNull':level_now(p) is None,'track':track,'v':p['_v'],'bk':bool(p.get('_backonly')),
-            'vP1':p.get('_vP1'),'vP2':p.get('_vP2'),'vM1':p.get('_vM1'),'vM2':p.get('_vM2'),'cvx':p.get('_cvx',1.0),
+            'vP1':p.get('_vP1'),'vP2':p.get('_vP2'),'vM1':p.get('_vM1'),'vM2':p.get('_vM2'),'vYears':_vyears(p),'cvx':p.get('_cvx',1.0),
             '_surv':p.get('_surv'),                                  # SURVIVAL_H2_2026-10-14 (F1): {S1,S2,age,games,cohort,charged,ref1,ref2,m1,m2} — the capped survival multipliers the +1/+2 lens values carry (active rows; 0-game rows charged=false, S/ref null, m=1; None on back rows)
             'avail_hc':p.get('_avail_hc',0.0),                       # RL_AVAIL present haircut L_p (register out-names; was b2hc)
             'avail_nerf':p.get('_avail_nerf',0),                     # Part-1 attribution: ev(layer)-ev(no-layer) per player (G-ATTR)

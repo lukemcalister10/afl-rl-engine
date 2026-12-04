@@ -37,8 +37,9 @@ MD.card = (function () {
       }
     });
     if (labelYears) {
+      const every = n > 10 ? 2 : 1;
       years.forEach(function (yr, i) {
-        if (i === nowIdx) return;
+        if (i === nowIdx || (i % every && i !== 0)) return;
         labels += '<text x="' + X(i).toFixed(0) + '" y="114" fill="#525c6d" font-size="10" ' +
           'text-anchor="middle" font-family="monospace">' + yr + "</text>";
       });
@@ -256,6 +257,22 @@ MD.card = (function () {
       "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
+  /* Year by year: each season-end value from the draft (year 0) to now, with the change on the season before. */
+  function yearTable(years, pts, y0) {
+    if (years.length <= 3) return "";
+    let body = "", prev = null;
+    years.forEach(function (yr, i) {
+      const v = pts[i].v, last = i === years.length - 1;
+      const lbl = last ? "Now" : (yr === y0 ? yr + " (draft)" : String(yr));
+      body += "<tr><td class=\"hpt\">" + lbl + "</td>" +
+        '<td class="num">' + (v == null ? "—" : fmt.n(v)) + "</td>" +
+        '<td class="num">' + (v != null && prev != null ? movePill(v - prev) : "") + "</td></tr>";
+      if (v != null) prev = v;
+    });
+    return '<div class="histwrap"><table class="histtbl"><thead><tr><th></th>' +
+      '<th class="num">Value</th><th class="num">Δ</th></tr></thead><tbody>' + body + "</tbody></table></div>";
+  }
+
   /* Entry price — the four figures, nothing else. */
   function v0Section(p) {
     const r = MD.v0.of(p);
@@ -295,12 +312,21 @@ MD.card = (function () {
 
     // The trajectory the card charts is the REAL one: backward re-values and now. The forward
     // +1/+2 projections are ruled off and render nowhere (owner word 2026-08-28).
-    const years = (w.lensYears || [2024, 2025, 2026]).slice(0, 3);
-    const lensPts = (p.lens || []).slice(0, 3).map(function (v) { return { v: v }; });
+    let years = (w.lensYears || [2024, 2025, 2026]).slice(0, 3);
+    let lensPts = (p.lens || []).slice(0, 3).map(function (v) { return { v: v }; });
+    // YEAR BY YEAR FROM YEAR 0 (owner word 2026-12-04): when the board carries the engine's season-end re-values
+    // from the draft year, the chart runs from the draft (year 0) to now instead of the three lens points. The
+    // last two seasons ARE the -1/-2 lens values (merged at export), so the two views cannot disagree.
+    const vy = p.vYears || null, nowYr = years[years.length - 1];
+    if (vy && Object.keys(vy).length) {
+      years = Object.keys(vy).map(Number).filter(function (y) { return y < nowYr; }).sort(function (a, b) { return a - b; });
+      lensPts = years.map(function (y) { return { v: vy[String(y)] }; });
+      years.push(nowYr); lensPts.push({ v: p.v });
+    }
     // AS-AT BOARDS (owner ruling 2026-10-14): a null backward value means the player was NOT on the
     // board at the end of that season (not yet debuted, or already gone). lineChart skips nulls; the
     // gap is named here rather than left as a silent hole in the line. "Now" (the last year) is never null.
-    const offBoard = years.filter(function (_, i) { return i < years.length - 1 && (p.lens || [])[i] == null; });
+    const offBoard = years.filter(function (_, i) { return i < years.length - 1 && lensPts[i].v == null; });
     const offBoardNote = offBoard.length
       ? '<div class="note">Not on the board at end of ' + offBoard.join(" or ") + ".</div>" : "";
 
@@ -324,7 +350,7 @@ MD.card = (function () {
         '<h2 class="sec"><span>Entry price</span></h2>' +
         v0Section(p) +
         '<h2 class="sec"><span>Value by year</span><span class="meta">' + years[0] + "–" + years[years.length - 1] + "</span></h2>" +
-        lineChart(lensPts, years, years.length - 1, true) + offBoardNote +
+        lineChart(lensPts, years, years.length - 1, true) + offBoardNote + yearTable(years, lensPts, p.yr) +
         // OWNER ITEM 3 (2026-08-31): the season-score "Recent form" line is replaced by the weekly
         // value graph. The scores it drew are not lost — they remain, per round, in the Score
         // column of the weekly history table directly below, where each one carries its own
