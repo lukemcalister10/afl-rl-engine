@@ -345,10 +345,13 @@ check(boundClubs > 0 && boundMatched === boundClubs,
     if (p) { acc.used[p.key] = 1; acc.n++; }
     return acc;
   }, { used: {}, n: 0 }).n;
-  check(!!c && grpFilled < SLOT_INSTANCES.length &&
-        legalFillCount(c.best23Keys, uiByKey) === SLOT_INSTANCES.length,
-    "axis artifact resolved for " + team + " — the modelling axis fills " + grpFilled +
-    "/18, the eligibility axis fills 18/18");
+  /* RESTATED 2026-12-04 (the draft intake): the modelling-axis shortfall was a fact about those two lists,
+     not a law. Once the 2026 draftees are listed, the modelling axis alone can fill all 18, so requiring
+     grpFilled < 18 would fail on a club that has simply been strengthened. The law is that Best-23 fills all
+     18 from the ELIGIBILITY axis; the modelling-axis count is reported so the case stays visible. */
+  check(!!c && legalFillCount(c.best23Keys, uiByKey) === SLOT_INSTANCES.length,
+    "axis artifact resolved for " + team + " — the eligibility axis fills 18/18 (the modelling axis alone fills " +
+    grpFilled + "/18" + (grpFilled < SLOT_INSTANCES.length ? ", the measured artifact)" : " on this roster)"));
 });
 
 /* the identities restated for the 56-asset rating (owner formula 2026-08-28): the rating conserves —

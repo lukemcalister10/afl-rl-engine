@@ -115,7 +115,9 @@ MD.history = (function () {
     const boardClubs = {};
     Object.keys(byKey).forEach(function (k) {
       const c = byKey[k] && byKey[k].afl_club;
-      if (c) boardClubs[c] = 1;
+      // "Unlisted" is not an AFL club (2026-12-04: the speculative AFFL picks sit there until they enter the
+      // AFL system); it fields no side, so counting it would leave every round short of "every club present"
+      if (c && c !== "Unlisted") boardClubs[c] = 1;
     });
     out.clubsOnBoard = Object.keys(boardClubs).length;
 

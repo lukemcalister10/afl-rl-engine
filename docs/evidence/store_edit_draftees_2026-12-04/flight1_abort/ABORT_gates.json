@@ -1,0 +1,142 @@
+{
+  "byte_exact": true,
+  "commits_rewound": [],
+  "error": "4 of 20 gate(s) did not pass. ALL of them are listed \u2014 fix them together, because the next flight costs a full build.\n\n--- gate ui_222_items (exit 1)\nnal vs Finals Week 4\"), never \"Round 29 vs Round 28\"\n  [PASS] every rendered delta is the report's own value_change \u2014 computed nowhere else\n  [PASS] bug 3 \u2014 the player card's Round \u0394 tooltip is the board's, word for word\n\nPHASE 0.2 BUG 1 \u2014 the Movers tab opens on the newest week BY NAME\n-----------------------------------------------------------------\n  [PASS] bug 1 \u2014 the default pair is the newest one-round retro pair (a model change is the newest stored point)\n  [PASS] bug 1 \u2014 the To <select> has the pair's end and shows it selected, by its name\n  [PASS] bug 1 \u2014 the From <select> shows the pair's baseline selected, by its name\n  [PASS] bug 1 \u2014 the strip names both ends as the selects do: To Grand Final \u00b7 current model \u00b7 baseline Finals Week 4 \u00b7 current model\n  [PASS] bug 1 \u2014 a football pair never reads \"post-model\" and never names a feed round as \"R29\"\n  [PASS] bug 1 \u2014 the newest report's own pair resolves to the STORED report (played/DNP facts), not a synthetic diff\n\nRUNTIME\n-------\n  [PASS] the tab list is readable, so this loop covers the whole app\n  [PASS] every view renders with no page errors\n\n------------------------------------------------------------\nFAIL 102/104 passed\n\n    raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_ui_222_items.txt\n\n--- gate ui_defects_2026_08_21 (exit 1)\nthe 2024 cohort carries draft year 2025 \u2014 the clock rule, on real rows\n  [PASS] a null age filter matches everything\n  [PASS] an exact age matches\n  [PASS] \u2026and only that age\n  [PASS] the 20-and-under band matches 19\n  [PASS] \u2026and not 21\n  [PASS] the 29-and-over band matches 34\n  [PASS] a row with NO age drops out while an age filter is on, rather than being bucketed\n  [PASS] the bands are well-formed and cover the range in order\n  [PASS] a null eligibility filter matches everything\n  [PASS] a dual player matches his KPF eligibility\n  [PASS] \u2026AND his MID eligibility\n  [PASS] a player without the eligibility does not match\n  [PASS] an empty eligibility set matches nothing\n  [PASS] \u2026and so does an absent one\n  [PASS] every shipped row carries an eligibility set\n  [PASS] and the board really has dual-eligible players (184) \u2014 the case the modelling Position axis cannot answer\n  [PASS] \"eligible to play KPF now\" is a superset of \"modelled as KPF\"\n  [PASS] the snapshot carries all five surviving filters, so Back restores the board you were on\n  [PASS] \u2026and restore round-trips them\n\n  ------------------------------------------------------------------------\nUI ACT 2026-08-21: 3 FAIL / 180\n\n    raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_ui_defects_2026_08_21.txt\n\n--- gate pickvalue (exit 1)\n inside the curve's domain\n  [FAIL] RELATIONSHIP: at a fixed draft age the shipped data aggregates NOTHING \u2014 every cell is the surface's own value\n  [PASS] RELATIONSHIP: on shipped data no cell claims a sample it does not have (0 overclaims)\n  [PASS] RELATIONSHIP: pooling every draft age conserves the observations exactly \u2014 no row counted twice, none dropped ()\n  [PASS] RELATIONSHIP: every \u2248 cell on shipped data reports a real, non-degenerate range containing its mean (24 such cells, 0 malformed)\n  [PASS] RELATIONSHIP: the coverage sentence reconciles to the drawn rows for every shipped position\n  [PASS] RELATIONSHIP: the shipped grid IS sparse \u2014 there are genuinely absent cells to show as absent\n  [PASS] RELATIONSHIP: every entry position on the shipped surface is in the board's own position vocabulary (ui/app/counting.js) \u2014 unknown: []\n  [PASS] the shipped surface carries usable draft-age labels\n  [PASS] RELATIONSHIP: the DERIVED default draft age is one the shipped data actually carries\n  [PASS] RELATIONSHIP: the derived default is the modal draft age, by observation count\n\n  ----------------------------------------------------------------------\nPICK VALUE TESTS: 2 of 90 FAILED\n\n    raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_pickvalue.txt\n\n--- gate club_totals_parity (exit 1)\ns REFUSED\n  [PASS] MISMATCHED BOARD: the reason NAMES BOTH identities \u2014 the one the bundle was generated from and the one the app is loaded on\n  [PASS] MISMATCHED BOARD: picks go to the HALTED/unavailable path\n  [PASS] MISMATCHED BOARD: the surface is handed the SAME reason (clubs.js prints it instead of 'the club-valuation bundle is absent')\n  [PASS] MISMATCHED BOARD: no stale pick value survives into any club total (the readers show n/a, never 0-as-a-figure \u2014 clubs.js / pocket.js / board.js)\n  [PASS] MISMATCHED BOARD: the SEAM refuses too, so the board's picks-included overlay disables with the reason on hover\n  [PASS] MISMATCHED BOARD: MD.seam.picksFor yields nothing \u2014 the held-picks panel and the club headers cannot print a stale price\n  [PASS] MISMATCHED BOARD: the player side is UNAFFECTED \u2014 16 clubs, every player total identical (the refusal is scoped to the picks, not a collapse)\n  [PASS] A BUNDLE WITH NO board/store STAMP is refused \u2014 it cannot be told apart from a stale one\n  [PASS] AN INGEST HALT still refuses, and still carries the ingest's OWN reason (the pin did not swallow it)\n------------------------------------------------------------------------\nFAIL 39/41 passed\n\n    raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_club_totals_parity.txt",
+  "failed_step": "gates",
+  "restore_point": {
+    "data/expected_boot.json": "6324382f93a7c632b451bd3fa8f6e383",
+    "data/release_contract.json": "14b7bc4431bae79ff8a78a1bd78ee56b",
+    "data/release_lineage.json": "9f6d50c9acf979e08262d9426c77a3e4",
+    "data/rl_build/rl_app_data.json": "1f9ea0360a6109f5e0e4ef1ad74df7ac",
+    "data/rl_build/rl_app_data.json.srcmd5": "18ec2c02a80c6fe2432d4e3a2c6f2ba5",
+    "data/season_state.json": "0e901096519e752f93d039965de87f08",
+    "data/sheet_pins.json": "226b73ff64e6a6967103bfee788848a0",
+    "docs/STATE.md": "a4d529d07bed41407dd20c61c697f298",
+    "docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json": "f651acc535365b4c9c1b7a9a0560f434",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r14.json": "6d68ed07fd02b5ad90b61af5789ed507",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r15.json": "1c268118a8d0737faa1ef53dc0340cda",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r16.json": "9cc8de979974e8fe93d5b817748b20cc",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r17.json": "883649ce700a611926ca3558e6f05a2c",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r18.json": "d64df0627312d9970f0cb3df6b451058",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r19.json": "db887e07047c9885f5f530ca1479646d",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r20.json": "c7ab631d8e11ecaac8093c3ae87881da",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r21.json": "265688755d05ddd416d8f7b3bcaa9e0f",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r22.json": "8799915d3dd6f6eb3c4c88f5db3342da",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r23.json": "b49802755f2cbeaacbf29e62bb25d5c2",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r24.json": "af6e688187df9cd1245f0c99d166cd3e",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r25.json": "a179b3799f8b251994d0dc7442ca4240",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r26.json": "7744e66db5d722fa3c8949601d609e36",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r27.json": "b07bd899afe8b4dd7c8b550007ac0118",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r28.json": "3c0ebb05d48282462f72e999c31721d7",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r29.json": "e48c1b70a9a67b68d800fd3cf63597fe",
+    "engine/rl_after/ingestion/pos_rank_history.json": "9f055ca72af207e0b07908aba0d8d4ee",
+    "engine/rl_after/ingestion/rank_history.json": "255b761f1f1beb758c95467190114281",
+    "engine/rl_after/ingestion/value_history.json": "d838549787f3546d7623d591d7bacb84",
+    "engine/rl_after/rl_app_data.json": "1f9ea0360a6109f5e0e4ef1ad74df7ac",
+    "engine/rl_after/rl_app_data.json.srcmd5": "18ec2c02a80c6fe2432d4e3a2c6f2ba5",
+    "engine/rl_after/rl_model_data.json": "98e1573f4290e374e202c6e8dad7c4e7",
+    "ui/app/positions_data.js": "83f44f31df0c79b9eedab47af4938328",
+    "ui/data/board_view_public.js": "dd673c0b539416771c9540484f838352",
+    "ui/data/board_view_working.js": "ebff774fa10347e15df20e05f5b5d5f0",
+    "ui/data/club_valuation.js": "841fdcd23bcfe25e4f519bd79f111521",
+    "ui/data/movers.js": "71e2c957e89d739f9ad2746a38a288a4",
+    "ui/data/movers_transition.js": "baeefbe6ceb149707600d8d7a3f3bb83",
+    "ui/data/ownership.js": "a42e4ec7fa9517aeade27ef0d1ed53ec",
+    "ui/data_aux/draft_outcomes.js": "be25c7813a19b6eff550dffaeb1b9f9a",
+    "ui/data_aux/v0.js": "b70196f6e246573b23c73bcdcdf88d57"
+  },
+  "restored": [
+    {
+      "action": "rewrite",
+      "path": "data/expected_boot.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/release_contract.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/release_lineage.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/rl_build/rl_app_data.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/rl_build/rl_app_data.json.srcmd5"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/season_state.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "docs/STATE.md"
+    },
+    {
+      "action": "rewrite",
+      "path": "docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/pos_rank_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/rank_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/value_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/rl_app_data.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/rl_app_data.json.srcmd5"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/rl_model_data.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/app/positions_data.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/board_view_public.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/board_view_working.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/club_valuation.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/movers.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/movers_transition.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/ownership.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data_aux/draft_outcomes.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data_aux/v0.js"
+    }
+  ]
+}

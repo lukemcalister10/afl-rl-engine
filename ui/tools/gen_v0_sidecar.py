@@ -153,7 +153,7 @@ def build(board_md5, store_md5):
     active_set = set(active_keys)
 
     by_key = {}
-    counts = {'pick-slot': 0, 'entry-anchor': 0, 'absent': 0}
+    counts = {'pick-slot': 0, 'pick-blend': 0, 'entry-anchor': 0, 'absent': 0}
     absent_rows = []
     for p in MA.data:
         k = p.get('key')
@@ -168,7 +168,10 @@ def build(board_md5, store_md5):
         except Exception as exc:                                     # noqa: BLE001 - reported, never silent
             val = None
             absent_rows.append((k, '%s: %s' % (type(exc).__name__, exc)))
-        origin = 'entry-anchor' if pool else 'pick-slot'
+        # 'pick-blend' (2026-12-04): a national draftee with a drafted positional blend is priced off the blend of
+        # his pick's ladder values, so he shares no single-position slot; he carries his pick and blend instead
+        blend = ns['_blend_of'](p) if not pool else None
+        origin = 'entry-anchor' if pool else ('pick-blend' if blend else 'pick-slot')
         if val is None:
             counts['absent'] += 1
             by_key[k] = {'v0': None, 'origin': 'unrecoverable'}
@@ -186,6 +189,9 @@ def build(board_md5, store_md5):
                 rec['slot'] = '%s|%d|%s' % (MA.gfut(p), int(ns['_ageR'](p)), p.get('pick'))
             except Exception:                                        # noqa: BLE001
                 pass
+        elif origin == 'pick-blend':
+            rec['pick'] = p.get('pick')
+            rec['blend'] = ' / '.join('%s %d' % (g, int(round(w * 100))) for g, w in blend)
         by_key[k] = rec
 
     missing = [k for k in active_keys if k not in by_key]
@@ -210,10 +216,12 @@ def build(board_md5, store_md5):
         'store': store_md5,
         'generatedFromStore': store_md5,
         'generator': GENERATOR,
-        'source': "engine entry_anchor(p) — v0_start off the frozen year-zero pick surface for a "
-                  "numbered-pick entrant, the signed division entry level (#326) for a pool entrant",
+        'source': "engine entry_anchor(p) — the pick-value ladder entry value (v0 retired 2026-12-04): the "
+                  "positional ladder at his pick for a numbered-pick entrant (blended across a drafted positional "
+                  "blend), his route's positional cell for a pool entrant",
         'nRows': len(by_key),
         'nPickSlot': counts['pick-slot'],
+        'nPickBlend': counts['pick-blend'],
         'nEntryAnchor': counts['entry-anchor'],
         'nAbsent': counts['absent'],
     }
@@ -262,8 +270,8 @@ def main(argv=None):
     text = render(bundle)
 
     st = bundle['stamp']
-    print('v0 sidecar | board %s store %s | rows %d = pick-slot %d + entry-anchor %d + unrecoverable %d'
-          % (st['board'][:8], st['store'][:8], st['nRows'], st['nPickSlot'],
+    print('v0 sidecar | board %s store %s | rows %d = pick-slot %d + pick-blend %d + entry-anchor %d + unrecoverable %d'
+          % (st['board'][:8], st['store'][:8], st['nRows'], st['nPickSlot'], st['nPickBlend'],
              st['nEntryAnchor'], st['nAbsent']))
     for k, why in absent[:20]:
         print('  UNRECOVERABLE %s — %s' % (k, why))

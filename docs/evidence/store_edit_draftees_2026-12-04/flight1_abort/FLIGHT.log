@@ -1,0 +1,581 @@
+======================================================================================================
+LAND STORE-EDIT — THE 2026 DRAFT INTAKE: 87 new rows from the owner's completed draft sheet — 62 national (picks 1-62), 10 rookie, 5 Indigenous rookies (SSP), 2 Ireland, 2 Unregistered, and 5 speculative AFFL picks (SPEC, level 0, AFL club Unlisted). Drafted positional splits carried as the development stream and the fixed drafted blend for v0.
+  tree      : /home/user/afl-rl-engine
+  owner word: Owner, 2026-12-04: "The draft night sheet is completed and attached."; "Those draft positions from the draft day sheets are their drafted positions and development positions."; "Picks 63-67 - coaches took a punt on players who were not drafted hoping they'd be SSP. Put them in the engine but assign them 0 rating ... they count as a list number now."; "Cody Lee is the correct name."; "Locations sheet is correct"; "SSP for indigenous rookies. NGA cap yes."; "Add unlisted to the system please."; on splits: "Positional splits weighted v0 ideally we can implement from here on." On the dry-run movers (store 0c8b6406, board cd9b1dda; 87 draftees in, 71 existing players -1/-2), 2026-12-04: "Yes please proceed".
+  prereg    : docs/evidence/store_edit_draftees_2026-12-04/NOTE.md   predicts board cd9b1ddaee0ef4394fbcdaec93e5dd4b
+  mode      : APPLY builder=real
+======================================================================================================
+
+--- STEP 0/9  preflight      clean tree, build lock, the restore point ---
+RL_/PAR_ environment  (none)
+build-lock: HELD by land-edit-386 (pid 386) — single writer for the shared workspace.
+base commit        5538ef3dafe9a339e688bee85d1c50cb5a847200
+board pin (before) 1f9ea0360a6109f5e0e4ef1ad74df7ac
+store pin (before) 98e1573f4290e374e202c6e8dad7c4e7
+restore point      40 carrier(s) captured, 40 present on disk
+    [preflight OK  0.07s]
+
+--- STEP 1/9  store_edit     THE SURGICAL STORE EDIT, applied in the work dir ---
+store BEFORE  98e1573f4290e374e202c6e8dad7c4e7   (1986960 bytes)
+              == expected_boot.store, so the tree is the one this act was written for.
+THE EDIT — surgical, inside the named row's span; `old` asserted, never repaired; `add` inserted, never overwriting:
+    dougie-cochrane              (new row)          ADD ROW {"player": "Dougie Cochrane", "pick": 1, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF...   as the LAST row, keys in the majority order (0 existing row(s) use exactly this order)   (row span 1986961..1987622, at char 1986959)
+    ethan-drever                 (new row)          ADD ROW {"player": "Ethan Drever", "pick": 2, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (469 existing row(s) use exactly this order)   (row span 1987624..1988223, at char 1987622)
+    cody-walker                  (new row)          ADD ROW {"player": "Cody Walker", "pick": 3, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", "...   as the LAST row, keys in the majority order (470 existing row(s) use exactly this order)   (row span 1988225..1988826, at char 1988223)
+    arki-butler                  (new row)          ADD ROW {"player": "Arki Butler", "pick": 4, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "ke...   as the LAST row, keys in the majority order (1 existing row(s) use exactly this order)   (row span 1988828..1989469, at char 1988826)
+    heath-mellody                (new row)          ADD ROW {"player": "Heath Mellody", "pick": 5, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID",...   as the LAST row, keys in the majority order (2 existing row(s) use exactly this order)   (row span 1989471..1990112, at char 1989469)
+    ethan-matthews               (new row)          ADD ROW {"player": "Ethan Matthews", "pick": 6, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID"...   as the LAST row, keys in the majority order (471 existing row(s) use exactly this order)   (row span 1990114..1990710, at char 1990112)
+    mitchell-harris              (new row)          ADD ROW {"player": "Mitchell Harris", "pick": 7, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD...   as the LAST row, keys in the majority order (472 existing row(s) use exactly this order)   (row span 1990712..1991317, at char 1990710)
+    harry-van-hattum             (new row)          ADD ROW {"player": "Harry van Hattum", "pick": 8, "year": 2026, "type": "ND", "drafted_position": "RUCK", "present_position": "R...   as the LAST row, keys in the majority order (473 existing row(s) use exactly this order)   (row span 1991319..1991930, at char 1991317)
+    caylen-murray                (new row)          ADD ROW {"player": "Caylen Murray", "pick": 9, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "...   as the LAST row, keys in the majority order (3 existing row(s) use exactly this order)   (row span 1991932..1992573, at char 1991930)
+    leo-steed                    (new row)          ADD ROW {"player": "Leo Steed", "pick": 10, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", "k...   as the LAST row, keys in the majority order (4 existing row(s) use exactly this order)   (row span 1992575..1993217, at char 1992573)
+    gus-teixeira                 (new row)          ADD ROW {"player": "Gus Teixeira", "pick": 11, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (5 existing row(s) use exactly this order)   (row span 1993219..1993861, at char 1993217)
+    sam-gayfer                   (new row)          ADD ROW {"player": "Sam Gayfer", "pick": 12, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF", "...   as the LAST row, keys in the majority order (6 existing row(s) use exactly this order)   (row span 1993863..1994509, at char 1993861)
+    jake-eime                    (new row)          ADD ROW {"player": "Jake Eime", "pick": 13, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "key...   as the LAST row, keys in the majority order (474 existing row(s) use exactly this order)   (row span 1994511..1995092, at char 1994509)
+    toby-krasna                  (new row)          ADD ROW {"player": "Toby Krasna", "pick": 14, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (7 existing row(s) use exactly this order)   (row span 1995094..1995731, at char 1995092)
+    lochie-burrows               (new row)          ADD ROW {"player": "Lochie Burrows", "pick": 15, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF",...   as the LAST row, keys in the majority order (8 existing row(s) use exactly this order)   (row span 1995733..1996379, at char 1995731)
+    tyson-bradley                (new row)          ADD ROW {"player": "Tyson Bradley", "pick": 16, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD"...   as the LAST row, keys in the majority order (475 existing row(s) use exactly this order)   (row span 1996381..1996982, at char 1996379)
+    archie-elliott               (new row)          ADD ROW {"player": "Archie Elliott", "pick": 17, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF",...   as the LAST row, keys in the majority order (476 existing row(s) use exactly this order)   (row span 1996984..1997586, at char 1996982)
+    george-dimer                 (new row)          ADD ROW {"player": "George Dimer", "pick": 18, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (477 existing row(s) use exactly this order)   (row span 1997588..1998185, at char 1997586)
+    clancy-snell                 (new row)          ADD ROW {"player": "Clancy Snell", "pick": 19, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD",...   as the LAST row, keys in the majority order (478 existing row(s) use exactly this order)   (row span 1998187..1998801, at char 1998185)
+    wil-malady                   (new row)          ADD ROW {"player": "Wil Malady", "pick": 20, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "ke...   as the LAST row, keys in the majority order (9 existing row(s) use exactly this order)   (row span 1998803..1999447, at char 1998801)
+    harvie-cooke                 (new row)          ADD ROW {"player": "Harvie Cooke", "pick": 21, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (10 existing row(s) use exactly this order)   (row span 1999449..2000086, at char 1999447)
+    noah-williams                (new row)          ADD ROW {"player": "Noah Williams", "pick": 22, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID"...   as the LAST row, keys in the majority order (11 existing row(s) use exactly this order)   (row span 2000088..2000734, at char 2000086)
+    george-gale                  (new row)          ADD ROW {"player": "George Gale", "pick": 23, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (12 existing row(s) use exactly this order)   (row span 2000736..2001387, at char 2000734)
+    jake-soutar                  (new row)          ADD ROW {"player": "Jake Soutar", "pick": 24, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD", ...   as the LAST row, keys in the majority order (479 existing row(s) use exactly this order)   (row span 2001389..2001992, at char 2001387)
+    wil-antrobus                 (new row)          ADD ROW {"player": "Wil Antrobus", "pick": 25, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "...   as the LAST row, keys in the majority order (480 existing row(s) use exactly this order)   (row span 2001994..2002601, at char 2001992)
+    jack-pickett                 (new row)          ADD ROW {"player": "Jack Pickett", "pick": 26, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF",...   as the LAST row, keys in the majority order (481 existing row(s) use exactly this order)   (row span 2002603..2003207, at char 2002601)
+    kodah-edwards                (new row)          ADD ROW {"player": "Kodah Edwards", "pick": 27, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID"...   as the LAST row, keys in the majority order (13 existing row(s) use exactly this order)   (row span 2003209..2003848, at char 2003207)
+    archie-van-dyk               (new row)          ADD ROW {"player": "Archie Van Dyk", "pick": 28, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID...   as the LAST row, keys in the majority order (482 existing row(s) use exactly this order)   (row span 2003850..2004451, at char 2003848)
+    jackson-phillips             (new row)          ADD ROW {"player": "Jackson Phillips", "pick": 29, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "M...   as the LAST row, keys in the majority order (14 existing row(s) use exactly this order)   (row span 2004453..2005100, at char 2004451)
+    benji-van-rooyen             (new row)          ADD ROW {"player": "Benji van Rooyen", "pick": 30, "year": 2026, "type": "ND", "drafted_position": "RUCK", "present_position": "...   as the LAST row, keys in the majority order (483 existing row(s) use exactly this order)   (row span 2005102..2005712, at char 2005100)
+    gus-kennedy                  (new row)          ADD ROW {"player": "Gus Kennedy", "pick": 31, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "k...   as the LAST row, keys in the majority order (15 existing row(s) use exactly this order)   (row span 2005714..2006361, at char 2005712)
+    harvey-spawton-guy           (new row)          ADD ROW {"player": "Harvey Spawton-Guy", "pick": 32, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": ...   as the LAST row, keys in the majority order (484 existing row(s) use exactly this order)   (row span 2006363..2006977, at char 2006361)
+    khaled-el-souki              (new row)          ADD ROW {"player": "Khaled El Souki", "pick": 33, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF"...   as the LAST row, keys in the majority order (485 existing row(s) use exactly this order)   (row span 2006979..2007602, at char 2006977)
+    xavier-ladbrook              (new row)          ADD ROW {"player": "Xavier Ladbrook", "pick": 34, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KP...   as the LAST row, keys in the majority order (486 existing row(s) use exactly this order)   (row span 2007604..2008214, at char 2007602)
+    sebastian-marsic             (new row)          ADD ROW {"player": "Sebastian Marsic", "pick": 35, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "K...   as the LAST row, keys in the majority order (487 existing row(s) use exactly this order)   (row span 2008216..2008839, at char 2008214)
+    archie-spencer               (new row)          ADD ROW {"player": "Archie Spencer", "pick": 36, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD",...   as the LAST row, keys in the majority order (16 existing row(s) use exactly this order)   (row span 2008841..2009490, at char 2008839)
+    jackson-watkins              (new row)          ADD ROW {"player": "Jackson Watkins", "pick": 37, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MI...   as the LAST row, keys in the majority order (17 existing row(s) use exactly this order)   (row span 2009492..2010137, at char 2009490)
+    lachlan-hicks                (new row)          ADD ROW {"player": "Lachlan Hicks", "pick": 38, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID"...   as the LAST row, keys in the majority order (18 existing row(s) use exactly this order)   (row span 2010139..2010777, at char 2010137)
+    gabriel-patterson            (new row)          ADD ROW {"player": "Gabriel Patterson", "pick": 39, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "S...   as the LAST row, keys in the majority order (488 existing row(s) use exactly this order)   (row span 2010779..2011396, at char 2010777)
+    brady-wright                 (new row)          ADD ROW {"player": "Brady Wright", "pick": 40, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF",...   as the LAST row, keys in the majority order (489 existing row(s) use exactly this order)   (row span 2011398..2011996, at char 2011396)
+    jordan-knapp                 (new row)          ADD ROW {"player": "Jordan Knapp", "pick": 41, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID",...   as the LAST row, keys in the majority order (490 existing row(s) use exactly this order)   (row span 2011998..2012603, at char 2011996)
+    kane-johnston                (new row)          ADD ROW {"player": "Kane Johnston", "pick": 42, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF"...   as the LAST row, keys in the majority order (491 existing row(s) use exactly this order)   (row span 2012605..2013208, at char 2012603)
+    lewis-houndsome              (new row)          ADD ROW {"player": "Lewis Houndsome", "pick": 43, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KP...   as the LAST row, keys in the majority order (19 existing row(s) use exactly this order)   (row span 2013210..2013863, at char 2013208)
+    sam-tassone                  (new row)          ADD ROW {"player": "Sam Tassone", "pick": 44, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "k...   as the LAST row, keys in the majority order (492 existing row(s) use exactly this order)   (row span 2013865..2014464, at char 2013863)
+    andrio-sousa                 (new row)          ADD ROW {"player": "Andrio Sousa", "pick": 45, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (20 existing row(s) use exactly this order)   (row span 2014466..2015093, at char 2014464)
+    ethan-herbert                (new row)          ADD ROW {"player": "Ethan Herbert", "pick": 46, "year": 2026, "type": "ND", "drafted_position": "RUCK", "present_position": "RUC...   as the LAST row, keys in the majority order (21 existing row(s) use exactly this order)   (row span 2015095..2015742, at char 2015093)
+    angus-white                  (new row)          ADD ROW {"player": "Angus White", "pick": 47, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (22 existing row(s) use exactly this order)   (row span 2015744..2016393, at char 2015742)
+    ben-forster                  (new row)          ADD ROW {"player": "Ben Forster", "pick": 48, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (23 existing row(s) use exactly this order)   (row span 2016395..2017038, at char 2016393)
+    jack-riding                  (new row)          ADD ROW {"player": "Jack Riding", "pick": 49, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID", ...   as the LAST row, keys in the majority order (24 existing row(s) use exactly this order)   (row span 2017040..2017698, at char 2017038)
+    harry-franz                  (new row)          ADD ROW {"player": "Harry Franz", "pick": 50, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD", ...   as the LAST row, keys in the majority order (493 existing row(s) use exactly this order)   (row span 2017700..2018296, at char 2017698)
+    kaie-sullivan                (new row)          ADD ROW {"player": "Kaie Sullivan", "pick": 51, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID"...   as the LAST row, keys in the majority order (25 existing row(s) use exactly this order)   (row span 2018298..2018941, at char 2018296)
+    sam-devers                   (new row)          ADD ROW {"player": "Sam Devers", "pick": 52, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "ke...   as the LAST row, keys in the majority order (494 existing row(s) use exactly this order)   (row span 2018943..2019552, at char 2018941)
+    aidan-mccartney              (new row)          ADD ROW {"player": "Aidan McCartney", "pick": 53, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KP...   as the LAST row, keys in the majority order (495 existing row(s) use exactly this order)   (row span 2019554..2020181, at char 2019552)
+    blake-justice                (new row)          ADD ROW {"player": "Blake Justice", "pick": 54, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", ...   as the LAST row, keys in the majority order (26 existing row(s) use exactly this order)   (row span 2020183..2020839, at char 2020181)
+    anthony-long-1               (new row)          ADD ROW {"player": "Anthony Long", "pick": 55, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (496 existing row(s) use exactly this order)   (row span 2020841..2021444, at char 2020839)
+    jake-medved                  (new row)          ADD ROW {"player": "Jake Medved", "pick": 56, "year": 2026, "type": "ND", "drafted_position": "SD", "present_position": "SD", "k...   as the LAST row, keys in the majority order (497 existing row(s) use exactly this order)   (row span 2021446..2022057, at char 2021444)
+    cooper-hodge                 (new row)          ADD ROW {"player": "Cooper Hodge", "pick": 57, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MID",...   as the LAST row, keys in the majority order (27 existing row(s) use exactly this order)   (row span 2022059..2022704, at char 2022057)
+    keenan-boi                   (new row)          ADD ROW {"player": "Keenan Boi", "pick": 58, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "ke...   as the LAST row, keys in the majority order (498 existing row(s) use exactly this order)   (row span 2022706..2023305, at char 2022704)
+    zach-stevens                 (new row)          ADD ROW {"player": "Zach Stevens", "pick": 59, "year": 2026, "type": "ND", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (499 existing row(s) use exactly this order)   (row span 2023307..2023898, at char 2023305)
+    mason-mcgroder               (new row)          ADD ROW {"player": "Mason McGroder", "pick": 60, "year": 2026, "type": "ND", "drafted_position": "KPD", "present_position": "KPD...   as the LAST row, keys in the majority order (500 existing row(s) use exactly this order)   (row span 2023900..2024504, at char 2023898)
+    koby-lecras                  (new row)          ADD ROW {"player": "Koby LeCras", "pick": 61, "year": 2026, "type": "ND", "drafted_position": "KPF", "present_position": "KPF", ...   as the LAST row, keys in the majority order (28 existing row(s) use exactly this order)   (row span 2024506..2025148, at char 2024504)
+    harper-banfield              (new row)          ADD ROW {"player": "Harper Banfield", "pick": 62, "year": 2026, "type": "ND", "drafted_position": "MID", "present_position": "MI...   as the LAST row, keys in the majority order (29 existing row(s) use exactly this order)   (row span 2025150..2025808, at char 2025148)
+    billy-wigmore                (new row)          ADD ROW {"player": "Billy Wigmore", "pick": null, "year": 2026, "type": "SPEC", "drafted_position": "SD", "present_position": "S...   as the LAST row, keys in the majority order (16 existing row(s) use exactly this order)   (row span 2025810..2026432, at char 2025808)
+    marlon-neocleous             (new row)          ADD ROW {"player": "Marlon Neocleous", "pick": null, "year": 2026, "type": "SPEC", "drafted_position": "SF", "present_position":...   as the LAST row, keys in the majority order (17 existing row(s) use exactly this order)   (row span 2026434..2027062, at char 2026432)
+    tanner-armstrong             (new row)          ADD ROW {"player": "Tanner Armstrong", "pick": null, "year": 2026, "type": "SPEC", "drafted_position": "MID", "present_position"...   as the LAST row, keys in the majority order (18 existing row(s) use exactly this order)   (row span 2027064..2027703, at char 2027062)
+    brandon-leary                (new row)          ADD ROW {"player": "Brandon Leary", "pick": null, "year": 2026, "type": "SPEC", "drafted_position": "SF", "present_position": "S...   as the LAST row, keys in the majority order (19 existing row(s) use exactly this order)   (row span 2027705..2028328, at char 2027703)
+    memphis-webb                 (new row)          ADD ROW {"player": "Memphis Webb", "pick": null, "year": 2026, "type": "SPEC", "drafted_position": "MID", "present_position": "M...   as the LAST row, keys in the majority order (20 existing row(s) use exactly this order)   (row span 2028330..2028953, at char 2028328)
+    boston-dowling               (new row)          ADD ROW {"player": "Boston Dowling", "pick": 1, "year": 2026, "type": "RD", "drafted_position": "RUCK", "present_position": "RUC...   as the LAST row, keys in the majority order (501 existing row(s) use exactly this order)   (row span 2028955..2029563, at char 2028953)
+    jacob-marron                 (new row)          ADD ROW {"player": "Jacob Marron", "pick": 2, "year": 2026, "type": "RD", "drafted_position": "KPD", "present_position": "KPD", ...   as the LAST row, keys in the majority order (502 existing row(s) use exactly this order)   (row span 2029565..2030147, at char 2029563)
+    marcus-prasad                (new row)          ADD ROW {"player": "Marcus Prasad", "pick": 3, "year": 2026, "type": "RD", "drafted_position": "SF", "present_position": "SF", "...   as the LAST row, keys in the majority order (503 existing row(s) use exactly this order)   (row span 2030149..2030745, at char 2030147)
+    cody-templeton               (new row)          ADD ROW {"player": "Cody Templeton", "pick": 4, "year": 2026, "type": "RD", "drafted_position": "SF", "present_position": "SF", ...   as the LAST row, keys in the majority order (30 existing row(s) use exactly this order)   (row span 2030747..2031389, at char 2030745)
+    albert-macgowan              (new row)          ADD ROW {"player": "Albert MacGowan", "pick": 5, "year": 2026, "type": "RD", "drafted_position": "MID", "present_position": "MID...   as the LAST row, keys in the majority order (504 existing row(s) use exactly this order)   (row span 2031391..2031995, at char 2031389)
+    max-downes                   (new row)          ADD ROW {"player": "Max Downes", "pick": 6, "year": 2026, "type": "RD", "drafted_position": "MID", "present_position": "MID", "k...   as the LAST row, keys in the majority order (31 existing row(s) use exactly this order)   (row span 2031997..2032625, at char 2031995)
+    kai-parker                   (new row)          ADD ROW {"player": "Kai Parker", "pick": 7, "year": 2026, "type": "RD", "drafted_position": "SD", "present_position": "SD", "key...   as the LAST row, keys in the majority order (505 existing row(s) use exactly this order)   (row span 2032627..2033213, at char 2032625)
+    sonny-smiler                 (new row)          ADD ROW {"player": "Sonny Smiler", "pick": 8, "year": 2026, "type": "RD", "drafted_position": "SF", "present_position": "SF", "k...   as the LAST row, keys in the majority order (506 existing row(s) use exactly this order)   (row span 2033215..2033817, at char 2033213)
+    finlay-yeo                   (new row)          ADD ROW {"player": "Finlay Yeo", "pick": 9, "year": 2026, "type": "RD", "drafted_position": "SF", "present_position": "SF", "key...   as the LAST row, keys in the majority order (507 existing row(s) use exactly this order)   (row span 2033819..2034420, at char 2033817)
+    charlie-robbins              (new row)          ADD ROW {"player": "Charlie Robbins", "pick": 10, "year": 2026, "type": "RD", "drafted_position": "MID", "present_position": "MI...   as the LAST row, keys in the majority order (508 existing row(s) use exactly this order)   (row span 2034422..2035026, at char 2034420)
+    cooper-craig-peters          (new row)          ADD ROW {"player": "Cooper Craig-Peters", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "MID", "present_positio...   as the LAST row, keys in the majority order (21 existing row(s) use exactly this order)   (row span 2035028..2035674, at char 2035026)
+    cameron-maynard              (new row)          ADD ROW {"player": "Cameron Maynard", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "SF", "present_position": "...   as the LAST row, keys in the majority order (22 existing row(s) use exactly this order)   (row span 2035676..2036305, at char 2035674)
+    cody-lee                     (new row)          ADD ROW {"player": "Cody Lee", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "KPF", "present_position": "KPF", ...   as the LAST row, keys in the majority order (23 existing row(s) use exactly this order)   (row span 2036307..2036921, at char 2036305)
+    jai-leach                    (new row)          ADD ROW {"player": "Jai Leach", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "KPF", "present_position": "KPF",...   as the LAST row, keys in the majority order (24 existing row(s) use exactly this order)   (row span 2036923..2037535, at char 2036921)
+    josh-edwards                 (new row)          ADD ROW {"player": "Josh Edwards", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "RUCK", "present_position": "R...   as the LAST row, keys in the majority order (25 existing row(s) use exactly this order)   (row span 2037537..2038154, at char 2037535)
+    lachy-brewer                 (new row)          ADD ROW {"player": "Lachy Brewer", "pick": null, "year": 2026, "type": "UNR", "drafted_position": "KPD", "present_position": "KP...   as the LAST row, keys in the majority order (26 existing row(s) use exactly this order)   (row span 2038156..2038792, at char 2038154)
+    noah-byrne                   (new row)          ADD ROW {"player": "Noah Byrne", "pick": null, "year": 2026, "type": "IRE", "drafted_position": "SD", "present_position": "SD", ...   as the LAST row, keys in the majority order (27 existing row(s) use exactly this order)   (row span 2038794..2039403, at char 2038792)
+    jake-miles-wrency            (new row)          ADD ROW {"player": "Jake Miles-Wrency", "pick": null, "year": 2026, "type": "UNR", "drafted_position": "KPF", "present_position"...   as the LAST row, keys in the majority order (28 existing row(s) use exactly this order)   (row span 2039405..2040041, at char 2039403)
+    kobe-williams                (new row)          ADD ROW {"player": "Kobe Williams", "pick": null, "year": 2026, "type": "SSP", "drafted_position": "SF", "present_position": "SF...   as the LAST row, keys in the majority order (29 existing row(s) use exactly this order)   (row span 2040043..2040654, at char 2040041)
+    evan-boyle                   (new row)          ADD ROW {"player": "Evan Boyle", "pick": null, "year": 2026, "type": "IRE", "drafted_position": "SD", "present_position": "SD", ...   as the LAST row, keys in the majority order (30 existing row(s) use exactly this order)   (row span 2040656..2041265, at char 2040654)
+store AFTER   0c8b6406886a7f0fb90075618046f4ed   (2041266 bytes, +54306)
+byte check: reversing every declared replacement (removing every added field, season and row) reproduces the store byte-for-byte — the ONLY bytes that differ are the declared values.
+WRITTEN and re-read: 87 edit(s) applied, 87 row(s) added, 2739 rows in the store (was 2652), every other row untouched.
+season clock  re-derived from the edited store by season_state.derive (the sole deriver)
+    source_store_md5  98e1573f4290 -> 0c8b6406886a
+    FINALS HOLD: live store derives exposure_pace 0.955; the round-24 view (505 finals appearances subtracted) re-derives the held 0.909 exactly — held.
+    every derived VALUE asserted unchanged (10 field(s) checked); WRITTEN and re-read.
+    [store_edit OK  6.90s]
+
+--- STEP 2/9  build_proofs   bare build, predicted identity, switch leg, day-0 ---
+build         rc=0 board=cd9b1ddaee0ef4394fbcdaec93e5dd4b  (558.2s)
+built FROM the edited store: sidecar source_md5 0c8b6406886a == the store this act wrote
+MOVERS — EVERY ONE, WITH VALUES  (158 of 1117 valued row(s) moved)
+    aaron-cadman                 Aaron Cadman               2277 -> 2276   (-1)  [active]
+    aidan-mccartney              Aidan McCartney            None -> 215   (appeared/vanished)  [active]
+    albert-macgowan              Albert MacGowan            None -> 212   (appeared/vanished)  [active]
+    andrew-brayshaw              Andrew Brayshaw            2863 -> 2862   (-1)  [active]
+    andrio-sousa                 Andrio Sousa               None -> 355   (appeared/vanished)  [active]
+    angus-white                  Angus White                None -> 357   (appeared/vanished)  [active]
+    anthony-long-1               Anthony Long               None -> 264   (appeared/vanished)  [active]
+    archie-elliott               Archie Elliott             None -> 616   (appeared/vanished)  [active]
+    archie-spencer               Archie Spencer             None -> 455   (appeared/vanished)  [active]
+    archie-van-dyk               Archie Van Dyk             None -> 814   (appeared/vanished)  [active]
+    arki-butler                  Arki Butler                None -> 1923   (appeared/vanished)  [active]
+    bailey-smith                 Bailey Smith               6322 -> 6321   (-1)  [active]
+    bailey-williams-wc           Bailey J. Williams         2573 -> 2572   (-1)  [active]
+    ben-forster                  Ben Forster                None -> 350   (appeared/vanished)  [active]
+    benji-van-rooyen             Benji van Rooyen           None -> 1057   (appeared/vanished)  [active]
+    billy-wigmore                Billy Wigmore              None -> 0   (appeared/vanished)  [active]
+    blake-justice                Blake Justice              None -> 264   (appeared/vanished)  [active]
+    boston-dowling               Boston Dowling             None -> 372   (appeared/vanished)  [active]
+    brady-wright                 Brady Wright               None -> 373   (appeared/vanished)  [active]
+    brandon-leary                Brandon Leary              None -> 0   (appeared/vanished)  [active]
+    caleb-windsor                Caleb Windsor              1115 -> 1114   (-1)  [active]
+    cameron-maynard              Cameron Maynard            None -> 100   (appeared/vanished)  [active]
+    caylen-murray                Caylen Murray              None -> 1430   (appeared/vanished)  [active]
+    charlie-curnow               Charlie Curnow             1379 -> 1378   (-1)  [active]
+    charlie-robbins              Charlie Robbins            None -> 212   (appeared/vanished)  [active]
+    clancy-snell                 Clancy Snell               None -> 651   (appeared/vanished)  [active]
+    clayton-oliver               Clayton Oliver             2364 -> 2363   (-1)  [active]
+    cody-lee                     Cody Lee                   None -> 160   (appeared/vanished)  [active]
+    cody-templeton               Cody Templeton             None -> 207   (appeared/vanished)  [active]
+    cody-walker                  Cody Walker                None -> 2587   (appeared/vanished)  [active]
+    cooper-craig-peters          Cooper Craig-Peters        None -> 100   (appeared/vanished)  [active]
+    cooper-duff-tytler           Cooper Duff-Tytler         1848 -> 1847   (-1)  [active]
+    cooper-hodge                 Cooper Hodge               None -> 222   (appeared/vanished)  [active]
+    daniel-curtin                Daniel Curtin              2503 -> 2502   (-1)  [active]
+    dougie-cochrane              Dougie Cochrane            None -> 2820   (appeared/vanished)  [active]
+    ed-richards                  Ed Richards                4239 -> 4238   (-1)  [active]
+    edward-allan                 Edward Allan               849 -> 848   (-1)  [active]
+    errol-gulden                 Errol Gulden               8098 -> 8097   (-1)  [active]
+    ethan-drever                 Ethan Drever               None -> 2938   (appeared/vanished)  [active]
+    ethan-herbert                Ethan Herbert              None -> 397   (appeared/vanished)  [active]
+    ethan-matthews               Ethan Matthews             None -> 1839   (appeared/vanished)  [active]
+    evan-boyle                   Evan Boyle                 None -> 87   (appeared/vanished)  [active]
+    finlay-yeo                   Finlay Yeo                 None -> 100   (appeared/vanished)  [active]
+    finn-callaghan               Finn Callaghan             5726 -> 5725   (-1)  [active]
+    gabriel-patterson            Gabriel Patterson          None -> 394   (appeared/vanished)  [active]
+    george-dimer                 George Dimer               None -> 594   (appeared/vanished)  [active]
+    george-gale                  George Gale                None -> 805   (appeared/vanished)  [active]
+    gus-kennedy                  Gus Kennedy                None -> 454   (appeared/vanished)  [active]
+    gus-teixeira                 Gus Teixeira               None -> 1207   (appeared/vanished)  [active]
+    harper-banfield              Harper Banfield            None -> 129   (appeared/vanished)  [active]
+    harry-franz                  Harry Franz                None -> 375   (appeared/vanished)  [active]
+    harry-mckay                  Harry McKay                1745 -> 1744   (-1)  [active]
+    harry-sheezel                Harry Sheezel              11722 -> 11720   (-2)  [active]
+    harry-van-hattum             Harry van Hattum           None -> 1350   (appeared/vanished)  [active]
+    harvey-spawton-guy           Harvey Spawton-Guy         None -> 527   (appeared/vanished)  [active]
+    harvie-cooke                 Harvie Cooke               None -> 681   (appeared/vanished)  [active]
+    heath-mellody                Heath Mellody              None -> 1931   (appeared/vanished)  [active]
+    isaac-keeler                 Isaac Keeler               184 -> 183   (-1)  [active]
+    jack-graham                  Jack Graham                809 -> 808   (-1)  [active]
+    jack-gunston                 Jack Gunston               675 -> 674   (-1)  [active]
+    jack-pickett                 Jack Pickett               None -> 603   (appeared/vanished)  [active]
+    jack-riding                  Jack Riding                None -> 323   (appeared/vanished)  [active]
+    jackson-phillips             Jackson Phillips           None -> 712   (appeared/vanished)  [active]
+    jackson-watkins              Jackson Watkins            None -> 556   (appeared/vanished)  [active]
+    jacob-marron                 Jacob Marron               None -> 204   (appeared/vanished)  [active]
+    jacob-van-rooyen             Jacob Van Rooyen           1948 -> 1947   (-1)  [active]
+    jagga-smith                  Jagga Smith                5190 -> 5189   (-1)  [active]
+    jai-leach                    Jai Leach                  None -> 160   (appeared/vanished)  [active]
+    jai-newcombe                 Jai Newcombe               4728 -> 4727   (-1)  [active]
+    jake-bowey                   Jake Bowey                 4245 -> 4244   (-1)  [active]
+    jake-eime                    Jake Eime                  None -> 1188   (appeared/vanished)  [active]
+    jake-medved                  Jake Medved                None -> 166   (appeared/vanished)  [active]
+    jake-miles-wrency            Jake Miles-Wrency          None -> 91   (appeared/vanished)  [active]
+    jake-soligo                  Jake Soligo                1799 -> 1798   (-1)  [active]
+    jake-soutar                  Jake Soutar                None -> 554   (appeared/vanished)  [active]
+    jayden-short                 Jayden Short               949 -> 948   (-1)  [active]
+    jeremy-cameron               Jeremy Cameron             721 -> 720   (-1)  [active]
+    joel-freijah                 Joel Freijah               3016 -> 3015   (-1)  [active]
+    john-noble                   John Noble                 2467 -> 2466   (-1)  [active]
+    jordan-clark                 Jordan Clark               3280 -> 3279   (-1)  [active]
+    jordan-knapp                 Jordan Knapp               None -> 609   (appeared/vanished)  [active]
+    josh-dunkley                 Josh Dunkley               1473 -> 1472   (-1)  [active]
+    josh-edwards                 Josh Edwards               None -> 100   (appeared/vanished)  [active]
+    josh-treacy                  Josh Treacy                5211 -> 5209   (-2)  [active]
+    jye-amiss                    Jye Amiss                  1416 -> 1415   (-1)  [active]
+    kai-parker                   Kai Parker                 None -> 255   (appeared/vanished)  [active]
+    kaie-sullivan                Kaie Sullivan              None -> 287   (appeared/vanished)  [active]
+    kane-johnston                Kane Johnston              None -> 341   (appeared/vanished)  [active]
+    keenan-boi                   Keenan Boi                 None -> 207   (appeared/vanished)  [active]
+    khaled-el-souki              Khaled El Souki            None -> 414   (appeared/vanished)  [active]
+    kobe-williams                Kobe Williams              None -> 100   (appeared/vanished)  [active]
+    koby-lecras                  Koby LeCras                None -> 181   (appeared/vanished)  [active]
+    kodah-edwards                Kodah Edwards              None -> 675   (appeared/vanished)  [active]
+    lachlan-ash                  Lachlan Ash                5694 -> 5693   (-1)  [active]
+    lachlan-hicks                Lachlan Hicks              None -> 565   (appeared/vanished)  [active]
+    lachlan-mcandrew             Lachlan McAndrew           1256 -> 1255   (-1)  [active]
+    lachy-brewer                 Lachy Brewer               None -> 95   (appeared/vanished)  [active]
+    leo-lombard                  Leo Lombard                1840 -> 1839   (-1)  [active]
+    leo-steed                    Leo Steed                  None -> 1427   (appeared/vanished)  [active]
+    lewis-houndsome              Lewis Houndsome            None -> 400   (appeared/vanished)  [active]
+    lochie-burrows               Lochie Burrows             None -> 875   (appeared/vanished)  [active]
+    logan-evans                  Logan Evans                1491 -> 1490   (-1)  [active]
+    logan-morris                 Logan Morris               3076 -> 3075   (-1)  [active]
+    luke-davies-uniacke          Luke Davies-Uniacke        3219 -> 3218   (-1)  [active]
+    luke-jackson                 Luke Jackson               10796 -> 10794   (-2)  [active]
+    luke-ryan                    Luke Ryan                  1237 -> 1236   (-1)  [active]
+    marcus-bontempelli           Marcus Bontempelli         3998 -> 3997   (-1)  [active]
+    marcus-prasad                Marcus Prasad              None -> 201   (appeared/vanished)  [active]
+    mark-keane                   Mark Keane                 1637 -> 1636   (-1)  [active]
+    marlon-neocleous             Marlon Neocleous           None -> 0   (appeared/vanished)  [active]
+    mason-mcgroder               Mason McGroder             None -> 365   (appeared/vanished)  [active]
+    mason-wood                   Mason Wood                 381 -> 380   (-1)  [active]
+    matt-rowell                  Matt Rowell                5167 -> 5166   (-1)  [active]
+    mattaes-phillipou            Mattaes Phillipou          1841 -> 1840   (-1)  [active]
+    max-downes                   Max Downes                 None -> 207   (appeared/vanished)  [active]
+    max-gawn                     Max Gawn                   3520 -> 3519   (-1)  [active]
+    max-holmes                   Max Holmes                 7849 -> 7848   (-1)  [active]
+    memphis-webb                 Memphis Webb               None -> 0   (appeared/vanished)  [active]
+    mitchell-harris              Mitchell Harris            None -> 1056   (appeared/vanished)  [active]
+    mitchell-knevitt             Mitchell Knevitt           205 -> 204   (-1)  [active]
+    mitchito-owens               Mitchito Owens             2208 -> 2207   (-1)  [active]
+    murphy-reid                  Murphy Reid                3468 -> 3467   (-1)  [active]
+    nasiah-wanganeen-milera      Nasiah Wanganeen-Milera    9935 -> 9934   (-1)  [active]
+    nick-blakey                  Nick Blakey                4292 -> 4291   (-1)  [active]
+    nick-daicos                  Nick Daicos                11182 -> 11181   (-1)  [active]
+    nick-watson                  Nick Watson                4154 -> 4153   (-1)  [active]
+    noah-anderson                Noah Anderson              5673 -> 5672   (-1)  [active]
+    noah-byrne                   Noah Byrne                 None -> 87   (appeared/vanished)  [active]
+    noah-williams                Noah Williams              None -> 833   (appeared/vanished)  [active]
+    oliver-hollands              Oliver Hollands            1648 -> 1647   (-1)  [active]
+    oscar-steene                 Oscar Steene               491 -> 490   (-1)  [active]
+    riley-garcia                 Riley Garcia               112 -> 111   (-1)  [active]
+    riley-thilthorpe             Riley Thilthorpe           4639 -> 4637   (-2)  [active]
+    ryley-sanders                Ryley Sanders              3744 -> 3743   (-1)  [active]
+    sam-cumming                  Sam Cumming                2431 -> 2430   (-1)  [active]
+    sam-darcy                    Sam Darcy                  5635 -> 5633   (-2)  [active]
+    sam-devers                   Sam Devers                 None -> 170   (appeared/vanished)  [active]
+    sam-gayfer                   Sam Gayfer                 None -> 1006   (appeared/vanished)  [active]
+    sam-powell-pepper            Sam Powell-Pepper          230 -> 229   (-1)  [active]
+    sam-tassone                  Sam Tassone                None -> 237   (appeared/vanished)  [active]
+    sebastian-marsic             Sebastian Marsic           None -> 468   (appeared/vanished)  [active]
+    shannon-neale                Shannon Neale              2257 -> 2256   (-1)  [active]
+    sonny-smiler                 Sonny Smiler               None -> 100   (appeared/vanished)  [active]
+    tanner-armstrong             Tanner Armstrong           None -> 0   (appeared/vanished)  [active]
+    thomas-stewart               Thomas Stewart             939 -> 938   (-1)  [active]
+    tim-taranto                  Tim Taranto                2554 -> 2553   (-1)  [active]
+    toby-krasna                  Toby Krasna                None -> 1134   (appeared/vanished)  [active]
+    tom-de-koning                Tom De Koning              1692 -> 1691   (-1)  [active]
+    tom-green                    Tom Green                  5516 -> 5515   (-1)  [active]
+    tom-powell                   Tom Powell                 1908 -> 1907   (-1)  [active]
+    tristan-xerri                Tristan Xerri              7423 -> 7422   (-1)  [active]
+    tyson-bradley                Tyson Bradley              None -> 657   (appeared/vanished)  [active]
+    wil-antrobus                 Wil Antrobus               None -> 564   (appeared/vanished)  [active]
+    wil-malady                   Wil Malady                 None -> 634   (appeared/vanished)  [active]
+    will-ashcroft                Will Ashcroft              7712 -> 7711   (-1)  [active]
+    xavier-ladbrook              Xavier Ladbrook            None -> 461   (appeared/vanished)  [active]
+    zach-stevens                 Zach Stevens               None -> 184   (appeared/vanished)  [active]
+    zak-butters                  Zak Butters                6709 -> 6708   (-1)  [active]
+pool (sum of active v)  721691 -> 770991  (+49300)
+edit.expected_movers is not declared: the movers above are PRINTED and asserted against nothing. Declaring them makes each one a falsifier.
+PREDICTED BOARD MET: cd9b1ddaee0ef4394fbcdaec93e5dd4b == prereg docs/evidence/store_edit_draftees_2026-12-04/NOTE.md
+day-0 re-base : OFF (default). No day-0 reference is regenerated by this landing.
+installed     board + both sidecars + the generator copy (4 files, lockstep)
+    [build_proofs OK  558.26s]
+
+--- STEP 3/9  pins           expected_boot + both sidecars + the generator copy ---
+published board  cd9b1ddaee0ef4394fbcdaec93e5dd4b
+generator board  cd9b1ddaee0ef4394fbcdaec93e5dd4b
+both sidecars agree with the board beside them and with the live store. OK.
+COMPUTED from the tree (never typed): store        = 0c8b6406886a7f0fb90075618046f4ed
+  expected_boot store        98e1573f4290 -> 0c8b6406886a   (old value occurs 1 time(s))
+COMPUTED from the tree (never typed): board        = cd9b1ddaee0ef4394fbcdaec93e5dd4b
+  expected_boot board        1f9ea0360a61 -> cd9b1ddaee0e   (old value occurs 1 time(s))
+fields that moved in expected_boot.json: ['board', 'store']
+must-not-move list: 6 checked, 0 moved
+byte check: the ONLY bytes that differ are the declared pin values.
+WRITTEN and re-read.
+    [pins OK  0.02s]
+
+--- STEP 4/9  lineage        the out-of-round column and the append-only entry ---
+column        draft-intake-04-12 registered (dry_run=False)
+ASSERTED: the newest stored point is this column, naming the live board cd9b1ddaee0ef4394fbcdaec93e5dd4b
+chain OK: register tail destination == this entry's source on board and store
+append-only OK: 44 prior entries byte-verbatim; top-level baseline 06d8af60b679a12db07c064c60c065f9 / v2.11-present-lens-baseline UNMOVED
+MOVED by this transition: ['board', 'store'] (of 11 identities)
+re-read OK: round-trips at indent=1; prior entries still byte-verbatim.
+    [lineage OK  0.31s]
+
+--- STEP 5/9  contract       restamp_dynamic + the bake-lane repin + check ---
+contract seal self-consistent before the act: 689bece958ca
+  config       d4f3c3cf8707350dd4c48d7a78ed85c4207cd33d274daf74bb9b99760afadae4   == expected_boot
+  engine_head  2ecb5badf22cb6c17c0b31188bb49f0f   == expected_boot
+  rl_model     8c9837dec82f4ccfa01287138f499fa8   == expected_boot
+  fv           80e63a6b8ea26b56e8aa60c9c1cf028156881fc6259d8a4fd8ebbad40963a5cd   == expected_boot
+  store        0c8b6406886a7f0fb90075618046f4ed   == expected_boot
+  board        cd9b1ddaee0ef4394fbcdaec93e5dd4b   == expected_boot
+WRITER 1: release_contract.restamp_dynamic(root, as_of_round=24, store, board, season_state)
+   restamp_dynamic returned seal 549e6d9ce0d5
+WRITER 2: the bake-lane identities restamp_dynamic does not touch (release_contract.restamp_bake_identities — shared with tools/restamp)
+  contract_sha256             549e6d9ce0d5 -> 549e6d9ce0d5
+  frozen fields asserted unmoved: 10 checked, 0 moved
+RE-STAMPED, re-read, and release_contract.py check PASSES.
+    [contract OK  0.10s]
+
+--- STEP 6/9  ui             ALL SEVEN UI writers, and the identity read back out ---
+BEFORE  working ebff774fa10347e15df20e05f5b5d5f0  release-block=True
+BEFORE  public  dd673c0b539416771c9540484f838352  release-block=False
+BEFORE  mirror  baeefbe6ceb149707600d8d7a3f3bb83  register=44 entr(ies)
+BEFORE  movers  71e2c957e89d739f9ad2746a38a288a4  model_changes=31 boundar(ies)
+BEFORE  owners a42e4ec7fa9517aeade27ef0d1ed53ec  pinned board=1f9ea036 store=98e1573f
+BEFORE  picks  841fdcd23bcfe25e4f519bd79f111521  stamped board=1f9ea036 store=98e1573f R24
+BEFORE  draft  be25c7813a19b6eff550dffaeb1b9f9a  stamped store=98e1573f
+WRITER 0/9: ui/tools/gen_v0_sidecar.py  (sidecar sig 9ee9266e, landed store d017075a; 87 landed board row(s) not in the sidecar, e.g. aidan-mccartney, albert-macgowan, andrio-sousa — regenerated BEFORE writer 1 joins it)
+  v0 sidecar | board cd9b1dda store 0c8b6406 | rows 798 = pick-slot 564 + entry-anchor 234 + unrecoverable 0
+  wrote ui/data_aux/v0.js (50768 bytes)
+  carrier moved: ui/data_aux/v0.js  b70196f6e246 -> 37a4da81a74e
+WRITER 1/8: ui/tools/extract_board_view.py
+  working after writer 1: fac5455a47a619981d23e75298a50735   release-block=True   <-- DROPPED, as it always is
+WRITER 2/8: round_movers.inject_release_contract(bundle, root, 24)
+  release block: {"as_of_round": 24, "balanced_board_md5": "06d8af60b679a12db07c064c60c065f9", "board": "cd9b1ddaee0ef4394fbcdaec93e5dd4b", "config": "d4f3c3cf8707350dd4c48d7a78ed85c4207cd33d274daf74bb9b99760afadae4",
+WRITER 3/8: ui/tools/generate_movers_transition.py  (the lineage projection — supervisor ruling on F-9)
+  wrote: ui/data/movers_transition.js (147210 bytes)
+  register entries mirrored: 45
+  drift guard: mirror OK — committed == projected (147210 bytes, 45 register entries)
+  mirror register == lineage register: 45 entr(ies), EQUAL  (the F-9 predicate holds)
+WRITER 4/8: ui/tools/rebuild_movers_derived.py  (points / values / model_changes — supervisor ruling on F-10)
+  wrote: ui/data/movers.js (7666239 -> 7115287 bytes, latest report R29)
+  derived blocks changed: points, values, model_changes
+  drift guard: derived blocks OK — committed == rebuilt (7115287 bytes, latest report R29)
+  shipped model_changes == live-derived: 32 boundar(ies), EQUAL  (the F-10 predicate holds)
+WRITER 4b/8: the retro CONTROL first (engine-free: banked r24 vs the live board)
+  CONTROL NOT ASSERTED: the newest banked round is r29 and it differs from the live board on 613 value(s) (96 missing). The retrospective is BEHIND the live board — a week has been applied to the store that is not yet banked. Re-price it with pass_retro_series.py (or bank the newest week from the landed board) to make this a PASS again. The series is still emitted from what IS banked, because dropping banked history is worse than carrying it one week short; see CONTROL_FAIL.json for the rows.
+WRITER 4b/8: emit_retro_series.py  (the R14-R24 walk-forward series writer 4 drops)
+  retro-r28   804 players  board in-proce
+  retro-r29   804 players  board in-proce
+  emitted 16 retro points covering up to 804 players -> ui/data/movers.js
+  retro series present: 16 points, retro-r14 .. retro-r29 (every banked round, no gap)
+WRITER 5/8: ui/tools/ingest_inputs.py --mirror-only  (the ownership mirror, re-pinned to the landed board + store)
+  LIVE MIRROR    — 798 players mirrored FROM THE STORE, 0 overriding (0 by construction since #283).  Bundle: /home/user/afl-rl-engine/ui/data/ownership.js
+  MIRROR-ONLY    — the club-valuation bundle was computed and DISCARDED; the store apply did not run (this lane reads the store, never writes it).
+  drift guard: MIRROR DRIFT GUARD — ui/data/ownership.js is byte-identical to what this tree projects (74251 bytes).
+  mirror pin == the landed identity: board cd9b1dda store 0c8b6406 R24, 798 player(s) mirrored (pin() would ACTIVATE it)
+WRITER 6/8: ui/tools/ingest_inputs.py --clubs-only  (the picks bundle, re-stamped to the landed board + store)
+  CLEAN INGEST — 240 picks priced off engine/rl_after/pvc_curve_v2.json (RL_PVC2), 16 clubs.  Bundle: /home/user/afl-rl-engine/ui/data/club_valuation.js
+  CLUBS-ONLY     — the ownership mirror was computed and DISCARDED; the store apply did not run (this lane reads the store, never writes it).
+  drift guard: PICKS DRIFT GUARD — ui/data/club_valuation.js is byte-identical to what this tree projects (58545 bytes).
+  picks stamp == the landed identity: board cd9b1dda store 0c8b6406 R24, 240 pick(s) priced off 1c3b22d1 (pin() would ACCEPT it)
+WRITER 7/8: ui/tools/gen_draft_outcomes.py  (the draft outcome record, re-stamped to the landed store)
+  rows            1630 national-draft selections
+  never played    288  (17.7%) — the population is not survivor-filtered
+  maturity rule   4 completed seasons (measured: 99% of 1044 eventual debutants)
+  draft stamp == the landed store 0c8b6406: 1630 selections, 288 never played, maturity 4 season(s) (pin() would ACCEPT it)
+WRITER 8/8: ui/tools/gen_v0_sidecar.py  (the v0 sidecar, re-stamped to the landed board)
+  v0 sidecar | board cd9b1dda store 0c8b6406 | rows 798 = pick-slot 564 + entry-anchor 234 + unrecoverable 0
+  wrote ui/data_aux/v0.js (50768 bytes)
+  v0 sidecar == the landed board cd9b1dda (the card's v0 column will resolve)
+WRITER 9/9: ui/tools/extract_positions.py  (the positions map, re-stamped to the landed roster + sheet)
+  carrier moved: ui/app/positions_data.js  83f44f31df0c -> ac8c77b70ab3
+AFTER   working fac5455a47a619981d23e75298a50735  release-block=True
+AFTER   public  f3ab60e1e4fd9389892598a389cde2a6  release-block=False
+AFTER   movers  2721bfdc464180e30e6908e5944855ee  MOVED 71e2c957e89d -> 2721bfdc4641, tracking the register append
+AFTER   mirror  66079884988557a77048991e7fb1453b  MOVED baeefbe6ceb1 -> 660798849885, tracking the lineage append
+AFTER   owners 5b1c50a8814453d0d3e33322640f91b5  MOVED a42e4ec7fa95 -> 5b1c50a88144, tracking the landed board + store
+AFTER   picks  2d17f63a36de9a62ae5979a6c3bccc45  MOVED 841fdcd23bcf -> 2d17f63a36de, tracking the landed board + store
+AFTER   draft  765d37a8a83fd3db47a64f42ebfeb253  MOVED be25c7813a19 -> 765d37a8a83f, tracking the landed store
+  stamp.board_md5            cd9b1ddaee0ef4394fbcdaec93e5dd4b   OK
+  stamp.board                cd9b1ddaee0ef4394fbcdaec93e5dd4b   OK
+  stamp.srcmd5               cd9b1ddaee0ef4394fbcdaec93e5dd4b   OK
+  stamp.store_md5            0c8b6406886a7f0fb90075618046f4ed   OK
+  stamp.balanced_board_md5   f4126b629ea4d4135b4c0ad0f1b29508   OK
+  stamp.asOfRound            24                                 OK
+THE HTML APP'S EMBEDDED BOARD IDENTITY IS cd9b1ddaee0ef4394fbcdaec93e5dd4b. All seven writers ran; the release block is back, the reader can see the transition that produced this board, the ownership mirror is pinned to it rather than to the store it replaced, and the pick surface is stamped to it rather than to the board before it.
+    [ui OK  512.95s]
+    build-lock: RELEASED after 'ui' — the remaining steps write nothing and the one gate that builds takes the lock itself.
+
+--- STEP 7/9  state          docs/STATE.md regenerated from the carriers (3c) ---
+state: docs/STATE.md md5 4fd34b6162b2a4f36765baf584cf06a6 (moved); regeneration verified
+    [state OK  0.44s]
+
+--- STEP 8/9  gates          the landing gate set, verdicts off exit codes ---
+  release_manifest_check   PASS   exit=0  (0.1s)
+  release_contract_check   PASS   exit=0  (0.1s)
+  acceptance_runner        PASS   exit=0  (14.8s)
+  movers_transition        PASS   exit=0  (2.4s)
+  finals_report            PASS   exit=0  (0.6s)
+  movers_ui                PASS   exit=0  (0.6s)
+  ui_222_items             FAIL   exit=1  (14.1s)
+  ui_defects_2026_08_21    FAIL   exit=1  (0.5s)
+  universe                 PASS   exit=0  (0.3s)
+  draftday                 PASS   exit=0  (0.2s)
+  pickvalue                FAIL   exit=1  (0.1s)
+  release_seam             PASS   exit=0  (0.1s)
+  adoption_gate            PASS   exit=0  (0.0s)
+  club_totals_parity       FAIL   exit=1  (0.3s)
+  counting_rule            PASS   exit=0  (0.1s)
+  ownership_sidecar        PASS   exit=0  (0.3s)
+  ownership_single_source  PASS   exit=0  (0.1s)
+  responsive_layout        PASS   exit=0  (17.4s)
+  extract_seam             PASS   exit=0  (0.7s)
+  club_curve_provenance    PASS   exit=0  (2.0s)
+    [gates FAILED  54.78s]
+
+======================================================================================================
+LANDING ABORTED AT STEP 'gates'
+======================================================================================================
+  4 of 20 gate(s) did not pass. ALL of them are listed — fix them together, because the next flight costs a full build.
+  
+  --- gate ui_222_items (exit 1)
+  nal vs Finals Week 4"), never "Round 29 vs Round 28"
+    [PASS] every rendered delta is the report's own value_change — computed nowhere else
+    [PASS] bug 3 — the player card's Round Δ tooltip is the board's, word for word
+  
+  PHASE 0.2 BUG 1 — the Movers tab opens on the newest week BY NAME
+  -----------------------------------------------------------------
+    [PASS] bug 1 — the default pair is the newest one-round retro pair (a model change is the newest stored point)
+    [PASS] bug 1 — the To <select> has the pair's end and shows it selected, by its name
+    [PASS] bug 1 — the From <select> shows the pair's baseline selected, by its name
+    [PASS] bug 1 — the strip names both ends as the selects do: To Grand Final · current model · baseline Finals Week 4 · current model
+    [PASS] bug 1 — a football pair never reads "post-model" and never names a feed round as "R29"
+    [PASS] bug 1 — the newest report's own pair resolves to the STORED report (played/DNP facts), not a synthetic diff
+  
+  RUNTIME
+  -------
+    [PASS] the tab list is readable, so this loop covers the whole app
+    [PASS] every view renders with no page errors
+  
+  ------------------------------------------------------------
+  FAIL 102/104 passed
+  
+      raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_ui_222_items.txt
+  
+  --- gate ui_defects_2026_08_21 (exit 1)
+  the 2024 cohort carries draft year 2025 — the clock rule, on real rows
+    [PASS] a null age filter matches everything
+    [PASS] an exact age matches
+    [PASS] …and only that age
+    [PASS] the 20-and-under band matches 19
+    [PASS] …and not 21
+    [PASS] the 29-and-over band matches 34
+    [PASS] a row with NO age drops out while an age filter is on, rather than being bucketed
+    [PASS] the bands are well-formed and cover the range in order
+    [PASS] a null eligibility filter matches everything
+    [PASS] a dual player matches his KPF eligibility
+    [PASS] …AND his MID eligibility
+    [PASS] a player without the eligibility does not match
+    [PASS] an empty eligibility set matches nothing
+    [PASS] …and so does an absent one
+    [PASS] every shipped row carries an eligibility set
+    [PASS] and the board really has dual-eligible players (184) — the case the modelling Position axis cannot answer
+    [PASS] "eligible to play KPF now" is a superset of "modelled as KPF"
+    [PASS] the snapshot carries all five surviving filters, so Back restores the board you were on
+    [PASS] …and restore round-trips them
+  
+    ------------------------------------------------------------------------
+  UI ACT 2026-08-21: 3 FAIL / 180
+  
+      raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_ui_defects_2026_08_21.txt
+  
+  --- gate pickvalue (exit 1)
+   inside the curve's domain
+    [FAIL] RELATIONSHIP: at a fixed draft age the shipped data aggregates NOTHING — every cell is the surface's own value
+    [PASS] RELATIONSHIP: on shipped data no cell claims a sample it does not have (0 overclaims)
+    [PASS] RELATIONSHIP: pooling every draft age conserves the observations exactly — no row counted twice, none dropped ()
+    [PASS] RELATIONSHIP: every ≈ cell on shipped data reports a real, non-degenerate range containing its mean (24 such cells, 0 malformed)
+    [PASS] RELATIONSHIP: the coverage sentence reconciles to the drawn rows for every shipped position
+    [PASS] RELATIONSHIP: the shipped grid IS sparse — there are genuinely absent cells to show as absent
+    [PASS] RELATIONSHIP: every entry position on the shipped surface is in the board's own position vocabulary (ui/app/counting.js) — unknown: []
+    [PASS] the shipped surface carries usable draft-age labels
+    [PASS] RELATIONSHIP: the DERIVED default draft age is one the shipped data actually carries
+    [PASS] RELATIONSHIP: the derived default is the modal draft age, by observation count
+  
+    ----------------------------------------------------------------------
+  PICK VALUE TESTS: 2 of 90 FAILED
+  
+      raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_pickvalue.txt
+  
+  --- gate club_totals_parity (exit 1)
+  s REFUSED
+    [PASS] MISMATCHED BOARD: the reason NAMES BOTH identities — the one the bundle was generated from and the one the app is loaded on
+    [PASS] MISMATCHED BOARD: picks go to the HALTED/unavailable path
+    [PASS] MISMATCHED BOARD: the surface is handed the SAME reason (clubs.js prints it instead of 'the club-valuation bundle is absent')
+    [PASS] MISMATCHED BOARD: no stale pick value survives into any club total (the readers show n/a, never 0-as-a-figure — clubs.js / pocket.js / board.js)
+    [PASS] MISMATCHED BOARD: the SEAM refuses too, so the board's picks-included overlay disables with the reason on hover
+    [PASS] MISMATCHED BOARD: MD.seam.picksFor yields nothing — the held-picks panel and the club headers cannot print a stale price
+    [PASS] MISMATCHED BOARD: the player side is UNAFFECTED — 16 clubs, every player total identical (the refusal is scoped to the picks, not a collapse)
+    [PASS] A BUNDLE WITH NO board/store STAMP is refused — it cannot be told apart from a stale one
+    [PASS] AN INGEST HALT still refuses, and still carries the ingest's OWN reason (the pin did not swallow it)
+  ------------------------------------------------------------------------
+  FAIL 39/41 passed
+  
+      raw output: /home/user/afl-rl-engine/docs/evidence/store_edit_draftees_2026-12-04/gate_club_totals_parity.txt
+
+carriers that moved before the failure: 23
+    data/expected_boot.json                                          6324382f93a7 -> 20609d54d73b
+    data/release_contract.json                                       14b7bc4431ba -> bcd80e5f3ee5
+    data/release_lineage.json                                        9f6d50c9acf9 -> 67f5d875f682
+    data/rl_build/rl_app_data.json                                   1f9ea0360a61 -> cd9b1ddaee0e
+    data/rl_build/rl_app_data.json.srcmd5                            18ec2c02a80c -> 906ed2f0e0e1
+    data/season_state.json                                           0e901096519e -> ffc8b42d4c44
+    docs/STATE.md                                                    a4d529d07bed -> 4fd34b6162b2
+    docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json     f651acc53536 -> 6078683275b0
+    engine/rl_after/ingestion/pos_rank_history.json                  9f055ca72af2 -> 4b9d7e75d60d
+    engine/rl_after/ingestion/rank_history.json                      255b761f1f1b -> 2528bbc3f7e6
+    engine/rl_after/ingestion/value_history.json                     d838549787f3 -> c65f88421728
+    engine/rl_after/rl_app_data.json                                 1f9ea0360a61 -> cd9b1ddaee0e
+    engine/rl_after/rl_app_data.json.srcmd5                          18ec2c02a80c -> 906ed2f0e0e1
+    engine/rl_after/rl_model_data.json                               98e1573f4290 -> 0c8b6406886a
+    ui/app/positions_data.js                                         83f44f31df0c -> ac8c77b70ab3
+    ui/data/board_view_public.js                                     dd673c0b5394 -> f3ab60e1e4fd
+    ui/data/board_view_working.js                                    ebff774fa103 -> fac5455a47a6
+    ui/data/club_valuation.js                                        841fdcd23bcf -> 2d17f63a36de
+    ui/data/movers.js                                                71e2c957e89d -> 2721bfdc4641
+    ui/data/movers_transition.js                                     baeefbe6ceb1 -> 660798849885
+    ui/data/ownership.js                                             a42e4ec7fa95 -> 5b1c50a88144
+    ui/data_aux/draft_outcomes.js                                    be25c7813a19 -> 765d37a8a83f
+    ui/data_aux/v0.js                                                b70196f6e246 -> 37a4da81a74e
+RESTORING 23 carrier(s):
+    rewrite  data/expected_boot.json
+    rewrite  data/release_contract.json
+    rewrite  data/release_lineage.json
+    rewrite  data/rl_build/rl_app_data.json
+    rewrite  data/rl_build/rl_app_data.json.srcmd5
+    rewrite  data/season_state.json
+    rewrite  docs/STATE.md
+    rewrite  docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json
+    rewrite  engine/rl_after/ingestion/pos_rank_history.json
+    rewrite  engine/rl_after/ingestion/rank_history.json
+    rewrite  engine/rl_after/ingestion/value_history.json
+    rewrite  engine/rl_after/rl_app_data.json
+    rewrite  engine/rl_after/rl_app_data.json.srcmd5
+    rewrite  engine/rl_after/rl_model_data.json
+    rewrite  ui/app/positions_data.js
+    rewrite  ui/data/board_view_public.js
+    rewrite  ui/data/board_view_working.js
+    rewrite  ui/data/club_valuation.js
+    rewrite  ui/data/movers.js
+    rewrite  ui/data/movers_transition.js
+    rewrite  ui/data/ownership.js
+    rewrite  ui/data_aux/draft_outcomes.js
+    rewrite  ui/data_aux/v0.js
+
+ABORT PROOF: every carrier is BYTE-EXACT to the identity captured at step 0.
+
+THE RECOVERY LADDER: abort-then-retry is the recovery. A landing this lander cannot
+complete after abort+retry is a round that SLIPS, on the owner's call — never an
+improvised manual landing under pressure.
+======================================================================================================
+
+--- STEP TIMING, MACHINE-RECORDED (the M2 measure-then-quote ruling) ---
+    preflight          0.07s  OK
+    store_edit         6.90s  OK
+    build_proofs     558.26s  OK
+    pins               0.02s  OK
+    lineage            0.31s  OK
+    contract           0.10s  OK
+    ui               512.95s  OK
+    state              0.44s  OK
+    gates             54.78s  FAIL
+    TOTAL           1133.83s
+work dir discarded (the abort proved every carrier byte-exact): /tmp/landing_work_386

@@ -446,7 +446,7 @@ check(typeof p1 === 'number' && p1 > 0,
   'item 11 — pick 1 is READ off the loaded board curve (pvc), not hardcoded', String(p1));
 const ratioCheck = await page.evaluate(() => {
   const rows = [...document.querySelectorAll('.rows .row.working')];
-  const out = { n: 0, bad2dp: 0, wrong: 0, inside: 0, outside: 0, ticks: 0, floored: 0 };
+  const out = { n: 0, bad2dp: 0, wrong: 0, inside: 0, outside: 0, ticks: 0, floored: 0, zeros: 0, falseZero: 0 };
   const p1 = MD.pick1();
   rows.forEach(r => {
     const lab = r.querySelector('.vline .vratio');
@@ -463,6 +463,8 @@ const ratioCheck = await page.evaluate(() => {
     const want = (rr > 0 && rr < 0.005) ? '<0.01' : rr.toFixed(2);
     if (txt.replace('\u00d7', '') !== want) out.wrong++;
     if (txt.indexOf('<') === 0) out.floored++;
+    if (val === 0) out.zeros++;
+    if (txt === '0.00\u00d7' && val !== 0) out.falseZero++;
     if (lab.classList.contains('in')) out.inside++; else out.outside++;
     if (r.querySelector('.vline .vp1')) out.ticks++;
   });
@@ -481,12 +483,14 @@ check(ratioCheck.ticks === N_ACTIVE,
   String(ratioCheck.ticks));
 /* The floor is asserted to be IN USE, not merely tolerated. It was found on the rendered page: the
    foot of the board printed a column of "0.00x" against players who are not worth zero. If a future
-   change removes the floor this goes red rather than silently restoring the false reading. */
-check(ratioCheck.floored > 0 && (await page.evaluate(() =>
-  [...document.querySelectorAll('.rows .row.working .vline .vratio')]
-    .filter(l => l.textContent.trim() === '0.00\u00d7').length)) === 0,
-  'item 11 — a ratio too small for two decimals reads "<0.01x", and NO row prints the false "0.00x"',
-  ratioCheck.floored + ' floored');
+   change removes the floor this goes red rather than silently restoring the false reading.
+   RESTATED 2026-12-04 (the draft intake): a GENUINE zero prints 0.00x by design (ui/app/format.js —
+   "A genuine zero still prints 0.00x, so the two cases stay distinguishable"), and the board now carries
+   genuine zeros: the five speculative AFFL picks, signed at 0 by owner ruling. So the law is that no row
+   WORTH MORE THAN ZERO prints 0.00x, not that no row prints it at all. */
+check(ratioCheck.floored > 0 && ratioCheck.falseZero === 0,
+  'item 11 — a ratio too small for two decimals reads "<0.01x", and NO row worth more than zero prints the false "0.00x"' +
+  ' (' + ratioCheck.zeros + ' genuine zero(s) print 0.00x)', JSON.stringify(ratioCheck));
 
 /* ------------------------------------------------- OWNER ITEM 10 (2026-08-31): the figure face
    "Something that looks a little cleaner and less mechanical" on the value rating numbers. He was

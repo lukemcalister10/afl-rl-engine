@@ -682,8 +682,8 @@ section("(4) v0 — entry price, live rating, absolute and ratio; no ranking");
   check(V.stamp.nEntryAnchor > 0,
     "POOL ENTRANTS CARRY A v0 — the owner's correction, honoured: " + V.stamp.nEntryAnchor +
     " rows are priced off their signed entry anchor, not dashed");
-  check(V.stamp.nPickSlot + V.stamp.nEntryAnchor + V.stamp.nAbsent === V.stamp.nRows,
-    "the three origins partition the roster exactly");
+  check(V.stamp.nPickSlot + (V.stamp.nPickBlend || 0) + V.stamp.nEntryAnchor + V.stamp.nAbsent === V.stamp.nRows,
+    "the origins partition the roster exactly (pick-slot, pick-blend since 2026-12-04, entry-anchor, unrecoverable)");
 
   // the owner's own worked example, as arithmetic
   var probe = { key: null, v: 4000 };
@@ -779,8 +779,14 @@ section("(4b) v0 on the public tier — joined at generation time, and NO key ad
   check(!wrong.length, "EVERY published entry price is the sidecar's own figure and origin for that player — the join invents nothing",
     wrong.length + " row(s) differ, first: " + JSON.stringify(wrong[0] || null));
 
-  check(P.players.every(function (r) { return r.v0 === null ? r.v0_origin === "unrecoverable" : r.v0 > 0; }),
-    "an unrecoverable entry price is NULL with its origin named — never 0, never silently omitted");
+  /* RESTATED 2026-12-04 (the draft intake): a speculative AFFL pick is SIGNED at 0 by owner ruling ("assign them
+     0 rating"), a real price on the pool route SPEC — not an unrecoverable one. So a 0 is allowed only as a priced
+     pool entry (origin entry-anchor); an unrecoverable price is still NULL with its origin named. */
+  var zeros = P.players.filter(function (r) { return r.v0 === 0; });
+  check(P.players.every(function (r) {
+    return r.v0 === null ? r.v0_origin === "unrecoverable" : (r.v0 > 0 || (r.v0 === 0 && r.v0_origin === "entry-anchor"));
+  }), "an unrecoverable entry price is NULL with its origin named — never 0, never silently omitted (" + zeros.length +
+      " priced zero(s), all pool entries)");
 
   /* RESTATED 2026-08-28 (owner redesign): the app now ships ONE fully transparent tier, so the
      public-card renderer is gone. The public BUNDLE keeps its leak-proof v0 join (asserted above,

@@ -644,8 +644,8 @@
          claim. */
       var accTxt = v0why ? "" :
         " Entry prices read: " + idx.nUsed + " on numbered picks" +
-        (idx.nNotPickSlot ? ", " + idx.nNotPickSlot + " pool entrants (a division level, not a pick " +
-          "slot — they belong to no ordinal)" : "") +
+        (idx.nNotPickSlot ? ", " + idx.nNotPickSlot + " not on a single-position slot (pool entrants, and " +
+          "draftees priced off a drafted positional blend)" : "") +
         (idx.nNoEntryPrice ? ", " + idx.nNoEntryPrice + " with no recoverable entry price" : "") +
         (idx.nBadSlot ? ", " + idx.nBadSlot + " with an unreadable slot key (dropped, never guessed)" : "") +
         ".";

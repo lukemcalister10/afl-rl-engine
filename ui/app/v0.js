@@ -139,18 +139,22 @@ MD.v0 = (function () {
 
   const ORIGIN_WORD = {
     "pick-slot": "draft-slot price",
+    "pick-blend": "drafted-blend price",
     "entry-anchor": "pool entry level",
     "unrecoverable": "no entry price recoverable",
   };
   const ORIGIN_TIP = {
     "pick-slot":
-      "His entry price off the frozen year-zero pick surface — what the model paid for that draft " +
-      "slot. Every player entering at the same future position, draft age and pick number carries " +
-      "this same figure: it is a belief about the slot, not a prediction about him.",
+      "His entry price off the pick-value ladder: what his draft pick is worth at his position. Every " +
+      "player entering at the same position and pick carries this same figure: it is a belief about the " +
+      "slot, not a prediction about him.",
+    "pick-blend":
+      "His entry price off the pick-value ladder, blended across the positional split he was drafted with " +
+      "(fixed at entry): each position's value at his pick, weighted by the split.",
     "entry-anchor":
-      "His entry price as a POOL entrant — his intake division's signed level (#326 entry anchors), " +
-      "in board currency. Pool entrants are priced off their division rather than a pick slot, so " +
-      "this is the same object as a drafted player's v0 arrived at the honest way for him.",
+      "His entry price as a POOL entrant: the ladder value of his intake route (rookie draft, a pathway, a " +
+      "pick past 64) at his position. The same object as a drafted player's v0, arrived at the honest way " +
+      "for him.",
     "unrecoverable":
       "No entry price could be recovered for this player, so none is shown. Nothing is invented in " +
       "its place.",
@@ -172,6 +176,7 @@ MD.v0 = (function () {
       source: st.source || null,
       nRows: st.nRows || 0,
       nPickSlot: st.nPickSlot || 0,
+      nPickBlend: st.nPickBlend || 0,
       nEntryAnchor: st.nEntryAnchor || 0,
       nAbsent: st.nAbsent || 0,
       /* The public tier is a ruling, not a default — and the ruling is IN (owner, 2026-08-21: "v0
