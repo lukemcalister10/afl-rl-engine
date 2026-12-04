@@ -62,7 +62,7 @@ def _swt(yr,Y): return RECENCY_DECAY ** max(0, Y-yr)
 # the 2026-07-02 store cut (band 0.52-0.68; A3 flat across the band). EXPO_DEN = 11 (the on-pace floor) is the
 # zero-collateral denominator (0/288 on-pace movers >2%, max 0.00% — D3 ASK3, session_2026-07-02/scripts/
 # d3_ask3_final.py). Derivation: session_2026-07-02/dropfix_design_M2exposure.md. RL_EXPO_F=1 = kill-switch.
-EXPO_INPROG_Y=int(os.environ.get('RL_EXPO_INPROG_Y','2026'))  # the season in progress at the store cut
+EXPO_INPROG_Y=int(os.environ.get('RL_EXPO_INPROG_Y',str(MA.LIVE_SEASON)))  # the season in progress = rl_model.LIVE_SEASON (the one source)
 EXPO_F=_season_val('exposure_pace')             # durable-player pace; 1.0 -> lever off (byte-exact)
 EXPO_DEN=11.0                                                 # evidence-replacement denominator (on-pace floor)
 def _exposure(p,Y):

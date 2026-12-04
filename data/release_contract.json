@@ -36,7 +36,7 @@
     "band": "f39c7b96603a6d1483a8f3295fad1a29",
     "board": "cd9b1ddaee0ef4394fbcdaec93e5dd4b",
     "engine_head": "c0d3448cf3a909738a123e88873b1a6e",
-    "fv": "80e63a6b8ea26b56e8aa60c9c1cf028156881fc6259d8a4fd8ebbad40963a5cd",
+    "fv": "aa07953452b1c44cb7e321f66142c628d75296cb3ad6ceaa7cba713810ffb82c",
     "register": "652d83e87780e415a01a2de6d8b3cc57",
     "rl_model": "44aea19c6b3bdaa31a639edf7c588770",
     "store": "b0c394c9123ba7e69a8861003b2929e8"
@@ -89,5 +89,5 @@
     "RL_LEGF": "1",
     "RL_PVC2": "1"
   },
-  "contract_sha256": "892dc5252973139540e47b4f5ad1a22540fb351c126b2cba9d188a010c1c5757"
+  "contract_sha256": "48a6937cfb7fc6b8dc1eebc81b24ad881da03a28ae02588db7454dc1e4b43c05"
 }
