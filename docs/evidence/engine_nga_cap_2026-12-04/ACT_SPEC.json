@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "act_kind": "lever-landing",
+ "act": "NGA CAP: an NGA entrant priced off a pool level (post-draft NGA, the rookie draft, a national pick past the curve) takes no more than the frozen pick surface's last national pick (64) at his position and draft age. Today it caps Toby Bedford (ND pick 75, Next Gen: entry 312.6 -> 153.0); post-draft NGA rows sit below every cap already.",
+ "date": "2026-12-04",
+ "owner_word": "Owner, 2026-11-25 (verbatim): \"NGA pathways should have a v0 no higher than the lowest draft pick. Given to get them through that mechanism they have to be passed in at the draft. Ireland/Unregistered players are different as that's a mechanism outside of the draft.\"; 2026-12-04: \"Implement the NGA cap.\"; \"skip the dry run for small acts\" (2026-11-24).",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/engine_nga_cap_2026-12-04/NOTE.md",
+  "board_before": "32660fb4cef76b1d543ab45d54d75bf1",
+  "board_after": null,
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "identities": {
+  "moves": [
+   "board"
+  ],
+  "unmoved": [
+   "store",
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ],
+  "_doc": "engine_head moved in the flip commit before this act (_merged_recover.py: entry_anchor NGA cap) and is carried unmoved here; the board moves on Toby Bedford (and the pool ripple)."
+ },
+ "column": {
+  "id": "nga-cap-04-12",
+  "label": "04/12 NGA cap: NGA entrants no higher than the last national pick (owner word)",
+  "after_round": 24
+ },
+ "lineage": {
+  "doc": "docs/evidence/engine_nga_cap_2026-12-04/NOTE.md",
+  "owner_ruling_id": [
+   "NGA_CAP_2026-11-25"
+  ],
+  "owner_ruling": "NGA pathways carry a v0 no higher than the lowest national draft pick; Ireland/Unregistered uncapped.",
+  "authority": "owner word 2026-11-25",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/engine_nga_cap_2026-12-04",
+ "gates": null,
+ "commit_message": "ENGINE: NGA cap \u2014 NGA entrants no higher than the last national pick (owner word 2026-11-25)"
+}
