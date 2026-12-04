@@ -1774,6 +1774,8 @@ _PV0=json.load(open('pvc_curve_v2.json')).get('pool_v0')
 if _PV0:
     _PV0_UNSIGNED=set(_PV0.get('unsigned_cells') or [])
     _PV0_CELLS=_PV0.get('cells') or {}
+    # SPEC — the speculative AFFL pick (owner ruling 2026-12-04): no pedigree, a day-0 cell of 0 at every position.
+    for _g in GRP: _PV0_CELLS.setdefault('SPEC|'+_g, 0.0)
     _PV0_SIG=_PV0.get('cell_signature') or {}
     _PV0_BORROWED=sorted(_PV0.get('borrowed_cells') or {})
     def _pool_v0_cell(p):

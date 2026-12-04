@@ -3335,8 +3335,26 @@ if _ENTRY29B:
         pool         -> his pathway x position cell, through MA.pool_v0_of (the ONE accessor, which HALTS
                         on an unsigned cell rather than defaulting).
         Anything else -> None: not an entrant object, and the legacy chain keeps it byte-for-byte."""
-        if p.get('_pool'): return float(MA.pool_v0_of(p))
+        # THE OWNER'S TWO ENTRY RULINGS reach the PEDIGREE object too (2026-12-04), not only the displayed v0:
+        # a drafted positional blend (`_v0_blend`) mixes this object across its positions, and an NGA /
+        # Indigenous-rookie pool entrant is capped at the positional ladder's last national pick.
+        _bl=_blend_of(p)
+        if p.get('_pool'):
+            if _bl:
+                _path=MA._pool_v0_cell(p).split('|')[0]
+                _cells=[MA._PV0_CELLS.get('%s|%s'%(_path,_g)) for _g,_w in _bl]
+                if any(_c is None for _c in _cells):
+                    raise SystemExit('ORDER 29B HALT: %s blends into an unsigned pool v0 cell (%s).'
+                                     %(p.get('player'),[('%s|%s'%(_path,_g)) for _g,_w in _bl]))
+                _v=sum(_w*float(_c) for (_g,_w),_c in zip(_bl,_cells))
+            else:
+                _v=float(MA.pool_v0_of(p))
+            if _is_nga(p):
+                _v=min(_v,float(_POSV[MA.gfut(p)][int(MA.ND_CURVE_LAST)]))
+            return _v
         _pk=p.get('pick')
+        if p.get('type')=='ND' and _pk and 1<=int(_pk)<=MA.ND_CURVE_LAST and _bl:
+            return sum(_w*float(_POSV[_g][int(_pk)]) for _g,_w in _bl)
         if p.get('type')=='ND' and _pk and 1<=int(_pk)<=MA.ND_CURVE_LAST:
             _row=_POSV.get(MA.gfut(p))
             if _row is None:
