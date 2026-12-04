@@ -1,0 +1,1172 @@
+{
+ "schema_version": 1,
+ "act_kind": "store-edit",
+ "act": "THE START-OF-2027 ROLLOVER: the live season moves to 2027, round 0 (calendar 0, exposure 0; no empty 2027 rows), and the eligibility column takes the owner's 2027 positions (161 players change; 2026 is then judged on its own season record). The 2026 injury sheet stays history; picks: 2027 at its own band, 2028 at 1/3 band + 2/3 round average x0.9, 2026 picks are used; club rating 41 + 5 + 5.",
+ "date": "2026-12-04",
+ "owner_word": "Owner, 2026-12-04: \"Agree on start of 2027 update, but now that we're through the drafts, this is probably the time for it.\"; \"2026 eligibility positions are redundant. 2027 positions are eligibility only\"; on the rollover questions: \"2027 round 0 now\", \"At the rollover\" (positions), \"Retire it\" (the 2026 injury sheet), \"No, two years only\" (picks), \"51 assets: 41 + 5 + 5\".",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/season_rollover_2027_2026-12-04/NOTE.md",
+  "board_before": "cd9b1ddaee0ef4394fbcdaec93e5dd4b",
+  "board_after": null,
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "edit": {
+  "store": [
+   {
+    "key": "harry-sheezel",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "nasiah-wanganeen-milera",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "jason-horne-francis",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "murphy-reid",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "izak-rankine",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "chad-warner",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "bailey-williams-wc",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "jagga-smith",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "ryley-sanders",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "kysaiah-pickett",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "cooper-duff-tytler",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "KPF"
+   },
+   {
+    "key": "finn-o-sullivan",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "colby-mckercher",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD,SF"
+   },
+   {
+    "key": "sam-durham",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "connor-rozee",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "sam-flanders",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SD,MID"
+   },
+   {
+    "key": "harvey-thomas",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "MID"
+   },
+   {
+    "key": "zeke-uwland",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "jack-ross",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "dylan-patterson",
+    "field": "eligibilities",
+    "old": "SD",
+    "new": "SF"
+   },
+   {
+    "key": "rowan-marshall",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "tanner-bruhn",
+    "field": "eligibilities",
+    "old": "MID,SD",
+    "new": "SD"
+   },
+   {
+    "key": "shai-bolton",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "jacob-farrow",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "jase-burgoyne",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "bailey-humphrey",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "zane-duursma",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SF"
+   },
+   {
+    "key": "alix-tauru",
+    "field": "eligibilities",
+    "old": "KPD,KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "koltyn-tholstrup",
+    "field": "eligibilities",
+    "old": "SF,SD",
+    "new": "SD"
+   },
+   {
+    "key": "justin-mcinerney",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "tobie-travaglia",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "caleb-windsor",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "joshua-weddle",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "bradley-hill",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SD"
+   },
+   {
+    "key": "josh-rachele",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "samuel-grlj",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "tim-kelly",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "xavier-lindsay",
+    "field": "eligibilities",
+    "old": "MID,SD",
+    "new": "SD"
+   },
+   {
+    "key": "tom-powell",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "luke-parker",
+    "field": "eligibilities",
+    "old": "MID,SD",
+    "new": "SD"
+   },
+   {
+    "key": "taj-hotton",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID,SF"
+   },
+   {
+    "key": "tom-sparrow",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "MID"
+   },
+   {
+    "key": "harry-kyle",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "jy-simpkin",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "lachlan-carmichael",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "adam-cerra",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD,MID"
+   },
+   {
+    "key": "aidan-schubert",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "KPF"
+   },
+   {
+    "key": "louis-emmett",
+    "field": "eligibilities",
+    "old": "RUCK",
+    "new": "RUCK,KPF"
+   },
+   {
+    "key": "oliver-hollands",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "marcus-herbert",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD"
+   },
+   {
+    "key": "matt-whitlock",
+    "field": "eligibilities",
+    "old": "KPD,KPF",
+    "new": "KPF"
+   },
+   {
+    "key": "wil-dawson",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "RUCK"
+   },
+   {
+    "key": "bo-allan",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "oliver-florent",
+    "field": "eligibilities",
+    "old": "MID,SD",
+    "new": "SD"
+   },
+   {
+    "key": "zane-peucker",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "ty-gallop",
+    "field": "eligibilities",
+    "old": "KPF,KPD",
+    "new": "KPD"
+   },
+   {
+    "key": "samuel-swadling",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD,MID"
+   },
+   {
+    "key": "oliver-hannaford",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "william-mccabe",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "MID,KPF"
+   },
+   {
+    "key": "darcy-byrne-jones",
+    "field": "eligibilities",
+    "old": "SF,SD",
+    "new": "SD"
+   },
+   {
+    "key": "jhye-clark",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SD"
+   },
+   {
+    "key": "sam-draper",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "charlie-edwards",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "james-leake",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SD"
+   },
+   {
+    "key": "koby-evans",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "ed-langdon",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "MID"
+   },
+   {
+    "key": "wil-powell",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "christian-moraes",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "matthew-roberts",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "jack-dalton",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "angus-clarke",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "max-kondogiannis",
+    "field": "eligibilities",
+    "old": "SD",
+    "new": "MID"
+   },
+   {
+    "key": "luke-lloyd",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "charlie-banfield",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "elijah-hewett",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "harry-demattia",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "talor-byrne",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "billy-cootee",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "milan-murdock",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "sam-davidson",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "james-jordon",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "jai-serong",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "MID"
+   },
+   {
+    "key": "lukas-cooke",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "SD"
+   },
+   {
+    "key": "kyle-langford",
+    "field": "eligibilities",
+    "old": "KPF,MID",
+    "new": "KPD,KPF"
+   },
+   {
+    "key": "finnbarr-roarty",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "SD"
+   },
+   {
+    "key": "jack-lukosius",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "MID,KPF"
+   },
+   {
+    "key": "alex-dodson",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "jack-ison",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "mason-wood",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "sam-banks",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "sam-de-koning",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "RUCK,KPD"
+   },
+   {
+    "key": "tom-gross",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "peter-ladhams",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "tyler-sellers",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "hugo-hall-kahan",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "leon-kickett",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID,SF"
+   },
+   {
+    "key": "nick-driscoll",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID"
+   },
+   {
+    "key": "leek-aleer",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "RUCK"
+   },
+   {
+    "key": "jake-lloyd",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SF"
+   },
+   {
+    "key": "elliot-yeo",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "billy-dowling",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "matt-hill",
+    "field": "eligibilities",
+    "old": "SD",
+    "new": "SF"
+   },
+   {
+    "key": "sam-clohesy",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD,MID"
+   },
+   {
+    "key": "angus-anderson",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "ryan-maric",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "josh-lai",
+    "field": "eligibilities",
+    "old": "MID,SD",
+    "new": "SD"
+   },
+   {
+    "key": "brady-hough",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "SD"
+   },
+   {
+    "key": "tom-blamires",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "matt-carroll",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "ollie-greeves",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "rory-lobb",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "RUCK,KPD"
+   },
+   {
+    "key": "archer-day-wicks",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "toby-mcmullin",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD"
+   },
+   {
+    "key": "noah-roberts-thomson",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "jayden-nguyen",
+    "field": "eligibilities",
+    "old": "SD",
+    "new": "SD,SF"
+   },
+   {
+    "key": "campbell-lake",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "jaren-carr",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID"
+   },
+   {
+    "key": "chris-scerri",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "campbell-gray",
+    "field": "eligibilities",
+    "old": "KPD,RUCK",
+    "new": "KPD"
+   },
+   {
+    "key": "xavier-bamert",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "noah-balta",
+    "field": "eligibilities",
+    "old": "KPF,KPD",
+    "new": "KPD"
+   },
+   {
+    "key": "max-beattie",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "thomas-burton",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "ewan-mackinlay",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "arthur-jones",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "rob-monahan",
+    "field": "eligibilities",
+    "old": "SD",
+    "new": "SF"
+   },
+   {
+    "key": "riley-hamilton",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "judson-clarke",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID"
+   },
+   {
+    "key": "jack-hutchinson",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "corey-warner",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "liam-reidy",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "brayden-cook",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "luke-kennedy",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SF"
+   },
+   {
+    "key": "dante-visentini",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "luke-nankervis",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD"
+   },
+   {
+    "key": "mitchell-knevitt",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "oscar-steene",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "deven-robertson",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "MID"
+   },
+   {
+    "key": "jack-henry",
+    "field": "eligibilities",
+    "old": "KPD,KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "oisin-mullin",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "connor-budarick",
+    "field": "eligibilities",
+    "old": "SF,SD",
+    "new": "SD"
+   },
+   {
+    "key": "kallan-dawson",
+    "field": "eligibilities",
+    "old": "KPD",
+    "new": "KPF"
+   },
+   {
+    "key": "lachlan-bramble",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SD"
+   },
+   {
+    "key": "matt-cottrell",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "SF"
+   },
+   {
+    "key": "tom-cole",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SF"
+   },
+   {
+    "key": "max-heath",
+    "field": "eligibilities",
+    "old": "RUCK,KPF",
+    "new": "RUCK"
+   },
+   {
+    "key": "buku-khamis",
+    "field": "eligibilities",
+    "old": "KPF,KPD",
+    "new": "KPD"
+   },
+   {
+    "key": "jacob-wehr",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "michael-frederick",
+    "field": "eligibilities",
+    "old": "SF,MID",
+    "new": "SF"
+   },
+   {
+    "key": "xavier-o-halloran",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "ryan-byrnes",
+    "field": "eligibilities",
+    "old": "SD,MID",
+    "new": "MID"
+   },
+   {
+    "key": "todd-marshall",
+    "field": "eligibilities",
+    "old": "KPF,KPD",
+    "new": "KPF"
+   },
+   {
+    "key": "mitch-mcgovern",
+    "field": "eligibilities",
+    "old": "SD,SF",
+    "new": "SF"
+   },
+   {
+    "key": "riley-garcia",
+    "field": "eligibilities",
+    "old": "MID,SF",
+    "new": "MID"
+   },
+   {
+    "key": "harrison-jones",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "hunter-clark",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "SD"
+   },
+   {
+    "key": "finn-maginness",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID,SF"
+   },
+   {
+    "key": "hugo-ralphsmith",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "nathan-kreuger",
+    "field": "eligibilities",
+    "old": "KPF",
+    "new": "KPD"
+   },
+   {
+    "key": "jeremy-sharp",
+    "field": "eligibilities",
+    "old": "MID",
+    "new": "MID,SF"
+   },
+   {
+    "key": "james-bell",
+    "field": "eligibilities",
+    "old": "SF",
+    "new": "MID"
+   }
+  ],
+  "expected_movers": null
+ },
+ "identities": {
+  "moves": [
+   "store",
+   "board"
+  ],
+  "unmoved": [
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ],
+  "_doc": "the flip commit moved LIVE_SEASON (rl_model), the in-progress years (config), the season clock and as_of_round (24 -> 0); this act carries them unmoved and moves the store (eligibilities) and the board."
+ },
+ "column": {
+  "id": "season-2027-04-12",
+  "label": "04/12 the 2027 season opens: round 0, 2027 eligibilities (owner word)",
+  "after_round": 24
+ },
+ "lineage": {
+  "doc": "docs/evidence/season_rollover_2027_2026-12-04/NOTE.md",
+  "owner_ruling_id": [
+   "SEASON_ROLLOVER_2027_2026-12-04"
+  ],
+  "owner_ruling": "The live season is 2027 from round 0; 2027 eligibilities; the 2026 injury sheet is history; two pick years; club rating 41+5+5.",
+  "authority": "owner word 2026-12-04",
+  "kind": "owner-store-edit",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/season_rollover_2027_2026-12-04",
+ "gates": [
+  {
+   "name": "release_manifest_check",
+   "argv": [
+    "python3",
+    "release_manifest_check.py"
+   ],
+   "must_contain": "PASS"
+  },
+  {
+   "name": "release_contract_check",
+   "argv": [
+    "python3",
+    "release_contract.py",
+    "check"
+   ],
+   "must_contain": "PASS"
+  },
+  {
+   "name": "acceptance_runner",
+   "argv": [
+    "python3",
+    "-m",
+    "acceptance.runner",
+    "--profile",
+    "in-transaction",
+    "--evidence",
+    "@EVIDENCE@"
+   ],
+   "must_contain": "GREEN"
+  },
+  {
+   "name": "movers_transition",
+   "argv": [
+    "python3",
+    "engine/rl_after/ingestion/test_movers_transition.py"
+   ]
+  },
+  {
+   "name": "finals_report",
+   "argv": [
+    "python3",
+    "engine/rl_after/ingestion/test_finals_report.py"
+   ]
+  },
+  {
+   "name": "movers_ui",
+   "argv": [
+    "node",
+    "ui/tests/movers.test.js"
+   ]
+  },
+  {
+   "name": "ui_222_items",
+   "argv": [
+    "node",
+    "ui/tests/ui_222_items.test.mjs"
+   ]
+  },
+  {
+   "name": "ui_defects_2026_08_21",
+   "argv": [
+    "node",
+    "ui/tests/ui_defects_2026-08-21.test.js"
+   ]
+  },
+  {
+   "name": "universe",
+   "argv": [
+    "node",
+    "ui/tests/universe.test.js"
+   ]
+  },
+  {
+   "name": "draftday",
+   "argv": [
+    "node",
+    "ui/tests/draftday.test.js"
+   ]
+  },
+  {
+   "name": "pickvalue",
+   "argv": [
+    "node",
+    "ui/tests/pickvalue.test.js"
+   ]
+  },
+  {
+   "name": "release_seam",
+   "argv": [
+    "node",
+    "ui/tests/release_seam.test.js"
+   ]
+  },
+  {
+   "name": "adoption_gate",
+   "argv": [
+    "node",
+    "ui/tests/adoption_gate.test.js"
+   ]
+  },
+  {
+   "name": "club_totals_parity",
+   "argv": [
+    "node",
+    "ui/tests/club_totals_parity.test.js"
+   ]
+  },
+  {
+   "name": "counting_rule",
+   "argv": [
+    "node",
+    "ui/tests/counting_rule.test.js"
+   ]
+  },
+  {
+   "name": "ownership_sidecar",
+   "argv": [
+    "node",
+    "ui/tests/ownership_sidecar.test.js"
+   ]
+  },
+  {
+   "name": "ownership_single_source",
+   "argv": [
+    "node",
+    "ui/tests/ownership_single_source.test.js"
+   ]
+  },
+  {
+   "name": "responsive_layout",
+   "argv": [
+    "node",
+    "ui/tests/responsive_layout.test.mjs"
+   ]
+  },
+  {
+   "name": "extract_seam",
+   "argv": [
+    "python3",
+    "ui/tests/extract_seam.test.py"
+   ]
+  },
+  {
+   "name": "club_curve_provenance",
+   "argv": [
+    "python3",
+    "ui/tests/club_curve_provenance.test.py"
+   ]
+  }
+ ],
+ "commit_message": "SEASON: the 2027 season opens \u2014 live season 2027 round 0, 2027 eligibilities (owner word 2026-12-04)"
+}
