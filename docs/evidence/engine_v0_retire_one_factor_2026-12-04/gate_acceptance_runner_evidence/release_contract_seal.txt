@@ -1,0 +1,7 @@
+$ python3 release_contract.py check
+(cwd /tmp/v0wt)
+
+RELEASE-CONTRACT CHECK
+RELEASE-CONTRACT CHECK: PASS  (contract 689bece958ca; identities + config + posture consistent)
+
+[exit 0]

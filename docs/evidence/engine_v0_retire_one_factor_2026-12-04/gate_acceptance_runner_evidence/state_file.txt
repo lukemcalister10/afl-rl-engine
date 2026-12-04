@@ -1,0 +1,6 @@
+$ python3 -m tools.landing.state check
+(cwd /tmp/v0wt)
+
+state: PASS — docs/STATE.md is a regeneration of this tree (stamp 7efc32d2e8c3)
+
+[exit 0]
