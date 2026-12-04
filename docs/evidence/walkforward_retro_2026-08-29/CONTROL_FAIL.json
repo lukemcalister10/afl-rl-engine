@@ -3,31 +3,31 @@
  "diff": {
   "nick-daicos": [
    10362,
-   11182
+   11181
   ],
   "harry-sheezel": [
    10872,
-   11722
+   11720
   ],
   "luke-jackson": [
    10013,
-   10796
+   10794
   ],
   "nasiah-wanganeen-milera": [
    9206,
-   9935
+   9934
   ],
   "will-ashcroft": [
    7164,
-   7712
+   7711
   ],
   "errol-gulden": [
    7499,
-   8098
+   8097
   ],
   "bailey-smith": [
    5856,
-   6322
+   6321
   ],
   "jason-horne-francis": [
    5364,
@@ -35,19 +35,19 @@
   ],
   "zak-butters": [
    6214,
-   6709
+   6708
   ],
   "max-holmes": [
    7269,
-   7849
+   7848
   ],
   "noah-anderson": [
    5260,
-   5673
+   5672
   ],
   "finn-callaghan": [
    5320,
-   5726
+   5725
   ],
   "archie-roberts": [
    3735,
@@ -59,19 +59,19 @@
   ],
   "josh-treacy": [
    4831,
-   5211
+   5209
   ],
   "tristan-xerri": [
    6895,
-   7423
+   7422
   ],
   "riley-thilthorpe": [
    4310,
-   4639
+   4637
   ],
   "matt-rowell": [
    4796,
-   5167
+   5166
   ],
   "max-hall": [
    2724,
@@ -79,7 +79,7 @@
   ],
   "nick-watson": [
    3862,
-   4154
+   4153
   ],
   "mac-andrew": [
    3870,
@@ -87,7 +87,7 @@
   ],
   "lachlan-ash": [
    5278,
-   5694
+   5693
   ],
   "levi-ashcroft": [
    3441,
@@ -95,11 +95,11 @@
   ],
   "sam-darcy": [
    5264,
-   5635
+   5633
   ],
   "jake-bowey": [
    3935,
-   4245
+   4244
   ],
   "caleb-serong": [
    4172,
@@ -107,7 +107,7 @@
   ],
   "murphy-reid": [
    3231,
-   3468
+   3467
   ],
   "sam-walsh": [
    3138,
@@ -119,7 +119,7 @@
   ],
   "jai-newcombe": [
    4389,
-   4728
+   4727
   ],
   "izak-rankine": [
    4916,
@@ -139,7 +139,7 @@
   ],
   "marcus-bontempelli": [
    3704,
-   3998
+   3997
   ],
   "chad-warner": [
    3853,
@@ -151,7 +151,7 @@
   ],
   "bailey-williams-wc": [
    2388,
-   2573
+   2572
   ],
   "logan-mcdonald": [
    1304,
@@ -159,11 +159,11 @@
   ],
   "aaron-cadman": [
    2117,
-   2277
+   2276
   ],
   "jagga-smith": [
    4915,
-   5190
+   5189
   ],
   "darcy-wilson": [
    2712,
@@ -175,19 +175,19 @@
   ],
   "logan-morris": [
    2856,
-   3076
+   3075
   ],
   "joel-freijah": [
    2803,
-   3016
+   3015
   ],
   "max-gawn": [
    3263,
-   3520
+   3519
   ],
   "ryley-sanders": [
    3515,
-   3744
+   3743
   ],
   "brodie-grundy": [
    3793,
@@ -217,13 +217,13 @@
    3037,
    3253
   ],
-  "jack-sinclair": [
-   3087,
-   3327
-  ],
   "kieren-briggs": [
    1941,
    2091
+  ],
+  "jack-sinclair": [
+   3087,
+   3327
   ],
   "darcy-wilmot": [
    2799,
@@ -231,15 +231,15 @@
   ],
   "ed-richards": [
    3925,
-   4239
+   4238
   ],
   "tom-green": [
    5113,
-   5516
+   5515
   ],
   "daniel-curtin": [
    2334,
-   2503
+   2502
   ],
   "kysaiah-pickett": [
    4306,
@@ -247,7 +247,7 @@
   ],
   "cooper-duff-tytler": [
    1770,
-   1848
+   1847
   ],
   "finn-o-sullivan": [
    2793,
@@ -267,15 +267,15 @@
   ],
   "luke-davies-uniacke": [
    2986,
-   3219
+   3218
   ],
   "nick-blakey": [
    3977,
-   4292
+   4291
   ],
   "jordan-clark": [
    3040,
-   3280
+   3279
   ],
   "connor-macdonald": [
    2919,
@@ -339,7 +339,7 @@
   ],
   "tim-taranto": [
    2370,
-   2554
+   2553
   ],
   "zachary-merrett": [
    2343,
@@ -347,11 +347,11 @@
   ],
   "andrew-brayshaw": [
    2656,
-   2863
+   2862
   ],
   "mitchito-owens": [
    2051,
-   2208
+   2207
   ],
   "dylan-patterson": [
    1120,
@@ -387,7 +387,7 @@
   ],
   "jye-amiss": [
    1314,
-   1416
+   1415
   ],
   "shai-bolton": [
    2203,
@@ -399,7 +399,7 @@
   ],
   "jacob-van-rooyen": [
    1814,
-   1948
+   1947
   ],
   "jacob-farrow": [
    2031,
@@ -415,7 +415,7 @@
   ],
   "clayton-oliver": [
    2192,
-   2364
+   2363
   ],
   "christian-petracca": [
    1718,
@@ -431,11 +431,11 @@
   ],
   "john-noble": [
    2294,
-   2467
+   2466
   ],
   "leo-lombard": [
    1740,
-   1840
+   1839
   ],
   "bailey-dale": [
    1810,
@@ -447,7 +447,7 @@
   ],
   "shannon-neale": [
    2096,
-   2257
+   2256
   ],
   "zane-duursma": [
    413,
@@ -499,7 +499,7 @@
   ],
   "mattaes-phillipou": [
    1709,
-   1841
+   1840
   ],
   "massimo-d-ambrosio": [
    1855,
@@ -507,7 +507,7 @@
   ],
   "caleb-windsor": [
    1036,
-   1115
+   1114
   ],
   "dyson-sharp": [
    3024,
@@ -531,7 +531,7 @@
   ],
   "sam-cumming": [
    2272,
-   2431
+   2430
   ],
   "josh-daicos": [
    2062,
@@ -599,7 +599,7 @@
   ],
   "josh-dunkley": [
    1364,
-   1473
+   1472
   ],
   "hugh-mccluggage": [
    1429,
@@ -623,7 +623,7 @@
   ],
   "tom-powell": [
    1771,
-   1908
+   1907
   ],
   "jack-ginnivan": [
    1997,
@@ -647,7 +647,7 @@
   ],
   "lachlan-mcandrew": [
    1176,
-   1256
+   1255
   ],
   "nick-madden": [
    1190,
@@ -707,7 +707,7 @@
   ],
   "harry-mckay": [
    1619,
-   1745
+   1744
   ],
   "jacob-weitering": [
    1190,
@@ -739,7 +739,7 @@
   ],
   "charlie-curnow": [
    1278,
-   1379
+   1378
   ],
   "beau-addinsall": [
    1215,
@@ -767,7 +767,7 @@
   ],
   "jake-soligo": [
    1670,
-   1799
+   1798
   ],
   "zach-reid": [
    1270,
@@ -783,7 +783,7 @@
   ],
   "thomas-stewart": [
    870,
-   939
+   938
   ],
   "daniel-turner": [
    1721,
@@ -811,7 +811,7 @@
   ],
   "oliver-hollands": [
    1530,
-   1648
+   1647
   ],
   "joe-richards": [
    925,
@@ -831,11 +831,11 @@
   ],
   "mark-keane": [
    1527,
-   1637
+   1636
   ],
   "luke-ryan": [
    1152,
-   1237
+   1236
   ],
   "mason-redman": [
    946,
@@ -935,7 +935,7 @@
   ],
   "jayden-short": [
    885,
-   949
+   948
   ],
   "riley-bice": [
    337,
@@ -1019,7 +1019,7 @@
   ],
   "tom-de-koning": [
    1569,
-   1692
+   1691
   ],
   "lewis-hayes": [
    353,
@@ -1051,7 +1051,7 @@
   ],
   "logan-evans": [
    1394,
-   1491
+   1490
   ],
   "nic-newman": [
    665,
@@ -1071,7 +1071,7 @@
   ],
   "edward-allan": [
    794,
-   849
+   848
   ],
   "lachlan-cowan": [
    598,
@@ -1111,7 +1111,7 @@
   ],
   "jack-graham": [
    751,
-   809
+   808
   ],
   "sean-darcy": [
    736,
@@ -1119,7 +1119,7 @@
   ],
   "jack-gunston": [
    626,
-   675
+   674
   ],
   "angus-clarke": [
    561,
@@ -1251,7 +1251,7 @@
   ],
   "jeremy-cameron": [
    669,
-   721
+   720
   ],
   "hugh-boxshall": [
    774,
@@ -1383,7 +1383,7 @@
   ],
   "mason-wood": [
    353,
-   381
+   380
   ],
   "sam-banks": [
    801,
@@ -1671,7 +1671,7 @@
   ],
   "isaac-keeler": [
    173,
-   184
+   183
   ],
   "campbell-gray": [
    278,
@@ -1851,7 +1851,7 @@
   ],
   "mitchell-knevitt": [
    193,
-   205
+   204
   ],
   "jayden-laverde": [
    247,
@@ -1907,7 +1907,7 @@
   ],
   "sam-powell-pepper": [
    213,
-   230
+   229
   ],
   "judd-mcvee": [
    258,
@@ -1967,7 +1967,7 @@
   ],
   "oscar-steene": [
    464,
-   491
+   490
   ],
   "noah-long": [
    118,
@@ -2279,7 +2279,7 @@
   ],
   "riley-garcia": [
    104,
-   112
+   111
   ],
   "ned-reeves": [
    272,
@@ -2455,10 +2455,97 @@
   ]
  },
  "missing": [
+  "dougie-cochrane",
+  "ethan-drever",
+  "cody-walker",
+  "arki-butler",
+  "heath-mellody",
+  "ethan-matthews",
+  "mitchell-harris",
+  "harry-van-hattum",
+  "caylen-murray",
+  "leo-steed",
+  "gus-teixeira",
+  "sam-gayfer",
+  "jake-eime",
+  "toby-krasna",
+  "lochie-burrows",
+  "tyson-bradley",
+  "archie-elliott",
+  "george-dimer",
+  "clancy-snell",
+  "wil-malady",
+  "harvie-cooke",
+  "noah-williams",
+  "george-gale",
+  "jake-soutar",
+  "wil-antrobus",
+  "jack-pickett",
+  "kodah-edwards",
+  "archie-van-dyk",
+  "jackson-phillips",
+  "benji-van-rooyen",
+  "gus-kennedy",
+  "harvey-spawton-guy",
+  "khaled-el-souki",
+  "xavier-ladbrook",
+  "sebastian-marsic",
+  "archie-spencer",
+  "jackson-watkins",
+  "lachlan-hicks",
+  "gabriel-patterson",
+  "brady-wright",
+  "jordan-knapp",
+  "kane-johnston",
+  "lewis-houndsome",
+  "sam-tassone",
+  "andrio-sousa",
+  "ethan-herbert",
+  "angus-white",
+  "ben-forster",
+  "jack-riding",
+  "harry-franz",
+  "kaie-sullivan",
+  "sam-devers",
+  "aidan-mccartney",
+  "blake-justice",
   "alex-mirkov",
   "finnbarr-roarty",
   "ollie-purcell",
+  "billy-wigmore",
+  "marlon-neocleous",
+  "tanner-armstrong",
+  "brandon-leary",
+  "memphis-webb",
+  "cooper-craig-peters",
+  "cameron-maynard",
+  "cody-lee",
+  "jai-leach",
+  "josh-edwards",
+  "lachy-brewer",
+  "noah-byrne",
+  "jake-miles-wrency",
+  "kobe-williams",
+  "evan-boyle",
+  "boston-dowling",
+  "jacob-marron",
+  "marcus-prasad",
+  "cody-templeton",
+  "albert-macgowan",
+  "max-downes",
+  "kai-parker",
+  "sonny-smiler",
+  "finlay-yeo",
+  "charlie-robbins",
+  "anthony-long-1",
+  "jake-medved",
   "tyler-sellers",
+  "cooper-hodge",
+  "keenan-boi",
+  "zach-stevens",
+  "mason-mcgroder",
+  "koby-lecras",
+  "harper-banfield",
   "kallan-dawson",
   "dominic-bedendo",
   "liam-jones",

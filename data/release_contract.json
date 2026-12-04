@@ -34,12 +34,12 @@
   "identities": {
     "balanced_board_md5": "f4126b629ea4d4135b4c0ad0f1b29508",
     "band": "f39c7b96603a6d1483a8f3295fad1a29",
-    "board": "1f9ea0360a6109f5e0e4ef1ad74df7ac",
+    "board": "cd9b1ddaee0ef4394fbcdaec93e5dd4b",
     "engine_head": "2ecb5badf22cb6c17c0b31188bb49f0f",
     "fv": "80e63a6b8ea26b56e8aa60c9c1cf028156881fc6259d8a4fd8ebbad40963a5cd",
     "register": "652d83e87780e415a01a2de6d8b3cc57",
     "rl_model": "8c9837dec82f4ccfa01287138f499fa8",
-    "store": "98e1573f4290e374e202c6e8dad7c4e7"
+    "store": "0c8b6406886a7f0fb90075618046f4ed"
   },
   "must_be_unset": [
     "RL_UNCOMP_S",
@@ -89,5 +89,5 @@
     "RL_LEGF": "1",
     "RL_PVC2": "1"
   },
-  "contract_sha256": "689bece958cac80a8ec9497ad0e1036c47be4d32ad3fcfefaf426b031d21551d"
+  "contract_sha256": "549e6d9ce0d5315957b8666e7a89a0837082ce60d1abfc90c2f9240a4fde72ae"
 }
