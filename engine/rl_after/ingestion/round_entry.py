@@ -58,7 +58,7 @@ _STORE_DEFAULT = os.path.join(os.path.dirname(_HERE), 'rl_model_data.json')
 _RESOLVER_SRC = os.path.join(os.path.dirname(_HERE), 'id_resolver.py')
 _THIS_SRC = os.path.abspath(__file__)
 
-DEFAULT_SEASON_YEAR = 2026               # live season; == rl_model.py BASE_REF (identity, not pricing)
+DEFAULT_SEASON_YEAR = 2027               # live season; == rl_model.py BASE_REF (identity, not pricing)
 SCORE_DECIMALS = 1                        # FootyWire scores are integers/1dp; snapshot rounds to 1dp
 _NEAR_MATCH_N = 4                         # nearest candidates surfaced on a residue line
 _NEAR_MATCH_CUTOFF = 0.6                  # difflib ratio floor for a "near-match" suggestion

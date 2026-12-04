@@ -37,7 +37,7 @@ _STORE_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__
                               'rl_model_data.json')
 
 # ---- CONFIG (documented; confirmed with the owner at go-live) ------------------------------
-DEFAULT_SEASON_YEAR = 2026        # the live season; == rl_model.py BASE_REF (rl_model.py:57)
+DEFAULT_SEASON_YEAR = 2027        # the live season; == rl_model.py BASE_REF (rl_model.py:57)
 ROUND_DECIMALS = 2                # store `avg` precision (verified: every stored avg == round(avg,2))
 DEFAULT_SCORE_BOUNDS = (-100.0, 400.0)   # a PLAYED round outside this band is an impossible-score anomaly
 

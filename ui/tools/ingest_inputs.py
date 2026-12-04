@@ -105,8 +105,13 @@ EXPECTED_BOARD = None      # ui/app/config.js EXPECTED_BOARD — v2.11-final-rc 
 # 2026-08-28 (three draft years now issued): 2026 = 100% the pick's own projected band value ·
 # 2027 = 50% own band value + 50% the round's average value · 2028 = 100% the round's average.
 # The uncertainty discount now lives in the regression-to-round-mean, not a flat multiplier.
-BASE_YEAR = 2026
-PICK_YEARS = (BASE_YEAR, BASE_YEAR + 1, BASE_YEAR + 2)
+# THE BASE YEAR IS THE LIVE SEASON, read from the season clock (data/season_state.json, written by the sole deriver),
+# so the start-of-2027 rollover moves it with everything else. Two draft years are issued after the rollover
+# (owner word 2026-12-04: "2027 at 1.0x, 2028 at 0.9x"; 2029 not issued): the base year at its own projected band,
+# the next at 1/3 own + 2/3 round average x its Ladder multiplier. A ledger row of an EARLIER year is a pick already
+# used at that year's draft: it stays in the owner's workbook as history and is not priced.
+BASE_YEAR = int(json.load(open(os.path.join(ROOT, "data", "season_state.json")))["season_year"])
+PICK_YEARS = (BASE_YEAR, BASE_YEAR + 1)
 SLOT_VALUE = 150                 # the owner's vacant-slot allowance (per vacant player or pick slot)
 PLAYER_SLOTS = 41                # the required player list
 PICK_SLOTS_PER_YEAR = 5          # the required picks per draft year
@@ -561,6 +566,10 @@ def load_picks(pvc, affl_teams):
         pid, yr, rnd, orig, owner, lo, hi = row[0], row[1], row[2], row[3], row[4], row[5], row[6]
         picks.append(dict(id=pid, year=int(yr), rnd=rnd, orig=str(orig).strip(),
                           owner=str(owner).strip(), lo=int(lo), hi=int(hi)))
+    used = [p for p in picks if p["year"] < BASE_YEAR]
+    picks = [p for p in picks if p["year"] >= BASE_YEAR]
+    check("ledger rows of drafts already held (before %d) are history, not priced" % BASE_YEAR, True,
+          "%d row(s) of %s set aside" % (len(used), sorted({p['year'] for p in used}) or "no year"))
 
     # 16 clubs x 5 rounds x 3 issued years (2026/2027/2028 — the third year issued 2026-08-28)
     expected_n = 16 * 5 * len(PICK_YEARS)
@@ -645,8 +654,8 @@ def load_picks(pvc, affl_teams):
     # "each 2028 first is worth the same" — the LAST issued year is pure round average, so within a
     # round every pick in it must carry one identical value. This is the strongest statement of the
     # decay half of the rule and it is checked directly, per round, not inferred from the formula.
-    last_year = max(PICK_YEARS)
-    for rr in (1, 2, 3, 4):
+    last_year = BASE_YEAR + 2                     # the pure-round-average year, checked only while it is issued
+    for rr in ((1, 2, 3, 4) if last_year in PICK_YEARS else ()):
         vals = sorted({p["value"] for p in r14 if p["year"] == last_year and p["rnd"] == rr})
         check("every %d round-%d pick carries one identical value (pure round average)" % (last_year, rr),
               len(vals) == 1, "distinct values = %s" % vals)
@@ -1155,8 +1164,8 @@ def run():
             "pvcPathway": resolved["gate"], "pvcCurveMd5": resolved["curve_md5"],
             "pvcCurveFileMd5": resolved["file_md5"], "releaseCurveContract": "ui/release_pick_curve.json",
             "pvcOk": True,
-            "yearRule": "2026 = own projected band at full price; 2027 = (1/3 own + 2/3 round "
-                        "average) x 0.9; 2028 = round average x 0.8. Two effects, both his: "
+            "yearRule": "%d = own projected band at full price; %d = (1/3 own + 2/3 round "
+                        "average) x %s. Two effects, both his: " % (BASE_YEAR, BASE_YEAR + 1, _YEAR_MULTIPLIERS.get(BASE_YEAR + 1)) + \
                         "certainty about where the pick lands decays with distance, and the asset "
                         "is discounted for being further away. The two multipliers are READ FROM "
                         "the workbook's Ladder sheet (owner word 2026-08-30).",

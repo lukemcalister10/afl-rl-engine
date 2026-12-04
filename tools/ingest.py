@@ -60,7 +60,7 @@ BOOT_REL = 'data/expected_boot.json'
 MOVERS_REL = 'ui/data/movers.js'
 OVERRIDES_REL = 'engine/rl_after/ingestion/catchup_identity_overrides.json'
 PINNED_NUMPY = '2.4.4'
-SEASON = 2026
+SEASON = 2027
 #: What the lander files after its own commit. PREFLIGHT.json now rides the landing commit
 #: (cli._arm_late_filers) and is listed here as belt-and-braces; the log and the report cannot be
 #: in the commit they describe.

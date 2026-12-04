@@ -123,8 +123,43 @@ def run_preflight(root, spec_path, out=print):
     # 5 · the contract checker (attempt 6's own instrument, invoked not re-implemented)
     def _contract():
         rc, o = _run([sys.executable, 'release_contract.py', 'check'], root)
-        return ('PASS', 'release_contract check PASS') if rc == 0 and 'PASS' in o else \
-               ('FAIL', o.strip().splitlines()[-1][:200] if o.strip() else 'exit %s' % rc)
+        if rc == 0 and 'PASS' in o:
+            return ('PASS', 'release_contract check PASS')
+        roll = _season_rollover_only(o)
+        if roll:
+            return ('PASS', roll)
+        return ('FAIL', o.strip().splitlines()[-1][:200] if o.strip() else 'exit %s' % rc)
+
+    # THE SEASON ROLLOVER (owner word 2026-12-04, "2027 round 0 now"). The flip commit moves the season clock
+    # (season_state.json, the contract's season_metadata, expected_boot.as_of_round) to the new season, but the
+    # board on disk was built in the old one, so the contract's season_prog contradicts the board's SEASON_PROG
+    # until this act rebuilds the board. That one rejection is excused HERE, pre-launch, only when the tree
+    # itself proves it is that state: the act moves the board; the board's BASE_YEAR is the season before
+    # rl_model.LIVE_SEASON; season_state, the contract and LIVE_SEASON all name the new season; and the
+    # contract's season_prog equals the clock's calendar_progress. The landing's own contract gate runs the
+    # full check on the rebuilt board, so nothing is excused at landing.
+    def _season_rollover_only(o):
+        rej = [ln.strip()[2:] for ln in o.splitlines() if ln.strip().startswith('- ')]
+        if len(rej) != 1 or 'season_prog' not in rej[0] or 'board SEASON_PROG' not in rej[0]:
+            return None
+        if 'board' not in set((doc.get('identities') or {}).get('moves') or ()):
+            return None
+        try:
+            import re as _re
+            ss = json.load(open(os.path.join(root, 'data', 'season_state.json')))
+            rc_ = json.load(open(os.path.join(root, 'data', 'release_contract.json')))
+            bd = json.load(open(os.path.join(root, 'data', 'rl_build', 'rl_app_data.json')))
+            m = _re.search(r'^LIVE_SEASON=(\d{4})\s*$',
+                           open(os.path.join(root, 'engine', 'rl_after', 'rl_model.py')).read(), _re.M)
+            live = int(m.group(1))
+            sm = rc_.get('season_metadata') or {}
+            ok = (int(ss['season_year']) == live and int(sm.get('season_year')) == live
+                  and int(bd.get('BASE_YEAR')) == live - 1
+                  and float(sm.get('season_prog')) == float(ss['calendar_progress']))
+        except Exception:                                                    # noqa: BLE001 - not proven
+            return None
+        return ('release_contract: the one rejection is the season rollover (board built in %d, clock in %d); '
+                'this act rebuilds the board and its contract gate checks it in full' % (live - 1, live)) if ok else None
     check('release_contract', _contract)
 
     # 6 · the manifest lag checker

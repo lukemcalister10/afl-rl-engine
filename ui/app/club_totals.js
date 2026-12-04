@@ -200,7 +200,14 @@ MD.clubTotals = (function () {
      TRANSLITERATION of ingest_inputs.py rating56 — same sorts, same tie-breaks (-value then
      key/id), same greedy break — so two languages price one rating. */
   var SLOT_VALUE = 150, PLAYER_SLOTS = 41, PICK_SLOTS_PER_YEAR = 5;
-  var PICK_YEARS = [2026, 2027, 2028];
+  // the issued draft years, from the club bundle's own year multipliers (base year + each discounted year the
+  // ingest priced) — so the rollover moves them with the ingest instead of a literal here
+  var PICK_YEARS = (function () {
+    var st = ((window.__CLUB_VALUATION__ || {}).stamp) || {};
+    var ys = Object.keys(st.yearMultipliers || {}).map(Number).filter(function (y) { return y >= (st.baseYear || 0); });
+    if (st.baseYear && ys.indexOf(st.baseYear) < 0) ys.push(st.baseYear);
+    return ys.sort();
+  })();
   function rating56Of(roster, myPicks) {
     var ord = function (x, y) { return x < y ? -1 : x > y ? 1 : 0; };
     var sorted = roster.slice().sort(function (a, b) {

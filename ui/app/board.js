@@ -228,10 +228,17 @@ MD.board = (function () {
   }
   function picksPanel(afflTeamLong) {
     const picks = MD.seam.picksFor(afflTeamLong);
+    // the year rule as the ingest priced it (club bundle stamp), not a literal: base year at its own band, the next
+    // at 1/3 band + 2/3 round average x its Ladder multiplier
+    function _pickRule() {
+      const st = ((window.__CLUB_VALUATION__ || {}).stamp) || {}, b = st.baseYear, m = st.yearMultipliers || {};
+      if (!b) return "";
+      return b + " full band" + (m[b + 1] != null ? " · " + (b + 1) + " ⅓ band + ⅔ round avg ×" + m[b + 1] : "");
+    }
     const wrap = fmt.el("div", "pickspanel");
     const total = picks.reduce(function (s, p) { return s + p.value; }, 0);
     wrap.appendChild(fmt.el("div", "picksh",
-      '<span>Held draft picks <small>2026 full band · 2027 ½ band + ½ round avg · 2028 round avg · R5 = 0</small></span>' +
+      '<span>Held draft picks <small>' + _pickRule() + ' · R5 = 0</small></span>' +
       '<span class="num">Σ ' + fmt.n(total) + " · " + picks.length + " pick" + (picks.length === 1 ? "" : "s") + "</span>"));
     if (!picks.length) {
       wrap.appendChild(fmt.el("div", "picknone", "no held picks in the ledger"));

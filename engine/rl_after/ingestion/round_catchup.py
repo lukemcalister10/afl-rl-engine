@@ -51,7 +51,7 @@ except (ImportError, ValueError):
     import round_finalize as FZ         # type: ignore
     from round_apply import ledger_key, load_ledger  # type: ignore
 
-DEFAULT_SEASON = 2026
+DEFAULT_SEASON = 2027
 _HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OVERRIDES = os.path.join(_HERE, 'catchup_identity_overrides.json')
 

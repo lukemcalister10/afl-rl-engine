@@ -71,7 +71,7 @@ def _decl_bar(p): return _elig_bar(p) or _pos_present(p)           # the CURRENT
 # BASE_REF, which MOVES: the walk-forward re-values every player as-of 2003..2026 and the back/forward boards
 # re-anchor it. Keying off BASE_REF would make every as-of year "live" and read the column for all of them,
 # which is precisely what item 2 forbids -- a 2015 season would be measured on a 2026 declaration.
-LIVE_SEASON=2026
+LIVE_SEASON=2027
 # SITTER_SEASON is the season the owner's injury sheet (docs/owner_annotations/SITTER_2026_v1.csv) describes. It is
 # HISTORY, not the live season: the sheet's availability haircut, out-for-remainder completion and D7 floors apply
 # when a board is valued AT that season (the live board in 2026, the -1 lens once 2027 is live), never to a later

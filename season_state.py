@@ -140,7 +140,7 @@ def _store_md5(path):
         return None
 
 
-def derive(as_of_round, store_path, season_year=2026, season_total_rounds=SEASON_TOTAL_ROUNDS_DEFAULT):
+def derive(as_of_round, store_path, season_year=2027, season_total_rounds=SEASON_TOTAL_ROUNDS_DEFAULT):
     """Derive the FULL authoritative season-state from an as-of round + a (staged) store. Pure function of
     (as_of_round, season_total_rounds, store bytes) + the immutable policy."""
     rows = json.load(open(store_path))
