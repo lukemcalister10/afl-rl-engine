@@ -692,7 +692,8 @@ if _pl:
     _want={_k:int(_v) for _k,_v in _N43_FLAT.items()}
     _want.update({'RD:'+_k:int(_v) for _k,_v in _N43_RD.items()})
     _want['ND65+']=int(_N43_ND65_K15)   # ORDER 23: UNCAPPED -- the derived level itself
-    check(len(_want)==14, "#326 fourteen priced levels: eight flat divisions + six RD positional (got %d)"%len(_want))
+    _want['SPEC']=0                     # owner ruling 2026-12-04: the speculative AFFL pick, level 0
+    check(len(_want)==15, "#326 fifteen priced levels: eight flat divisions + six RD positional + SPEC (got %d)"%len(_want))
     check(MA._POOL_LEVELS==_want,
           "#326 the engine's resolved pool levels == the signed table (ND65+ = %.1f DERIVED, curve[%d]=%d NOT applied -> %d)"
           %(_N43_ND65_K15,MA.ND_CURVE_LAST,MA._PVC2M[MA.ND_CURVE_LAST],_want['ND65+']))
@@ -718,8 +719,11 @@ if _pl:
     _bfac=g['_b_factor']
     # NGA CAP (owner ruling 2026-11-25): an NGA entrant takes min(level x F x age factor, last national pick).
     _ngac=g['_nga_cap']; _isn=g['_is_nga']
+    _blf=g['_blend_of']
     def _want_anchor(p):
-        a=float(MA.pool_level(p))*_F*_bfac(p)
+        _bl=_blf(p)
+        a=(sum(w*float(MA._POOL_LEVELS['RD:'+gg]) for gg,w in _bl) if (_bl and p.get('type')=='RD')
+           else float(MA.pool_level(p)))*_F*_bfac(p)
         return min(a,_ngac(p)) if _isn(p) else a
     _cur_eng=[p for p in _poolp if abs(_anchor(p)-_want_anchor(p))>1e-6]
     check(not _cur_eng,
@@ -730,7 +734,7 @@ if _pl:
     # over the SAME population the renormaliser K is derived on (the engine's whole pool, MA.data),
     # not the selftest's priced subset — conservation is a property of the set K was solved over.
     _poolall=[q for q in MA.data if q.get('_pool')]
-    _sb=sum((min(float(MA.pool_level(q))*_F,_ngac(q)) if _isn(q) else float(MA.pool_level(q))*_F) for q in _poolall)
+    _sb=sum(_want_anchor(q) for q in _poolall)   # the NGA cap and a drafted RD blend are the held total
     _sa=sum(float(_anchor(q)) for q in _poolall)
     check(_sb<=0 or abs(_sa-_sb)/_sb<1e-9,
           "#334 ITEM B level-preserving: pool Sigma entry_anchor held (%.4f -> %.4f, %.3e relative)"

@@ -63,7 +63,7 @@ def main():
         if p.get('_pool') or MA.is_pool(p):
             got = int(round(float(ns['entry_anchor'](p)))); n_pool += 1   # includes the NGA cap
         else:
-            got = int(round(float(star(MA.gfut(p), int(ns['_ageR'](p)), p.get('pick'))))); n_nat += 1
+            got = int(round(float(ns['entry_anchor'](p)))); n_nat += 1   # includes a drafted blend
         if got != pub:
             bad.append((k, pub, got))
     # the age rule on synthetic draftees of the draft year

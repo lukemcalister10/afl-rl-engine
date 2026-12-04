@@ -2456,8 +2456,20 @@ def _build_v0_curve():
     _V0CURVE_META['_star']=star
     for p in real: _V0CURVE[_v0key(p)]=star(MA.gfut(p),_ageR(p),p.get('pick'))
 _build_v0_curve()
+# THE DRAFTED POSITIONAL BLEND (owner ruling 2026-12-04): a player whose row carries `_v0_blend` ({position: pct},
+# set at entry from the owner's draft sheet and FIXED there — his development positions may later change without
+# rewriting it) starts at the blend of the pick surface across those positions. Existing dual-position players carry
+# no blend and are untouched ("I wouldn't want to apply weighted v0 to existing dual position players").
+def _blend_of(p):
+    b=p.get('_v0_blend')
+    if not b: return None
+    tot=float(sum(b.values()))
+    return [(g,float(w)/tot) for g,w in b.items() if float(w)>0] if tot>0 else None
 def v0_start(p):                                             # BOARD -> D14 V0 curve (Luke's amended law); BACKTEST -> D13 guard (Luke's exemption)
     v=_v0_raw(p)                                             # ASK1 ruck cap applied FIRST (cap -> curve/guard order)
+    _bl=_blend_of(p)
+    if _BOARD_PATH and _bl and p.get('pick'):
+        return sum(w*float(_V0CURVE_META['_star'](g,int(_ageR(p)),p.get('pick'))) for g,w in _bl)
     if _BOARD_PATH:
         c=_V0CURVE.get(_v0key(p)); return c if c is not None else v
     g=_V0GUARD.get(_v0key(p)); return v if g is None else min(v,g)
@@ -2557,14 +2569,20 @@ def _b_factor(p): return _b_renorm()*_b_shape(_b_age(p))
 # players are different as that's a mechanism outside of the draft." An NGA entrant who reaches a list through a
 # pool route (post-draft NGA listing, the rookie draft, a national pick past the curve) takes the LOWER of his
 # division level and the frozen pick surface's last national pick at his own position and draft age.
-def _is_nga(p): return p.get('type')=='PDN' or str(p.get('_cat') or '').startswith('Next Gen')
+# 2026-12-04: Indigenous rookies too ("SSP for indigenous rookies. NGA cap yes.") — also passed over at the draft.
+def _is_nga(p): return (p.get('type')=='PDN' or str(p.get('_cat') or '').startswith('Next Gen')
+                        or p.get('_cat')=='Indigenous Rookie')
 def _nga_cap(p): return float(_V0CURVE_META['_star'](MA.gfut(p),int(_ageR(p)),int(MA.ND_CURVE_LAST)))
 def entry_anchor(p):
     """The entry price a thin record leans on: the signed division level for a pool entrant (converted into
     engine-value currency, and age-shaped by ITEM B at constant pool total; an NGA entrant capped at the last
     national pick), the live V0 start value for everyone else."""
     if p.get('_pool'):
-        a=float(MA.pool_level(p))*_PL_F*_b_factor(p)
+        _bl=_blend_of(p)
+        if _bl and p.get('type')=='RD':                      # the rookie draft is positional: blend its levels
+            a=sum(w*float(MA._POOL_LEVELS['RD:'+g]) for g,w in _bl)*_PL_F*_b_factor(p)
+        else:
+            a=float(MA.pool_level(p))*_PL_F*_b_factor(p)
         return min(a,_nga_cap(p)) if _is_nga(p) else a
     return v0_start(p)
 def _v0_curve_assert():                                      # BY-CONSTRUCTION GATES (D14 1c): wired, return dict of results
@@ -2589,7 +2607,7 @@ def _v0_curve_assert():                                      # BY-CONSTRUCTION G
     # stays visible and nobody has to re-derive it.
     from collections import defaultdict
     _nd=[p for p in MA.data if _isreal(p) and p.get('type')=='ND' and p.get('pick') is not None]
-    _rows=[p for p in _nd if not MA.is_pool(p)]              # the rows this surface prices
+    _rows=[p for p in _nd if not MA.is_pool(p) and not _blend_of(p)]   # the rows this surface prices (single-position)
     def _disp(rows):
         grp=defaultdict(list)
         for p in rows: grp[(MA.gfut(p),_ageR(p),p.get('pick'))].append(v0_start(p))
@@ -3220,7 +3238,7 @@ assert (_V0CURVE_META.get('_v0surf_frozen') is True
 #     The factor is a SHAPE on top of that basis, not a substitute for it, so admitting it does not widen
 #     what the assert lets through. _cap_basis is deliberately unshaped (ITEM B's declared scope), so that
 #     half of the equality is untouched and still binds the ladder-currency site exactly as before.
-_POOL_ROWS_326=[p for p in MA.data if p.get('_pool')]
+_POOL_ROWS_326=[p for p in MA.data if p.get('_pool') and not (_blend_of(p) and p.get('type')=='RD')]
 _iso_bad=[p.get('player') for p in _POOL_ROWS_326
           if abs(_cap_basis(p)-float(MA.pool_level(p)))>1e-9
           or abs(entry_anchor(p)-(min(float(MA.pool_level(p))*_PL_F*_b_factor(p),_nga_cap(p)) if _is_nga(p)

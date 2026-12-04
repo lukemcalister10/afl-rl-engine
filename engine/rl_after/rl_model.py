@@ -1663,6 +1663,11 @@ _ND65=float(_PL_DOC['signed_nd65_plus']['measured_k15'])
 _POOL_LEVELS={_k:int(float(_v)) for _k,_v in _PL_DOC['signed_flat'].items()}
 _POOL_LEVELS['ND65+']=int(_ND65)
 for _k,_v in _PL_DOC['signed_rd_positional'].items(): _POOL_LEVELS['RD:'+_k]=int(float(_v))
+# SPEC — THE SPECULATIVE AFFL PICK (owner ruling 2026-12-04, verbatim): "coaches took a punt on players who were not
+# drafted hoping they'd be SSP. Put them in the engine but assign them 0 rating, if they end up being SSPd IRL they'll
+# get one, otherwise they'll be delisted. But they count as a list number now." Level 0: no pedigree, no value until
+# the player enters the AFL system, when his row takes that mechanism's type.
+_POOL_LEVELS['SPEC']=0
 def _pool_rd_position(p):
     """The rookie draft's positional key. Named on ONE field so a wrong-field build is a one-word change
     that the sweep below then catches, rather than a silent misprice of ~85 entrants."""
