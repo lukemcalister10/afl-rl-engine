@@ -1,0 +1,22 @@
+$ python3 session_2026-07-21/final_integration/tools/invariant_proof.py
+
+=== FINAL BOARD INVARIANT + RECONCILIATION PROOF ===
+fatal: path 'session_2026-07-21/forward_lens_acceptance/board_B_lege1_legf1.json' does not exist in '70ef0ff36ca7633aa4097a9b7c1a730013870abe'
+Traceback (most recent call last):
+  File "/home/user/afl-rl-engine/session_2026-07-21/final_integration/tools/invariant_proof.py", line 419, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/afl-rl-engine/session_2026-07-21/final_integration/tools/invariant_proof.py", line 188, in main
+    B = gitjson(*BOARD_B)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/user/afl-rl-engine/session_2026-07-21/final_integration/tools/invariant_proof.py", line 176, in gitjson
+    return json.loads(subprocess.check_output(['git', 'show', '%s:%s' % (commit, path)], cwd=ROOT))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '70ef0ff36ca7633aa4097a9b7c1a730013870abe:session_2026-07-21/forward_lens_acceptance/board_B_lege1_legf1.json']' returned non-zero exit status 128.
+
+[exit 1]

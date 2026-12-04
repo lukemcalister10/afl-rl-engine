@@ -2388,11 +2388,15 @@ def ui(ctx):
         _uncovered = sorted(_act - set((_js_obj(v0side_early).get('byKey') or {}).keys()))
     except (OSError, ValueError):
         _uncovered = ['(sidecar unreadable)']
-    if have_sig != want_sig or _uncovered:
+    # An ENGINE act (lever landing) can move an entry price with no store input moving at all (the NGA cap,
+    # 2026-12-04: Bedford's v0 313 -> 153), so a lever landing always regenerates the sidecar before the join.
+    _engine_act = ctx.spec.get('act_kind') == 'lever-landing'
+    if have_sig != want_sig or _uncovered or _engine_act:
         ctx.log('WRITER 0/9: ui/tools/gen_v0_sidecar.py  (sidecar sig %s, landed store %s; %d landed board row(s) '
-                'not in the sidecar%s — regenerated BEFORE writer 1 joins it)'
+                'not in the sidecar%s%s — regenerated BEFORE writer 1 joins it)'
                 % (have_sig[:8] or '-', want_sig[:8], len(_uncovered),
-                   (', e.g. ' + ', '.join(_uncovered[:3])) if _uncovered else ''))
+                   (', e.g. ' + ', '.join(_uncovered[:3])) if _uncovered else '',
+                   '; an engine act' if _engine_act else ''))
         v0_b0 = md5(v0side_early)
         rc, out = ctx.run([sys.executable, _p(ctx, 'ui', 'tools', 'gen_v0_sidecar.py')], timeout=3600)
         if rc != 0:
