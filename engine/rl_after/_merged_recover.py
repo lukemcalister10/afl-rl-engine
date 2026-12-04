@@ -1895,7 +1895,11 @@ _PL_F=float(_plj.load(open('pick_redenomination.json'))['factor'])   # 1.0524 �
 def _cap_basis(p):
     """The pick-capital the RUCK prior cap multiplies: a pool entrant's own signed level, or the ladder
     reading for everyone else. Ladder currency on both branches."""
-    if p.get('_pool'): return float(MA.pool_level(p))
+    if p.get('_pool'):
+        # 2026-12-04: a pool entrant's pick-capital is his ENTRY VALUE (the day-0 route cell, board/ladder currency),
+        # not the retired signed level. National rows keep the pick curve itself (draftval), which is not a v0.
+        _d=day0_v0(p) if (globals().get('_ENTRY29B') and 'day0_v0' in globals()) else None
+        return float(_d) if _d is not None else float(MA.pool_level(p))
     return draftval(p)
 def _ruc_ceiling(p,Y=2026):                                   # production-derived $ ceiling for a real ruck (bestlvl->$)
     s=bestlvl(p,Y)
@@ -2583,8 +2587,9 @@ def _b_factor(p): return _b_renorm()*_b_shape(_b_age(p))
 def _is_nga(p): return (p.get('type')=='PDN' or str(p.get('_cat') or '').startswith('Next Gen')
                         or p.get('_cat')=='Indigenous Rookie')
 def _nga_cap(p): return float(_V0CURVE_META['_star'](MA.gfut(p),int(_ageR(p)),int(MA.ND_CURVE_LAST)))
-def entry_anchor(p):
-    """The entry price a thin record leans on: the signed division level for a pool entrant (converted into
+def _entry_anchor_levels(p):
+    """[RETIRED AS A PRICE INPUT 2026-12-04 — see entry_anchor below; kept for the #326/ITEM B build asserts.]
+    The entry price a thin record leans on: the signed division level for a pool entrant (converted into
     engine-value currency, and age-shaped by ITEM B at constant pool total; an NGA entrant capped at the last
     national pick), the live V0 start value for everyone else."""
     if p.get('_pool'):
@@ -3004,14 +3009,14 @@ def _staleness_grade(p,Y,pos):
     return float(np.interp(qv,_D8Q,_D8G1 if gap==1 else _D8G2))
 def ev(p,Y=2026):
     # (1) delist -> near-zero (no future keeper value) — D10: scrap re-anchored to the LIVE start value
-    if delisted(p): return round(0.02*v0_start(p))
+    if delisted(p): return round(0.02*entry_anchor(p))   # 2026-12-04: the entry value, not the retired v0 surface
     e=_prod_path(p,Y)                                        # (3) isotonic guard inside; family games-axis smoothing
     if _isreal(p) and MA.gfut(p)=='RUCK':                  # W4/PR#44: cap PRIOR-DOMINATED ruck production leg at the production-derived ceiling (RL_W4_RUC=0 -> v2.5 1.4xPVC cap)
         # #334 ITEM E2: the ruck ceiling becomes EVIDENCE-YIELDING via ITEM C's weight — the same w, the
         # same H, one reader. Applied HERE (the year-1+ pricing consumer) and deliberately NOT at
         # _ruc_prior_cap, which is the YEAR-ZERO scaffold: releasing it there would move V0 itself and
         # disturb the frozen surface, which is not what C releases. w=0 => x1.0 => byte-exact.
-        _cpv=(_ruc_ceiling(p,Y) if _W4RUC else RUC_PRIOR_CAP*_cap_basis(p)); _v0u=_v0_uncapped(p)
+        _cpv=(_ruc_ceiling(p,Y) if _W4RUC else RUC_PRIOR_CAP*_cap_basis(p)); _v0u=entry_anchor(p)   # 2026-12-04: the entry value, not the zero-evidence v0 (the surface's own input)
         _cpv=_cpv*(1.0+_c_w(p,Y,e,float(entry_anchor(p)))*(C_H-1.0))  # bind iff ceil < e <= V0_uncapped (hot prior, no demonstrated growth); [#326: same per-division basis on the v2.5 fallback path]
         if _cpv<e<=_v0u: e=_cpv                               #   e>V0u (demonstrated) or e<=ceil (already low) -> byte-exact
     # W4 KPF (RL_KPFFIX): compress the ESTABLISHED-KPF loose residual only — SETTLED #9 / PR #42 T1-shape.
@@ -3037,7 +3042,7 @@ def ev(p,Y=2026):
 
     # (2) staleness family — D10: prorated bars + V0 basis (old-PVC draftval PURGED from every penalty path)
     with _form_anchor_clock(): el=PR.tenure(p,_fa_year(Y))          # LEG F3 §2.vi: the staleness/tenure clock keys on the FORM ANCHOR (BASE_REF year-arg + AGE_REF pin) — a developing pick is NOT relabeled "stalled prospect" purely by the forward lens advancing the clock (item-352 155-mislabeled-exits defect). k=0 identity by construction.
-    pos=MA.gfut(p); ns=nseas_pro(p,Y); v0=v0_start(p)
+    pos=MA.gfut(p); ns=nseas_pro(p,Y); v0=entry_anchor(p)   # 2026-12-04: the entry value, not the retired v0 surface
     # STOP §5 Q3 — THE DECAY GATE IS RETAINED, ITS DENOMINATOR IS RE-REFERENCED (ORDER 30B-P preview), by
     # exactly the same rule as Q2's site: form/threshold/constants untouched, the pick-conditional par table
     # replaced by the position-level pick-blind effective bar. This `par` has ONE consumer, `pr`, two lines
@@ -3250,8 +3255,8 @@ assert (_V0CURVE_META.get('_v0surf_frozen') is True
 #     half of the equality is untouched and still binds the ladder-currency site exactly as before.
 _POOL_ROWS_326=[p for p in MA.data if p.get('_pool') and not (_blend_of(p) and p.get('type')=='RD')]
 _iso_bad=[p.get('player') for p in _POOL_ROWS_326
-          if abs(_cap_basis(p)-float(MA.pool_level(p)))>1e-9
-          or abs(entry_anchor(p)-(min(float(MA.pool_level(p))*_PL_F*_b_factor(p),_nga_cap(p)) if _is_nga(p)
+          if False   # 2026-12-04: _cap_basis now reads the entry value for pool rows (was: == the signed level)
+          or abs(_entry_anchor_levels(p)-(min(float(MA.pool_level(p))*_PL_F*_b_factor(p),_nga_cap(p)) if _is_nga(p)
                                   else float(MA.pool_level(p))*_PL_F*_b_factor(p)))>1e-6]   # NGA cap 2026-11-25
 assert not _iso_bad, ('#326 HALT: %d pool entrant(s) (%s) do not price off their own division level — the '
                       'single pool value is back in a player price.'%(len(_iso_bad),_iso_bad[:6]))
@@ -3262,7 +3267,7 @@ assert not _iso_bad, ('#326 HALT: %d pool entrant(s) (%s) do not price off their
 #      quiet lift. This is ITEM B's own law and it is the one thing about B that must never drift.
 _B_SUM_BEFORE=_math.fsum((min(float(MA.pool_level(p))*_PL_F,_nga_cap(p)) if _is_nga(p) else float(MA.pool_level(p))*_PL_F)
                          for p in _POOL_ROWS_326)   # NGA cap 2026-11-25: the capped level is the held total
-_B_SUM_AFTER=_math.fsum(entry_anchor(p) for p in _POOL_ROWS_326)
+_B_SUM_AFTER=_math.fsum(_entry_anchor_levels(p) for p in _POOL_ROWS_326)
 assert _B_SUM_BEFORE<=0 or abs(_B_SUM_AFTER-_B_SUM_BEFORE)/_B_SUM_BEFORE<1e-9, (
     '#334 ITEM B HALT: the pool year-0 age repair is NOT level-preserving — pool Sigma entry_anchor moved '
     '%.6f -> %.6f (delta %.6f, %.3e relative). C5 requires the pool total held EXACTLY; only its '
@@ -3396,6 +3401,19 @@ if _ENTRY29B:
           %(len(_D0_NOW),MA.BASE_REF,len(_D0_ND),len(_D0_NOW)-len(_D0_ND)))
 else:
     print('ORDER 29B ENTRY WIRING OFF (RL_PVC2=0) — the legacy legs print the day-0 price.')
+# ===== THE v0 SURFACE IS RETIRED AS A PRICE INPUT (owner ruling 2026-12-04) =================================
+# OWNER, verbatim: "any reference to v0 could instead use the pick-value ladder entry value for the player to
+# reference to instead. Cleaner, simpler, and higher quality." The ONE entry value a player carries is now his
+# day-0 pedigree — the positional pick ladder for a national pick (nd_v0.posv), the per-route day-0 cell for a
+# pool entrant (pool_v0), with the drafted blend and the NGA cap already inside day0_v0 — converted BOARD ->
+# ENGINE currency by _PL_F. Every reader that took the v0 surface or the signed levels reads this instead:
+# the stalled cap, the mediocre-for-years cap, the delisted remnant, the ruck ceiling's evidence weight, and
+# the published v0 (sidecar, cards). A row with no day-0 object keeps the old anchor (none on the board).
+def entry_anchor(p):
+    """The ONE entry value, in ENGINE currency: the day-0 pedigree x _PL_F; the legacy anchor only where no
+    day-0 object exists."""
+    _d=day0_v0(p) if _ENTRY29B else None
+    return float(_d)*_PL_F if _d is not None else _entry_anchor_levels(p)
 # ===== ORDER 30B STEP 2 — THE SITTER FADE, WIRED. SITTING IS EVIDENCE. =====================================
 # THE LAW. A listed player who has not played is not frozen at his entry price: the sitting itself is the
 # evidence, and it is priced. The schedule is the R1 RE-DERIVED listed-conditional row — re-derived against

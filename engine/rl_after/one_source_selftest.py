@@ -702,11 +702,17 @@ if _pl:
     # the thin-record blend) multiplied by the board factor F, and the LADDER-currency site (the ruck prior
     # cap's basis) unconverted. Both directions are checked on real rows, so a conversion applied in the wrong
     # place — or applied twice — fails here instead of drifting the board 5%.
-    _anchor=g['entry_anchor']; _capb=g['_cap_basis']; _plf=g['_PL_F']; _prefloor=g['ev_prefloor']
+    # 2026-12-04: the signed-level object these #326 / ITEM B checks prove is retired as a price input but still
+    # exists (_entry_anchor_levels); the checks keep proving IT. The price input is the day-0 entry value:
+    _e0=g['entry_anchor']; _d0=g['day0_v0']
+    _e0bad=[p['player'] for p in MA.players if _d0(p) is not None and abs(_e0(p)-float(_d0(p))*g['_PL_F'])>1e-6]
+    check(not _e0bad, "2026-12-04 the ONE entry value: every priced row's entry_anchor == its day-0 pedigree x %.4f "
+          "(the v0 surface and the signed levels retired as price inputs; %d would not)"%(g['_PL_F'],len(_e0bad)))
+    _anchor=g['_entry_anchor_levels']; _capb=g['_cap_basis']; _plf=g['_PL_F']; _prefloor=g['ev_prefloor']
     _ffrac=g['floor_frac']; _nspro=g['nseas_pro']; _v0s_fn=g['v0_start']
     check(abs(_plf-_F)<1e-12, "#326 currency: the engine's board factor is the certified %.4f (got %.6f)"%(_F,_plf))
     _poolp=[p for p in MA.players if p.get('_pool')]
-    _cur_lad=[p for p in _poolp if abs(_capb(p)-float(MA.pool_level(p)))>1e-9]
+    _cur_lad=[p for p in _poolp if abs(_capb(p)-float(_d0(p) if _d0(p) is not None else MA.pool_level(p)))>1e-9]   # 2026-12-04: entry value
     check(not _cur_lad,
           "#326 currency (ladder site — the ruck cap's basis): all %d pool entrants enter UNCONVERTED, at the "
           "signed level itself; %d would not"%(len(_poolp),len(_cur_lad)))

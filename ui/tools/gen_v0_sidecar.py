@@ -162,7 +162,9 @@ def build(board_md5, store_md5):
         pool = bool(p.get('_pool')) or MA.is_pool(p)
         try:
             val = entry_anchor(p)
-            val = None if val is None else int(round(float(val)))
+            # 2026-12-04: published in BOARD units (the units every value on the board is in) — the entry value
+            # is the day-0 pedigree, so the card's v0 is exactly the pick-value ladder / route cell.
+            val = None if val is None else int(round(float(val) / float(ns['_PL_F'])))
         except Exception as exc:                                     # noqa: BLE001 - reported, never silent
             val = None
             absent_rows.append((k, '%s: %s' % (type(exc).__name__, exc)))
@@ -179,7 +181,7 @@ def build(board_md5, store_md5):
         # without re-deriving the key. Pool rows have no pick slot and carry none.
         if origin == 'pick-slot':
             try:
-                rec['slot'] = '%s|%d|%s' % (MA.gfut(p), int(ns['_ageR'](p)), p.get('pick'))
+                rec['slot'] = '%s|%s' % (MA.gfut(p), p.get('pick'))   # the ladder has no age axis
             except Exception:                                        # noqa: BLE001
                 pass
         by_key[k] = rec

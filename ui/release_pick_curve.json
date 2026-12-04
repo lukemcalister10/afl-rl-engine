@@ -9,7 +9,7 @@
  "per_entrant_md5": "999d24c8",
  "pick_curve_curve_md5": "1c3b22d1",
  "pick_curve_domain": "1-64 (national draft curve, 64 entries)",
- "pick_curve_file_md5": "031ec76e17753e5f05cc96b2f6f0e493",
+ "pick_curve_file_md5": "f1de67f4385f466a4ee75b8c93d87320",
  "pick_curve_path": "engine/rl_after/pvc_curve_v2.json",
  "pool_index": 65,
  "pool_levels": {
