@@ -61,7 +61,7 @@ def main():
             continue
         pub = side[k]['v0']
         if p.get('_pool') or MA.is_pool(p):
-            got = int(round(float(MA.pool_level(p)) * PL_F)); n_pool += 1
+            got = int(round(float(ns['entry_anchor'](p)))); n_pool += 1   # includes the NGA cap
         else:
             got = int(round(float(star(MA.gfut(p), int(ns['_ageR'](p)), p.get('pick'))))); n_nat += 1
         if got != pub:

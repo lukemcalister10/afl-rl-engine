@@ -2552,11 +2552,20 @@ def _b_renorm():
         _B_NORM['k']=(den/num) if num>0 else 1.0
     return _B_NORM['k']
 def _b_factor(p): return _b_renorm()*_b_shape(_b_age(p))
+# THE NGA CAP (owner ruling 2026-11-25, verbatim): "NGA pathways should have a v0 no higher than the lowest draft
+# pick. Given to get them through that mechanism they have to be passed in at the draft. Ireland/Unregistered
+# players are different as that's a mechanism outside of the draft." An NGA entrant who reaches a list through a
+# pool route (post-draft NGA listing, the rookie draft, a national pick past the curve) takes the LOWER of his
+# division level and the frozen pick surface's last national pick at his own position and draft age.
+def _is_nga(p): return p.get('type')=='PDN' or str(p.get('_cat') or '').startswith('Next Gen')
+def _nga_cap(p): return float(_V0CURVE_META['_star'](MA.gfut(p),int(_ageR(p)),int(MA.ND_CURVE_LAST)))
 def entry_anchor(p):
     """The entry price a thin record leans on: the signed division level for a pool entrant (converted into
-    engine-value currency, and age-shaped by ITEM B at constant pool total), the live V0 start value for
-    everyone else."""
-    if p.get('_pool'): return float(MA.pool_level(p))*_PL_F*_b_factor(p)
+    engine-value currency, and age-shaped by ITEM B at constant pool total; an NGA entrant capped at the last
+    national pick), the live V0 start value for everyone else."""
+    if p.get('_pool'):
+        a=float(MA.pool_level(p))*_PL_F*_b_factor(p)
+        return min(a,_nga_cap(p)) if _is_nga(p) else a
     return v0_start(p)
 def _v0_curve_assert():                                      # BY-CONSTRUCTION GATES (D14 1c): wired, return dict of results
     star=_V0CURVE_META['_star']; ages=_V0CURVE_META['mature_nonRUC']['ages']
@@ -3214,7 +3223,8 @@ assert (_V0CURVE_META.get('_v0surf_frozen') is True
 _POOL_ROWS_326=[p for p in MA.data if p.get('_pool')]
 _iso_bad=[p.get('player') for p in _POOL_ROWS_326
           if abs(_cap_basis(p)-float(MA.pool_level(p)))>1e-9
-          or abs(entry_anchor(p)-float(MA.pool_level(p))*_PL_F*_b_factor(p))>1e-6]
+          or abs(entry_anchor(p)-(min(float(MA.pool_level(p))*_PL_F*_b_factor(p),_nga_cap(p)) if _is_nga(p)
+                                  else float(MA.pool_level(p))*_PL_F*_b_factor(p)))>1e-6]   # NGA cap 2026-11-25
 assert not _iso_bad, ('#326 HALT: %d pool entrant(s) (%s) do not price off their own division level — the '
                       'single pool value is back in a player price.'%(len(_iso_bad),_iso_bad[:6]))
 # (2b) #334 ITEM B — THE C5 LEVEL-PRESERVING LAW, ASSERTED AT BUILD TIME, not merely reported in an
@@ -3222,7 +3232,8 @@ assert not _iso_bad, ('#326 HALT: %d pool entrant(s) (%s) do not price off their
 #      move the pool's total. Stated over the whole live pool population so a mis-derived gradient, a lost
 #      renormaliser or a population change that silently breaks conservation is a BUILD HALT rather than a
 #      quiet lift. This is ITEM B's own law and it is the one thing about B that must never drift.
-_B_SUM_BEFORE=_math.fsum(float(MA.pool_level(p))*_PL_F for p in _POOL_ROWS_326)
+_B_SUM_BEFORE=_math.fsum((min(float(MA.pool_level(p))*_PL_F,_nga_cap(p)) if _is_nga(p) else float(MA.pool_level(p))*_PL_F)
+                         for p in _POOL_ROWS_326)   # NGA cap 2026-11-25: the capped level is the held total
 _B_SUM_AFTER=_math.fsum(entry_anchor(p) for p in _POOL_ROWS_326)
 assert _B_SUM_BEFORE<=0 or abs(_B_SUM_AFTER-_B_SUM_BEFORE)/_B_SUM_BEFORE<1e-9, (
     '#334 ITEM B HALT: the pool year-0 age repair is NOT level-preserving — pool Sigma entry_anchor moved '

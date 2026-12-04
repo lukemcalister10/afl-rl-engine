@@ -716,7 +716,12 @@ if _pl:
     # pool_level(p) x _F x _b_factor(p) for any division whose level differs from the slot. The factor
     # is a declared SHAPE on that basis, not a substitute for it.
     _bfac=g['_b_factor']
-    _cur_eng=[p for p in _poolp if abs(_anchor(p)-float(MA.pool_level(p))*_F*_bfac(p))>1e-6]
+    # NGA CAP (owner ruling 2026-11-25): an NGA entrant takes min(level x F x age factor, last national pick).
+    _ngac=g['_nga_cap']; _isn=g['_is_nga']
+    def _want_anchor(p):
+        a=float(MA.pool_level(p))*_F*_bfac(p)
+        return min(a,_ngac(p)) if _isn(p) else a
+    _cur_eng=[p for p in _poolp if abs(_anchor(p)-_want_anchor(p))>1e-6]
     check(not _cur_eng,
           "#326 currency (engine-value sites — floor and blend): all %d pool entrants enter at level x%.4f "
           "x their ITEM B age factor; %d would not"%(len(_poolp),_F,len(_cur_eng)))
@@ -725,7 +730,8 @@ if _pl:
     # over the SAME population the renormaliser K is derived on (the engine's whole pool, MA.data),
     # not the selftest's priced subset — conservation is a property of the set K was solved over.
     _poolall=[q for q in MA.data if q.get('_pool')]
-    _sb=sum(float(MA.pool_level(q))*_F for q in _poolall); _sa=sum(float(_anchor(q)) for q in _poolall)
+    _sb=sum((min(float(MA.pool_level(q))*_F,_ngac(q)) if _isn(q) else float(MA.pool_level(q))*_F) for q in _poolall)
+    _sa=sum(float(_anchor(q)) for q in _poolall)
     check(_sb<=0 or abs(_sa-_sb)/_sb<1e-9,
           "#334 ITEM B level-preserving: pool Sigma entry_anchor held (%.4f -> %.4f, %.3e relative)"
           %(_sb,_sa,abs(_sa-_sb)/max(_sb,1e-9)))
