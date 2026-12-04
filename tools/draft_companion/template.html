@@ -460,9 +460,10 @@ textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regul
   // on the way (moving up: the first gap at or after `to`; moving down: the last gap at or before `to`),
   // so a gap is filled rather than carried along. With no gap between, that empty pick is `from` itself.
   function movePlayer(k, from, to) {
-    const ids = idsOf(k), take = n => { const r = row(ids[n - 1]), o = {}; PLAYER_FIELDS.concat("dobRaw").forEach(f => { if (r[f] != null && r[f] !== "") o[f] = r[f]; }); return o; };
+    // the AFL club travels with the player (2026-12-04: reordering rookies left each club behind on the slot)
+    const ids = idsOf(k), take = n => { const r = row(ids[n - 1]), o = {}; PLAYER_FIELDS.concat("dobRaw", "afl").forEach(f => { if (r[f] != null && r[f] !== "") o[f] = r[f]; }); return o; };
     const filled = n => !!(S.slots[ids[n - 1]] && S.slots[ids[n - 1]].name);
-    const mover = take(from), put = (n, o) => { const id = ids[n - 1]; clearPlayer(id); Object.assign(row(id), o); queueSave("slots", id); };
+    const mover = take(from), put = (n, o) => { const id = ids[n - 1]; clearPlayer(id); delete row(id).afl; Object.assign(row(id), o); queueSave("slots", id); };
     put(from, {});
     if (to < from) {
       let g = to; while (g < from && filled(g)) g++;
