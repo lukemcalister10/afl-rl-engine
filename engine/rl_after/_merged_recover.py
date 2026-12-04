@@ -2043,6 +2043,7 @@ _V0SURF_GATES={'RL_RUC_PRIOR_CAP':'1.4','RL_W4_RUC':'1','RL_RUC_CEIL_HEAD':'0.80
     #     eddccddb -> 6cb62db4, surfN a6e2fe36 -> 1f45ba1a). That measurement is this key's proven-can-fail.
     # Defaults are the engine's own (rl_model.py:504 and :866).
     'RL_GAMMA':'0.85', 'RL_PICK1':'3000'}
+_V0SURF_LAST_DRAFT=2025                                    # the last national draft in the frozen surface's sample
 def _v0surf_sig(real):
     import hashlib as _hl, json as _js
     _curve=_PVC0 if '_PVC0' in globals() else MA.PVC          # the pick curve _v0_raw is actually reading right now
@@ -2093,9 +2094,13 @@ def _build_v0_curve():
     # the back door, exactly as the +/-4 builders did. Same gate as every other fit site.
     # Registered at k=0 (whole-population sample, not per-pick) so the Addendum-1 check watches the ACTUAL list
     # this kernel fit consumes rather than re-deriving it — see _curve_sample in rl_model.
+    # THE SURFACE'S SAMPLE ENDS AT THE 2025 DRAFT (2026-12-04, the 2026 intake). The frozen surface (data/v0surf.pkl,
+    # frozen 2026-07-28) was fitted on the national drafts to 2025; a later intake has no seasons, so it cannot
+    # teach a pick-value surface — it is PRICED by the frozen surface and never enters its sample. Without this
+    # every draft intake would move the config signature and halt the build (or force a refit, which is a bake).
     real=MA._curve_sample('v0_kernel',0,
          [p for p in MA.data if _isreal(p) and p.get('type')=='ND' and p.get('pick') is not None
-          and not MA.is_pool(p)])
+          and not MA.is_pool(p) and int(p.get('year') or 0)<=_V0SURF_LAST_DRAFT])
     _sig=_v0surf_sig(real)                                   # LEG F6: deterministic config signature (weather-invariant)
     _frozen=_V0SURF.get(_sig) if isinstance(_V0SURF,dict) else None
     _refit_declared=os.environ.get('RL_V0SURF_REFIT')=='1'
@@ -2455,6 +2460,11 @@ def _build_v0_curve():
         surf=surfR if pos=='RUCK' else surfN; return float(np.interp(lp,_V0_LGRID,surf[min(max(ag,19),30)]))
     _V0CURVE_META['_star']=star
     for p in real: _V0CURVE[_v0key(p)]=star(MA.gfut(p),_ageR(p),p.get('pick'))
+    # a national draftee after the sample (see _V0SURF_LAST_DRAFT) is PRICED by the surface all the same
+    for p in MA.data:
+        if (_isreal(p) and p.get('type')=='ND' and p.get('pick') is not None and not MA.is_pool(p)
+                and int(p.get('year') or 0)>_V0SURF_LAST_DRAFT):
+            _V0CURVE[_v0key(p)]=star(MA.gfut(p),_ageR(p),p.get('pick'))
 _build_v0_curve()
 # THE DRAFTED POSITIONAL BLEND (owner ruling 2026-12-04): a player whose row carries `_v0_blend` ({position: pct},
 # set at entry from the owner's draft sheet and FIXED there — his development positions may later change without
