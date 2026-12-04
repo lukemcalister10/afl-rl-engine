@@ -13,10 +13,9 @@
   "kill_switch": null
  },
  "identities": {
-  "moves": [
-   "board"
-  ],
+  "moves": [],
   "unmoved": [
+   "board",
    "store",
    "engine_head",
    "rl_model",
@@ -25,7 +24,7 @@
    "register",
    "as_of_round"
   ],
-  "_doc": "engine_head moved in the flip commit before this act (_merged_recover.py: entry_anchor NGA cap) and is carried unmoved here; the board moves on Toby Bedford (and the pool ripple)."
+  "_doc": "engine_head moved in the flip commit (entry_anchor NGA cap) and is carried unmoved here. The board is BYTE-IDENTICAL (32660fb4): the cap changes Bedford's entry anchor only, which no published board field carries and which moves no value (his record carries his rating)."
  },
  "column": {
   "id": "nga-cap-04-12",

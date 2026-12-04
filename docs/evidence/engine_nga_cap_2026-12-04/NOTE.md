@@ -12,3 +12,6 @@ atu-bosenavulagi (ND 77, retired). Post-draft NGA (PDN, 101.0) sits below the lo
 
 Measured before the flight (a build of this tree, 494 s): board 32660fb4cef76b1d543ab45d54d75bf1, 0 player values move —
 Bedford's record carries his rating; only his entry anchor (v0) changes.
+
+Flight 1 aborted at pins (byte-exact): the board did not move at all (32660fb4 before and after), so the act now declares the
+board unmoved.
