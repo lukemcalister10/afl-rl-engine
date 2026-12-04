@@ -2,11 +2,11 @@
 
 A claude.ai artifact for draft night: https://claude.ai/artifact/4EimaHZxtidm27JGiiUarn (private to the owner).
 
-- `extract_v0_tables.py` loads the engine once and writes `v0_tables.json`: the frozen year-zero pick surface
-  (national picks 1-64 by position and draft age 18-30), the national pool value for picks 65+, the positional
-  rookie-draft values, the flat pathway values (Unregistered, Ireland, NGA = PDN, Academy = PDA) and the board's
-  current free agents. It refuses to write unless every active board player's published v0 is reproduced and the
-  draft-age rule matches the engine. Indigenous Rookie uses the national pool value until the owner sets one.
+- `extract_v0_tables.py` loads the engine once and writes `v0_tables.json`: the pick-value ladder in board units
+  (pick 1 = 3000), by position with no age axis (v0 retired 2026-12-04): national picks 1-64, picks 65+, the rookie
+  draft and the pathway cells (Unregistered, Ireland, NGA = PDN, Academy = PDA, Indigenous rookies = SSP), plus the
+  board's current free agents. NGA, NGA rookies and Indigenous rookies are capped at pick 64 for their position. It
+  refuses to write unless every active board entrant's published v0 is reproduced from the tables.
 - `build_page.py` injects the tables into `template.html` and writes `draft_night.html`, the published page.
 - `prospects/` holds the owner's 2026-11-19 prospect handover (99 players, state flags, badge spec); `affl_delisted.json`
   the owner's AFFL delistings shown as free agents. build_page.py merges both.

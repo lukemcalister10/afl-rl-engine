@@ -165,7 +165,6 @@ textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regul
       </button>
       <div class="lk-body" id="lk-body">
         <label class="field">Slot <select id="q-slot"></select></label>
-        <label class="field">Born <input id="q-by" type="number" min="1990" max="2012" value="2008" style="width:70px"></label>
         <div class="lk-vals" id="q-out"></div>
       </div>
     </div>
@@ -255,8 +254,8 @@ textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regul
 
   // ---------- v0 (engine tables: tools/draft_companion/extract_v0_tables.py)
   function draftAge(dob) { const y = parseInt(String(dob || "").slice(0, 4), 10); return y > 1900 ? Math.max(YEAR - y, 18) : null; }
-  const tableAge = a => String(Math.min(Math.max(a == null ? 18 : a, 18), 30));
-  function natV0(pos, age, pick) { if (pick < 1) return null; if (pick > LAST) return D.pool_nd65; return D.national[pos][tableAge(age)][pick - 1]; }
+  // the pick-value ladder (2026-12-04, v0 retired): by position and pick, no age axis
+  function natV0(pos, age, pick) { if (pick < 1) return null; if (pick > LAST) return D.pool_nd65[pos]; return D.national[pos][pick - 1]; }
   function slotV0(id, pos, age, pick) {
     const k = kindOf(id);
     if (k === "nd") return natV0(pos, age, pick == null ? numOf(id) : pick);
@@ -264,7 +263,8 @@ textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regul
     // never above the last national pick's (owner ruling 2026-11-25). Ireland / Unregistered are not capped.
     const ngaCap = v => Math.min(v, natV0(pos, age, LAST));
     if (k === "rd") return row(id).cat === "NGA" ? ngaCap(D.rookie[pos]) : D.rookie[pos];
-    const c = row(id).kind || "UNR"; return c === "IND" ? D.pool_nd65 : c === "PDN" ? ngaCap(D.pathways[c]) : D.pathways[c];
+    // Indigenous rookies enter as SSP (owner ruling 2026-12-04) and take the NGA cap
+    const c = row(id).kind || "UNR"; return c === "IND" ? ngaCap(D.pathways.SSP[pos]) : c === "PDN" ? ngaCap(D.pathways[c][pos]) : D.pathways[c][pos];
   }
   function weights(r) {
     if (!r.pos1) return null;
@@ -491,20 +491,20 @@ textarea { width: 100%; min-height: 120px; font: 12px ui-monospace, SFMono-Regul
   });
 
   // ---------- quick lookup
-  const qSlot = document.getElementById("q-slot"), qBy = document.getElementById("q-by"), lookup = document.getElementById("lookup"), lkT = document.getElementById("lk-toggle");
+  const qSlot = document.getElementById("q-slot"), lookup = document.getElementById("lookup"), lkT = document.getElementById("lk-toggle");
   qSlot.innerHTML = Array.from({ length: NAT }, (_, i) => opt("nd" + (i + 1), "Pick " + (i + 1), i === 0)).join("")
     + opt("rd", "Rookie draft", false) + PATHS.map(([c, l]) => opt("op:" + c, PATH_NAME[c], false)).join("");
   function renderLookup() {
-    const s = qSlot.value, by = parseInt(qBy.value, 10), age = by > 1900 ? Math.max(YEAR - by, 18) : 18;
+    const s = qSlot.value, age = null;
     document.getElementById("q-out").innerHTML = POS.map(p => {
       let v;
       if (s.startsWith("nd")) v = natV0(p, age, parseInt(s.slice(2), 10));
       else if (s === "rd") v = D.rookie[p];
-      else { const c = s.slice(3); v = c === "IND" ? D.pool_nd65 : D.pathways[c]; }
+      else { const c = s.slice(3); v = c === "IND" ? Math.min(D.pathways.SSP[p], natV0(p, age, LAST)) : c === "PDN" ? Math.min(D.pathways[c][p], natV0(p, age, LAST)) : D.pathways[c][p]; }
       return `<div class="lk-v"><span>${PSHORT[p]}</span><b>${fmt(v)}</b></div>`;
     }).join("");
   }
-  qSlot.addEventListener("change", renderLookup); qBy.addEventListener("input", renderLookup);
+  qSlot.addEventListener("change", renderLookup);
   function setLookup(open) {
     lookup.dataset.open = open ? "1" : "0"; lkT.setAttribute("aria-expanded", String(open));
     try { localStorage.setItem(LS_KEY + "-lookup", open ? "1" : "0"); } catch (e) { /* ignore */ }
