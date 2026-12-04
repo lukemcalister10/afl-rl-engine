@@ -39,7 +39,7 @@
     "fv": "80e63a6b8ea26b56e8aa60c9c1cf028156881fc6259d8a4fd8ebbad40963a5cd",
     "register": "652d83e87780e415a01a2de6d8b3cc57",
     "rl_model": "8c9837dec82f4ccfa01287138f499fa8",
-    "store": "0c8b6406886a7f0fb90075618046f4ed"
+    "store": "b0c394c9123ba7e69a8861003b2929e8"
   },
   "must_be_unset": [
     "RL_UNCOMP_S",
@@ -89,5 +89,5 @@
     "RL_LEGF": "1",
     "RL_PVC2": "1"
   },
-  "contract_sha256": "549e6d9ce0d5315957b8666e7a89a0837082ce60d1abfc90c2f9240a4fde72ae"
+  "contract_sha256": "e36ba4b3590a84cb49a208f6c216eba789a83a4d2be6641366e62a091c7ee108"
 }

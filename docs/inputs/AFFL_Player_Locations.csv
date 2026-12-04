@@ -1,5 +1,5 @@
 Player Name,AFFL Team,Position/s,AFL Club
-Mark Keane,Adelaide Crows,"G-DEF,K-DEF",ADE
+Mark Keane,Western Bulldogs,"G-DEF,K-DEF",ADE
 Oscar Ryan,Adelaide Crows,G-DEF,ADE
 Toby Murray,Adelaide Crows,"G-FWD,K-FWD,RUCK",ADE
 Lachlan McAndrew,Brisbane Lions,RUCK,ADE
@@ -9,9 +9,9 @@ Alex Neal-Bullen,Collingwood Magpies,G-FWD,ADE
 Hugo Hall-Kahan,Collingwood Magpies,"G-DEF,MID",ADE
 James Peatling,Collingwood Magpies,MID,ADE
 Wayne Milera,Collingwood Magpies,G-DEF,ADE
-Billy Dowling,Essendon Bombers,"MID,G-FWD",ADE
+Billy Dowling,West Coast Eagles,"MID,G-FWD",ADE
 Luke Pedlar,Essendon Bombers,G-FWD,PA
-Harry Cunningham,Free Agents,G-DEF,ADE
+Harry Cunningham,Brisbane Lions,G-DEF,ADE
 Archie Ludowyke,Fremantle Dockers,"G-FWD,K-FWD",ADE
 Hugh Bond,Fremantle Dockers,G-DEF,ADE
 James Borlase,Fremantle Dockers,"G-DEF,K-DEF",ADE
@@ -22,7 +22,7 @@ Callum Ah Chee,Geelong Cats,G-FWD,ADE
 Finnbar Maley,Geelong Cats,K-FWD,ADE
 Izak Rankine,Geelong Cats,"MID,G-FWD",ADE
 Reilly O'Brien,Geelong Cats,RUCK,ADE
-Charlie Edwards,Hawthorn Hawks,"G-DEF,MID",ADE
+Charlie Edwards,Essendon Bombers,"G-DEF,MID",ADE
 Indy Cotton,Hawthorn Hawks,G-FWD,ADE
 Mitchell Marsh,Hawthorn Hawks,"G-FWD,K-FWD",ADE
 Zac Taylor,Hawthorn Hawks,G-FWD,ADE
@@ -35,10 +35,10 @@ Isaac Cumming,Port Adelaide Power,MID,ADE
 Luke Nankervis,Port Adelaide Power,MID,ADE
 Rory Laird,Port Adelaide Power,G-DEF,ADE
 Josh Worrell,St Kilda Saints,G-DEF,ADE
-Mitchell Hinge,Sydney Swans,G-DEF,ADE
+Mitchell Hinge,Western Bulldogs,G-DEF,ADE
 Sam Berry,Sydney Swans,MID,ADE
 Jordan Dawson,West Coast Eagles,MID,ADE
-Ben Keays,Western Bulldogs,G-FWD,ADE
+Ben Keays,Sydney Swans,G-FWD,ADE
 Ty Gallop,Adelaide Crows,"G-FWD,K-FWD,K-DEF,G-DEF",BRI
 Eric Hipwood,Brisbane Lions,"G-FWD,K-FWD",BRI
 Jack Payne,Brisbane Lions,"G-DEF,K-DEF",BRI
@@ -48,14 +48,14 @@ Darcy Fort,Collingwood Magpies,RUCK,BRI
 Harris Andrews,Collingwood Magpies,"G-DEF,K-DEF",BRI
 Kai Lohmann,Collingwood Magpies,G-FWD,BRI
 Levi Ashcroft,Essendon Bombers,MID,BRI
-Lincoln McCarthy,Essendon Bombers,"G-FWD,G-DEF",BRI
+Lincoln McCarthy,Brisbane Lions,"G-FWD,G-DEF",BRI
 Shadeau Brain,Essendon Bombers,G-DEF,BRI
 Henry Smith,Free Agents,"G-FWD,K-FWD",BRI
 James Tunstill,Free Agents,MID,BRI
-Koby Evans,Free Agents,MID,BRI
+Koby Evans,North Melbourne Kangaroos,MID,BRI
 Luke Lloyd,Free Agents,"K-FWD,G-FWD",BRI
 Reece Torrent,Free Agents,MID,BRI
-Tom Doedee,Free Agents,G-DEF,BRI
+Tom Doedee,North Melbourne Kangaroos,G-DEF,BRI
 Daniel Annable,Fremantle Dockers,MID,BRI
 Zane Zakostelsky,Fremantle Dockers,"G-DEF,RUCK,K-DEF",BRI
 Cameron Rayner,Geelong Cats,G-FWD,BRI
@@ -63,7 +63,7 @@ Darcy Gardiner,Geelong Cats,"G-DEF,K-FWD",BRI
 Sam Draper,Geelong Cats,"RUCK,G-FWD,K-FWD",BRI
 Darcy Wilmot,Hawthorn Hawks,G-DEF,BRI
 Jaspa Fletcher,Hawthorn Hawks,G-DEF,BRI
-Tai Hayes,Hawthorn Hawks,"MID,G-FWD",BRI
+Tai Hayes,Free Agents,"MID,G-FWD",BRI
 Keidean Coleman,Melbourne Demons,G-DEF,ESS
 Ben Murphy,North Melbourne Kangaroos,G-DEF,BRI
 Bruce Reville,North Melbourne Kangaroos,MID,BRI
@@ -71,7 +71,7 @@ Dayne Zorko,North Melbourne Kangaroos,G-DEF,BRI
 Zac Bailey,North Melbourne Kangaroos,"MID,G-FWD",BRI
 Cody Curtin,St Kilda Saints,"G-FWD,K-FWD",BRI
 Conor McKenna,St Kilda Saints,G-FWD,BRI
-Noah Answerth,St Kilda Saints,G-DEF,BRI
+Noah Answerth,Free Agents,G-DEF,BRI
 Charlie Cameron,Sydney Swans,G-FWD,BRI
 Jarrod Berry,Sydney Swans,MID,BRI
 Logan Morris,Sydney Swans,"G-FWD,K-FWD",BRI
@@ -83,34 +83,34 @@ Sam Marshall,Western Bulldogs,MID,STK
 Adam Cerra,Adelaide Crows,MID,CAR
 Flynn Riley,Adelaide Crows,RUCK,COL
 Jesse Motlop,Adelaide Crows,G-FWD,CAR
-Matt Cottrell,Adelaide Crows,"MID,G-FWD",CAR
+Matt Cottrell,Sydney Swans,"MID,G-FWD",CAR
 Will Hayward,Adelaide Crows,G-FWD,CAR
 Ben Ainsworth,Brisbane Lions,G-FWD,CAR
 Blake Acres,Brisbane Lions,MID,CAR
 Campbell Chesser,Essendon Bombers,MID,CAR
 Lachlan Cowan,Essendon Bombers,G-DEF,CAR
 Rob Monahan,Free Agents,G-DEF,CAR
-Ben Camporeale,Fremantle Dockers,MID,
+Ben Camporeale,Free Agents,MID,
 Jack Ison,Fremantle Dockers,MID,CAR
 Jagga Smith,Fremantle Dockers,"MID,G-FWD",CAR
-Lucas Camporeale,Fremantle Dockers,MID,
-Adam Saad,Geelong Cats,G-DEF,
+Lucas Camporeale,Free Agents,MID,
+Adam Saad,Free Agents,G-DEF,
 Brodie Kemp,Geelong Cats,"G-FWD,K-FWD",CAR
 Mitch McGovern,Geelong Cats,"G-DEF,G-FWD",CAR
 Patrick Cripps,Geelong Cats,MID,CAR
 Harry Dean,Hawthorn Hawks,"G-DEF,K-DEF",CAR
-Harry Charleson,North Melbourne Kangaroos,"G-DEF,MID",
-Liam Reidy,Port Adelaide Power,"RUCK,G-FWD,K-FWD",CAR
-Wade Derksen,Port Adelaide Power,"G-DEF,K-DEF",CAR
+Harry Charleson,Free Agents,"G-DEF,MID",
+Liam Reidy,Fremantle Dockers,"RUCK,G-FWD,K-FWD",CAR
+Wade Derksen,West Coast Eagles,"G-DEF,K-DEF",CAR
 Ashton Moir,St Kilda Saints,G-FWD,CAR
 Francis Evans,St Kilda Saints,G-FWD,CAR
 Harry McKay,St Kilda Saints,"G-FWD,K-FWD",CAR
 Jacob Weitering,St Kilda Saints,"G-DEF,K-DEF",CAR
 Nic Newman,St Kilda Saints,G-DEF,CAR
 Sam Walsh,St Kilda Saints,MID,CAR
-Zachary Williams,St Kilda Saints,"G-FWD,G-DEF",
+Zachary Williams,Free Agents,"G-FWD,G-DEF",
 Harry O'Farrell,Sydney Swans,"G-DEF,K-DEF",CAR
-Marc Pittonet,Sydney Swans,RUCK,CAR
+Marc Pittonet,Western Bulldogs,RUCK,CAR
 Nick Haynes,West Coast Eagles,G-DEF,CAR
 Oliver Florent,West Coast Eagles,"MID,G-DEF",CAR
 Billy Wilson,Western Bulldogs,G-DEF,CAR
@@ -128,12 +128,12 @@ Jamie Elliott,Brisbane Lions,G-FWD,COL
 Patrick Lipinski,Brisbane Lions,"MID,G-FWD",COL
 Jeremy Howe,Collingwood Magpies,G-DEF,COL
 Ned Long,Collingwood Magpies,"MID,G-FWD",COL
-Noah Howes,Essendon Bombers,"G-FWD,K-FWD",
+Noah Howes,Free Agents,"G-FWD,K-FWD",
 Samuel Swadling,Essendon Bombers,MID,COL
-Harry Demattia,Free Agents,MID,COL
-Tew Jiath,Free Agents,G-DEF,COL
-Tim Membrey,Free Agents,"G-FWD,K-FWD",COL
-Jack Buller,Fremantle Dockers,"G-FWD,K-FWD",COL
+Harry Demattia,North Melbourne Kangaroos,MID,COL
+Tew Jiath,Port Adelaide Power,G-DEF,COL
+Tim Membrey,Sydney Swans,"G-FWD,K-FWD",COL
+Jack Buller,St Kilda Saints,"G-FWD,K-FWD",COL
 Tyan Prindable,Fremantle Dockers,MID,COL
 Darcy Moore,Geelong Cats,"G-DEF,K-DEF",COL
 Dan Houston,North Melbourne Kangaroos,G-DEF,COL
@@ -145,7 +145,7 @@ Reef McInnes,North Melbourne Kangaroos,"G-DEF,K-DEF",COL
 Roan Steele,North Melbourne Kangaroos,MID,COL
 Scott Pendlebury,North Melbourne Kangaroos,MID,GCS
 Brayden Maynard,Port Adelaide Power,G-DEF,COL
-Harrison Coe,Port Adelaide Power,RUCK,CAR
+Harrison Coe,Western Bulldogs,RUCK,CAR
 Edward Allan,Richmond Tigers,MID,COL
 Angus Anderson,St Kilda Saints,MID,COL
 Beau McCreery,Sydney Swans,G-FWD,COL
@@ -166,26 +166,26 @@ Darcy Parish,Collingwood Magpies,MID,ESS
 Jye Caldwell,Collingwood Magpies,MID,ESS
 Mason Redman,Collingwood Magpies,G-DEF,ESS
 Nate Caddy,Essendon Bombers,"G-FWD,K-FWD",ESS
-Nikolas Cox,Essendon Bombers,MID,
-Cillian Bourke,Free Agents,G-DEF,ESS
+Nikolas Cox,Free Agents,MID,
+Cillian Bourke,North Melbourne Kangaroos,G-DEF,ESS
 Harrison Jones,Free Agents,"K-FWD,G-FWD",ESS
 Jayden Nguyen,Free Agents,G-DEF,ESS
 Rhys Unwin,Free Agents,G-FWD,ESS
 Dyson Sharp,Fremantle Dockers,MID,ESS
 Jacob Farrow,Fremantle Dockers,"G-DEF,MID",ESS
 Jaxon Prior,Fremantle Dockers,G-DEF,ESS
-Kayle Gerreyn,Fremantle Dockers,RUCK,
+Kayle Gerreyn,Free Agents,RUCK,
 Sullivan Robey,Fremantle Dockers,"MID,G-FWD",ESS
 Andrew McGrath,Geelong Cats,G-DEF,ESS
 Isaac Kako,Hawthorn Hawks,G-FWD,ESS
-Jaxon Artemis,Hawthorn Hawks,G-DEF,ESS
+Jaxon Artemis,Adelaide Crows,G-DEF,ESS
 Jordan Ridley,Hawthorn Hawks,G-DEF,GEE
 Max Kondogiannis,Hawthorn Hawks,G-DEF,ESS
 Zach Reid,Hawthorn Hawks,"G-DEF,K-DEF",ESS
 Archie Perkins,Melbourne Demons,G-FWD,ESS
 Elijah Tsatas,Melbourne Demons,MID,NM
 Nicholas Martin,Melbourne Demons,"MID,G-FWD",ESS
-Saad El-Hawli,North Melbourne Kangaroos,MID,
+Saad El-Hawli,Free Agents,MID,
 Nick Bryan,Port Adelaide Power,RUCK,ESS
 Peter Wright,Port Adelaide Power,"G-FWD,K-FWD,RUCK",ESS
 Xavier Duursma,Port Adelaide Power,MID,ESS
@@ -210,9 +210,9 @@ Hayden Young,Essendon Bombers,MID,FRE
 Josh Draper,Essendon Bombers,"G-DEF,K-DEF",FRE
 Nathan O'Driscoll,Essendon Bombers,MID,RIC
 Neil Erasmus,Essendon Bombers,MID,FRE
-Brandon Walker,Free Agents,G-DEF,FRE
+Brandon Walker,Port Adelaide Power,G-DEF,FRE
 Leon Kickett,Free Agents,G-FWD,FRE
-Oscar McDonald,Free Agents,"K-DEF,G-DEF",FRE
+Oscar McDonald,Richmond Tigers,"K-DEF,G-DEF",FRE
 Aiden Riddle,Fremantle Dockers,RUCK,FRE
 Murphy Reid,Fremantle Dockers,G-FWD,FRE
 Patrick Voss,Fremantle Dockers,"G-FWD,K-FWD",FRE
@@ -223,7 +223,7 @@ Charlie Nicholls,Hawthorn Hawks,"G-FWD,K-FWD",FRE
 Hugh Davies,Hawthorn Hawks,"G-DEF,K-DEF",FRE
 Karl Worner,North Melbourne Kangaroos,G-DEF,FRE
 Mason Cox,North Melbourne Kangaroos,"RUCK,G-FWD,K-FWD",FRE
-Jaren Carr,Port Adelaide Power,G-FWD,FRE
+Jaren Carr,Free Agents,G-FWD,FRE
 Luke Ryan,Port Adelaide Power,G-DEF,FRE
 Michael Frederick,Port Adelaide Power,"G-FWD,MID",FRE
 Chris Scerri,Richmond Tigers,"G-FWD,MID",FRE
@@ -231,14 +231,14 @@ Cooper Simpson,Richmond Tigers,G-DEF,FRE
 Judd McVee,Richmond Tigers,G-DEF,FRE
 Toby Whan,Richmond Tigers,MID,FRE
 Luke Jackson,St Kilda Saints,RUCK,FRE
-Ollie Murphy,St Kilda Saints,"G-DEF,K-DEF",
+Ollie Murphy,Free Agents,"G-DEF,K-DEF",
 Shai Bolton,St Kilda Saints,"MID,G-FWD",FRE
-Tobyn Murray,St Kilda Saints,G-FWD,FRE
+Tobyn Murray,Free Agents,G-FWD,FRE
 Adam Sweid,Sydney Swans,MID,FRE
-Corey Wagner,Sydney Swans,"MID,G-DEF",FRE
+Corey Wagner,Brisbane Lions,"MID,G-DEF",FRE
 Heath Chapman,Sydney Swans,G-DEF,FRE
 Jordan Clark,Sydney Swans,G-DEF,FRE
-Brennan Cox,West Coast Eagles,"G-DEF,K-DEF",FRE
+Brennan Cox,Essendon Bombers,"G-DEF,K-DEF",FRE
 Josh Treacy,West Coast Eagles,"G-FWD,K-FWD",FRE
 Wil Powell,Adelaide Crows,"G-DEF,MID",GCS
 Ben King,Brisbane Lions,"G-FWD,K-FWD",HAW
@@ -264,11 +264,11 @@ Avery Thomas,Melbourne Demons,G-DEF,GCS
 Dylan Patterson,Melbourne Demons,G-DEF,GCS
 Jake Rogers,Melbourne Demons,G-FWD,GCS
 Jed Walter,Melbourne Demons,"G-FWD,K-FWD",GCS
-Oscar Adams,Melbourne Demons,"G-DEF,K-DEF",GCS
+Oscar Adams,Free Agents,"G-DEF,K-DEF",GCS
 Touk Miller,North Melbourne Kangaroos,"MID,G-FWD",GCS
 Bodhi Uwland,Port Adelaide Power,G-DEF,GCS
 Jarrod Witts,Port Adelaide Power,RUCK,GCS
-Ben Long,Richmond Tigers,G-FWD,GCS
+Ben Long,Free Agents,G-FWD,GCS
 Noah Anderson,Richmond Tigers,MID,GCS
 Christian Petracca,St Kilda Saints,"MID,G-FWD",GCS
 Joel Jeffrey,St Kilda Saints,G-DEF,GCS
@@ -287,8 +287,8 @@ Mark O'Connor,Brisbane Lions,"G-DEF,MID",GEE
 Oliver Henry,Brisbane Lions,"G-FWD,K-FWD",GEE
 Tanner Bruhn,Brisbane Lions,MID,GEE
 Toby Conway,Essendon Bombers,RUCK,GEE
-Cillian Burke,Free Agents,G-DEF,GEE
-Harley Barker,Fremantle Dockers,MID,GEE
+Cillian Burke,Adelaide Crows,G-DEF,GEE
+Harley Barker,Geelong Cats,MID,GEE
 Hunter Holmes,Fremantle Dockers,MID,GEE
 Jay Polkinghorne,Fremantle Dockers,"G-FWD,K-FWD",GEE
 Bailey Smith,Geelong Cats,MID,GEE
@@ -306,14 +306,14 @@ Thomas Stewart,North Melbourne Kangaroos,G-DEF,GEE
 James Worpel,Port Adelaide Power,MID,GEE
 Jhye Clark,Port Adelaide Power,"MID,G-FWD",GEE
 Mitchell Edwards,Port Adelaide Power,RUCK,GEE
-Nick Driscoll,Port Adelaide Power,G-FWD,GEE
-Oliver Hollands,Port Adelaide Power,"G-DEF,MID",GEE
+Nick Driscoll,Free Agents,G-FWD,GEE
+Oliver Hollands,Port Adelaide Power,"G-DEF,MID",CAR
 Oliver Wiltshire,Port Adelaide Power,G-FWD,GEE
 Patrick Dangerfield,Port Adelaide Power,G-FWD,GEE
 Sam De Koning,Port Adelaide Power,"G-DEF,K-DEF",GEE
 Tom Atkins,Port Adelaide Power,MID,GEE
 Mitchell Knevitt,Richmond Tigers,MID,SYD
-George Stevens,Free Agents,MID,GEE
+George Stevens,Geelong Cats,MID,GEE
 Jacob Molier,St Kilda Saints,RUCK,GEE
 Lennox Hoffman,St Kilda Saints,G-DEF,GEE
 Shaun Mannagh,Sydney Swans,G-FWD,GEE
@@ -331,15 +331,15 @@ Brent Daniels,Essendon Bombers,"G-FWD,MID",GWS
 Darcy Jones,Essendon Bombers,G-FWD,GWS
 Max Gruzewski,Essendon Bombers,"G-FWD,K-FWD",GWS
 Tom Green,Essendon Bombers,MID,GWS
-Finnegan Davis,Free Agents,G-DEF,GWS
-Riley Hamilton,Free Agents,"G-FWD,MID",GWS
+Finnegan Davis,North Melbourne Kangaroos,G-DEF,GWS
+Riley Hamilton,Brisbane Lions,"G-FWD,MID",GWS
 Logan Smith,Fremantle Dockers,RUCK,GWS
 Toby Greene,Geelong Cats,"G-FWD,MID",GEE
 Cody Angove,Hawthorn Hawks,G-FWD,GWS
 Nick Madden,Hawthorn Hawks,RUCK,GWS
 Oskar Taylor,Hawthorn Hawks,G-DEF,GWS
 Phoenix Gothard,Hawthorn Hawks,G-FWD,GWS
-Ryan Angwin,Hawthorn Hawks,MID,GWS
+Ryan Angwin,Essendon Bombers,MID,GWS
 Finn Callaghan,Melbourne Demons,MID,GWS
 Lachlan Ash,Melbourne Demons,G-DEF,GWS
 Toby McMullin,Melbourne Demons,MID,GWS
@@ -352,13 +352,13 @@ Stephen Coniglio,Port Adelaide Power,"MID,G-FWD",GWS
 Aaron Cadman,Richmond Tigers,"G-FWD,K-FWD",GWS
 Clayton Oliver,Richmond Tigers,MID,GWS
 Joseph Fonti,Richmond Tigers,G-DEF,GWS
-Callum M. Brown,St Kilda Saints,G-FWD,GWS
+Callum M. Brown,Collingwood Magpies,G-FWD,GWS
 Josaia Delana,St Kilda Saints,G-FWD,GWS
 Harrison Himmelberg,Sydney Swans,G-DEF,GWS
 Jayden Laverde,Sydney Swans,"G-DEF,K-DEF",GWS
 Xavier O'Halloran,Sydney Swans,"MID,G-FWD",GWS
 Harrison Oliver,Western Bulldogs,G-DEF,GWS
-Jack Ough,Western Bulldogs,MID,GWS
+Jack Ough,Hawthorn Hawks,MID,GWS
 Jake Riccardi,Western Bulldogs,"RUCK,G-FWD,K-FWD",GWS
 James Leake,Western Bulldogs,"G-DEF,G-FWD",GWS
 Nathan Wardius,Western Bulldogs,G-FWD,GWS
@@ -375,11 +375,11 @@ Josh Ward,Essendon Bombers,MID,HAW
 Matt Hill,Free Agents,G-DEF,HAW
 Aidan Schubert,Fremantle Dockers,"RUCK,G-FWD,K-FWD",GCS
 Jack Dalton,Fremantle Dockers,MID,HAW
-Massimo D'Ambrosio,Geelong Cats,MID,HAW
+Massimo D'Ambrosio,Brisbane Lions,MID,HAW
 Cameron Nairn,Hawthorn Hawks,"MID,G-FWD",HAW
 Dylan Moore,Hawthorn Hawks,G-FWD,HAW
 Matthew LeRay,Hawthorn Hawks,MID,HAW
-Max Ramsden,Hawthorn Hawks,"G-FWD,K-FWD",STK
+Max Ramsden,Western Bulldogs,"G-FWD,K-FWD",STK
 Ollie Greeves,Hawthorn Hawks,MID,HAW
 William McCabe,Hawthorn Hawks,"G-DEF,K-DEF",HAW
 Noah Mraz,Melbourne Demons,"G-DEF,K-DEF",HAW
@@ -414,13 +414,13 @@ Daniel Turner,Collingwood Magpies,"G-DEF,K-DEF",MEL
 Jake Lever,Collingwood Magpies,G-DEF,MEL
 Koltyn Tholstrup,Collingwood Magpies,"G-FWD,G-DEF",MEL
 Kysaiah Pickett,Collingwood Magpies,"MID,G-FWD",MEL
-Latrelle Pickett,Collingwood Magpies,G-FWD,MEL
+Latrelle Pickett,St Kilda Saints,G-FWD,MEL
 Blake Howes,Essendon Bombers,G-DEF,MEL
 Jacob van Rooyen,Essendon Bombers,"G-FWD,K-FWD",MEL
-Kalani White,Essendon Bombers,"RUCK,G-FWD,K-FWD",
+Kalani White,Free Agents,"RUCK,G-FWD,K-FWD",
 Luker Kentfield,Free Agents,"G-FWD,K-FWD",MEL
-Oscar Berry,Free Agents,"K-DEF,G-DEF",MEL
-Will McLachlan,Free Agents,G-FWD,MEL
+Oscar Berry,Port Adelaide Power,"K-DEF,G-DEF",MEL
+Will McLachlan,Western Bulldogs,G-FWD,MEL
 Harvey Langford,Fremantle Dockers,MID,MEL
 Bayley Fritsch,Geelong Cats,G-FWD,MEL
 Harrison Petty,Geelong Cats,"G-FWD,K-FWD,G-DEF,K-DEF",MEL
@@ -432,7 +432,7 @@ Max Gawn,North Melbourne Kangaroos,RUCK,MEL
 Christian Salem,Port Adelaide Power,G-DEF,MEL
 Ed Langdon,Port Adelaide Power,"G-DEF,G-FWD",MEL
 Jack Steele,Port Adelaide Power,MID,MEL
-Paddy Cross,Richmond Tigers,G-FWD,MEL
+Paddy Cross,St Kilda Saints,G-FWD,MEL
 Xavier Taylor,Richmond Tigers,G-DEF,MEL
 Joel Fitzgerald,Sydney Swans,MID,MEL
 Max Heath,Sydney Swans,"RUCK,G-FWD,K-FWD",MEL
@@ -441,10 +441,10 @@ Jake Bowey,West Coast Eagles,G-DEF,MEL
 Tom Sparrow,West Coast Eagles,"G-FWD,MID",MEL
 Changkuoth Jiath,Western Bulldogs,G-DEF,MEL
 Jai Culley,Western Bulldogs,MID,MEL
-Kade Chandler,Western Bulldogs,G-FWD,MEL
-Ricky Mentha,Western Bulldogs,"G-DEF,G-FWD",MEL
+Kade Chandler,Sydney Swans,G-FWD,MEL
+Ricky Mentha,Free Agents,"G-DEF,G-FWD",MEL
 Matt Whitlock,Adelaide Crows,"K-DEF,K-FWD",NM
-Cooper Harvey,Brisbane Lions,G-FWD,
+Cooper Harvey,Free Agents,G-FWD,
 Nick Larkey,Brisbane Lions,"G-FWD,K-FWD",NM
 Harry Sheezel,Carlton Blues,"MID,G-FWD",NM
 Tom Powell,Carlton Blues,"MID,G-FWD",NM
@@ -474,7 +474,7 @@ Colby McKercher,Richmond Tigers,"G-DEF,G-FWD",NM
 Cooper Trembath,Richmond Tigers,"G-FWD,K-FWD",NM
 George Wardlaw,Richmond Tigers,MID,NM
 Griffin Logue,Richmond Tigers,"G-DEF,K-DEF",NM
-Hugo Mikunda,Richmond Tigers,"MID,G-FWD",NM
+Hugo Mikunda,Free Agents,"MID,G-FWD",NM
 Luke Davies-Uniacke,Richmond Tigers,MID,NM
 Paul Curtis,Richmond Tigers,G-FWD,NM
 Taylor Goad,Richmond Tigers,RUCK,NM
@@ -487,7 +487,7 @@ Alex Van Wyk,Adelaide Crows,RUCK,PA
 Dante Visentini,Adelaide Crows,"RUCK,G-FWD,K-FWD",PA
 Esava Ratugolea,Adelaide Crows,"G-DEF,K-DEF",PA
 Harrison Ramm,Adelaide Crows,"G-DEF,K-DEF",PA
-Jack Watkins,Adelaide Crows,"MID,G-FWD",PA
+Jack Watkins,Free Agents,"MID,G-FWD",PA
 Joe Berry,Adelaide Crows,G-FWD,PA
 Lachlan Jones,Adelaide Crows,G-DEF,PA
 Sam Powell-Pepper,Adelaide Crows,G-FWD,PA
@@ -499,8 +499,8 @@ Kane Farrell,Essendon Bombers,G-DEF,PA
 Tom Cochrane,Essendon Bombers,G-FWD,PA
 Balyn O'Brien,Free Agents,G-DEF,PA
 Brandon Zerk-Thatcher,Free Agents,"K-DEF,G-DEF",PA
-Corey Durdin,Free Agents,G-FWD,PA
-Isaac Keeler,Free Agents,"G-FWD,K-FWD",PA
+Corey Durdin,Brisbane Lions,G-FWD,PA
+Isaac Keeler,Adelaide Crows,"G-FWD,K-FWD",PA
 Jack Whitlock,Fremantle Dockers,"G-FWD,K-FWD",PA
 Josh Lai,Fremantle Dockers,"MID,G-DEF",PA
 Jacob Wehr,Geelong Cats,"G-DEF,MID",PA
@@ -530,7 +530,7 @@ Kane McAuliffe,Carlton Blues,MID,RIC
 Luke Trainor,Carlton Blues,G-DEF,RIC
 Mykelti Lefau,Carlton Blues,"G-FWD,K-FWD",RIC
 Noah Balta,Carlton Blues,"G-DEF,G-FWD,K-FWD,K-DEF",RIC
-Noah Roberts-Thomson,Carlton Blues,MID,RIC
+Noah Roberts-Thomson,Free Agents,MID,RIC
 Sam Banks,Carlton Blues,"G-DEF,MID",RIC
 Sam Cumming,Carlton Blues,MID,RIC
 Sam Lalor,Carlton Blues,"G-FWD,MID",RIC
@@ -538,14 +538,14 @@ Thomas Burton,Carlton Blues,MID,RIC
 Thomas Sims,Carlton Blues,"G-FWD,K-FWD",RIC
 Tom Brown,Carlton Blues,G-DEF,RIC
 Zane Peucker,Carlton Blues,"MID,G-FWD",RIC
-Judson Clarke,Collingwood Magpies,G-FWD,RIC
+Judson Clarke,Carlton Blues,G-FWD,RIC
 Patrick Retschko,Collingwood Magpies,MID,RIC
 Samuel Grlj,Collingwood Magpies,"G-DEF,MID",RIC
 Tom Lynch,Collingwood Magpies,"G-FWD,K-FWD",RIC
-Tyler Sonsie,Essendon Bombers,"MID,G-FWD",
-Hugo Ralphsmith,Free Agents,MID,RIC
+Tyler Sonsie,Free Agents,"MID,G-FWD",
+Hugo Ralphsmith,Sydney Swans,MID,RIC
 Maurice Rioli,Free Agents,G-FWD,RIC
-Patrick Carr,Free Agents,RUCK,RIC
+Patrick Carr,Port Adelaide Power,RUCK,RIC
 Harry Armstrong,Hawthorn Hawks,"G-FWD,K-FWD",RIC
 Taj Hotton,Hawthorn Hawks,G-FWD,RIC
 Jayden Short,Port Adelaide Power,G-DEF,RIC
@@ -559,18 +559,18 @@ Steely Green,Free Agents,G-FWD,RIC
 Tim Taranto,West Coast Eagles,MID,RIC
 Toby Nankervis,West Coast Eagles,RUCK,RIC
 Cooper Sharman,Adelaide Crows,"G-FWD,K-FWD",STK
-Jack Carroll,Adelaide Crows,"MID,G-DEF",
-Ryan Byrnes,Adelaide Crows,G-DEF,STK
+Jack Carroll,Free Agents,"MID,G-DEF",
+Ryan Byrnes,Free Agents,G-DEF,STK
 Sam Flanders,Adelaide Crows,"G-DEF,G-FWD",STK
 Mattaes Phillipou,Brisbane Lions,"G-FWD,MID",STK
 Nasiah Wanganeen-Milera,Brisbane Lions,"G-DEF,MID",STK
 Anthony Caminiti,Collingwood Magpies,"G-DEF,K-DEF,K-FWD,G-FWD",STK
 Jack Silvagni,Collingwood Magpies,"G-DEF,K-DEF",STK
-Liam Henry,Essendon Bombers,G-FWD,STK
+Liam Henry,West Coast Eagles,G-FWD,STK
 Tom De Koning,Essendon Bombers,RUCK,STK
 Daniel Butler,Free Agents,G-FWD,STK
-Hunter Clark,Free Agents,MID,STK
-Lance Collard,Free Agents,G-FWD,STK
+Hunter Clark,North Melbourne Kangaroos,MID,STK
+Lance Collard,Western Bulldogs,G-FWD,STK
 Liam O'Connell,Free Agents,G-DEF,STK
 Liam Stocker,Free Agents,G-DEF,STK
 Jack Higgins,Geelong Cats,G-FWD,STK
@@ -583,7 +583,7 @@ Max King,Hawthorn Hawks,"K-FWD,G-FWD",STK
 Tobie Travaglia,Hawthorn Hawks,"G-DEF,MID",STK
 Charlie Banfield,Melbourne Demons,"MID,G-FWD",STK
 Hugh Boxshall,Melbourne Demons,MID,STK
-Liam Ryan,Melbourne Demons,G-FWD,STK
+Liam Ryan,Geelong Cats,G-FWD,STK
 Callum Wilkie,North Melbourne Kangaroos,"G-DEF,K-DEF",STK
 James Barrat,North Melbourne Kangaroos,"G-DEF,G-FWD,K-FWD,K-DEF",STK
 Marcus Windhager,Port Adelaide Power,"MID,G-DEF",STK
@@ -599,7 +599,7 @@ Jack Sinclair,Western Bulldogs,G-DEF,STK
 Max Hall,Western Bulldogs,"G-FWD,MID",STK
 Rowan Marshall,Western Bulldogs,"RUCK,K-FWD",GEE
 James Jordon,Adelaide Crows,"MID,G-FWD",SYD
-Dane Rampe,Brisbane Lions,G-DEF,
+Dane Rampe,Free Agents,G-DEF,
 Lewis Melican,Brisbane Lions,"G-DEF,K-DEF",SYD
 Errol Gulden,Carlton Blues,MID,SYD
 Matthew Roberts,Carlton Blues,"G-DEF,MID",SYD
@@ -610,14 +610,14 @@ Justin McInerney,Collingwood Magpies,"MID,G-FWD",SYD
 Nick Blakey,Collingwood Magpies,G-DEF,NM
 Riley Bice,Collingwood Magpies,G-DEF,SYD
 Sam Wicks,Collingwood Magpies,G-DEF,SYD
-Billy Cootee,Essendon Bombers,MID,SYD
+Billy Cootee,West Coast Eagles,MID,SYD
 Braeden Campbell,Essendon Bombers,G-FWD,SYD
 Logan McDonald,Essendon Bombers,"G-FWD,K-FWD",SYD
 Will Edwards,Essendon Bombers,"G-DEF,K-DEF",SYD
 Will Green,Essendon Bombers,RUCK,SYD
 Joel Hamling,Free Agents,"K-DEF,G-DEF",SYD
-Ned Bowman,Free Agents,G-FWD,SYD
-Patrick Snell,Free Agents,"G-DEF,G-FWD,K-FWD,K-DEF",SYD
+Ned Bowman,Hawthorn Hawks,G-FWD,SYD
+Patrick Snell,Essendon Bombers,"G-DEF,G-FWD,K-FWD,K-DEF",SYD
 Riak Andrew,Free Agents,"G-DEF,K-DEF",SYD
 Harry Kyle,Fremantle Dockers,"G-DEF,MID",SYD
 Jevan Phillipou,Fremantle Dockers,MID,SYD
@@ -635,11 +635,11 @@ Isaac Heeney,Richmond Tigers,MID,SYD
 Maxwell King,Richmond Tigers,"G-FWD,K-FWD",SYD
 Tom Hanily,Richmond Tigers,G-FWD,SYD
 Liam Hetherton,St Kilda Saints,"G-FWD,K-FWD",SYD
-Noah Chamberlain,St Kilda Saints,"G-FWD,K-FWD",SYD
+Noah Chamberlain,Free Agents,"G-FWD,K-FWD",SYD
 Peter Ladhams,St Kilda Saints,"RUCK,G-FWD,K-FWD",SYD
 Callum Mills,West Coast Eagles,G-DEF,SYD
 Tom McCartin,West Coast Eagles,"G-DEF,K-DEF",SYD
-Angus Sheldrick,Western Bulldogs,MID,SYD
+Angus Sheldrick,Adelaide Crows,MID,SYD
 Arthur Jones,Adelaide Crows,"MID,G-FWD",WB
 Louis Emmett,Adelaide Crows,RUCK,WB
 Sam Darcy,Adelaide Crows,"G-FWD,K-FWD",WB
@@ -652,7 +652,7 @@ Michael Sellwood,Carlton Blues,G-DEF,WB
 Bailey Williams,Collingwood Magpies,"G-DEF,MID",WB
 Jedd Busslinger,Essendon Bombers,"G-DEF,K-DEF",WB
 Riley Garcia,Essendon Bombers,"MID,G-FWD",WB
-Finn Maginness,Free Agents,G-FWD,WB
+Finn Maginness,Fremantle Dockers,G-FWD,WB
 Lachlan Smith,Free Agents,RUCK,
 Laitham Vandermeer,Free Agents,G-FWD,WB
 Cooper Hynes,Fremantle Dockers,G-FWD,WB
@@ -665,28 +665,28 @@ Lachie Jaques,Melbourne Demons,G-DEF,WB
 Luke Kennedy,North Melbourne Kangaroos,MID,WB
 Rhylee West,North Melbourne Kangaroos,G-FWD,WB
 Rory Lobb,Port Adelaide Power,"G-DEF,K-DEF",WB
-Harvey Gallagher,Richmond Tigers,G-DEF,
+Harvey Gallagher,Free Agents,G-DEF,
 James O'Donnell,Richmond Tigers,"G-DEF,K-DEF",WB
 Marcus Bontempelli,St Kilda Saints,MID,WB
 Matthew Kennedy,St Kilda Saints,MID,WB
 Lachlan Bramble,Sydney Swans,"G-DEF,G-FWD",WB
-Luke Cleary,Sydney Swans,G-DEF,WB
+Luke Cleary,Free Agents,G-DEF,WB
 Ryley Sanders,Sydney Swans,"MID,G-FWD",WB
 Will Lewis,Sydney Swans,"G-FWD,K-FWD",WB
 Ed Richards,West Coast Eagles,MID,WB
 Bailey Dale,Western Bulldogs,G-DEF,WB
 Joel Freijah,Western Bulldogs,"MID,G-FWD",WB
 Timothy English,Western Bulldogs,RUCK,WB
-Harry Schoenberg,Adelaide Crows,"MID,G-FWD",
+Harry Schoenberg,Free Agents,"MID,G-FWD",
 Jobe Shanahan,Adelaide Crows,"G-FWD,K-FWD",WCE
 Liam Duggan,Adelaide Crows,G-DEF,WCE
-Fred Rodriguez,Carlton Blues,G-FWD,WCE
+Fred Rodriguez,West Coast Eagles,G-FWD,WCE
 Liam Baker,Carlton Blues,G-DEF,WCE
 Rhett Bazzo,Carlton Blues,"G-DEF,K-DEF",WCE
 Hamish Davis,Collingwood Magpies,MID,WCE
 Brady Hough,Essendon Bombers,"G-DEF,MID",WCE
 Marcus Herbert,Essendon Bombers,MID,WCE
-Brandon Starcevich,Free Agents,G-DEF,WCE
+Brandon Starcevich,Port Adelaide Power,G-DEF,WCE
 Noah Long,Free Agents,G-FWD,WCE
 Sandy Brock,Free Agents,"G-DEF,K-DEF",WCE
 Tom Cole,Free Agents,G-DEF,WCE
@@ -701,8 +701,8 @@ Elijah Hewett,Melbourne Demons,MID,WCE
 Harley Reid,Melbourne Demons,MID,WCE
 Jack Hutchinson,Melbourne Demons,MID,WCE
 Jacob Newton,Melbourne Demons,G-FWD,WCE
-Lucca Grego,Melbourne Demons,G-DEF,WCE
-Malakai Champion,Melbourne Demons,G-FWD,WCE
+Lucca Grego,Free Agents,G-DEF,WCE
+Malakai Champion,Free Agents,G-FWD,WCE
 Reuben Ginbey,Melbourne Demons,G-DEF,WCE
 Tom Gross,Melbourne Demons,"MID,G-FWD",WCE
 Tom McCarthy,Melbourne Demons,G-DEF,WCE
@@ -724,7 +724,7 @@ Adam Treloar,Free Agents,"MID,G-FWD",
 Aidan Johnson,Free Agents,"K-FWD,G-FWD",
 Andy Moniz-Wakefield,Free Agents,G-DEF,
 Asher Eastham,Free Agents,G-FWD,
-Bailey Banfield,Free Agents,G-DEF,ESS
+Bailey Banfield,Richmond Tigers,G-DEF,ESS
 Bailey Laurie,Free Agents,G-FWD,MEL
 Bailey Scott,Free Agents,MID,
 Benny Barrett,Free Agents,G-FWD,
@@ -803,15 +803,15 @@ Will Lorenz,Free Agents,MID,
 Xavier Walsh,Free Agents,"K-FWD,G-FWD",
 Zac Fisher,Free Agents,G-FWD,
 Zac Walker,Free Agents,"K-DEF,G-DEF",
-Dominic Bedendo,Free Agents,G-FWD,FRE
-Alex Mirkov,Free Agents,RUCK,GWS
-Finnbarr Roarty,Free Agents,K-DEF,COL
+Dominic Bedendo,Essendon Bombers,G-FWD,FRE
+Alex Mirkov,Richmond Tigers,RUCK,GWS
+Finnbarr Roarty,West Coast Eagles,K-DEF,COL
 Ollie Purcell,Free Agents,G-DEF,HAW
-Kallan Dawson,Free Agents,K-DEF,GWS
-Tyler Sellers,Free Agents,K-FWD,ESS
-Nathan Kreuger,Free Agents,K-FWD,ESS
+Kallan Dawson,Geelong Cats,K-DEF,GWS
+Tyler Sellers,Western Bulldogs,K-FWD,ESS
+Nathan Kreuger,North Melbourne Kangaroos,K-FWD,ESS
 Liam Jones,Free Agents,K-DEF,GCS
-James Bell,Free Agents,G-FWD,GWS
+James Bell,Carlton Blues,G-FWD,GWS
 Dougie Cochrane,Adelaide Crows,K-DEF,PA
 Ethan Drever,Melbourne Demons,MID,ESS
 Cody Walker,Hawthorn Hawks,MID,CAR
