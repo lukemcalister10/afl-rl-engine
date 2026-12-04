@@ -11,6 +11,7 @@ home-and-away season as a finals week holding the calendar, so an act claiming r
 tree standing at 24 and passed its own postcondition. A bound with no ceiling is not a bound.
 """
 import json
+import math
 import os
 import sys
 import unittest
@@ -96,8 +97,13 @@ class TheDenominatorIsTheCalendarToo(unittest.TestCase):
     def test_the_live_tree_is_not_carrying_the_stretch(self):
         with open(os.path.join(_ROOT, 'data', 'season_state.json'), encoding='utf-8') as fh:
             live = json.load(fh)
-        self.assertEqual(live['calendar_progress'], 1.0)
+        # RESTATED at the start-of-2027 rollover (2026-12-04): the law is that the live clock is the calendar of its
+        # OWN round over the home-and-away denominator, never stretched past it — not that it reads 1.0, which was
+        # only true while the 2026 finals held it at round 24 (2027 round 0 reads 0.0).
         self.assertEqual(live['season_total_rounds'], HOME_AND_AWAY_ROUNDS)
+        self.assertLessEqual(int(live['as_of_round']), HOME_AND_AWAY_ROUNDS)
+        self.assertEqual(live['calendar_progress'],
+                         math.floor(100.0 * int(live['as_of_round']) / HOME_AND_AWAY_ROUNDS + 0.5) / 100.0)
 
 
 class SpecRefusesRoundsPastTheGrandFinal(unittest.TestCase):
