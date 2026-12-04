@@ -26,11 +26,7 @@
   ],
   "_doc": "engine_head moved in the flip commit (entry_anchor NGA cap) and is carried unmoved here. The board is BYTE-IDENTICAL (32660fb4): the cap changes Bedford's entry anchor only, which no published board field carries and which moves no value (his record carries his rating)."
  },
- "column": {
-  "id": "nga-cap-04-12",
-  "label": "04/12 NGA cap: NGA entrants no higher than the last national pick (owner word)",
-  "after_round": 24
- },
+ "column": null,
  "lineage": {
   "doc": "docs/evidence/engine_nga_cap_2026-12-04/NOTE.md",
   "owner_ruling_id": [
