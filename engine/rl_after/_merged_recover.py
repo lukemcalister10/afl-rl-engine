@@ -2714,7 +2714,7 @@ def sitout_ev(p,Y,e_full):
     R=_R_surf(_sitout_cls(MA.gfut(p)), MA.effpk(p), tau)     # D13 ASK3: pick-conditioned, isotonic-in-depth surface (was depth-only R_SIT)
     if p.get('_pool'): R=_pr_mult(p,Y,tau)                   # ORDER 24: CURRENT-state delivery -- (1-phi)*R + phi*U, the same object at both pool read sites.
     gy=sum(x['games'] for x in p['scoring'] if x['year']==Y)
-    gp=min(gy/fe,6.0)                                        # hoisted: the ONE games-at-pace clamp the lam ramp AND the resolution fade both read (identical expression; no new clip)
+    gp=min(gy/fe,6.0) if fe>0 else 0.0                       # (round 0 of a season: no games at pace) hoisted: the ONE games-at-pace clamp the lam ramp AND the resolution fade both read (identical expression; no new clip)
     anch=R*entry_anchor(p)                                   # THE ANCHOR LEG — hoisted; the SAME object the blend and the surprise statistic both read
     lam=float(np.interp(gp,[0,1,2,3,4,5,6],LAM_SIT))                             # games AT PACE vs the prorated bar
     lam=lam**(1.0+_surprise(e_full,anch,gp))                 # #334 salvage 3: the SURPRISE demand (endpoints fixed: 0**e=0, 1**e=1; RL_SUR_W=0 => exponent 1 => byte-exact)
@@ -2850,7 +2850,7 @@ def _a_share(p,Y):
         cg=float(sum(x['games'] for x in p['scoring'] if x['year']<=Y))   # CAREER games as of the valuation (as-of, never future)
         lam=float(np.interp(min(cg/_A_GSAT,1.0)*6.0,[0,1,2,3,4,5,6],LAM_SIT))   # DE-COUPLED: same ramp, career axis
     else:
-        lam=float(np.interp(min(gy/fe,6.0),[0,1,2,3,4,5,6],LAM_SIT))   # LAM_SIT's own ramp, unchanged
+        lam=float(np.interp(min(gy/fe,6.0) if fe>0 else 0.0,[0,1,2,3,4,5,6],LAM_SIT))   # LAM_SIT's own ramp, unchanged
     return (1.0-lam)*_math.exp(-_ev_qual(p,Y)/_A_TAU)
 # ===== #334 ITEM C — THE CAP RELEASE UNDER THE EVIDENCE WEIGHT (ruling 3.8; C-Q1/2/3 ruled 5238860310).
 # C-Q1 (ruled): the ceiling binds THE TAUGHT YEAR-1 LEVEL, not the live ev. Before ITEM A there was no such

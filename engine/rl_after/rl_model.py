@@ -2064,7 +2064,7 @@ def P_estab(p):
     if established(p): return 1.0
     g3=grp3(p); Y=LIVE_SEASON-debut(p)+1; d=debut(p)            # CLOCK FIX: Y = season ordinal (1=debut season)
     def _gm(r): return r['games']   # MSD debut-season game boost SCRUBBED 2026-07-05 (was x2.0 half-season standardisation)
-    Gn=sum(_gm(r) for r in p['scoring'] if d<=r['year']<LIVE_SEASON)+(sum(r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON)/SEASON_PROG)
+    Gn=sum(_gm(r) for r in p['scoring'] if d<=r['year']<LIVE_SEASON)+(sum(r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON)/SEASON_PROG if SEASON_PROG>0 else 0.0)   # round 0: no live-season games to gross up
     base=pgrid.Praw(g3,Y,Gn)*pgrid.mat_mult(entry_age(p),Gn)         # smoothed surface x mature-entry discount
     prior=_pathpr[p['type']] if p['type'] in _pathpr else pick_prior(p)
     base=base+(1-SEASON_PROG)*max(0.0,prior-base)        # mid-season benefit-of-doubt toward the pick/pathway prior
