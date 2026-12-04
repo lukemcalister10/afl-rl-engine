@@ -5,7 +5,20 @@ global.window = { localStorage: { _d: {}, getItem: function (k) { return this._d
 const fs = require("fs"), path = require("path");
 (new Function("window", fs.readFileSync(path.join(__dirname, "..", "data", "movers.js"), "utf8")))(window);
 const U = require("../app/universe.js");
-const B = window.__MATCHDAY_MOVERS__;
+/* THE SEASON ARCHIVE (2026-12-04, the 2027 rollover; owner word "Archive."). Every relationship below
+   was written against the 2026 record — its retrospective series, its model changes, its finals
+   handover — which is frozen at ui/data/archive/movers_2026.js once the live bundle opens the next
+   season. B is the bundle holding that record (the archive once closed); the LIVE bundle is checked at
+   the end for what a season opened at round 0 must satisfy. Before the rollover they are one file. */
+const LIVE = window.__MATCHDAY_MOVERS__;
+const ARCH26 = path.join(__dirname, "..", "data", "archive", "movers_2026.js");
+const ARCHIVED = LIVE.season != null && Number(LIVE.season) !== 2026 && fs.existsSync(ARCH26);
+let B = LIVE;
+if (ARCHIVED) {
+  const w2 = {};
+  (new Function("window", fs.readFileSync(ARCH26, "utf8")))(w2);
+  B = w2.__MATCHDAY_MOVERS__;
+}
 
 let fails = 0, n = 0;
 function ok(c, l) { n++; console.log((c ? "  [PASS] " : "  [FAIL] ") + l); if (!c) fails++; }
@@ -173,6 +186,23 @@ if (lastRetro && firstLive) {
      "no retro/live handover yet, and for the right reason: the universe is retro-only (" +
      cur.length + " points) because the newest stored point (" + newestStored + ") is a model change. " +
      "The handover returns with the next round.");
+}
+
+/* THE LIVE SEASON (2026-12-04). A season opened at round 0 has no retro series and no model change yet
+   (the rollover column is its FIRST point, so it bounds nothing); both universes are its stored points,
+   identical, and neither throws. When it gains a model change and rounds, the relationships above apply
+   to it unchanged. */
+if (ARCHIVED) {
+  U.setMode(U.ALL);
+  const liveAll = U.points(LIVE).map(function (p) { return String(p.id); });
+  U.setMode(U.CURRENT);
+  const liveCur = U.points(LIVE).map(function (p) { return String(p.id); });
+  const liveStored = (LIVE.points || []).filter(function (p) { return p.kind !== "retro"; }).map(function (p) { return String(p.id); });
+  ok(!(LIVE.points || []).some(function (p) { return p.kind === "retro"; }) && liveAll.join(",") === liveStored.join(","),
+     "the live " + LIVE.season + " season: the all-in universe is exactly its stored points, no retro series (" + liveAll.length + ")");
+  if (!Object.keys(U.modelChangeIds(LIVE)).length)
+    ok(liveCur.join(",") === liveAll.join(","),
+       "...and with no model change yet, the current-model universe is the same set (" + liveCur.length + ")");
 }
 
 const realLS = window.localStorage;

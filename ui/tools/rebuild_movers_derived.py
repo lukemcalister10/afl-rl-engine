@@ -60,8 +60,16 @@ def _rebuild_into(path):
     bundle = _load_wrapped(path)
     rounds = sorted(int(r) for r in (bundle.get("reports") or {}))
     if not rounds:
-        raise SystemExit("■ HALT — %s carries no reports; nothing to rebuild from"
-                         % os.path.relpath(path, REPO))
+        # A SEASON WITH NO REPORTS YET (2026-12-04, the 2027 rollover: the live bundle opens at round 0
+        # and the 2026 season is archived). This HALTED, because every bundle it had seen carried a
+        # round; a season opened at round 0 carries none until round 1, and the rollover's own
+        # out-of-round column must still reach `points`. The module's own unreported-season primitive
+        # rebuilds the derived blocks and re-anchors the unconsumed baseline seed; nothing else.
+        if bundle.get("season") is None:
+            raise SystemExit("■ HALT — %s carries no reports and names no season; nothing to rebuild "
+                             "from" % os.path.relpath(path, REPO))
+        MV.rederive_unreported(path, REPO)
+        return "— (none yet; season %s)" % bundle["season"]
     latest = str(rounds[-1])
     report = bundle["reports"][latest]        # the bundle's OWN copy, in its own key order
     res = MV.accumulate_bundle(path, report, repo_root=REPO)
@@ -106,7 +114,11 @@ def main(argv):
         old, new = _load_wrapped(BUNDLE), json.loads(after.decode("utf-8")[
             after.decode("utf-8").index("{"): after.decode("utf-8").rindex("}") + 1])
         moved = [k for k in DERIVED if old.get(k) != new.get(k)]
-        other = [k for k in set(old) | set(new) if k not in DERIVED and old.get(k) != new.get(k)]
+        # the baseline of a bundle with NO reports is an unconsumed seed (round_movers.rederive_unreported)
+        # and may be re-anchored; once a report exists it is fixed and moving it HALTS like anything else.
+        seed_ok = ("baseline",) if not (old.get("reports") or new.get("reports")) else ()
+        other = [k for k in set(old) | set(new)
+                 if k not in DERIVED + seed_ok and old.get(k) != new.get(k)]
         if other:
             raise SystemExit("■ HALT — the rebuild moved something outside the derived blocks: %s.\n"
                              "  Nothing written. The reports are the record and this tool may not "

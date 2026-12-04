@@ -77,6 +77,15 @@ eq([core.lineage(mkBundle(), APP).ok, core.lineage(mkBundle(), APP).state], [tru
 // EMPTY coherent bundle -> honest empty state (validated vs the loaded app first)
 var emptyOk = { kind: "matchday_movers_bundle", rounds: [], reports: {}, baseline: { as_of_round: 14, board: "B0", store: "S0", release_identity: mkRel(14, "B0", "S0") }, integrity: {} };
 eq([core.lineage(emptyOk, mkApp(14, "B0", "S0")).ok, core.lineage(emptyOk, mkApp(14, "B0", "S0")).state], [true, "empty"], "empty bundle on the loaded lineage -> honest empty state");
+// A SEASON OPENED AT ROUND 0 (2026-12-04): no reports, but the rollover's column is a stored point.
+// THE ONE ASSERT reaches it — the newest stored point must be the loaded board — both directions.
+var season0 = clone(emptyOk); season0.season = 2027;
+season0.points = [{ id: "season-open", kind: "out_of_round", after_round: 0, board: "B0" }];
+eq([core.lineage(season0, mkApp(0, "B0", "S0")).ok, core.lineage(season0, mkApp(0, "B0", "S0")).state], [true, "empty"],
+   "a season opened at round 0 whose newest stored point IS the loaded board -> honest empty state");
+var season0stale = clone(season0); season0stale.points[0].board = "B-OLD";
+eq([core.lineage(season0stale, mkApp(0, "B0", "S0")).ok, core.lineage(season0stale, mkApp(0, "B0", "S0")).state], [false, "mismatch"],
+   "NON-VACUITY: a reportless season whose newest stored point is NOT the loaded board fails closed");
 // EMPTY bundle on the WRONG lineage fails closed (empty 270a2c5f bundle vs a DIFFERENT baseline board)
 var emptyDf = { kind: "matchday_movers_bundle", rounds: [], reports: {}, baseline: { as_of_round: 14, board: "270a2c5f", store: "968de0c7", release_identity: mkRel(14, "270a2c5f", "968de0c7") }, integrity: {} };
 var eMis = core.lineage(emptyDf, mkApp(14, "06d8af60", "otherstore"));
@@ -136,6 +145,17 @@ ok(mkReport().players.find(function (p) { return p.key === "b"; }).played === tr
 var s = core.summary(mkReport());
 eq([s.value_increase.key, s.value_decrease.key, s.rank_improve.key, s.rank_decline.key], ["a", "b", "a", "b"], "summary headline movers");
 
+var ARCH26 = path.join(__dirname, "..", "data", "archive", "movers_2026.js");
+/* The calendar round a CLOSED season's record ended on: the lineage register's destination
+   as_of_round for the board of its newest stored point (each move records the manifest round it
+   landed at). Measured, never typed. */
+function closedRound(b) {
+  var stored = (b.points || []).filter(function (p) { return p.kind !== "retro"; });
+  var reg = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "release_lineage.json"), "utf8"))
+    .release_transition_register || [];
+  var hit = reg.filter(function (e) { return e && e.destination && stored.length && e.destination.board === stored[stored.length - 1].board; });
+  return hit.length ? Number(hit[hit.length - 1].destination.as_of_round) : null;
+}
 function readBundle(p) { var t = fs.readFileSync(p, "utf8"); return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
@@ -147,7 +167,16 @@ var prodPath = path.join(__dirname, "..", "data", "movers.js");
 var transPath = path.join(__dirname, "..", "data", "movers_transition.js");
 var workingPath = path.join(__dirname, "..", "data", "board_view_working.js");
 if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(workingPath)) {
-  var prod = readBundle(prodPath);
+  /* THE SEASON ARCHIVE (2026-12-04, the 2027 rollover; owner word "Archive."). The 2026 record —
+     R15-R24, the finals weeks, the retrospective, every out-of-round boundary — is frozen verbatim at
+     ui/data/archive/movers_2026.js, and the live ui/data/movers.js holds the 2027 season only (opened
+     at round 0). `prod` below is THE BUNDLE HOLDING THE 2026 RECORD, so every assertion about that
+     history is unchanged in substance; `shown` is the bundle the app DISPLAYS, and every assertion
+     about displaying under the loaded app is made against it. Before the rollover they are one file. */
+  var live = readBundle(prodPath);
+  var archived26 = live.season != null && Number(live.season) !== 2026;
+  var prod = archived26 ? readBundle(ARCH26) : live;
+  var shown = live;
   var trans = readBundle(transPath);
   var stamp = readBundle(workingPath).stamp;
   // the loaded current application identity, exactly as ui/app/movers.js appIdentity() derives it
@@ -170,8 +199,16 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
   // bump ledger recorded. The advance regenerates the bundle AND moves as_of_round in ONE
   // transaction, so the derived form holds in both worlds with no pre-bump commit; a bundle that
   // lags or leads the live round still fails loudly in either direction.
-  var expRounds = []; for (var rr = 15; rr <= Number(curApp.as_of_round); rr++) expRounds.push(rr);
-  ok(expRounds.length >= 10, "the derived round range reaches at least R24 (it never shrinks below landed history)");
+  /* RESTATED PER SEASON (2026-12-04, the 2027 rollover). The range ran R15..the LIVE round, which was
+     the 2026 record's own round while 2026 was live; at the rollover the live round restarts at 0 and
+     the old form derived [] for a record that closed at R24. The 2026 record's range now runs to the
+     round IT closed on (closedRound: measured off the lineage register), and "never shrinks below
+     landed history" is held per season: 2026 still reaches R24, and the live season is checked
+     separately below against its own clock. Nothing is loosened. */
+  var asOf26 = archived26 ? closedRound(prod) : Number(curApp.as_of_round);
+  var expRounds = []; for (var rr = 15; rr <= asOf26; rr++) expRounds.push(rr);
+  ok(expRounds.length >= 10, "the 2026 record's derived round range reaches at least R24 (it never shrinks below landed history)" +
+     (archived26 ? "  (closed at R" + asOf26 + ")" : ""));
 
   /* ...PLUS EVERY FINALS WEEK THAT HAS LANDED ON THE BOARD, and this half is a real assertion rather
      than an allowance. A finals week is football at a FEED round ABOVE the home-and-away season, so it
@@ -239,7 +276,28 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
   ok(landedFinals.length >= 1,
      "at least one finals week has landed on the board (this check is not vacuous)", landedFinals.join(","));
   eq(prod.rounds, expRounds,
-     "production ui/data/movers.js carries R15..the live round PLUS every landed finals week (DERIVED)");
+     "the 2026 record carries R15..its live round PLUS every landed finals week (DERIVED)");
+  /* THE LIVE SEASON, BY THE SAME RULE (2026-12-04). A season opened at round 0 carries R1..the live
+     round plus every finals week landed on ITS board — and before its first report, nothing. A bundle
+     lagging or leading its own clock fails exactly as the 2026 one would. */
+  if (archived26) {
+    var expLive = []; for (var lr = 1; lr <= Number(curApp.as_of_round); lr++) expLive.push(lr);
+    (live.points || []).forEach(function (pt) {
+      Object.keys(finalsPrefix).forEach(function (pre) {
+        if (String(pt.id).indexOf(pre) === 0) {
+          var fr = nameToFeed[finalsPrefix[pre]];
+          if (fr != null && expLive.indexOf(fr) < 0) expLive.push(fr);
+        }
+      });
+    });
+    eq(live.rounds, expLive, "the live " + live.season + " bundle carries R1..its live round plus its landed finals weeks (DERIVED; none before round 1)");
+    ok(Object.keys(live.reports || {}).length === expLive.length &&
+       Object.keys(live.reports || {}).every(function (r) { return Number(live.reports[r].season) === Number(live.season); }),
+       "the live bundle holds one report per round, every one of season " + live.season);
+    ok(!(live.points || []).some(function (p) { return p.kind === "retro"; }),
+       "the live season carries NO retrospective points (the walk-forward re-prices 2026 rounds; it is archived with its season)");
+    ok(Number(live.season) > 2026, "the archived 2026 season is before the live season " + live.season);
+  }
   ok(prod.reports && Object.keys(prod.reports).length === expRounds.length,
      "production bundle carries one report per round INCLUDING each landed finals week, count DERIVED (" + expRounds.length + ")");
   // the complete historical board/store chain (baseline R14 -> R15 -> ... -> R19) is exact + continuous
@@ -337,12 +395,20 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
   // latest round report still terminates on the pre-edit board, the move is anchored to the
   // owner-approved column `graham-dual-40-24-8`, and `bridged` is the honest reading. The two
   // non-vacuity assertions below re-run at this swing, unchanged, and still discriminate both ways.
+  /* RESTATED 2026-12-04 (the 2027 rollover): this is about the bundle the app DISPLAYS, so it is held
+     against `shown`. A season with no reports yet reads `empty` — the honest state, validated against
+     the loaded app first (baseline + THE ONE ASSERT on its stored points) — and the 2026 archive is
+     held to its own terminal identity below (`ok`), as it always was. */
+  if (archived26 && !(shown.rounds || []).length)
+    eq([core.lineage(shown, curApp, trans).ok, core.lineage(shown, curApp, trans).state], [true, "empty"],
+       "the live season's bundle displays under the current app as the honest EMPTY state (no " + shown.season + " report yet)");
+  else
   eq([core.lineage(prod, curApp, trans).ok, core.lineage(prod, curApp, trans).state], [true, "bridged"],
      "bundle displays under the current app, bridged — the last act to move the board was the 24/8 graham dual correction (out-of-round, owner-approved column), so the latest round report terminates one identity behind the loaded board");
   // NON-VACUITY for the restated assertion, both directions. `bridged` is a state this check can
   // FAIL to reach: a bundle on a foreign lineage does not get bridged, it fails closed as a mismatch.
   var appForeign = clone(curApp); appForeign.board = "ffffffffffffffffffffffffffffffff";
-  eq([core.lineage(prod, appForeign, trans).ok, core.lineage(prod, appForeign, trans).state],
+  eq([core.lineage(shown, appForeign, trans).ok, core.lineage(shown, appForeign, trans).state],
      [false, "mismatch"],
      "NON-VACUITY: a bundle whose newest point is not the loaded board is refused, not bridged");
   // and "ok" is still REACHABLE — proving `bridged` discriminates rather than being whatever this
@@ -386,7 +452,7 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
      String(prod.baseline.release_identity.balanced_board_md5).slice(0, 8) +
      " agrees with the loaded app's " + String(curApp.balanced_board_md5).slice(0, 8) +
      " — the reason the state is ok, not bridged");
-  ok(core.lineage(prod, curApp, null).ok, "the same bundle WITHOUT a transition also displays (gate removed)");
+  ok(core.lineage(shown, curApp, null).ok, "the same bundle WITHOUT a transition also displays (gate removed)");
   // the app has ADVANCED PAST the transition destination — that record now describes a historical
   // boundary (R19 -> the restructure board fa172ac1), not the current release.
   ok(!core.matchAppToDest(trans.destination, curApp).ok,
@@ -534,9 +600,9 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
      "every emitted retro point is round-keyed and names the board it was priced on (n=" + retro.length + ")");
 
   // WHAT STILL FAILS CLOSED — the one assert, both directions (non-vacuity).
-  ok(core.lineage(prod, curApp, trans).ok, "ONE ASSERT: newest stored point == loaded board passes");
+  ok(core.lineage(shown, curApp, trans).ok, "ONE ASSERT: newest stored point == loaded board passes");
   var appW = clone(curApp); appW.board = "ffffffffffffffffffffffffffffffff";
-  ok(!core.lineage(prod, appW, trans).ok, "ONE ASSERT: newest stored point != loaded board fails closed");
+  ok(!core.lineage(shown, appW, trans).ok, "ONE ASSERT: newest stored point != loaded board fails closed");
 
   // FUTURE APPEND — a next-round report appends under the then-current governing identity WITHOUT
   // altering R15-R19 (the historical content digest is unchanged; the future report carries destination).
@@ -687,7 +753,13 @@ eq(core.defaultPair(FIN2), { from: "fw1-baseline-col", to: "25" },
    The re-emitter replays BANKED per-round values and does not re-price, so restoring the series is
    byte-exact and cheap:  python3 docs/evidence/walkforward_retro_2026-08-29/emit_retro_series.py
    ================================================================================================ */
-var shipped = readBundle(path.join(__dirname, "..", "data", "movers.js"));
+/* `shipped` is the bundle holding the 2026 record (2026-12-04): the archive once the season closed, so
+   the retrospective and the finals-week assertions below keep checking the record they were written
+   for. The live season's own bundle carries no retro series (asserted in the production block). */
+var shipped = (function () {
+  var l = readBundle(path.join(__dirname, "..", "data", "movers.js"));
+  return (l.season != null && Number(l.season) !== 2026 && fs.existsSync(ARCH26)) ? readBundle(ARCH26) : l;
+})();
 var shippedRetro = (shipped.points || []).filter(function (p) { return p.kind === "retro"; });
 /* THE SERIES RUNS TO THE LAST FEED ROUND, NOT TO A NUMBER TYPED HERE. It was pinned at R24 and a
    finals week (feed round 25) then had to argue with the test to get on the board. The window is

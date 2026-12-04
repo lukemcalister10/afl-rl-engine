@@ -47,8 +47,75 @@ const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message));
 page.on('console', m => { if (m.type() === 'error') pageErrors.push('console: ' + m.text()); });
 
+/* THE SEASON ARCHIVE (2026-12-04, the 2027 rollover; owner word "Archive."). Almost everything below
+   — item 3's honesty contract, the finals columns, Alex Pearce's Grand Final score, the movers tab's
+   default week — was written against the 2026 record, and that record is frozen at
+   ui/data/archive/movers_2026.js once the live bundle opens the next season at round 0 (no reports,
+   at most the rollover's own column). So, once archived:
+     1. THE LIVE SEASON is checked first, on its own page, as shipped: the movers tab is the honest
+        empty state (never fail-closed), the card's weekly history renders exactly the live season's
+        stored points, and nothing throws.
+     2. THE 2026 RECORD is then rendered by the SAME app code on this page, installed as the movers
+        bundle before any script runs (the live bundle's assignment is set aside), and every assertion
+        below runs unchanged against it. The app has no archive page; the one liberty this harness
+        takes is that the movers tab's lineage gate is asked about the archive at the archive's OWN
+        newest stored board (the gate itself, and the archive at its own terminal identity, are unit-
+        tested in movers.test.js) — without it the gate would correctly refuse a 2026 record under the
+        2027 board and the renderer would go untested on a full season.
+   Before the rollover the live bundle IS the 2026 record and none of this applies. */
+const ARCH26 = path.join(ROOT, 'ui', 'data', 'archive', 'movers_2026.js');
+const LIVE_SRC = fs.readFileSync(path.join(ROOT, 'ui', 'data', 'movers.js'), 'utf8');
+const LIVE_B = JSON.parse(LIVE_SRC.slice(LIVE_SRC.indexOf('{'), LIVE_SRC.lastIndexOf('}') + 1));
+const ARCHIVED = LIVE_B.season != null && Number(LIVE_B.season) !== 2026 && fs.existsSync(ARCH26);
+if (ARCHIVED) {
+  section('THE LIVE SEASON (' + LIVE_B.season + ') — as shipped, before any report');
+  const lp = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const liveErrors = [];
+  lp.on('pageerror', e => liveErrors.push(e.message));
+  lp.on('console', m => { if (m.type() === 'error') liveErrors.push('console: ' + m.text()); });
+  await lp.goto(URL);
+  await lp.waitForTimeout(600);
+  await lp.evaluate(() => MD.go('movers'));
+  await lp.waitForTimeout(250);
+  const liveMovers = await lp.evaluate(() => ({
+    empty: document.querySelectorAll('.moversempty').length, failed: document.querySelectorAll('.failclosed').length,
+    text: (document.querySelector('.moversempty') || {}).innerText || '', rounds: (window.__MATCHDAY_MOVERS__.rounds || []).length }));
+  check(liveMovers.rounds > 0 || (liveMovers.empty === 1 && liveMovers.failed === 0),
+    'the live movers tab is the honest EMPTY state before the season\'s first report (never fail-closed)', JSON.stringify(liveMovers));
+  check(liveMovers.rounds > 0 || (liveMovers.text.indexOf(String(LIVE_B.season)) >= 0 && /archive/i.test(liveMovers.text)),
+    '...naming the season and where the closed season went (the read-only archive)', liveMovers.text.replace(/\n/g, ' ').slice(0, 200));
+  const liveKey = await lp.evaluate(() => (window.__MATCHDAY_WORKING__.players || [])[0].key);
+  await lp.evaluate(k => { MD.universe.setMode(MD.universe.ALL); MD.go('card', k); }, liveKey);
+  await lp.waitForTimeout(300);
+  const liveCard = await lp.evaluate(k => ({
+    series: (MD.history.series(k) || []).length,
+    stored: (window.__MATCHDAY_MOVERS__.points || []).filter(p => p.kind !== 'retro').length,
+    card: document.querySelectorAll('.viewtitle').length }), liveKey);
+  check(liveCard.card === 1 && liveCard.series === liveCard.stored,
+    'the card\'s weekly history shows exactly the live season\'s stored points (' + liveCard.stored + ')', JSON.stringify(liveCard));
+  check(liveErrors.length === 0, 'the live season renders the board, the movers tab and the card with no page errors',
+    liveErrors.slice(0, 3).join(' | '));
+  await lp.close();
+
+  const archSrc = fs.readFileSync(ARCH26, 'utf8').replace('window.__MATCHDAY_MOVERS__ =', 'window.__ARCH26__ =');
+  await page.addInitScript({ content: archSrc + `
+    Object.defineProperty(window, '__MATCHDAY_MOVERS__', { configurable: true,
+      get: function () { return window.__ARCH26__; }, set: function (v) { window.__LIVE_MOVERS__ = v; } });` });
+}
+
 await page.goto(URL);
 await page.waitForTimeout(600);
+if (ARCHIVED) {
+  await page.evaluate(() => {
+    const core = MD.movers.core, real = core.lineage;
+    core.lineage = function (b, app, t) {
+      if (b !== window.__ARCH26__) return real(b, app, t);
+      const st = (b.points || []).filter(p => p.kind !== 'retro');
+      return real(b, Object.assign({}, app, { board: st[st.length - 1].board }), t);
+    };
+  });
+  section('THE 2026 RECORD (ui/data/archive/movers_2026.js), rendered by the live app code');
+}
 
 /* THE ROSTER SIZE IS READ OFF THE SHIPPED BUNDLE, NOT PINNED (2026-11-06). Every "all N players"
    assertion below is against the working bundle's own player count, so a roster act (a player

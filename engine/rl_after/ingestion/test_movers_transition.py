@@ -43,8 +43,15 @@ sys.path.insert(0, HERE)
 
 import round_movers as MV            # noqa: E402
 import score_ingestor as SI          # noqa: E402
+import season_archive as SA          # noqa: E402
 
 ROUNDS = [15, 16, 17, 18, 19]
+# The season the ITEM 408 transition's R15-R19 reports belong to. Since the 2027 rollover (owner word
+# 2026-12-04, "Archive.") that season is CLOSED: its bundle is frozen verbatim at
+# ui/data/archive/movers_2026.js and the live ui/data/movers.js holds the 2027 season only. Every
+# assertion below about the R15-R19 history, its digest and its transition is UNCHANGED in substance;
+# it is made against the bundle that holds that history, which is the archive once the season closes.
+HISTORY_SEASON = 2026
 # The append-only archive of out-of-round moves, mirrored alongside the current transition since
 # #274 item 1 (ERA SUCCESSION). Lives in data/release_lineage.json; projected into the js mirror by
 # ui/tools/generate_movers_transition.py.
@@ -68,8 +75,23 @@ def _loadjs(path):
     return json.loads(t[t.index('{'):t.rindex('}') + 1])
 
 
+def _bundle_season(b):
+    """The season a bundle holds: its own `season` (a bundle opened by season_archive), else its
+    reports' (the pre-rollover single-season bundle carried no top-level season)."""
+    if b.get('season') is not None:
+        return int(b['season'])
+    seasons = {int(r.get('season')) for r in (b.get('reports') or {}).values() if r.get('season') is not None}
+    return seasons.pop() if len(seasons) == 1 else None
+
+
 def run_all():
     prod = _loadjs(os.path.join(REPO, 'ui', 'data', 'movers.js'))
+    ss = json.load(open(os.path.join(REPO, 'data', 'season_state.json')))
+    live_season = int(ss['season_year'])
+    _arch_path = SA.paths(REPO, HISTORY_SEASON)['bundle'][1]
+    archived = _bundle_season(prod) != HISTORY_SEASON
+    # `hist` is the bundle holding the R15-R19 record: the live bundle while 2026 is live, its archive after.
+    hist = _loadjs(_arch_path) if archived else prod
     trans_js = _loadjs(os.path.join(REPO, 'ui', 'data', 'movers_transition.js'))
     lineage = json.load(open(os.path.join(REPO, 'data', 'release_lineage.json')))
     trans = lineage.get('release_transition')
@@ -80,10 +102,33 @@ def run_all():
     # ---- the populated production bundle carries the owner-authorised history PLUS every round
     # applied since. ROUNDS is the transition's covered set (R15-R19) and stays the anchor for the
     # digest below; the bundle itself grows with each applied round (R20 landed 2026-07-28). ----
-    _ck(set(ROUNDS).issubset(set(prod.get('rounds') or [])),
-        'production ui/data/movers.js still carries the owner-authorised R15-R19 history')
+    _ck(set(ROUNDS).issubset(set(hist.get('rounds') or [])),
+        'the %d record (%s) still carries the owner-authorised R15-R19 history'
+        % (HISTORY_SEASON, os.path.relpath(_arch_path, REPO) if archived else 'ui/data/movers.js'))
     _ck(prod.get('rounds') == sorted(int(r) for r in prod.get('reports', {})),
         'production bundle has one report per round')
+    _ck(hist.get('rounds') == sorted(int(r) for r in hist.get('reports', {})),
+        'the %d record has one report per round' % HISTORY_SEASON)
+
+    # ---- ONE SEASON PER LIVE RECORD (added 2026-12-04, the 2027 rollover; owner word "Archive.") ----
+    # The live bundle, the three live histories and the season clock name ONE season, and every report
+    # in the live bundle is of it. A closed season lives in its archive, byte-for-byte as it closed:
+    # every archived file is re-measured against the md5 recorded when it was archived.
+    _hs = {f: json.load(open(os.path.join(HERE, f))).get('season')
+           for f in ('value_history.json', 'rank_history.json', 'pos_rank_history.json')}
+    _ck(all(int(v) == live_season for v in _hs.values()),
+        'the three live histories are the live season %d (%s)' % (live_season, _hs))
+    _ck(_bundle_season(prod) in (None, live_season) and
+        all(int(r.get('season', live_season)) == live_season for r in prod['reports'].values()),
+        'the live movers bundle holds season %d only (bundle season %s, report seasons %s)'
+        % (live_season, prod.get('season'),
+           sorted({r.get('season') for r in prod['reports'].values()})))
+    if archived:
+        _probs = SA.check(REPO, HISTORY_SEASON)
+        _ck(not _probs, 'the closed %d season\'s archive is byte-identical to its recorded md5s (read-only)%s'
+            % (HISTORY_SEASON, ('  ' + '; '.join(_probs)) if _probs else ''))
+        _ck(live_season > HISTORY_SEASON, 'the archived season %d is BEFORE the live season %d'
+            % (HISTORY_SEASON, live_season))
 
     # ---- the transition record is owner-approved + structurally complete ----
     _ck(isinstance(trans, dict), 'data/release_lineage.json declares release_transition')
@@ -133,9 +178,16 @@ def run_all():
     # boundary read owner_approved_record False with a null ruling id — #271 A22's declared known-false
     # flag. This is the assertion that clears it.
     _live_mc = MV.model_changes(REPO)
-    _shipped_mc = prod.get('model_changes') or []
-    _ck(_live_mc == _shipped_mc,
+    _ck(_live_mc == (prod.get('model_changes') or []),
         'the shipped bundle\'s model_changes == what the live tree derives (reader and bundle in step)')
+    # The era-succession facts below are about the R15-R19 season's boundaries. Once it is archived they
+    # are re-derived from ITS frozen value history against the live register (the register only grows),
+    # and held to the archive's baked model_changes exactly as the live bundle is held above.
+    _vh_hist = SA.paths(REPO, HISTORY_SEASON)['histories'][0][1] if archived else None
+    _hist_mc = MV.model_changes(REPO, value_history_path=_vh_hist)
+    _shipped_mc = hist.get('model_changes') or []
+    _ck(_hist_mc == _shipped_mc,
+        'the %d record\'s model_changes == what its history derives against the live register' % HISTORY_SEASON)
     _ck(len(_shipped_mc) >= 2,
         'more than one out-of-round boundary is carried end-to-end — the single-slot limit is gone  '
         '(%d boundaries)' % len(_shipped_mc))
@@ -156,7 +208,9 @@ def run_all():
         _hdr = _t[:_t.index('{')]
         with open(_p, 'w', encoding='utf-8') as f:
             f.write(_hdr + json.dumps(_stripped, ensure_ascii=False, separators=(',', ':')) + ';\n')
-        _degraded = MV.model_changes(_nv)
+        _degraded = MV.model_changes(
+            _nv, value_history_path=(os.path.join(_nv, os.path.relpath(_vh_hist, REPO)) if archived else None))
+        _live_mc = _hist_mc
         _ck(len(_degraded) == len(_live_mc) and
             not all(c.get('owner_approved_record') is True for c in _degraded),
             'NON-VACUITY: with the register removed the newest boundary LOSES its owner approval  '
@@ -171,16 +225,16 @@ def run_all():
     _ck(ap.get('rounds') == ROUNDS, 'transition applies_to R15-R19')
 
     # ---- SOURCE == the historical reports' terminal identity EXACTLY (derived, not typed) ----
-    r19 = prod['reports']['19']
+    r19 = hist['reports']['19']
     ri = r19['release_identity']
-    hist = {k: ri[k] for k in FIXED}
-    hist['board'] = r19['board_md5_after']
-    hist['store'] = r19['source_store_md5_after']
-    _ck(all(src[k] == hist[k] for k in ID_FIELDS), 'transition SOURCE == the R15-R19 reports terminal identity')
+    term = {k: ri[k] for k in FIXED}
+    term['board'] = r19['board_md5_after']
+    term['store'] = r19['source_store_md5_after']
+    _ck(all(src[k] == term[k] for k in ID_FIELDS), 'transition SOURCE == the R15-R19 reports terminal identity')
     _ck(src.get('as_of_round') == 19, 'transition source round == 19')
     # every report carries the identical fixed identity (a tamper of one report would break this)
-    first = prod['reports']['15']['release_identity']
-    _ck(all(prod['reports'][str(r)]['release_identity'][k] == first[k] for r in ROUNDS for k in FIXED),
+    first = hist['reports']['15']['release_identity']
+    _ck(all(hist['reports'][str(r)]['release_identity'][k] == first[k] for r in ROUNDS for k in FIXED),
         'every historical report carries the identical fixed release identity')
 
     # ---- DESTINATION is a HISTORICAL BOUNDARY, not the current release ----
@@ -213,14 +267,40 @@ def run_all():
     # exactly equal, so a bundle lagging or leading the manifest fails as loudly as it always did.
     # It is the same rule ui/app/movers.js core.lineage enforces and movers.test.js pins as "the
     # loaded contract HOLDS at 24 while the report names feed round 25".
-    _newest = prod['rounds'][-1]
-    _ck(min(_newest, MV.HOME_AND_AWAY_ROUNDS) == eb.get('as_of_round'),
-        'manifest as_of_round == the bundle\'s newest report round, or HOLDS at %d through a finals '
-        'week (manifest %s, newest report %s)'
-        % (MV.HOME_AND_AWAY_ROUNDS, eb.get('as_of_round'), _newest))
+    # RESTATED PER SEASON (2026-12-04, the 2027 rollover; owner word "Archive."). The law above was
+    # written for a record that only ever held one season, so "the bundle's newest report" WAS the
+    # current season's newest report. At a rollover the live clock legitimately restarts at round 0
+    # while the closed season's newest report is its Grand Final (29), and the old form read that as a
+    # bundle leading the manifest by 29 rounds. The relationship is RESTATED, not loosened: the
+    # manifest round equals the CURRENT season's newest report round (held at 24 through a finals
+    # week), and a season with no reports yet sits at round 0 — never anywhere else. A bundle lagging
+    # or leading the manifest inside a season still fails exactly as loudly.
+    _season_rounds = [r for r in prod['rounds']
+                      if int(prod['reports'][str(r)].get('season', live_season)) == live_season]
+    _want = min(_season_rounds[-1], MV.HOME_AND_AWAY_ROUNDS) if _season_rounds else 0
+    _ck(_want == eb.get('as_of_round') == ss.get('as_of_round'),
+        'manifest as_of_round == the CURRENT season\'s newest report round, HELD at %d through a finals '
+        'week, or 0 before the season\'s first report (season %d: manifest %s, clock %s, newest report %s)'
+        % (MV.HOME_AND_AWAY_ROUNDS, live_season, eb.get('as_of_round'), ss.get('as_of_round'),
+           _season_rounds[-1] if _season_rounds else 'none'))
     _ck(eb.get('as_of_round') <= MV.HOME_AND_AWAY_ROUNDS,
         'the manifest calendar round never exceeds the home-and-away season (the calendar ceiling)')
-    _ck(eb.get('as_of_round') >= 24, 'the live round never shrinks below landed history (>= 24)')
+    # "THE LIVE ROUND NEVER SHRINKS BELOW LANDED HISTORY" — RESTATED PER SEASON (2026-12-04). It read
+    # `as_of_round >= 24`, a literal that was the 2026 season's landed history and that every later
+    # season's rounds 0-23 would violate. The intent is that the clock never goes BACKWARDS over what
+    # has landed; across a rollover that is the (season, round) pair, which moves forward from
+    # (2026, 24) to (2027, 0). So: the live (season, round) is at or past the newest landed calendar
+    # round of the live season, AND past the close of every archived season — and the archived season
+    # closed at the calendar ceiling (it is archived only once its home-and-away season is done).
+    _ck(eb.get('as_of_round') >= (min(_season_rounds[-1], MV.HOME_AND_AWAY_ROUNDS) if _season_rounds else 0),
+        'the live round never shrinks below the live season\'s landed history (season %d)' % live_season)
+    if archived:
+        _closed = min(hist['rounds'][-1], MV.HOME_AND_AWAY_ROUNDS)
+        _ck(_closed == MV.HOME_AND_AWAY_ROUNDS and (live_season, eb.get('as_of_round')) > (HISTORY_SEASON, _closed),
+            'the live (season, round) (%d, %s) is past the archived season\'s close (%d, %d), which reached '
+            'the calendar ceiling' % (live_season, eb.get('as_of_round'), HISTORY_SEASON, _closed))
+    else:
+        _ck(eb.get('as_of_round') >= 24, 'the live round never shrinks below landed history (>= 24)')
 
     # ---- exactly the expected fields move; the rest are unchanged (same model pins) ----
     # OWNER-RULED SEMANTIC RESTATEMENT (owner rulings v467 + v469, 2026-07-26; ITEM 411 directive D1).
@@ -247,16 +327,16 @@ def run_all():
         'the transition self-declares the moved/unchanged field sets correctly')
 
     # ---- CONTENT DIGEST: python recompute == declared == validator (cross-language) ----
-    digest = MV.canonical_reports_digest(prod, ROUNDS)
+    digest = MV.canonical_reports_digest(hist, ROUNDS)
     _ck(digest == ap['historical_reports_digest'],
         'recomputed R15-R19 content digest == the transition declared digest (%s)' % digest)
     # a single tampered player movement flips the digest (fail-closed detection)
-    tam = copy.deepcopy(prod)
+    tam = copy.deepcopy(hist)
     tam['reports']['17']['players'][3]['value_change'] += 1
     _ck(MV.canonical_reports_digest(tam, ROUNDS) != ap['historical_reports_digest'],
         'a modified player movement changes the content digest (tamper detected)')
     # a single tampered identity field flips the digest too
-    tam2 = copy.deepcopy(prod)
+    tam2 = copy.deepcopy(hist)
     tam2['reports']['18']['release_identity']['engine_head'] = 'deadbeef' * 4
     _ck(MV.canonical_reports_digest(tam2, ROUNDS) != ap['historical_reports_digest'],
         'a modified report identity changes the content digest (tamper detected)')
@@ -265,39 +345,65 @@ def run_all():
     # DERIVED (shrink review S1): the future round is the bundle's newest + 1, computed — this
     # fixture was the second weekly pin (R23 -> R24 -> ... hand-moved each advance because a
     # fabricated copy of an APPLIED round is correctly refused by the same-round conflict guard).
+    # RESTATED PER SEASON (2026-12-04): the future report is the LIVE season's next round — round 1 of
+    # a season opened at round 0, whose "previous" identity is the bundle's baseline seed — and the
+    # R15-R19 preservation is asserted on the record that holds them (the archive once closed), which
+    # an append to the live bundle must leave byte-for-byte untouched.
     scr = tempfile.mkdtemp(prefix='movers_append_')
     try:
         bpath = os.path.join(scr, 'movers.js')
         shutil.copyfile(os.path.join(REPO, 'ui', 'data', 'movers.js'), bpath)
-        before = {str(r): json.dumps(prod['reports'][str(r)], sort_keys=True) for r in ROUNDS}
-        live_n = prod['rounds'][-1]
+        before = {str(r): json.dumps(prod['reports'][str(r)], sort_keys=True) for r in prod['rounds']}
+        arch_bytes = open(_arch_path, 'rb').read() if archived else None
+        live_n = prod['rounds'][-1] if prod['rounds'] else 0
         fut_n = live_n + 1
-        live_last = prod['reports'][str(live_n)]
+        live_last = prod['reports'][str(live_n)] if prod['rounds'] else {
+            'board_md5_after': prod['baseline']['board'], 'source_store_md5_after': prod['baseline']['store']}
         r_fut = _mk_future_report(fut_n, live_last['board_md5_after'], '%db0ard' % fut_n + '0' * 25,
-                                  live_last['source_store_md5_after'], '%dst0re' % fut_n + '0' * 25, dst)
+                                  live_last['source_store_md5_after'], '%dst0re' % fut_n + '0' * 25, dst,
+                                  season=live_season)
         res = MV.accumulate_bundle(bpath, r_fut, repo_root=REPO)
         _ck(res.get('overwrite_conflict') is False and res.get('wrote') is True,
-            'appending a future R%d report writes (no overwrite conflict)' % fut_n)
+            'appending the live season\'s next report (%d R%d) writes (no overwrite conflict)' % (live_season, fut_n))
         after_bundle = MV.load_bundle(bpath)
         _ck(after_bundle['rounds'] == prod['rounds'] + [fut_n],
-            'the bundle carries R15-R%d after the append' % fut_n)
-        after = {str(r): json.dumps(after_bundle['reports'][str(r)], sort_keys=True) for r in ROUNDS}
-        _ck(all(before[str(r)] == after[str(r)] for r in ROUNDS),
-            'every R15-R19 report is byte-for-byte preserved after the future append')
-        _ck(MV.canonical_reports_digest(after_bundle, ROUNDS) == ap['historical_reports_digest'],
+            'the bundle carries %s after the append' % (prod['rounds'] + [fut_n]))
+        after = {str(r): json.dumps(after_bundle['reports'][str(r)], sort_keys=True) for r in prod['rounds']}
+        _ck(all(before[k] == after[k] for k in before),
+            'every report already in the live bundle is byte-for-byte preserved after the future append (%d)'
+            % len(before))
+        if archived:
+            _ck(open(_arch_path, 'rb').read() == arch_bytes,
+                'the %d archive is BYTE-UNCHANGED by an append to the live bundle' % HISTORY_SEASON)
+        _ck(MV.canonical_reports_digest(after_bundle if not archived else _loadjs(_arch_path), ROUNDS)
+            == ap['historical_reports_digest'],
             'the R15-R19 content digest is UNCHANGED after the future append')
         _ck(after_bundle['reports'][str(fut_n)]['release_identity']['release_version'] == dst['release_version'],
             'the appended future report carries the then-current governing identity (destination)')
-        # SAME-ROUND CONFLICT GUARD still fail-closed: a DIFFERENT copy of the live round must be
-        # refused, not merged (round DERIVED — this was the third weekly-pin site).
-        fake_live = _mk_future_report(live_n, live_last['board_md5_before'], 'fakeb0ard' + '0' * 23,
-                                      live_last['source_store_md5_before'], 'fakest0re' + '0' * 23, dst)
+        # SAME-ROUND CONFLICT GUARD still fail-closed: a DIFFERENT copy of the newest round must be
+        # refused, not merged (round DERIVED — this was the third weekly-pin site). Held against the
+        # round just appended, which exists in every world (a season opened at round 0 has no other).
+        fake_live = _mk_future_report(fut_n, live_last['board_md5_after'], 'fakeb0ard' + '0' * 23,
+                                      live_last['source_store_md5_after'], 'fakest0re' + '0' * 23, dst,
+                                      season=live_season)
         bytes_before = open(bpath, 'rb').read()
         res2 = MV.accumulate_bundle(bpath, fake_live, repo_root=REPO)
         _ck(res2.get('overwrite_conflict') is True and res2.get('wrote') is False,
-            'a DIFFERENT copy of the live round (R%d) is refused as an overwrite conflict (never merged)' % live_n)
+            'a DIFFERENT copy of the newest round (R%d) is refused as an overwrite conflict (never merged)' % fut_n)
         _ck(open(bpath, 'rb').read() == bytes_before,
             'the bundle is left BYTE-UNCHANGED by the refused conflicting write')
+        # ONE SEASON PER BUNDLE (2026-12-04): a report of the closed season is refused, never merged.
+        if after_bundle.get('season') is not None:
+            stale = _mk_future_report(fut_n + 1, 'x' * 32, 'y' * 32, 'x' * 32, 'y' * 32, dst,
+                                      season=HISTORY_SEASON)
+            try:
+                MV.accumulate_bundle(bpath, stale, repo_root=REPO)
+                refused = False
+            except MV.SeasonMismatch:
+                refused = True
+            _ck(refused and open(bpath, 'rb').read() == bytes_before,
+                'a season %d report is REFUSED by the season %d bundle and nothing is written'
+                % (HISTORY_SEASON, after_bundle['season']))
     finally:
         shutil.rmtree(scr, ignore_errors=True)
 
@@ -309,11 +415,12 @@ def run_all():
     return _n[0]
 
 
-def _mk_future_report(round_n, before_board, after_board, before_store, after_store, dest_identity):
+def _mk_future_report(round_n, before_board, after_board, before_store, after_store, dest_identity,
+                      season=HISTORY_SEASON):
     rel = dict(dest_identity)
     rel['as_of_round'] = int(round_n)
     return {
-        'kind': 'weekly_movers_report', 'schema_version': 1, 'season': 2026,
+        'kind': 'weekly_movers_report', 'schema_version': 1, 'season': int(season),
         'submitted_round': int(round_n), 'previous_round': int(round_n) - 1,
         'source_store_md5_before': before_store, 'source_store_md5_after': after_store,
         'board_md5_before': before_board, 'board_md5_after': after_board,

@@ -2560,7 +2560,28 @@ def ui(ctx):
     # That window is short, disclosed in the act's own commit, and strictly better than the
     # alternative this writer replaces, which was shipping no series at all.
     _retro = _p(ctx, 'docs', 'evidence', 'walkforward_retro_2026-08-29', 'emit_retro_series.py')
+    # THE RETROSPECTIVE BELONGS TO ITS SEASON (2026-12-04, the 2027 rollover; owner word "Archive.").
+    # The series re-prices 2026 rounds (emit_retro_series.SEASON); once 2026 closed it was archived with
+    # the 2026 bundle, and the live bundle names its own season. Writer 4 rebuilt the live bundle without
+    # retro points, which is correct for a season the series does not describe, so 4b — the control
+    # (banked r24 vs the live board, meaningless across seasons) and the re-emission — runs only when
+    # the live bundle IS the series' season. Not a switch: both seasons are read from the files.
+    _live_season = _js_obj(movers).get('season')
+    _retro_season = None
     if os.path.exists(_retro):
+        _m_season = re.search(r'^SEASON = (\d+)', open(_retro, encoding='utf-8').read(), re.M)
+        _retro_season = int(_m_season.group(1)) if _m_season else None
+    if (os.path.exists(_retro) and _live_season is not None and _retro_season is not None
+            and int(_live_season) != _retro_season):
+        _pts_live = [q.get('id') for q in (_js_obj(movers).get('points') or []) if q.get('kind') == 'retro']
+        if _pts_live:
+            raise StepError('the live %s movers bundle carries retro points %s after writer 4; the '
+                            'retrospective re-prices %d rounds and must not appear on another season\'s '
+                            'page.' % (_live_season, _pts_live[:3], _retro_season))
+        ctx.log('WRITER 4b/8: not run — the live bundle is the %s season and the walk-forward series '
+                're-prices %d rounds (archived with ui/data/archive/movers_%d.js); live bundle carries '
+                'no retro points' % (_live_season, _retro_season, _retro_season))
+    elif os.path.exists(_retro):
         # THE CONTROL RUNS HERE, AND IT COSTS MILLISECONDS. MAINTAINER.md has always said "Re-run that
         # control before trusting any re-emission" and nothing ever ran it, so the series was trusted
         # for three days while it was measurably wrong (2026-09-01: 233 of 804 rows adrift, because the

@@ -23,6 +23,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 BUNDLE = os.path.join(REPO, 'ui', 'data', 'movers.js')
 ROUNDS = list(range(14, 30))   # 25..29 = FINALS WEEKS 1-4 and the GRAND FINAL; unbanked weeks are skipped
+# THE SEASON THIS SERIES RE-PRICES (2026-12-04, the 2027 rollover; owner word "Archive."). Every bank
+# truncates the 2026 season row, so the series belongs to the 2026 record. Once 2026 closed, that record
+# is frozen at ui/data/archive/movers_2026.js (series included) and the live bundle holds 2027; emitting
+# 2026 re-pricings into it would put another season's rounds on the 2027 movers page. Refused below;
+# tools/landing/steps.py reads this constant and does not run the writer for another season's bundle.
+SEASON = 2026
 FINALS_NAMES = {25: 'Finals Week 1', 26: 'Finals Week 2', 27: 'Finals Week 3',
                 28: 'Finals Week 4', 29: 'Grand Final'}   # round_movers.FINALS_WEEK_NAMES
 
@@ -64,6 +70,10 @@ def main():
     banked = {R: json.load(open(os.path.join(HERE, 'values_r%d.json' % R))) for R in ROUNDS_EMIT}
 
     head, mv, tail = load_bundle()
+    if mv.get('season') is not None and int(mv['season']) != SEASON:
+        raise SystemExit('HALT: ui/data/movers.js is the %s season; this series re-prices %d rounds and '
+                         'is archived with that season (ui/data/archive/movers_%d.js). Nothing written.'
+                         % (mv['season'], SEASON, SEASON))
     vals = mv['values']
 
     # idempotence: strip any prior retro emission first

@@ -1001,7 +1001,8 @@
  "column": {
   "id": "season-2027-04-12",
   "label": "04/12 the 2027 season opens: round 0, 2027 eligibilities (owner word)",
-  "after_round": 24
+  "after_round": 0,
+  "_after_round_doc": "0, not 24 (2026-12-04, the movers archive): the column is the FIRST point of the 2027 record (the 2026 histories are archived), and a column sits after the round of ITS OWN season that preceded it. At 24 it would sort after 2027 rounds 1-23 (out_of_round_column._order_key), so round 1 would not compare from it (round_movers.previous_point) and the movers page's RULE M0 (baseline column after_round == n-1 == 0) would refuse round 1. after_round == the manifest's as_of_round, as the landing self-test measures it."
  },
  "lineage": {
   "doc": "docs/evidence/season_rollover_2027_2026-12-04/NOTE.md",

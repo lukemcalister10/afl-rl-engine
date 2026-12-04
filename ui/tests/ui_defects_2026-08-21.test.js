@@ -111,6 +111,24 @@ section("(3) from/to — scope lifted; defaults to the LATEST round's single-mod
     loadData(ctx, path.join("data", "movers.js"));
     live = ctx.window.__MATCHDAY_MOVERS__;
   } catch (e) { /* bundle absent -> the shipped-bundle assertions below are skipped, loudly */ }
+  /* THE SEASON ARCHIVE (2026-12-04, the 2027 rollover; owner word "Archive."). The default-pair
+     assertions below were written against the 2026 record (its retro series, R20-R24, the finals
+     weeks), which is frozen at ui/data/archive/movers_2026.js once the live bundle opens the next
+     season at round 0. They are held to the bundle holding that record; the live season's bundle is
+     asserted for what it is — no report yet, so no retro default and no stored pair to feature. */
+  if (live && live.season != null && Number(live.season) !== 2026 &&
+      fs.existsSync(path.join(UI, "data", "archive", "movers_2026.js"))) {
+    var liveSeason = live;
+    var dpLive = null, threwLive = false;
+    try { dpLive = core.defaultPair(liveSeason); } catch (e) { threwLive = true; }
+    check(!threwLive && !(liveSeason.points || []).some(function (p) { return p.kind === "retro"; }) &&
+          (!(liveSeason.rounds || []).length ? (dpLive === null || !/^retro-r/.test(String(dpLive.to))) : true),
+      "the live " + liveSeason.season + " season: defaultPair answers without error and never defaults to a retro pair " +
+      "(the walk-forward is archived with 2026)", JSON.stringify(dpLive));
+    var ctx26 = makeCtx();
+    loadData(ctx26, path.join("data", "archive", "movers_2026.js"));
+    live = ctx26.window.__MATCHDAY_MOVERS__;
+  }
 
   if (!live) {
     check(false, "the shipped movers bundle loads (needed for the default-pair assertions)");

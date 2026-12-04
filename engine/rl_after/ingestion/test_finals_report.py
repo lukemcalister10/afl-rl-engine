@@ -110,7 +110,16 @@ def run_all():
         'every score in scores/FW1.csv equals the score the STORE received', mismatched[:4])
 
     # ---- THE REBUILD: the writer reproduces the report a human wrote ----------------------------
-    _head, bundle, _tail = FR._load_bundle(os.path.join(REPO, 'ui', 'data', 'movers.js'))
+    # THE 2026 RECORD, WHEREVER IT LIVES (2026-12-04, the 2027 rollover; owner word "Archive."). FW1 is
+    # a 2026 week: while 2026 was live its report was in ui/data/movers.js; once the season closed, the
+    # bundle was frozen verbatim at ui/data/archive/movers_2026.js and the live bundle opened empty for
+    # 2027. The rebuild is held to the bundle that HOLDS the week — the assertion is unchanged.
+    _live_p = os.path.join(REPO, 'ui', 'data', 'movers.js')
+    _arch_p = os.path.join(REPO, 'ui', 'data', 'archive', 'movers_2026.js')
+    _head, bundle, _tail = FR._load_bundle(_live_p)
+    _archived = bundle.get('season') is not None and int(bundle['season']) != 2026
+    if _archived:
+        _head, bundle, _tail = FR._load_bundle(_arch_p)
     shipped = (bundle.get('reports') or {}).get('25')
     if not shipped:
         _ck(False, 'the shipped bundle carries the FW1 report to rebuild against')
@@ -150,8 +159,24 @@ def run_all():
     _ck(built['release_identity']['as_of_round'] == 25,
         'the report names the FEED round (25), not the calendar round')
     boot = json.load(io.open(os.path.join(REPO, 'data', 'expected_boot.json'), encoding='utf-8'))
-    _ck(min(built['release_identity']['as_of_round'], RM.HOME_AND_AWAY_ROUNDS) == boot['as_of_round'],
-        'and min(feed, 24) == the manifest\'s calendar round — the relation core.lineage asserts')
+    # RESTATED PER SEASON (2026-12-04). "The manifest's calendar round" meant the manifest of the season
+    # the week was played in, which was the live manifest until the 2027 rollover restarted the live clock
+    # at round 0. For a closed season the governing manifest round is the one its record CLOSED on: the
+    # register entry for the board of the archive's newest stored point (the lineage records each move's
+    # destination as_of_round). Measured, not typed — so the relation is still asserted, not assumed.
+    if _archived:
+        _stored = [q for q in (bundle.get('points') or []) if q.get('kind') != 'retro']
+        _lin = json.load(io.open(os.path.join(REPO, 'data', 'release_lineage.json'), encoding='utf-8'))
+        _dest = [((e.get('destination') or {}).get('as_of_round'))
+                 for e in (_lin.get('release_transition_register') or [])
+                 if isinstance(e, dict) and (e.get('destination') or {}).get('board') == _stored[-1].get('board')]
+        _season_round = _dest[-1] if _dest else None
+    else:
+        _season_round = boot['as_of_round']
+    _ck(_season_round is not None and
+        min(built['release_identity']['as_of_round'], RM.HOME_AND_AWAY_ROUNDS) == _season_round,
+        'and min(feed, 24) == the calendar round of the manifest its season %s on — the relation '
+        'core.lineage asserts' % ('closed' if _archived else 'is live'), _season_round)
 
     print('  ' + '-' * 66)
     if _fails[0]:

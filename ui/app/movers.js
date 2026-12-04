@@ -299,7 +299,18 @@ function ovApply(report) {
           var sfE = core.sameFixed(baseline.release_identity, appRel);
           if (!sfE.ok) return { ok: false, state: "mismatch", why: "empty bundle baseline release identity differs at " + sfE.field };
         }
-        return { ok: true, state: "empty", why: "no finalized round reports yet" };
+        /* A SEASON OPENED AT ROUND 0 (2026-12-04, the 2027 rollover; owner word "Archive."): the bundle
+           has no reports yet but DOES carry stored points — the rollover's own out-of-round column, and
+           any act before round 1. THE ONE ASSERT applies to them exactly as it does below: the newest
+           stored point must be the board the app serves. Before this a reportless bundle never carried
+           a point, so the empty branch had nothing to assert; with one it would otherwise pass a stale
+           column silently. Retro points are excluded for the reason given at the populated assert. */
+        var ptsE = core.allPoints(bundle).filter(function (p) { return p.kind !== "retro"; });
+        if (app.board && ptsE.length && ptsE[ptsE.length - 1].board !== app.board)
+          return { ok: false, state: "mismatch", why: "newest stored point is board " +
+                   String(ptsE[ptsE.length - 1].board).slice(0, 8) + " but the loaded board is " + String(app.board).slice(0, 8) };
+        return { ok: true, state: "empty", why: bundle.season != null
+          ? "no finalized round reports yet for the " + bundle.season + " season" : "no finalized round reports yet" };
       }
 
       // ---- POPULATED bundle ----
@@ -856,7 +867,12 @@ function ovApply(report) {
         "<p>Weekly movers appear here once a round's scores are applied and <b>finalized</b>. There are " +
         "no finalized round reports on this build, so the view is intentionally empty rather than " +
         "showing placeholder or scratch data.</p>" +
-        '<p class="mono">' + fmt.esc(why || "no finalized round reports") + "</p>";
+        '<p class="mono">' + fmt.esc(why || "no finalized round reports") + "</p>" +
+        // a season opened at round 0 says where the closed season went (owner word 2026-12-04, "Archive.")
+        ((bundle() || {}).season != null
+          ? "<p>Earlier seasons' weekly movers and player histories are kept as read-only archives " +
+            '(<span class="mono">data/archive/movers_' + fmt.esc(String(Number(bundle().season) - 1)) + ".js</span>).</p>"
+          : "");
       holder.appendChild(box);
     }
 

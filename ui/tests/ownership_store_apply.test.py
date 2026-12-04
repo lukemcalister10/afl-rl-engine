@@ -204,10 +204,19 @@ live_mc = MV.model_changes(REPO)
 shipped_mc = OSA._bundle_obj(os.path.join(REPO, "ui", "data", "movers.js")).get("model_changes") or []
 check(json.dumps(live_mc, sort_keys=True) == json.dumps(shipped_mc, sort_keys=True),
       "the derived boundary labels are UNMOVED by the append — reader and shipped bundle in step")
-a17 = [c for c in live_mc if "ITEM_271_Addendum_17" in (c.get("owner_ruling_id") or [])]
+# THE A17 BOUNDARY IS A 2026 BOUNDARY (2026-12-04, the 2027 rollover; owner word "Archive."). Once the
+# live record opens the 2027 season, the 2026 value history is frozen at
+# engine/rl_after/ingestion/archive/value_history_2026.json, and the boundary-hijack check is made where
+# the boundary lives: re-derived from that history against the LIVE register (which only grows), so a
+# register entry that steals the A17 board still fails here exactly as before.
+_vh26 = os.path.join(REPO, "engine", "rl_after", "ingestion", "archive", "value_history_2026.json")
+_live_season = json.load(open(os.path.join(REPO, "engine", "rl_after", "ingestion", "value_history.json"))).get("season")
+hist_mc = (MV.model_changes(REPO, value_history_path=_vh26)
+           if int(_live_season) != 2026 and os.path.exists(_vh26) else live_mc)
+a17 = [c for c in hist_mc if "ITEM_271_Addendum_17" in (c.get("owner_ruling_id") or [])]
 check(len(a17) == 1,
       "the #271 Addendum 17 boundary still names ITS OWN ruling id — not overwritten by #283")
-check(not any(OSA.OWNER_RULING_ID in (c.get("owner_ruling_id") or []) for c in live_mc),
+check(not any(OSA.OWNER_RULING_ID in (c.get("owner_ruling_id") or []) for c in hist_mc + live_mc),
       "#283 claims NO boundary label at all — it moved the store, not the board")
 check(lin["balanced_board_md5"] == "06d8af60b679a12db07c064c60c065f9",
       "the immutable present-lens baseline (06d8af60) did not move — round_movers reads it every round")

@@ -72,7 +72,12 @@ SCHEMA_VERSION_NOTE = (
     "nothing in the tree validates or branches on either schema_version — the only readers construct "
     "fixtures. Reports written under v1 (R15-R19) are NOT rewritten; they keep `schema_version: 1` and "
     "their integer `previous_round`, so the owner-approved historical_reports_digest is unchanged. A "
-    "bundle therefore legitimately holds reports of both versions, each self-describing.")
+    "bundle therefore legitimately holds reports of both versions, each self-describing. "
+    "SEASON (2026-12-04, the 2027 rollover, owner word \"Archive.\"): a bundle opened by "
+    "`season_archive.py roll` carries a top-level integer `season` and holds that season's reports "
+    "only; a closed season is frozen verbatim under ui/data/archive/. Added, not changed: no field "
+    "changed type, so the version is not bumped; the 2026 archive carries no `season` key and its "
+    "reports name theirs.")
 POS_LABEL = {'MID': 'Mid', 'RUCK': 'Ruck', 'KPF': 'Key Fwd', 'SF': 'Fwd',
             'KPD': 'Key Def', 'SD': 'Def'}
 BASELINE_ROUND = 14   # the accepted board-of-record round; no finalized transactions precede it
@@ -546,9 +551,33 @@ def _ui_working_stamp(repo_root):
             text = f.read()
         obj = json.loads(text[text.index('{'):text.rindex('}') + 1])
         st = obj.get('stamp') or {}
-        return {'board': st.get('srcmd5') or st.get('board'), 'store': st.get('store')}
+        # FULL-LENGTH ids, in the SAME precedence ui/app/movers.js appIdentity() reads them (the release
+        # contract first, then the full md5 fields). `stamp.store` is the 8-character display form, and an
+        # empty bundle anchored to it fails closed in core.lineage against the app's full store id — a
+        # defect no shipped bundle exposed until the 2027 season opened empty (2026-12-04).
+        rel = st.get('release') or {}
+        return {'board': rel.get('board') or st.get('srcmd5') or st.get('board'),
+                'store': rel.get('store') or st.get('store_md5') or st.get('store')}
     except (OSError, ValueError):
         return None
+
+
+def history_season(repo_root):
+    """The season the LIVE record belongs to: the value history's own `season` (the histories and the
+    bundle are one record, and build_report stamps every report with exactly this), falling back to
+    the season clock when no history exists yet."""
+    ing = os.path.join(repo_root, 'engine', 'rl_after', 'ingestion')
+    vp = os.path.join(ing, 'value_history.json')
+    if os.path.exists(vp):
+        season = _load(vp).get('season')
+        if season is not None:
+            return int(season)
+    return int(_load(os.path.join(repo_root, 'data', 'season_state.json'))['season_year'])
+
+
+class SeasonMismatch(ValueError):
+    """A report of one season handed to another season's bundle. Never merged: a closed season is an
+    archive, and the live bundle holds the live season only (owner word 2026-12-04, "Archive.")."""
 
 
 def empty_bundle(repo_root, *, as_of_round=BASELINE_ROUND):
@@ -569,6 +598,7 @@ def empty_bundle(repo_root, *, as_of_round=BASELINE_ROUND):
     rel = dict(rel); rel['board'] = base_board; rel['store'] = base_store   # baseline release is self-consistent
     return {
         'kind': 'matchday_movers_bundle', 'schema_version': SCHEMA_VERSION,
+        'season': history_season(repo_root),
         'rounds': [], 'reports': {},
         'baseline': {
             'as_of_round': int(as_of_round),
@@ -787,7 +817,7 @@ def build_points_block(repo_root):
     return points, values
 
 
-def model_changes(repo_root):
+def model_changes(repo_root, value_history_path=None):
     """The boundaries at which the MODEL changed, so the tab can label a range that spans one.
 
     An out-of-round column exists precisely because the board moved without a round being applied —
@@ -804,8 +834,11 @@ def model_changes(repo_root):
     approval question. It now reads EVERY entry the mirror carries — the current transition plus the
     append-only `release_transition_register` — so each out-of-round column finds its own record.
     Entries are keyed by the board the move LANDED on, which is the out-of-round column's own board."""
+    # `value_history_path` re-derives an ARCHIVED season's boundaries (its frozen history file) against
+    # the live register, so a test can hold an archive's baked model_changes to the reader; omitted, it
+    # is the live history, as it always was.
     ing = os.path.join(repo_root, 'engine', 'rl_after', 'ingestion')
-    vh = _load(os.path.join(ing, 'value_history.json'))
+    vh = _load(value_history_path or os.path.join(ing, 'value_history.json'))
     points = OOC.selectable_points(vh)
     ids = [p['id'] for p in points]
 
@@ -883,22 +916,56 @@ def accumulate_bundle(path, report, repo_root=None):
         if _identity_complete(pid) and pid != report_identity(report):
             # CONFLICT — do NOT assign reports[rnd]=report; do NOT write. Leave every existing byte intact.
             return {'path': path, 'overwrite_conflict': True, 'wrote': False}
+    # ONE SEASON PER BUNDLE (2026-12-04). A bundle that names its season takes that season's reports
+    # only — a report from any other season is refused before a byte is written, never merged.
+    if bundle.get('season') is not None and report.get('season') is not None \
+            and int(report['season']) != int(bundle['season']):
+        raise SeasonMismatch('a season %s report cannot land in the season %s movers bundle %s'
+                             % (report['season'], bundle['season'], path))
     first_real_report = not reports
     reports[rnd] = report
     bundle['rounds'] = sorted(int(r) for r in reports)
     if first_real_report or not bundle.get('baseline'):
         first = reports[str(bundle['rounds'][0])]
         bundle['baseline'] = _baseline_from_report(first)
-    # the from/to comparison data: every stored point + every player's value at each of them
-    bundle['points'], bundle['values'] = build_points_block(repo_root or _repo_root_of(path))
-    bundle['model_changes'] = model_changes(repo_root or _repo_root_of(path))
+    refresh_derived(bundle, repo_root or _repo_root_of(path))
+    write_bundle(path, bundle)
+    return {'path': path, 'overwrite_conflict': False, 'wrote': True}
+
+
+def refresh_derived(bundle, repo_root):
+    """Recompute the DERIVED blocks of a bundle in place — the from/to comparison data (every stored
+    point + every player's value at each of them) and the model-change boundaries — and stamp the
+    bundle's own schema. The reports are the record and are not touched."""
+    bundle['points'], bundle['values'] = build_points_block(repo_root)
+    bundle['model_changes'] = model_changes(repo_root)
     bundle.pop('integrity', None)          # the chain flag is gone, not set to True
     # the BUNDLE's own version moves with its shape. Individual reports keep the version they were
     # written under — R15-R19 stay at 1 and are never rewritten (their digest is owner-anchored).
     bundle['schema_version'] = SCHEMA_VERSION
     bundle['_schema_version_note'] = SCHEMA_VERSION_NOTE
+    return bundle
+
+
+def rederive_unreported(path, repo_root):
+    """The derived-block rebuild for a bundle with NO reports yet — a season opened at round 0 whose
+    only stored points are out-of-round columns (the rollover's own, then any act before round 1).
+
+    Such a bundle's baseline is an UNCONSUMED SEED (accumulate_bundle re-anchors it on the first
+    report), so it is re-anchored here to the board the loaded app serves, exactly as empty_bundle
+    anchors it; the derived blocks are rebuilt from the live histories. Refuses a bundle that carries
+    reports — those go through accumulate_bundle, whose baseline is fixed."""
+    bundle = load_bundle(path)
+    if bundle.get('reports'):
+        raise ValueError('%s carries reports; rebuild it through accumulate_bundle' % path)
+    seed = empty_bundle(repo_root, as_of_round=int((bundle.get('baseline') or {}).get('as_of_round') or 0))
+    if bundle.get('season') is not None and int(bundle['season']) != int(seed['season']):
+        raise SeasonMismatch('the bundle is season %s but the live history is season %s'
+                             % (bundle['season'], seed['season']))
+    bundle['baseline'] = seed['baseline']
+    refresh_derived(bundle, repo_root)
     write_bundle(path, bundle)
-    return {'path': path, 'overwrite_conflict': False, 'wrote': True}
+    return {'path': path, 'wrote': True, 'points': len(bundle['points'])}
 
 
 def inject_working(path, report):

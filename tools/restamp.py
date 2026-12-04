@@ -168,6 +168,13 @@ HISTORY_OR_BAKE = [
     ('engine/rl_after/ingestion/value_history.json', 'the value record'),
     ('engine/rl_after/ingestion/rank_history.json', 'the rank record'),
     ('engine/rl_after/ingestion/pos_rank_history.json', 'the positional-rank record'),
+    # SEASON ARCHIVES (2026-12-04, the 2027 rollover, owner word "Archive."): a closed season's movers
+    # bundle, histories and weekly reports, frozen verbatim by engine/rl_after/ingestion/season_archive.py.
+    # They carry the closed season's engines and boards ON PURPOSE; their md5s are recorded in
+    # ARCHIVE_<season>.json and re-measured by test_movers_transition on every landing.
+    ('ui/data/archive/', 'closed seasons\' movers bundles, frozen verbatim — never restamped, never rebuilt'),
+    ('engine/rl_after/ingestion/archive/', 'closed seasons\' histories and weekly reports, frozen verbatim '
+     '(md5s in ARCHIVE_<season>.json)'),
     ('data/book_stable_seal.json', 'BAKE-ONLY: the seal moves at bake acts and nowhere else (shrink S3/S10)'),
     ('engine/rl_after/ingestion/sibling_repin_state.json',
      'HISTORICAL since 2026-10-14: the balanced sibling is retired; the sidecar records the last '
