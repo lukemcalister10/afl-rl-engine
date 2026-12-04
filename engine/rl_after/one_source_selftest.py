@@ -111,6 +111,7 @@ g={}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(open(hp('_merged_recover.py')).read().split('print("=== AFTER')[0], g)
 MA=g['MA']; ev=g['ev']
+_LIVE=MA.LIVE_SEASON   # THE live season (rl_model.LIVE_SEASON, the one source)
 active_keys=[p['key'] for p in MA.players]
 # 805 -> 804 at the ID-primary migration (owner-ruled 2026-07-12): taylor-adams marked _retired
 # (mid-season retirement) drops him from the live/active board. Count re-pinned like the panel/board seal.
@@ -149,15 +150,15 @@ else:
     # The lens is read from RL_LEGE exactly as the exporter reads it, so RL_LEGE=0 still replicates
     # the RL_LEGE=0 export byte-for-byte and this check does not quietly pin one branch of a
     # declared kill-switch.
-    MA.BASE_REF = MA.AGE_REF = 2026; MA._pe_clear()          # == rl_export.py:113
+    MA.BASE_REF = MA.AGE_REF = _LIVE; MA._pe_clear()          # == rl_export.py:113
     with contextlib.redirect_stdout(io.StringIO()):
         for p in MA.players:
-            v=ev(p,2026); ev(p,2024); ev(p,2025)             # present, then the REAL past re-values
-            if os.environ.get('RL_LEGE','1') != '0': MA._LENS_FORM = 2026   # == rl_export.py:197
-            ev(p,2027); ev(p,2028)                           # forward, under the LEG E lens
+            v=ev(p,_LIVE); ev(p,_LIVE-2); ev(p,_LIVE-1)             # present, then the REAL past re-values
+            if os.environ.get('RL_LEGE','1') != '0': MA._LENS_FORM = _LIVE   # == rl_export.py:197
+            ev(p,_LIVE+1); ev(p,_LIVE+2)                           # forward, under the LEG E lens
             MA._LENS_FORM = None                             # == rl_export.py:199
             gated[p['key']]=v
-    MA.BASE_REF = MA.AGE_REF = 2026; MA._pe_clear()          # == rl_export.py:222
+    MA.BASE_REF = MA.AGE_REF = _LIVE; MA._pe_clear()          # == rl_export.py:222
     mism=[(k,board[k],gated.get(k)) for k in board if board[k]!=_num(gated.get(k))]
     check(not mism, "every board v == round(engine gated ev / %.4f) — numéraire display (F1); mismatches=%d %s"%(_F,len(mism),mism[:8]))
 
@@ -288,7 +289,7 @@ with contextlib.redirect_stdout(io.StringIO()):
         if _evq(_p,_y0)!=0.0: _ze_ok=False; _ze_ex=(_p['key'],'E_q!=0 at debutyr-1'); break
         if _iso_eff(_p,_y0)!=_iso_corr(MA.gfut(_p),MA.effpk(_p)): _ze_ok=False; _ze_ex=(_p['key'],'iso_eff!=iso_corr at w=0'); break
     # (b) SATURATED-EVIDENCE: the most-proven real player's iso has dissolved to ~1.0
-    _sat=max(_reals, key=lambda p:_evq(p,2026)); _satEq=float(_evq(_sat,2026)); _satiso=float(_iso_eff(_sat,2026))
+    _sat=max(_reals, key=lambda p:_evq(p,_LIVE)); _satEq=float(_evq(_sat,_LIVE)); _satiso=float(_iso_eff(_sat,_LIVE))
 check(_ze_ok, "LEG A fade: zero-evidence (Y=debutyr-1, E_q==0) => iso_eff == iso_corr, unchanged (sample 80; %s)"%(_ze_ex,))
 if _ISOFADE:
     check(_satEq>5.0 and abs(_satiso-1.0)<0.02,
@@ -312,7 +313,7 @@ _rho_out = g['rho_out']; _d = float(MA.UNCOMP_DECAY)
 # d^yearsback, d=UNCOMP_DECAY=0.25); this guard LOCKS it against silent inversion. The binding probe drives
 # the SHIPPED rho_out with a two-season synthetic and RECOVERS the engine's own per-game weight, so a future
 # edit to the kernel INSIDE rho_out (not just the declared formula) is caught.
-_bs = sorted({2026 - x['year'] for p in store for x in (p.get('scoring') or []) if (x.get('games',0) or 0) > 0})
+_bs = sorted({_LIVE - x['year'] for p in store for x in (p.get('scoring') or []) if (x.get('games',0) or 0) > 0})
 check(0.0 < _d <= 1.0, "L-RECENCY: decay d in (0,1] (d=%.4f) — a non-inflating recency kernel (R105.6 owner-set 0.25)"%_d)
 check(len(_bs) >= 2, "L-RECENCY: store spans >=2 distinct years-back (range %d..%d) to test monotonicity"%(_bs[0],_bs[-1]))
 # declared-kernel monotonicity (fast, explicit)
@@ -323,7 +324,7 @@ check(all(_wpg[i] >= _wpg[i+1]-1e-15 for i in range(len(_wpg)-1)),
 _pos = sorted(MA.REPL)[0]; _repl = MA.REPL[_pos]; _A, _B = 10.0, 20.0
 _rec = []; _probe_ok = True
 for _b in [b for b in _bs if b >= 1]:
-    _synth = {'scoring':[{'year':2026,'games':1,'avg':_repl+_A},{'year':2026-_b,'games':1,'avg':_repl+_B}]}
+    _synth = {'scoring':[{'year':_LIVE,'games':1,'avg':_repl+_A},{'year':_LIVE-_b,'games':1,'avg':_repl+_B}]}
     _r = _rho_out(_synth, _pos)
     if _r is None or not (_A < _r < _B): _probe_ok = False; break
     _rec.append((_b, (_r-_A)/(_B-_r)))
@@ -796,11 +797,11 @@ if _pl:
     _sl_before={}
     _clear_v0()
     with contextlib.redirect_stdout(io.StringIO()):
-        for p in MA.players: _sl_before[p['key']]=ev(p,2026)
+        for p in MA.players: _sl_before[p['key']]=ev(p,_LIVE)
     _p0=g['_PVC0']; _p0_keep=_p0[MA.POOL_PICK]; _p0[MA.POOL_PICK]=int(_p0_keep)+163
     _clear_v0()
     with contextlib.redirect_stdout(io.StringIO()):
-        _sl_movers=[p['player'] for p in MA.players if ev(p,2026)!=_sl_before[p['key']]]
+        _sl_movers=[p['player'] for p in MA.players if ev(p,_LIVE)!=_sl_before[p['key']]]
     _p0[MA.POOL_PICK]=_p0_keep; _clear_v0()
     check(not _sl_movers,
           "#326 pool_value isolation (measured): no board price follows the ladder's pool slot — %d row(s) do: %s"
@@ -846,20 +847,20 @@ if _pl:
     _bd={r['key']:r for r in (json.load(open(board_path))['active'] if os.path.exists(board_path) else [])}
     def _board_price(p):
         with contextlib.redirect_stdout(io.StringIO()):
-            v=ev(p,2026); ev(p,2024); ev(p,2025); ev(p,2027); ev(p,2028)   # the export's as-of sequence, as (2) above
+            v=ev(p,_LIVE); ev(p,_LIVE-2); ev(p,_LIVE-1); ev(p,_LIVE+1); ev(p,_LIVE+2)   # the export's as-of sequence, as (2) above
             return v
     def _price(p):
-        with contextlib.redirect_stdout(io.StringIO()): return ev(p,2026)
+        with contextlib.redirect_stdout(io.StringIO()): return ev(p,_LIVE)
     def _route(p):
         with contextlib.redirect_stdout(io.StringIO()):
-            _pre=_prefloor(p,2026); _post=ev(p,2026); _ns=_nspro(p,2026)
+            _pre=_prefloor(p,_LIVE); _post=ev(p,_LIVE); _ns=_nspro(p,_LIVE)
         if _post!=_pre: return 'floor'
         if _ns==0: return 'blend'
         return 'ruck cap'
     def _arith_note(p,level):
         """For a floored entrant, the board price IS the schedule fraction times the signed level — printed
         so the number can be checked by hand rather than taken on trust."""
-        _yis=2026-int(p.get('year') or 0)
+        _yis=_LIVE-int(p.get('year') or 0)
         if _route(p)!='floor': return ''
         return '  = floor_frac(%d yrs)=%.2f x level %d' % (_yis,_ffrac(_yis),level)
     def _lift(p):
@@ -896,7 +897,7 @@ if _pl:
             # level. A conversion dropped, doubled, or applied at the wrong site moves this by ~5% and the
             # check goes red — it bites on the SITES, not just on the anchor function.
             if _named and _route(_named[0])=='floor':
-                _pn=_named[0]; _yis=2026-int(_pn.get('year') or 0)
+                _pn=_named[0]; _yis=_LIVE-int(_pn.get('year') or 0)
                 # #334 ITEM B: the floor route now carries the ruled age shape too, so the end-to-end
                 # expectation is floor_frac x signed level x _b_factor. The check still bites on the
                 # SITES — a conversion dropped, doubled or applied at the wrong site still moves this

@@ -72,6 +72,11 @@ def _decl_bar(p): return _elig_bar(p) or _pos_present(p)           # the CURRENT
 # re-anchor it. Keying off BASE_REF would make every as-of year "live" and read the column for all of them,
 # which is precisely what item 2 forbids -- a 2015 season would be measured on a 2026 declaration.
 LIVE_SEASON=2026
+# SITTER_SEASON is the season the owner's injury sheet (docs/owner_annotations/SITTER_2026_v1.csv) describes. It is
+# HISTORY, not the live season: the sheet's availability haircut, out-for-remainder completion and D7 floors apply
+# when a board is valued AT that season (the live board in 2026, the -1 lens once 2027 is live), never to a later
+# season (owner ruling 2026-12-04 at the 2027 rollover: retire the sheet, nobody is pre-marked as missing 2027).
+SITTER_SEASON=2026
 def _fit_bar(p,Y):
     if Y is None or Y>=LIVE_SEASON: return _decl_bar(p)            # the live season -> the column
     r=next((x for x in p.get('scoring') or [] if x.get('year')==Y),None)
@@ -160,8 +165,8 @@ BUST_BAND={int(k):v for k,v in PMD['BUST_BAND'].items()}
 def norm(n): return " ".join(re.sub(r"[^a-z ]"," ",unidecode(n).lower()).split())
 def slug(n): return re.sub(r"[^a-z0-9]+","-",unidecode(n).lower()).strip('-')
 # birthyear is carried in-data (_by, from the sheet Age col); no fuzzy matching needed.
-AGE_REF=2026                          # "now" anchor for the age clock; bumped by forward/back board views (re-ages everyone, leaves demonstrated form fixed). Default 2026 reproduces the shipped values byte-for-byte.
-BASE_REF=2026                         # true-now anchor for demonstrated form + scoring truncation. offset=AGE_REF-BASE_REF drives the Phase-2 dev projection; BASE_REF==AGE_REF==2026 reproduces shipped values byte-for-byte.
+AGE_REF=LIVE_SEASON                   # "now" anchor for the age clock; bumped by forward/back board views (re-ages everyone, leaves demonstrated form fixed). Default 2026 reproduces the shipped values byte-for-byte.
+BASE_REF=LIVE_SEASON                  # true-now anchor for demonstrated form + scoring truncation. offset=AGE_REF-BASE_REF drives the Phase-2 dev projection; BASE_REF==AGE_REF==2026 reproduces shipped values byte-for-byte.
 _LENS_FORM=None                       # LEG E (R103.3 projection law): the forward-lens form anchor. None => balanced/back path (BASE_REF pinned to the eval year, byte-exact). Set to 2026 by rl_export's forward lens so the +1/+2 view runs offset>0 (AGE_REF>BASE_REF) => _dev_advance credits expected production through the map's OWN growth curve (no lens-only growth term; the Reid constraint). k=0 => AGE_REF==BASE_REF => byte-exact.
 _LEVEL_OVR=None                       # when set, level_now returns this (used to integrate value over the level distribution in the variance layer); None in all default/parity paths.
 def by(p): return p.get('_by') or (p['year']-18)   # FIX: _by can be present-but-None (cont.22 DOB fold-in wrote explicit None for ~302 DOB-less records); .get(key,default) would return None and crash _age_at. Guard like L367.
@@ -755,7 +760,7 @@ def los_decay(p):
     return math.exp(-LOS_C*over**LOS_P)   # yr1 -> pick value (debut signal deferred to next version)
 # ---- model core ----
 STBL=False                                   # SCALE-anchor mode: project on a stable (v18-equivalent) basis
-RW_S={2026:2.0,2025:1.0,2024:0.4,2023:0.2}
+RW_S={LIVE_SEASON:2.0,LIVE_SEASON-1:1.0,LIVE_SEASON-2:0.4,LIVE_SEASON-3:0.2}
 def level_stable(p):
     n=d=0
     for r in p['scoring']:
@@ -1069,7 +1074,7 @@ def track_delta(g,pk,sr):
     num=den=tg=0
     for s,(a,gm,yr) in sr.items():
         if STBL and s>8: continue
-        rec=1.0 if STBL else 0.78**(2026-yr)     # calendar recency: recent seasons govern the estimate
+        rec=1.0 if STBL else 0.78**(LIVE_SEASON-yr)     # calendar recency: recent seasons govern the estimate
         w=RWE.get(s,1.7)*min(gm,22)*rec; num+=(a-expected_c(g,pk,s))*w; den+=w; tg+=gm
     return (num/den,tg) if den else (None,0)
 def cohort_peak(g,pk,sr,p=None):
@@ -1184,7 +1189,7 @@ def proj_from_peak(g,lp,a,cur,lens,g0=None,fut=None,pre_hc=0.0,grace=0):
         lev=lp*frac(ag,pa,g)
         if ag<=pa: lev=max(lev,cl)
         if k==0: lev=max(lev,cl)
-        if k==0 and pre_hc>0 and BASE_REF==2026 and AGE_REF==2026: lev*=(1-pre_hc)  # B2 present-unavailability haircut (Now board only)
+        if k==0 and pre_hc>0 and BASE_REF==SITTER_SEASON and AGE_REF==SITTER_SEASON: lev*=(1-pre_hc)  # B2 present-unavailability haircut (Now board only)
         base=lev+capt_prem(lev)
         _df=disc_factor(a,d,k,lens,grace)
         if k==0: prod+=posval(base-o36_bar(g0,ag))*21/_df        # ORDER I S1 site 1 (dial off => REPL[g0])
@@ -1212,7 +1217,7 @@ def prod_floor(p,lens='bal'):
     while k<H:
         ag=a+k; wt=min(1.0,H-k)
         lev=cur*min(1.0, frac(ag,pa_,g)/max(frac(a,pa_,g),1e-6))   # ORDER B B-1: the ladder reaches the floor's decline RATIO (dial-off identical)
-        if k==0 and p.get('_avail_hc',0)>0 and BASE_REF==2026 and AGE_REF==2026: lev*=(1-p['_avail_hc'])
+        if k==0 and p.get('_avail_hc',0)>0 and BASE_REF==SITTER_SEASON and AGE_REF==SITTER_SEASON: lev*=(1-p['_avail_hc'])
         base=lev+capt_prem(lev)
         if k==0 and lowbar is not None:
             sp=SEASON_PROG                                    # banked (sp) vs present bar; remaining (1-sp) vs low bar
@@ -1308,18 +1313,18 @@ def pa(g): return PEAK_AGE[g]
 # unplayed prospects: recent national/rookie draftees not yet debuted (valued on pedigree alone, like the old engine)
 extra=[]
 for p in data:
-    if p['_grp'] in ('ND','RD') and p['year']>=2024 and p['pos'] in GRP and sum(r['games'] for r in p['scoring'])==0:
+    if p['_grp'] in ('ND','RD') and p['year']>=LIVE_SEASON-2 and p['pos'] in GRP and sum(r['games'] for r in p['scoring'])==0:
         q=dict(p); q['_unplayed']=True; extra.append(q)
 def active(p):
     if p['pos'] not in GRP or p.get('_retired'): return False
-    if p.get('_last_listed') is not None and p['_last_listed']<2026: return False  # delisted before 2026 -> off Now (recalled onto back-boards)
+    if p.get('_last_listed') is not None and p['_last_listed']<LIVE_SEASON: return False  # delisted before 2026 -> off Now (recalled onto back-boards)
     if p.get('_unplayed') or p.get('_force_active'): return True
     played=any(r['games']>=1 for r in p['scoring'])
     # `_has26` RETIRED AS A READ (2026-10-13, Phase 0.4): the flag was set at the 2026-07-02 seed and never
     # maintained (stale on 179 rows, every one a row that LATER gained a 2026 season). It is derived from the
     # scoring rows instead. Provably the same truth for every row: the flag is never true without a 2026
     # row (0 of 2,650), and a 2026 row already satisfies year>=2024 — so the disjunction is unchanged.
-    recent=any(r['year']>=2024 for r in p['scoring']) or p['year']>=2024
+    recent=any(r['year']>=LIVE_SEASON-2 for r in p['scoring']) or p['year']>=LIVE_SEASON-2
     return played and recent
 players=[p for p in (data+extra) if active(p)]
 def _dkey(p): return (p['key'] or slug(p['player']))+('|u' if p.get('_unplayed') and not p['key'] else '')
@@ -1911,8 +1916,8 @@ def _durable(p):
     ys=sorted(r['year'] for r in p['scoring'] if r['games']>=16)
     return any((y+1) in ys for y in ys)
 def _recent_starter(p):
-    g25=next((r['games'] for r in p['scoring'] if r['year']==2025),0)
-    g26=next((r['games'] for r in p['scoring'] if r['year']==2026),0)
+    g25=next((r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON-1),0)
+    g26=next((r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON),0)
     return g25>=16 or g26>=9
 def brodie_sig(p):                      # Brodie role-reliability cut (ported onto the board 2026-06-21, was compute.py-only):
     ln=level_now(p)                     # non-ruck, 5+ seasons, NOT a recent starter, NEVER durable, level>=80 -> value x0.5
@@ -1932,7 +1937,7 @@ def value(p,lens='bal'):
     relative=clamp((peak_est(p)/max(basepk_c_p(p,g,ep),40.0))**2.2, 0.40, 3.0)   # #336 AMENDMENT 2 — enumerated BPK consumer 5: the PEDIGREE PEDESTAL multiplier. His own peak against his class baseline; an established player is measured against establishers.
     # out_tilt CUT (cont.21): audited redundant with v4 — corr(out_tilt_sig, realised-v4)=-0.05, marginal R2=+0.001, coef after v4=-0.04. Same form double-count as the removed survival(). relative stays at the v4 pedigree multiplier.
     if g in('RUCK','KPF','KPD') and age(p)<=22 and relative<1.0:   # v3.4 relative-floor: young key-pos debut can't drag the pedestal below the clean pick baseline; YEAR-SCALED (more chances seen -> less lift)
-        _sc={1:1.0,2:0.8,3:0.5,4:0.2}.get(2026-p['year'],0.0); relative=relative+_sc*(1.0-relative)
+        _sc={1:1.0,2:0.8,3:0.5,4:0.2}.get(LIVE_SEASON-p['year'],0.0); relative=relative+_sc*(1.0-relative)
     decay=max(0.0,1-(seasons(p)-1)/4.5)
     decay_eff = decay if Pz is None else min(decay, Pz)   # v3.4: establishment-P only ever PULLS DOWN (min) on the pedigree track; established players P=1 -> min=decay, untouched
     pedestal = _PVC2M[min(ep,70)]*relative*surv*decay_eff   # JOB 3 (RL_PVC2): pedigree pedestal reads the migrated curve; RL_PVC2=0 => _PVC2M is PVC => byte-exact
@@ -2057,9 +2062,9 @@ for _t in ['MSD','SSP','IRE','UNR','PDA','PDN','PDS']:
         _r=sum(established(p) for p in _gp)/len(_gp); _w=len(_gp)/(len(_gp)+_PATHK); _pathpr[_t]=_w*_r+(1-_w)*_pfloorP
 def P_estab(p):
     if established(p): return 1.0
-    g3=grp3(p); Y=2026-debut(p)+1; d=debut(p)            # CLOCK FIX: Y = season ordinal (1=debut season)
+    g3=grp3(p); Y=LIVE_SEASON-debut(p)+1; d=debut(p)            # CLOCK FIX: Y = season ordinal (1=debut season)
     def _gm(r): return r['games']   # MSD debut-season game boost SCRUBBED 2026-07-05 (was x2.0 half-season standardisation)
-    Gn=sum(_gm(r) for r in p['scoring'] if d<=r['year']<2026)+(sum(r['games'] for r in p['scoring'] if r['year']==2026)/SEASON_PROG)
+    Gn=sum(_gm(r) for r in p['scoring'] if d<=r['year']<LIVE_SEASON)+(sum(r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON)/SEASON_PROG)
     base=pgrid.Praw(g3,Y,Gn)*pgrid.mat_mult(entry_age(p),Gn)         # smoothed surface x mature-entry discount
     prior=_pathpr[p['type']] if p['type'] in _pathpr else pick_prior(p)
     base=base+(1-SEASON_PROG)*max(0.0,prior-base)        # mid-season benefit-of-doubt toward the pick/pathway prior
@@ -2161,7 +2166,7 @@ def _trunc_p(p, upto):
 def _lastgameyr(p):
     ys=[r['year'] for r in p['scoring'] if r['games']>=1]; return max(ys) if ys else None
 def _on_board(p, N):                                    # on an AFL list at end of year Y=2026-N?
-    Y=2026-N
+    Y=LIVE_SEASON-N
     if debut(p)>Y: return False                         # not yet debuted by end of year Y. ND/RD/SSP debut=year+1 (=> year>Y-1, unchanged); MSD is mid-season (debut=year) so it now sits on its OWN entry-year board (mirrors the Now board carrying the current-year MSD class)
     ll=p.get('_last_listed')
     if ll is not None: return p['year']<=Y and ll>=Y     # Luke ground-truth delisting year (overrides the games proxy both ways)
@@ -2170,14 +2175,14 @@ def _on_board(p, N):                                    # on an AFL list at end 
 def _backval(p, N):
     global BASE_REF, AGE_REF
     if not _on_board(p, N): return None
-    Y=2026-N; BASE_REF=AGE_REF=Y
+    Y=LIVE_SEASON-N; BASE_REF=AGE_REF=Y
     try: return proj_value(_trunc_p(p, Y), 0)             # convex (option value) at the year-Y snapshot, same as Now -> consistent lens across the slider
-    finally: BASE_REF=AGE_REF=2026
+    finally: BASE_REF=AGE_REF=LIVE_SEASON
 for p in players:                                       # (a) active players: vM stored on their record
     p['_vM1']=_backval(p,1); p['_vM2']=_backval(p,2)
 _act_keys=set(_dkey(p) for p in players); _rb={}        # (b) retired OR delisted-not-retired players active in 2024/2025: dedup + recall
 for p in data:
-    _delisted = p.get('_last_listed') is not None and p['_last_listed']<2026
+    _delisted = p.get('_last_listed') is not None and p['_last_listed']<LIVE_SEASON
     _valuable = (p['_grp'] in ('ND','RD')) or any(r['games']>=1 for r in p['scoring'])  # pedigree anchor or demonstrated form (else unvalued, same as Now)
     if not (p.get('_retired') or (_delisted and _valuable)) or p['pos'] not in GRP: continue
     k=_dkey(p)
@@ -2198,8 +2203,8 @@ for p in data:
     if any(r['games']>=1 for r in p['scoring']): continue          # unplayed prospects only (played-then-cut handled by the recall loop above)
     if _dkey(p) in _pool_keys: continue
     e=p['year']
-    vM1=_backval(p,1) if (2025-e) in (1,2) else None               # board -1 (Y=2025): 2023/2024 entries
-    vM2=_backval(p,2) if (2024-e) in (1,2) else None               # board -2 (Y=2024): 2022/2023 entries
+    vM1=_backval(p,1) if (LIVE_SEASON-1-e) in (1,2) else None               # board -1 (Y=2025): 2023/2024 entries
+    vM2=_backval(p,2) if (LIVE_SEASON-2-e) in (1,2) else None               # board -2 (Y=2024): 2022/2023 entries
     if vM1 is None and vM2 is None: continue
     p['_vM1']=vM1; p['_vM2']=vM2; p['_backonly']=True; p['_v']=None; back_extra.append(p)
 _nM1=sum(1 for q in players+back_extra if q.get('_vM1') is not None)
@@ -2236,7 +2241,7 @@ def pe(v):
     return '50+'
 def rk(nm):
     # stdout diagnostic only (nothing downstream reads rk()). `_has26` derived from the rows, 2026-10-13: "played in 2026".
-    cs=sorted([p for p in players if norm(nm) in norm(p['player']) and (any(r['year']>=2026 and r['games']>0 for r in p['scoring']) or p['year']>=2023 or p.get('_unplayed'))],key=lambda p:-p['_v'])
+    cs=sorted([p for p in players if norm(nm) in norm(p['player']) and (any(r['year']>=LIVE_SEASON and r['games']>0 for r in p['scoring']) or p['year']>=LIVE_SEASON-3 or p.get('_unplayed'))],key=lambda p:-p['_v'])
     if not cs: cs=sorted([p for p in players if norm(nm) in norm(p['player'])],key=lambda p:-p['_v'])
     if not cs: return '%-20s NF'%nm
     p=cs[0]; return '%-20s #%-3d val%4d ~pk%-3s %-7s pk%2d %-3s'%(p['player'][:20],players.index(p)+1,p['_v'],pe(p['_v']),GRP[p['pos']],p['pick'],p['type'])

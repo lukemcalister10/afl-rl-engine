@@ -24,6 +24,8 @@ def _det_mean(a):
 with contextlib.redirect_stdout(io.StringIO()):
     import rl_model as MA, wire_redesign as W; cm=W.build()
 TR=W.TR; rd=TR.rd; cp=TR.cp; dp=TR.dp; PR=W.PR
+_LIVE=MA.LIVE_SEASON          # THE live season (rl_model.LIVE_SEASON, the one source; the start-of-2027 rollover moves it)
+_SITTER_Y=MA.SITTER_SEASON    # the season the owner's injury sheet describes (SITTER_2026_v1.csv): fixed history, never the live season
 # ==== ERA NORMALIZATION REMOVED (#334 stage B salvage, OWNER RULING — ballot word 1, 5242713366) ====
 # An era[Y] table used to be built here (mean season avg over >=6-game seasons per year, 2009-2025,
 # with REF = the mean of those years) and every career-score read was multiplied by REF/era.get(y,REF).
@@ -135,7 +137,7 @@ RUC_WAGE=float(os.environ.get('RL_RUC_WAGE','1.0'))   # #334 ITEM E1 sizing: 1.0
 # season-progress convention, one dial). Completed seasons are byte-identical (fE=1). G_ADQ (12, M1
 # proven-player recent-adequacy window) deliberately NOT prorated — outside the 6/10/14/22 enumeration.
 SEASON_FE=_season_val('calendar_progress')   # CALENDAR progress (was RL_M3_FE env / 0.58); dynamic from season_state
-INPROG_Y=int(os.environ.get('RL_M3_INPROG_Y','2026'))
+INPROG_Y=int(os.environ.get('RL_M3_INPROG_Y',str(_LIVE)))
 # ==== RL_AVAIL — LTI/AVAILABILITY LAYER (Chapter-3 2026-07-09; register-driven; touches register keys only) ==
 # Part 1 (current-season nerf, R-iv = season-state at the proration seam): for a register name out for the
 # remainder of 2026, his 2026 is COMPLETE at his real games — so his effective season fraction is 1.0 (NOT the
@@ -155,7 +157,7 @@ def _fe_p_one(p):                                             # True iff this pl
     return bool(st and st.get('out'))
 def _fEy(Y,p=None):
     if Y==INPROG_Y:
-        return 1.0 if _fe_p_one(p) else SEASON_FE
+        return 1.0 if (Y==_SITTER_Y and _fe_p_one(p)) else SEASON_FE   # the sheet's out rows: complete in the SHEET's season only
     return 1.0
 def _playable(p,Y):                                           # full-season-equivalent games playable since debut
     return cp.SEASON*(max(0,Y-cp.debutyr(p))+(_fEy(Y,p) if Y>=cp.debutyr(p) else 0.0))
@@ -475,7 +477,7 @@ def _b6_predict(p,Y):
         with contextlib.redirect_stdout(io.StringIO()): b=np.asarray(cp.cond_prior_band(p,cm,Y))
         hit=(b,float(q97m.predict(f)[0])); _B6_PRED[k]=hit
     return hit[0].copy(),hit[1]
-def b6(p,Y=2026):
+def b6(p,Y=_LIVE):
     b_age=_b6_core(p,Y)
     # LEG F4 §2.vii: temper this band's AGE_REF advance to r_pop(age) — read #1 of the two granted sites.
     if _lsym_active() and Y!=MA.BASE_REF:                     # forward lens only; k=0 (Y==BASE_REF) => skip (byte-exact)
@@ -486,7 +488,7 @@ def b6(p,Y=2026):
             b_age=_lsym_blend(b_form,b_age,a0)
             MA.AGE_REF=Y; MA.BASE_REF=_bf; MA._pe_clear()     # restore the forward-lens clock the caller set
     return b_age
-def price6(p,bb,Y=2026):
+def price6(p,bb,Y=_LIVE):
     sav=dict(MA.REPL)
     try:
         for g in MA.REPL: MA.REPL[g]=sav[g]-rd.REPL_DROP.get(g,0)
@@ -874,7 +876,7 @@ def rho_out(p, pos):
     for x in p.get('scoring') or []:
         _gm=x.get('games',0) or 0
         if _gm<=0: continue                                       # games>0 only; NO other exclusion (the LAW)
-        _u=_gm*(MA.UNCOMP_DECAY**(2026-x['year']))                # season weight = games × recency (decay d per year back)
+        _u=_gm*(MA.UNCOMP_DECAY**(_LIVE-x['year']))                # season weight = games × recency (decay d per year back)
         _num+=_u*(x['avg']-MA.REPL[pos]); _den+=_u
     if _den<=0.0: return None                                     # no played season => zero-evidence identity (w=0)
     return _num/_den                                              # weighted mean of (avg − REPL[pos]); RHO_DEN = its proven MEDIAN
@@ -904,7 +906,7 @@ def _uncomp_prod(pr,p,Y,bb):
         _UC_CAL['v0p'][pos]=_UC_CAL['v0p'].get(pos,0.0)+v0p
     _C=1.0 if MA._UNCONSERVE else _UC_C.get(pos,1.0)               # §3 per-position production-side renorm; RL_UNCONSERVE=1 => C≡1 (UNFUNDED measurement, item 256/257); OFF => C[pos] (shipped, byte-exact)
     return _C*v0p+delta                                            # production-side renorm; captain delta additive & nominal
-def raw_ev(p,Y=2026):
+def raw_ev(p,Y=_LIVE):
     _bb=b6(p,Y); pr=price6(p,_bb,Y)
     # ORDER 44 LAW-9 LEG RETIRED with its dial: the +conserve variants were never the shipped
     # default (RAW/unconserved was, under the owner's recorded waiver v830), and the
@@ -960,7 +962,7 @@ for pos in ['MID','SF','KPF','SD','KPD','RUCK']:
     if _ISOFADE: fs=IsotonicRegression(increasing=False).fit_transform(PICKS,fs)   # LEG A (a): monotonize the MULTIPLIER (the ratio is non-monotone even though the numerator is) — kills the Newcombe trough
     ISO[pos]=(np.array(PICKS), fs)
 def iso_corr(pos,pk): xs,fs=ISO[pos]; return float(np.interp(min(pk,70),xs,fs))
-def iso_eff(p,Y=2026):                                        # LEG A (b): per-REAL-player EFFECTIVE iso — the pick tax faded on the v2.10 evidence weight w=E_q
+def iso_eff(p,Y=_LIVE):                                        # LEG A (b): per-REAL-player EFFECTIVE iso — the pick tax faded on the v2.10 evidence weight w=E_q
     # ORDER 30B — THE PAR-BUILT ISO PICK-TAX IS DELETED FROM THE PRODUCTION PATH (was the RL_O30B_NOISO measurement
     # dial, implied ON by the adopted chain; hard-wired 2026-10-14): the ISO table is BUILT FROM par_at synths
     # (above) and is a PICK-side correction on the production leg — the two properties that put it on the
@@ -1135,7 +1137,7 @@ _b6_pre_v7=b6
 # the v7 taper path it guarded (`_v7(bb,p,Y)` on a real row) — the off-path that reproduced a05fe951. rl_model's
 # RL_O33 stage dial, the OTHER route to this expression, is hard-wired OFF in the same act (the ladder stays
 # OWNER-KILLED), so the ceiling fix is reached through this one line and nothing else.
-def b6(p,Y=2026):
+def b6(p,Y=_LIVE):
     return _b6_pre_v7(p,Y)   # ORDER B B-3 TAPER RETIREMENT (stage 2 after the B-A1 re-map; was 3): asc == 1, band[5] stays max(q97m, q90) exactly as _b6_core emits it — the derivation's boundary solution in every band; kills all 341 v-inversions by construction; q97m itself untouched (bake-time refit per R-W6).
 cp._lvl_eff=_inferM1; cp._feat=_feat_infer   # M1 level bind (was _lvl_eff_infer) + STEP1 inference feature path (q97m + ISO + POLE above used ORIGINAL features)
 # ==== THE ABSENCE TERM (Option C, owner-ruled 2026-07-14) =========================================
@@ -1200,8 +1202,8 @@ def _abs_gap(p,Y):
         if prior and j<len(tl):
             ret=tl[j][0]
             if ret<=Y:
-                last=prior[-1]; a=cp._age_asof(p,2026)
-                age_pre=(a-(2026-last)) if a is not None else None
+                last=prior[-1]; a=cp._age_asof(p,_LIVE)
+                age_pre=(a-(_LIVE-last)) if a is not None else None
                 npost=sum(1 for x in p['scoring'] if x['games']>=10 and x['year']>ret and (d0-1)<x['year']<=Y)  # RETIRED schedule counter — report only
                 gpost=sum(x['games'] for x in p['scoring'] if x['games']>0 and x['year']>=ret and (d0-1)<x['year']<=Y)  # R100.11 EVIDENCE WEIGHT: games since return (return season is the first evidence)
                 best=dict(age_pre=age_pre,ret=ret,last=last,npost=npost,gpost=gpost)   # keep LATEST qualifying gap
@@ -1234,7 +1236,11 @@ cp._lvl_eff=_lvl_eff_abs
 # CLOCKS only (using plain ev(p,Y-1) would re-prorate the decay channel M2 already prorates). With the
 # pin OFF every wrapper is an identity passthrough — byte-exact by construction (verified in the D7 cut).
 _M3PIN={'on':False}
-M3_INPROG_Y=int(os.environ.get('RL_M3_INPROG_Y','2026'))      # the season in progress at the store cut
+M3_INPROG_Y=int(os.environ.get('RL_M3_INPROG_Y',str(_LIVE)))
+if INPROG_Y!=_LIVE or M3_INPROG_Y!=_LIVE or int(getattr(cp,'EXPO_INPROG_Y',_LIVE))!=_LIVE:
+    raise SystemExit('ONE-SEASON HALT: the in-progress year (RL_M3_INPROG_Y=%s, RL_EXPO_INPROG_Y=%s in data/model_config.json) is not '
+                     'the live season rl_model.LIVE_SEASON=%s. They name the same fact; move them together.'
+                     %(INPROG_Y,getattr(cp,'EXPO_INPROG_Y',None),_LIVE))      # the season in progress at the store cut
 _m3_age_asof0=cp._age_asof; _m3_age0=MA.age; _m3_ten0=PR.tenure; _m3_eo0=_eo; _m3_feat0=cp._feat
 def _m3_age_asof(p,Y):
     a=_m3_age_asof0(p,Y)
@@ -1347,7 +1353,7 @@ def _kpf_LD(p,Y):
     _nuke=set()
     if _AVAIL_ON:
         _st=_AVAIL_STATE.get(p.get('key'))
-        if _st and _st.get('out'): _nuke={2026}                # the injured current season (register-flagged)
+        if _st and _st.get('out'): _nuke={_SITTER_Y}                # the injured current season (register-flagged)
     _ext=min(2,len(_nuke)); _lo=Y-3-_ext                        # extend back year-for-year, capped +2
     ls=sorted((a for y,a,gg in ((x['year'],x['avg'],x.get('games',0)) for x in p['scoring'])
                if _lo<=y<=Y and y not in _nuke and gg>=12.0*(_fEy(Y,p) if y==Y else 1.0)),reverse=True)
@@ -1437,7 +1443,7 @@ def _proj_w4(g,lp,a,cur,lens,g0=None,fut=None,pre_hc=0.0,grace=0):
         lev=lp*MA.frac(ag,pa,g)
         if ag<=pa: lev=max(lev,cl)
         if k==0: lev=max(lev,cl)
-        if k==0 and pre_hc>0 and MA.BASE_REF==2026 and MA.AGE_REF==2026: lev*=(1-pre_hc)  # RL_AVAIL present haircut L_p (was _b2hc)
+        if k==0 and pre_hc>0 and MA.BASE_REF==_SITTER_Y and MA.AGE_REF==_SITTER_Y: lev*=(1-pre_hc)  # RL_AVAIL present haircut L_p (was _b2hc)
         # (the Part-2 return-season haircut lev*=(1-ret_hc) stood here until 2026-10-14; it never fired under ORDER 42 and is deleted with the LTI register)
         base=lev+MA.capt_prem(lev)
         Wk=_w4_W(k,ctx)
@@ -1486,7 +1492,7 @@ def _prod_floor_w4(p,lens='bal'):
     while k<H:
         ag=a+k; wt=min(1.0,H-k)
         lev=cur*min(1.0, MA.frac(ag,pa_,g)/max(MA.frac(a,pa_,g),1e-6))   # ORDER B B-1 ladder in the floor ratio (dial-off identical)
-        if k==0 and p.get('_avail_hc',0)>0 and MA.BASE_REF==2026 and MA.AGE_REF==2026: lev*=(1-p['_avail_hc'])  # RL_AVAIL: register-driven present haircut (was _b2hc; R-B2HC retired)
+        if k==0 and p.get('_avail_hc',0)>0 and MA.BASE_REF==_SITTER_Y and MA.AGE_REF==_SITTER_Y: lev*=(1-p['_avail_hc'])  # RL_AVAIL: register-driven present haircut (was _b2hc; R-B2HC retired)
         base=lev+MA.capt_prem(lev)
         if k==0 and lowbar is not None:
             sp=MA.SEASON_PROG                                 # banked (sp) vs present bar; remaining (1-sp) vs low bar
@@ -1547,7 +1553,7 @@ def _ycred_games(p,Y):                                        # EVIDENCE QUANTIT
     # during LTI windows, fading the young credit as if he had played — the owner viewed the pause-vs-advance
     # named table (O'Farrell -206, Gibcus -17; Darcy/Motlop/Flanders past G0, Δ0) and ruled advance. The flip is
     # this config default + the ruling-config assertion (ruling_config_check.py) that makes a paused bake fail.
-    if _LTI_CLOCK=='advance' and _AVAIL_ON and Y>=2026:
+    if _LTI_CLOCK=='advance' and _AVAIL_ON and Y>=_SITTER_Y:
         _st=_AVAIL_STATE.get(p.get('key'))
         if _st and _st.get('out'): g+=float(_st['L'])*float(cp.SEASON)
     return g
@@ -1570,7 +1576,7 @@ def _ycred_mult(p,Y):
     phi=(1.0-g/_YC_G0)**2                                     # full at zero evidence; C1 landing at G0
     return 1.0+_YC_W*R*phi
 _raw_ev_w4_0=raw_ev
-def raw_ev(p,Y=2026):                                        # W4: context-setting wrapper (real players only; synths delegate clean) + L1c credit
+def raw_ev(p,Y=_LIVE):                                        # W4: context-setting wrapper (real players only; synths delegate clean) + L1c credit
     prev=_W4CTX['on']; _W4CTX['on']=_w4_ctx(p,Y)
     # ORDER I (RL_O36): S1's scope rides the ENGINE'S OWN real-player boundary — the same wrapper, the
     # same try/finally. Outside it (synthetic band nodes, the baseline-draftee curve, the pedigree
@@ -1587,7 +1593,7 @@ def raw_ev(p,Y=2026):                                        # W4: context-setti
     finally: _W4CTX['on']=prev; MA._O36_SCOPE['on']=_o36prev
 _B6PIN={'L':None}                                            # W4 KPF: band pin — collapse the forward band to one level (production-implied EFV probe)
 _b6_pre_w4=b6
-def b6(p,Y=2026):
+def b6(p,Y=_LIVE):
     if _B6PIN['L'] is not None: return np.full(6,float(_B6PIN['L']))
     return _b6_pre_w4(p,Y)
 def _kpf_prod_efv(p,Y,L=None):
@@ -1599,13 +1605,13 @@ def _kpf_prod_efv(p,Y,L=None):
         with contextlib.redirect_stdout(io.StringIO()): return raw_ev(p,Y)*iso_eff(p,Y)   # LEG A site 1/6 (was iso_corr(gfut,effpk))
     finally: _B6PIN['L']=None
 # ===== helpers for delist + staleness =====
-def delisted(p): return bool(p.get('_retired')) or (p.get('_last_listed') is not None and p['_last_listed']<2026)
+def delisted(p): return bool(p.get('_retired')) or (p.get('_last_listed') is not None and p['_last_listed']<_LIVE)
 def draftval(p): return float(MA.PVC[min(MA.effpk(p),cp.KMAX)])
-def bestlvl(p,Y=2026):
+def bestlvl(p,Y=_LIVE):
     s=[a for y,a in [(x['year'],x['avg']) for x in p['scoring'] if x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0) and x['year']<=Y]]   # D10: 6-bar prorated in-progress
     return max(s) if s else 0.0
-def nseas(p,Y=2026): return sum(1 for x in p['scoring'] if x['games']>=6 and x['year']<=Y)   # unprorated career counter (harness/diagnostic callers)
-def nseas_pro(p,Y=2026):                                      # D10: qualification judged against PLAYABLE games (6-bar -> 6*fE for the in-progress season)
+def nseas(p,Y=_LIVE): return sum(1 for x in p['scoring'] if x['games']>=6 and x['year']<=Y)   # unprorated career counter (harness/diagnostic callers)
+def nseas_pro(p,Y=_LIVE):                                      # D10: qualification judged against PLAYABLE games (6-bar -> 6*fE for the in-progress season)
     return sum(1 for x in p['scoring'] if x['year']<=Y and x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0))
 # ===== GAMES-RAMP SIT-OUT TREATMENT (D10 03/07/2026) — the retired-PVC anchor is PURGED =====
 # Replaces the flat SITOUT_RETAIN x draftval anchor (obituary: BOARD_LAYERS_OBITUARY.md; derivation:
@@ -1877,7 +1883,7 @@ def _ruc_head_core(pk,a):                                     # W4: SMOOTH young
     fpk=float(np.interp(float(min(pk,99)),[1.,4.,18.,30.],[0.7,1.0,1.0,0.0]))
     fage=float(np.clip((25.0-(a if a is not None else 21.0))/4.0,0.0,1.0))
     return 1.0+RUC_YRH*fpk*fage
-def _ruc_head_mult(p,Y=2026): return _ruc_head_core(MA.effpk(p),cp._age_asof(p,Y))   # PRODUCTION leg: as-of age (a 24yo producer keeps headroom; a 30yo does not)
+def _ruc_head_mult(p,Y=_LIVE): return _ruc_head_core(MA.effpk(p),cp._age_asof(p,Y))   # PRODUCTION leg: as-of age (a 24yo producer keeps headroom; a 30yo does not)
 def _ruc_head_v0(p):                                          # V0/SCAFFOLD leg: DRAFT-TIME age (V0 is a draft-time anchor -> D14a same pos x draft-age x pick law preserved by construction)
     return _ruc_head_core(MA.effpk(p), cp._age_asof(p, p.get('year') or (cp.debutyr(p)-1)))
 # ===== #326 ENTRY ANCHOR, PART 1 — THE LADDER-CURRENCY SITE (the RUCK prior cap's pick-capital basis).
@@ -1901,7 +1907,7 @@ def _cap_basis(p):
         _d=day0_v0(p) if (globals().get('_ENTRY29B') and 'day0_v0' in globals()) else None
         return float(_d) if _d is not None else float(MA.pool_level(p))
     return draftval(p)
-def _ruc_ceiling(p,Y=2026):                                   # production-derived $ ceiling for a real ruck (bestlvl->$)
+def _ruc_ceiling(p,Y=_LIVE):                                   # production-derived $ ceiling for a real ruck (bestlvl->$)
     s=bestlvl(p,Y)
     if s<=0: return RUC_PRIOR_CAP*_cap_basis(p)*_ruc_head_v0(p)  # NO qualified production -> prior cap stands (x smooth young headroom, draft-age keyed like the scaffold it mirrors) [#326: pool entrants on their own division level]
     if 'grid' not in _RUCCEIL: _build_ruc_ceiling()
@@ -3007,7 +3013,7 @@ def _staleness_grade(p,Y,pos):
     qv=(live[0]['avg'])/max(MA.REPL.get(pos,1e-9),1e-9)   # RAW season avg (era normalization removed — #334 stage B owner ruling)
     gap=Y-max(prior_qual)
     return float(np.interp(qv,_D8Q,_D8G1 if gap==1 else _D8G2))
-def ev(p,Y=2026):
+def ev(p,Y=_LIVE):
     # (1) delist -> near-zero (no future keeper value) — D10: scrap re-anchored to the LIVE start value
     if delisted(p): return round(0.02*entry_anchor(p))   # 2026-12-04: the entry value, not the retired v0 surface
     e=_prod_path(p,Y)                                        # (3) isotonic guard inside; family games-axis smoothing
@@ -3108,7 +3114,7 @@ _ev_click=ev                                                  # the full-click e
 def _m3_s(p,Y):
     gy=sum(x['games'] for x in p['scoring'] if x['year']==Y)
     return float(np.clip(1.0-gy/M3_DEN,0.0,1.0))
-def _ev_m3(p,Y=2026):
+def _ev_m3(p,Y=_LIVE):
     v=_ev_click(p,Y)
     if Y!=M3_INPROG_Y or M3_FE>=1.0 or delisted(p): return v  # delisted: both evals identical (no clock read) — skip the double eval
     s=_m3_s(p,Y)
@@ -3146,7 +3152,7 @@ ev_prefloor=_ev_m3                                            # harnesses read t
 # PDN, PDS, SSP and UNR rows are pickless by construction — that is what those pathways ARE — so gating on it
 # would have excluded six of the nine divisions from the ruling. It still excludes a pickless NON-pool row,
 # which is the case it was written for. Retired/delisted/gate-synthetic rows stay out, exactly as before.
-def ev(p,Y=2026):
+def ev(p,Y=_LIVE):
     v=ev_prefloor(p,Y)
     # ORDER 30B-P, STOP §5 Q4 — THE YEAR-ZERO FLOOR IS REPLACED, NOT WRAPPED. `floor_frac x entry_anchor` is
     # an ANCHOR LOWER BOUND: it is the third object in the supersession list and the ablation that identified
@@ -3378,7 +3384,7 @@ if _ENTRY29B:
                                  'the position-blind ladder.'%(p.get('player'),MA.gfut(p),sorted(_POSV)))
             return float(_row[int(_pk)])
         return None
-    def _entry29b_derived(p,Y=2026):
+    def _entry29b_derived(p,Y=_LIVE):
         """The printed day-0 price this row MUST carry at as-of year Y, in BOARD currency — or None if the
         row is not a day-0 entrant at Y. This is the ONE predicate; the ev branch and the boot-class assert
         in rl_export both read it, so they cannot drift apart."""
@@ -3501,7 +3507,7 @@ def fade30b_of(p,Y):
     return fade30b_D(fade30b_clock(p,Y))
 _entry30b_price=None
 if _ENTRY29B:
-    def _entry30b_price(p,Y=2026):
+    def _entry30b_price(p,Y=_LIVE):
         """The printed sitter price this row MUST carry at as-of year Y, in BOARD currency, or None if he is
         not a sitter at Y. ONE predicate: the ev branch and the rl_export boot-class assert both read it."""
         _d0=_entry29b_derived(p,Y)
@@ -3604,7 +3610,7 @@ def sigma30bp_raw(g):
             f=(g-xs[i])/(xs[i+1]-xs[i])
             return _math.exp((1.0-f)*_math.log(ys[i])+f*_math.log(ys[i+1]))
     return ys[-1]
-def pv_games(p,Y=2026):
+def pv_games(p,Y=_LIVE):
     """The games axis sigma reads: career games as of Y, with ruling 5's MSD games-of-12 scaling."""
     _msd=(p.get('type')=='MSD'); _e=int(p.get('year') or 0); _k=float(cp.SEASON)/12.0
     _g=0.0
@@ -5220,7 +5226,7 @@ _PV['blend']=_pv_order31
 # which is what keeps F1's byte-exact off-proof meaningful. The wall below (pi(0)==D) still
 # holds because the gameless 'none' cells sit below the (O47-stepped) fade everywhere measured;
 # the widening binds only on cameo evidence, through L1's cells, never the maturation term.
-def _entry30b_price(p,Y=2026,__d=_entry29b_derived):
+def _entry30b_price(p,Y=_LIVE,__d=_entry29b_derived):
     _d0=__d(p,Y)
     if _d0 is None: return None
     if not (_O46 and _o46_class(p,Y)):
@@ -5243,7 +5249,7 @@ for _p in MA.data:
     # capped by its own final guard) is switched off here, as the guard's own off-leg is. The 2026 draft
     # intake changed the pricing order so this check first ran at the present, where the floor binds on
     # twelve 2024/2025 unplayed draftees; the identity pi_raw(0) == D holds for every row.
-    _Yc=2026
+    _Yc=_LIVE
     _gg=pv_games(_p,_Yc)
     if _gg<=0.0:
         if o31_stall_run(_p,_Yc)>0: _o31_bad.append(('s>0 at g==0',_p.get('key')))
@@ -5834,18 +5840,18 @@ def find(nm):
 def _uncomp_scope(_p):                                        # valuation scope = active board population
     return _isreal(_p) and not delisted(_p) and not _p.get('_retired')
 if MA._UNCOMP and MA.UNCOMP_S is not None:
-    MA.BASE_REF=MA.AGE_REF=2026; MA._pe_clear()              # pin MA's clock to the present (mirrors rl_export.py); level_now/ev = the 2026 surface
+    MA.BASE_REF=MA.AGE_REF=_LIVE; MA._pe_clear()              # pin MA's clock to the present (mirrors rl_export.py); level_now/ev = the 2026 surface
     # (1) V_ref_b[pos] = MEDIAN captain-free price6 (pr0); RHO_DEN[pos] = MEDIAN rho_out; over the
     #     DEMONSTRATED-PROVEN pop { gfut==pos, _nqual(_,2026) >= PROVEN_N(=4), in scope }.
     _vb_pool={}; _rd_pool={}
     for _p in MA.data:
-        if not _uncomp_scope(_p) or _nqual(_p,2026)<PROVEN_N: continue
+        if not _uncomp_scope(_p) or _nqual(_p,_LIVE)<PROVEN_N: continue
         _g=MA.gfut(_p)
         if _g not in MA.REPL: continue
         _prev=MA._CAPT_OFF['on']; MA._CAPT_OFF['on']=True
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                try: _pr0=price6(_p,b6(_p,2026),2026)
+                try: _pr0=price6(_p,b6(_p,_LIVE),_LIVE)
                 except Exception: _pr0=None
         finally: MA._CAPT_OFF['on']=_prev
         _ro=rho_out(_p,_g)                                    # ρ_num (games×recency, memo §2.1 ⟪v1.2⟫) — reached ONLY when s is set
@@ -5860,7 +5866,7 @@ if MA._UNCOMP and MA.UNCOMP_S is not None:
     with contextlib.redirect_stdout(io.StringIO()):
         for _p in MA.data:
             if not _uncomp_scope(_p): continue
-            try: ev(_p,2026)
+            try: ev(_p,_LIVE)
             except Exception: pass
     _UC_CAL['on']=False
     for _g,_s0 in _UC_CAL['pr0'].items():
@@ -5957,7 +5963,7 @@ def _o42_state(_skeys,_allrecs):
     _out={}
     for _k in sorted(_keys):
         _p=_skeys[_k]
-        _g=next((x['games'] for x in (_p.get('scoring') or []) if x['year']==2026),0)
+        _g=next((x['games'] for x in (_p.get('scoring') or []) if x['year']==_SITTER_Y),0)
         _row=None
         for _f in ('key','player'):
             if _p.get(_f) and _n2(_p[_f]) in _wantg: _row=_wantg[_n2(_p[_f])]; break
@@ -6008,7 +6014,7 @@ if _AVAIL_ON:
     # deleted with the LTI register, and nothing is set in its place.)
     # (1) layer-OFF baseline for attribution — _AVAIL_STATE empty, _avail_hc 0
     with contextlib.redirect_stdout(io.StringIO()):
-        _ev_off={_k:ev(_p,2026) for _k,_p in _reg_recs.items()}
+        _ev_off={_k:ev(_p,_SITTER_Y) for _k,_p in _reg_recs.items()}
     # (2) Part 1 ON: season-state override (_AVAIL_STATE) + present haircut _avail_hc=L_p
     _AVAIL_STATE.update(_st)
     for _k,_p in _reg_recs.items():
@@ -6020,7 +6026,7 @@ if _AVAIL_ON:
         _p['_lti_reg']={'section':_s['section'],'designations':_s['designations'],'out':_s['out'],
                         'L':round(_s['L'],4),'return_arm':_s['return_arm'],'ret_year':_s['ret_year'],'flags':_flags}
     with contextlib.redirect_stdout(io.StringIO()):
-        _ev_p1={_k:ev(_p,2026) for _k,_p in _reg_recs.items()}    # Part-1-only value
+        _ev_p1={_k:ev(_p,_SITTER_Y) for _k,_p in _reg_recs.items()}    # Part-1-only value
     # (3) report-only flags on the sheet state. (The Part-2 loop that stood here set _lti_ret_hc /
     #     _lti_return_hc / _lti_ret_year — always 0 / 0.0 / 2027 under ORDER 42 — and was deleted
     #     2026-10-14 with the LTI register. Nothing sets those fields now; the board's lti_return_hc
@@ -6030,7 +6036,7 @@ if _AVAIL_ON:
     # (4) full eval + SEPARABLE attribution: avail_nerf (Part 1) + lti_ret_delta (Part 2, 0 since 2026-10-14) — G-ATTR
     with contextlib.redirect_stdout(io.StringIO()):
         for _k,_p in _reg_recs.items():
-            _vfull=ev(_p,2026)
+            _vfull=ev(_p,_SITTER_Y)
             _p['_avail_nerf']=int(_ev_p1[_k]-_ev_off[_k])         # Part-1 delta
             _p['_lti_ret_delta']=int(_vfull-_ev_p1[_k])           # Part-2 delta (0: there is no return arm since 2026-10-14)
             _AVAIL_MOVERS.append((_k,_p.get('player'),_ev_off[_k],_ev_p1[_k],_vfull,
@@ -6078,8 +6084,8 @@ for _k in _D7_TREATED:
                          %(_k,len(_rs)))
     _p=_rs[0]
     with contextlib.redirect_stdout(io.StringIO()):
-        _v_inj=ev(_p,2026)
-        _d_liv=float(o31_D(_p,2026))                    # the sitter fade at his LIVE (injury) depth
+        _v_inj=ev(_p,_SITTER_Y)
+        _d_liv=float(o31_D(_p,_SITTER_Y))                    # the sitter fade at his LIVE (injury) depth
     # ---- THE HEALTHY COUNTERPART: all six live injury sites off for THIS ROW ONLY ----
     _sv_state=_AVAIL_STATE.pop(_k,None)                 # sites 1,2,3
     _sv_hc=_p.get('_avail_hc',0.0)
@@ -6087,8 +6093,8 @@ for _k in _D7_TREATED:
     _D7_HEALTHY_KEYS.add(_k)                            # sites 6,7 (via o41_injured)
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            _v_hth=ev(_p,2026)
-            _d_hth=float(o31_D(_p,2026))                # the same fade at his HEALTHY depth
+            _v_hth=ev(_p,_SITTER_Y)
+            _d_hth=float(o31_D(_p,_SITTER_Y))                # the same fade at his HEALTHY depth
     finally:
         _D7_HEALTHY_KEYS.discard(_k)
         if _sv_state is not None: _AVAIL_STATE[_k]=_sv_state
@@ -6096,10 +6102,10 @@ for _k in _D7_TREATED:
     # D7-F6 — THE MEASUREMENT MUST BE NON-DESTRUCTIVE. If the row does not restore EXACTLY, the
     # probe is corrupting the board and nothing it produced can be trusted. HALT, never warn.
     with contextlib.redirect_stdout(io.StringIO()):
-        _v_back=ev(_p,2026)
+        _v_back=ev(_p,_SITTER_Y)
     if _v_back!=_v_inj:
         _D7_BAD.append((_k,_v_inj,_v_back))
-    _g26=next((x['games'] for x in (_p.get('scoring') or []) if x['year']==2026),0)
+    _g26=next((x['games'] for x in (_p.get('scoring') or []) if x['year']==_SITTER_Y),0)
     _D7_ROWS.append({'key':_k,'player':_p.get('player'),'g2026':int(_g26 or 0),
                      'v_injury':float(_v_inj),'v_healthy':float(_v_hth),
                      'won':('healthy' if _v_hth>_v_inj else ('injury' if _v_inj>_v_hth else 'tie')),
@@ -6113,13 +6119,13 @@ if _D7_BAD:
                      'healthy-counterpart measurement: %s. The measurement is mutating the board '
                      'it is measuring; no price it produced can be trusted.'%(len(_D7_BAD),_D7_BAD[:6]))
 _ev_pre43=ev
-def ev(p,Y=2026,__inner=_ev_pre43):
+def ev(p,Y=_LIVE,__inner=_ev_pre43):
     """ORDER D7 (RL_O43) — THE PARITY GUARD, at the one law. The row's LIVE price is lifted to its
     healthy counterpart whenever the injury regime would have charged it more. max only: a row
     whose injury regime already prices above its counterpart (a Murphy-type riser) is returned
     UNTOUCHED, because the shield is not a charge. Dial off => this wrapper is never installed."""
     _v=__inner(p,Y)
-    if int(Y)==2026:
+    if int(Y)==_SITTER_Y:
         _f=_D7_FLOOR.get(p.get('key'))
         if _f is not None and _f>_v: return _f
     return _v
@@ -6177,7 +6183,7 @@ if _D7_DFADE:
         HEALTHY-counterpart fade at Y=2026. max only: a row whose live fade already sits at or above
         its healthy one is returned UNTOUCHED. Dial off => this wrapper is never installed."""
         _d=__inner(p,Y)
-        if int(Y)!=2026: return _d
+        if int(Y)!=_SITTER_Y: return _d
         _pr=_D7_DFADE.get(p.get('key'))
         if not _pr: return _d
         _dl,_dh=_pr
@@ -6231,13 +6237,13 @@ if _O45:
                                                     # the landed constant lives HERE, not only in
                                                     # the manifest.
     _ev_pre45=ev
-    def ev(p,Y=2026,__inner=_ev_pre45):
+    def ev(p,Y=_LIVE,__inner=_ev_pre45):
         """ORDER 45 (RL_O45) — THE POSITION-SCALED SAFETY NET, at the one law. A tenure-1-4,
         entry-age-<22, no-banked-level row with >=1 career game is lifted toward its own
         scoring-stripped counterfactual by lambda(cameo) on the position-scaled knots. A max,
         so it can only raise. Dial off => this wrapper is never installed."""
         _v=__inner(p,Y)
-        if int(Y)!=2026 or p.get('_retired'): return _v
+        if int(Y)!=_LIVE or p.get('_retired'): return _v
         if p.get('key') is None: return _v                     # a KEYLESS row is a synthetic probe (gates and
                                                                # diagnostics build them to test the BASE laws):
                                                                # no store identity => the net does not apply,
@@ -6245,7 +6251,7 @@ if _O45:
                                                                # by review finding NEW-1 — a probe that grows a _by
                                                                # must not slip past a guard nested in the _by branch.
                                                                # Measured: 0 of 2650 store rows are keyless.
-        _sc=[x for x in (p.get('scoring') or []) if x.get('year',0)<=2026]
+        _sc=[x for x in (p.get('scoring') or []) if x.get('year',0)<=_LIVE]
         _g=sum(x.get('games',0) for x in _sc)
         if _g<1: return _v
         _bk=sum(1 for x in _sc if x.get('games',0)>=6)
@@ -6257,7 +6263,7 @@ if _O45:
                                                    # current one; a completed first banked season,
                                                    # more than one, or dial off => the hard edge,
                                                    # byte-for-byte
-        _ten=2026-int(p.get('year') or 2026)+1
+        _ten=_LIVE-int(p.get('year') or _LIVE)+1
         if _ten<1 or _ten>4: return _v
         _by=p.get('_by')
         if not _by:
@@ -6305,7 +6311,7 @@ if _O45:
 # stamp), and the cap can never bite below the standing price. Costs one extra pricing per IN-CLASS
 # row only. Dial off => _O46 is False, the branch below never runs, the call passes through.
 _ev_pre46g=ev
-def ev(p,Y=2026,__inner=_ev_pre46g):
+def ev(p,Y=_LIVE,__inner=_ev_pre46g):
     _v=__inner(p,Y)
     if not _O46 or p.get('_retired') or p.get('key') is None or not _o46_class(p,Y):
         return _v
@@ -6347,14 +6353,14 @@ if _O49:
     _O49_TAU=2.5
     _O49_GMAX=12
     _ev_pre49=ev
-    def ev(p,Y=2026,__inner=_ev_pre49):
+    def ev(p,Y=_LIVE,__inner=_ev_pre49):
         _v=__inner(p,Y)
-        if int(Y)!=2026 or p.get('_retired'): return _v
+        if int(Y)!=_LIVE or p.get('_retired'): return _v
         if p.get('key') is None: return _v                     # keyless synthetic probes test the BASE laws
-        _sc=[x for x in (p.get('scoring') or []) if x.get('year',0)<=2026]
+        _sc=[x for x in (p.get('scoring') or []) if x.get('year',0)<=_LIVE]
         _g=sum(x.get('games',0) for x in _sc)
         if _g<1 or _g>_O49_GMAX: return _v
-        _ten=2026-int(p.get('year') or 2026)+1
+        _ten=_LIVE-int(p.get('year') or _LIVE)+1
         if _ten<1 or _ten>4: return _v
         _by=p.get('_by')
         if not _by:
@@ -6384,7 +6390,7 @@ reason={'Ronin O':'delisted, 0g -> ~0','Will Martyn':'delisted, 0g -> ~0','Sam P
 for nm in before:
     p=find(nm)
     if not p: continue
-    print(f"{p['player'][:22]:22s}{MA.gfut(p):8s}{MA.effpk(p):3d}{nseas(p):3d}{PR.tenure(p,2026):4d}{('Y' if delisted(p) else '-'):>5s}{draftval(p):6.0f}{before[nm]:7d}{ev(p):7d}  {reason[nm]}")
+    print(f"{p['player'][:22]:22s}{MA.gfut(p):8s}{MA.effpk(p):3d}{nseas(p):3d}{PR.tenure(p,_LIVE):4d}{('Y' if delisted(p) else '-'):>5s}{draftval(p):6.0f}{before[nm]:7d}{ev(p):7d}  {reason[nm]}")
 print("\n=== MONOTONICITY + deep-pick AFTER ===")
 for pos in ['KPF','MID']:
     for pk in [1,2,3,20,60]:
@@ -6395,7 +6401,7 @@ print(f"\n=== Coleman vs Stephens: Coleman {ev(c)} {'>=' if ev(c)>=ev(s) else '<
 
 print("\n\n════════ DIAGNOSE Harrison/Stephens + GATE1 + deep collapse + falsifier (wired) ════════")
 def band_dump(p):
-    b=b6(p); pos=MA.gfut(p); par=PR.par_at(pos,min(MA.effpk(p),cp.KMAX),min(max(PR.tenure(p,2026),1),6))
+    b=b6(p); pos=MA.gfut(p); par=PR.par_at(pos,min(MA.effpk(p),cp.KMAX),min(max(PR.tenure(p,_LIVE),1),6))
     recent=[ (x['year'],x['avg']) for x in p['scoring'] if x['games']>=6][-3:]
     return b,par,recent
 for nm in ['Harrison Jones','Dylan Stephens','Keidean Coleman']:
@@ -6403,7 +6409,7 @@ for nm in ['Harrison Jones','Dylan Stephens','Keidean Coleman']:
     print(f"  {nm:16s} par{par:.0f} band[q10..q97]={[round(x) for x in b]} recent={recent} best{bestlvl(p):.0f} pr{bestlvl(p)/par:.2f} ev{ev(p)}")
 print("  -> if band q50/q70 high vs recent, cond_prior is pricing career not decline; if q97 tail high, upside inflates")
 # refine: DECLINE/MEDIOCRE via RECENT production (last-2-season avg vs par), not just best
-def recent_ratio(p,Y=2026):
+def recent_ratio(p,Y=_LIVE):
     s=[a for y,a in [(x['year'],x['avg']) for x in p['scoring'] if x['games']>=6 and x['year']<=Y]][-2:]
     return (np.mean(s)/max(1,PR.par_at(MA.gfut(p),min(MA.effpk(p),cp.KMAX),min(max(PR.tenure(p,Y),1),6)))) if s else 0.0
 print("\n  RECENT ratio (last-2 avg / par):")
@@ -6414,7 +6420,7 @@ for pos in ['MID','KPF','SD']:
     refs=[p for p in MA.data if MA.gfut(p)==pos and p.get('type')=='ND' and p.get('pick') and 2012<=p['year']<=2019 and nseas(p)>=4 and not delisted(p)][:14]
     ser={}
     for k in range(0,6):
-        vs=[ev(p,cp.debutyr(p)-1+k) for p in refs if cp.debutyr(p)-1+k<=2026 and any(s['year']<=cp.debutyr(p)-1+k and s['games']>=6 for s in p['scoring'])]
+        vs=[ev(p,cp.debutyr(p)-1+k) for p in refs if cp.debutyr(p)-1+k<=_LIVE and any(s['year']<=cp.debutyr(p)-1+k and s['games']>=6 for s in p['scoring'])]
         if vs: ser[k]=np.mean(vs)
     base=ser.get(2,1); print(f"  {pos:8s} "+" ".join(f"yr{k}:{round(100*v/base)}" for k,v in sorted(ser.items())))
 print("\n=== 2019 deep-pick (pk>40) REAL collapse (wired) ===")

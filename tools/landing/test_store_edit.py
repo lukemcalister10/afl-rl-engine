@@ -762,14 +762,14 @@ def season_and_row_live():
     req = set.intersection(*[set(r) for r in rows])
     allw = set.union(*[set(r) for r in rows])
     ok(rshape['required'] == req and rshape['allowed'] == allw and rshape['sep'] == ', '
-       and len(req) == 19 and len(allw) == 31,
+       and len(req) == 19 and len(allw) == 32,                # 32 since the draft intake (2026-12-04): `_v0_blend`, admitted by ST.ADMITTED_NEW_ROW_FIELDS
        'the live row shape: %d required keys, %d allowed, rows separated by `, `' % (len(req), len(allw)))
     ok(ST._row_order(rshape, sorted(req)) == [
         'player', 'pick', 'year', 'type', 'drafted_position', 'present_position', 'key', 'games',
         'scoring', '_has26', '_retired', '_by', '_cat', '_draft', '_draft_club', '_pickless',
         'future_position', 'draft_stream', 'stream_year'],
        'the majority order of the 19 required keys is the writer order every row starts with')
-    full = sorted(allw - {'_force_active', '_last_listed', '_pick_source', 'pick_correction_note'})
+    full = sorted(allw - {'_force_active', '_last_listed', '_pick_source', 'pick_correction_note', '_v0_blend'})   # optional fields, not the writer order
     ok(ST._row_order(rshape, full) == [
         'player', 'pick', 'year', 'type', 'drafted_position', 'present_position', 'key', 'games',
         'scoring', '_has26', '_retired', '_by', '_cat', '_draft', '_draft_club', 'afl_club',

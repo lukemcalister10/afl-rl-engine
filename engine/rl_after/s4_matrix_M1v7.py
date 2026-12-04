@@ -13,6 +13,7 @@ g={}
 with contextlib.redirect_stdout(io.StringIO()): exec(open('_merged_recover.py').read().split('print("=== AFTER')[0], g)
 g['_BOARD_PATH']=False   # D14: BACKTEST/WALK-FORWARD path — Luke's exemption. Board-only laws (V0 curve, KPP floor) OFF here so the historical book reproduces (maxΔ=0 vs v2.3).
 MA=g['MA'];ev=g['ev'];delisted=g['delisted']
+_LIVE=MA.LIVE_SEASON   # THE live season (rl_model.LIVE_SEASON, the one source)
 INCURVE={'ND','RD'}; POOLED={'MSD','SSP','UNR','IRE','PDA','PDN','PDS'}
 def eligible(p): return MA.GRP.get(p.get('pos')) and not p.get('_pvc_exclude')
 players=[p for p in MA.data if eligible(p)]
@@ -104,7 +105,7 @@ def _listed_through(p,lastscore):
 # S2: the truncation runs over the FULL population in every process; only the PRICING is sharded.
 ASOF={}
 if not _PARENT:
-    for Y in range(2003,2027):
+    for Y in range(2003,_LIVE+1):
         saved={}
         for p in players:
             if (p.get('year') or 9999)>Y: continue
@@ -115,7 +116,7 @@ if not _PARENT:
             eff_last = _listed_through(p,lastscore)
             p['_retired']=False; p['_last_listed']= eff_last if (eff_last is not None and eff_last < Y) else None
         MA.BASE_REF=Y; MA.AGE_REF=Y; MA._pe_clear()
-        g['_BOARD_PATH']=(Y==2026)   # F2 parity: the PRESENT-year column uses the BOARD path (V0 curve + KPP floor ON) so `cur` == the board (engine gated); 2003-2025 keep Luke's D14 backtest exemption (board-only laws OFF -> the historical walk-forward book reproduces)
+        g['_BOARD_PATH']=(Y==_LIVE)   # F2 parity: the PRESENT-year column uses the BOARD path (V0 curve + KPP floor ON) so `cur` == the board (engine gated); 2003-2025 keep Luke's D14 backtest exemption (board-only laws OFF -> the historical walk-forward book reproduces)
         for _j,p in enumerate(players):
             if not _mine(_j): continue
             if (p.get('year') or 9999)>Y: continue
@@ -125,7 +126,7 @@ if not _PARENT:
         for p in players:
             if id(p) in saved: p['scoring'],p['_retired'],p['_last_listed']=saved[id(p)]
         MA._pe_clear()
-    MA.BASE_REF=MA.AGE_REF=2026; MA._pe_clear()
+    MA.BASE_REF=MA.AGE_REF=_LIVE; MA._pe_clear()
 def adjavg(y,a): return round(a,1)   # RAW season avg (era normalization removed — #334 stage B owner ruling)
 def retired_now(p):
     if delisted(p): return True
@@ -146,8 +147,8 @@ for _j,p in enumerate(players):
     # the tenure years after his last game are LISTED sitting-out years and must be emitted to be priced at all.
     # Was `(last_active if last_active else C+1) if rn else 2026`; a played year is never truncated (max), and
     # a player with neither data nor tenure still falls back to the single [C+1] row on the `yrs` line below.
-    yend = max(last_active or 0, _listed_through(p,max((r['year'] for r in p['scoring']), default=0)) or 0) if rn else 2026
-    yend = min(yend,2026)
+    yend = max(last_active or 0, _listed_through(p,max((r['year'] for r in p['scoring']), default=0)) or 0) if rn else _LIVE
+    yend = min(yend,_LIVE)
     yrs=list(range(C+1, yend+1)) if yend>=C+1 else [C+1]
     Vpath=[ASOF.get((id(p),y)) for y in yrs]
     Ppath=[(adjavg(y,played[y][1]) if y in played else 0.0) for y in yrs]
@@ -160,7 +161,7 @@ for _j,p in enumerate(players):
                     # THE SPLIT: clamp to the POOL index, not the stale KMAX literal 70. The ladder now ends at
                     # POOL_PICK, so min(effpk,70) would have been a KeyError waiting on any effpk of 66-70.
                     year=C,cat=p.get('_cat'),draftval=round(MA.PVC[min(MA.effpk(p),MA.POOL_PICK)]) if not p.get('_pickless') else None,
-                    yrs=yrs,Vpath=Vpath,Ppath=Ppath,cur=ASOF.get((id(p),2026)),anchor=anchor,old_anchor=old_anchor,
+                    yrs=yrs,Vpath=Vpath,Ppath=Ppath,cur=ASOF.get((id(p),_LIVE)),anchor=anchor,old_anchor=old_anchor,
                     sat_out_yr1=sat,retired_now=rn,incurve=(p.get('type') in INCURVE))
 # ==== S2: worker dump / parent merge =============================================================
 if _S4_SHARD:

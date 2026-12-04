@@ -67,6 +67,7 @@ _ens = {}
 with _ctx.redirect_stdout(_io.StringIO()):
     exec(open('_merged_recover.py').read().split('print("=== AFTER')[0], _ens)
 _ev = _ens['ev']; g = _ens['MA'].__dict__          # THE engine instance (rl_model imported as MA, valuation-wired)
+_LIVE = g['LIVE_SEASON']                            # THE live season (rl_model.LIVE_SEASON, the one source)
 # ==== ACTUAL-LOADED PROVENANCE PROOF (C2/C3, corrective 2026-07-20) — BEFORE any board is written ==========
 # Prove the FV modules + rl_model the engine ACTUALLY loaded are the pinned/trusted sources (not a constructed
 # path). The spec-loaded FV siblings are reached via wire_redesign's bound namespace (PR/TR/rd/cp/dp + PR.pb),
@@ -110,7 +111,7 @@ if _ens.get('_W4PVC') and os.environ.get('RL_ALLOW_PVCFIT_BOARD', '0') == '0':
         "held-out fit into the board's pick currency, violating owner ruling R3 (RL_PVCFIT=0 at bake). "
         "Refusing to write the board. Unset RL_PVCFIT (default 0) to bake the compliant frozen-v3.4 board, or "
         "set RL_ALLOW_PVCFIT_BOARD=1 for an explicitly non-bakeable PVC-fit experiment.")
-g['BASE_REF']=g['AGE_REF']=2026; g['_pe_clear']()  # _merged_recover's load left MA's clock at a historical V0-build year; pin to the present before pulling AGE_REF / building display fields
+g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()  # _merged_recover's load left MA's clock at a historical V0-build year; pin to the present before pulling AGE_REF / building display fields
 players=g['players']; GRP=g['GRP']; bnow=g['bnow']; effpk=g['effpk']; age=g['age']; level_now=g['level_now']
 level_stable=g['level_stable']; seasons=g['seasons']; srel=g['srel']; peak_est=g['peak_est']
 basepk_c=g['basepk_c']; bandof=g['bandof']; survival=g['survival']; track_delta=g['track_delta']
@@ -207,15 +208,15 @@ with _ctx.redirect_stdout(_io.StringIO()):
         # NOT DONE HERE (deliberately, per the prereg): making ev(p,Y) pin its own clock before ANY
         # evaluation — the durable, strictly larger cure for the same class. That is a change to the single
         # valuation source and belongs to the modernisation programme with its own prereg, not to this act.
-        g['BASE_REF']=g['AGE_REF']=2026; g['_pe_clear']()
-        _r = _ev(_p, 2026); _raw2026[_p['key']] = _r; _p['_v'] = _nb(_r)
-        _p['_vM2'], _p['_vM1'] = _nb(_ev(_p, 2024)), _nb(_ev(_p, 2025))   # backward = REAL past re-values (byte-exact; no form-anchor)
+        g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+        _r = _ev(_p, _LIVE); _raw2026[_p['key']] = _r; _p['_v'] = _nb(_r)
+        _p['_vM2'], _p['_vM1'] = _nb(_ev(_p, _LIVE-2)), _nb(_ev(_p, _LIVE-1))   # backward = REAL past re-values (byte-exact; no form-anchor)
         # LEG E projection law (R103.3): the FORWARD lens sets the form anchor to true-now (2026) so the +1/+2
         # view credits EXPECTED production (age+k, _dev_advance up the map's OWN growth curve — the Reid
         # constraint; no lens-only term). RL_LEGE=0 => _LENS_FORM stays None => old ev(p,2027/2028) => 06d8af60
         # byte-exact. LTI truncation is honoured automatically: demonstrated form/games stay at 2026 (BASE_REF).
-        if os.environ.get('RL_LEGE', '1') != '0': g['_LENS_FORM'] = 2026
-        _p['_vP1'], _p['_vP2'] = _nb(_ev(_p, 2027)), _nb(_ev(_p, 2028))
+        if os.environ.get('RL_LEGE', '1') != '0': g['_LENS_FORM'] = _LIVE
+        _p['_vP1'], _p['_vP2'] = _nb(_ev(_p, _LIVE+1)), _nb(_ev(_p, _LIVE+2))
         g['_LENS_FORM'] = None
         # ==== LEG F3 §2.vi — RE-SUPPLY THE PEDIGREE ANCHOR AT +k (MEMO_LEGF v1.1; ruling item 353 pt 4:
         # rl_export:96 is STILL IMPLICATED after the true-site clock cure in _merged_recover). The item-352
@@ -266,10 +267,10 @@ with _ctx.redirect_stdout(_io.StringIO()):
     # ambient-state-dependent at all (H3_DIAGNOSIS.md §6 q2/q3). This statement removes the EXPOSURE on
     # this loop; the in-ev() sensitivity remains a modernisation item with its own prereg to write.
     for _p in g['back_extra']:
-        g['BASE_REF']=g['AGE_REF']=2026; g['_pe_clear']()   # THE BACK-ROWS REPAIR — price these rows on the declared present, not on the residue the players loop left standing
-        _p['_v'] = _p['_vM2'] = _p['_vM1'] = _p['_vP1'] = _p['_vP2'] = _nb(_ev(_p, 2026))
+        g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()   # THE BACK-ROWS REPAIR — price these rows on the declared present, not on the residue the players loop left standing
+        _p['_v'] = _p['_vM2'] = _p['_vM1'] = _p['_vP1'] = _p['_vP2'] = _nb(_ev(_p, _LIVE))
         _p['_cvx'] = 1.0
-g['BASE_REF']=g['AGE_REF']=2026; g['_pe_clear']()  # the ev loop advanced the clock to the last as-of year; re-pin to the present so the DISPLAY layer (peak_est/level_now/track/...) reads 2026, as the prior 2-instance display did
+g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()  # the ev loop advanced the clock to the last as-of year; re-pin to the present so the DISPLAY layer (peak_est/level_now/track/...) reads 2026, as the prior 2-instance display did
 # ==== SURVIVAL HAZARD ON THE FORWARD LENSES — owner ruling SURVIVAL_H2_2026-10-14 (D-H = "H2"), CAPPED; F1 ==
 # THE RULE: exit risk on +1/+2 is probability-based survival, spread across each age cohort by EVIDENCE, the
 # multiplier CAPPED at 1.0: vP_k = round(vP_k x min(1, S_k(age_i,g_i) / R_k(age_i))) over the CHARGED rows
@@ -337,7 +338,7 @@ if _d0_of is not None:
     _d0_n = 0; _d0_bad = []
     with _ctx.redirect_stdout(_io.StringIO()):
         for _p in players:
-            _d = _d0_of(_p, 2026)
+            _d = _d0_of(_p, _LIVE)
             if _d is None: continue
             _d0_n += 1
             if _p['_v'] != int(round(_d)): _d0_bad.append((_p.get('player'), _p['_v'], _d))
@@ -422,7 +423,7 @@ def player_rec(p):
     dlt,_=track_delta(gf,ep,srel(p)); surv=survival(b,dlt if dlt is not None else 0,p['games'])
     cg=sum(r['games'] for r in p['scoring']); sr=srel(p)
     track=[{'s':s,'a':round(sr[s][0],2)} for s in sorted(sr) if s<=10]
-    has26=any(r['year']==2026 and r['games']>=3 for r in p['scoring'])
+    has26=any(r['year']==_LIVE and r['games']>=3 for r in p['scoring'])
     mech=p['type'] if p['type'] in PICKEQ else None
     return {'name':p['player'],'key':p['key'],'grp':grp,'gf':gf,'fut':[[gg,round(w,4)] for gg,w in fb],'age':age(p),'ln':(round(ln,6) if ln is not None else None),'h26':bool(has26),
             'lns':(round(lns,6) if lns is not None else None),'pn':round(pn,6),'ps':round(ps,6),'ep':ep,'band':b,
@@ -673,8 +674,8 @@ TILT={k:g[k] for k in ['TILT_REF','GAIN_UP','W_UP','UP_MAX','TILT_HI','GAIN_DN',
 # Value = entering-class PVC FACE value (the board's official 15%/yr time-discount view stands; no unruled
 # future-pick discount is invented — item 12 defers that dial). labelYear rolls with the view. The picks are
 # ND-scaled off the shipped PVC exactly like the trade-desk `picks` array. DISPLAY-ONLY: no player `v` moves.
-_EOY_CLS='%d-EOY-ND'%2026            # the next National Draft class (drafted end of 2026; plays from 2027)
-lensPicks=[{'n':n,'v':PVC[n],'lens':off,'labelYear':2026+off,'cls':_EOY_CLS,'kind':'phantom_pick'}
+_EOY_CLS='%d-EOY-ND'%_LIVE            # the next National Draft class (drafted end of 2026; plays from 2027)
+lensPicks=[{'n':n,'v':PVC[n],'lens':off,'labelYear':_LIVE+off,'cls':_EOY_CLS,'kind':'phantom_pick'}
            for off in (1,2) for n in range(1,31)]   # +1 (2027) and +2 (2028) lenses only
 
 # ==== (j) LENS-CONSERVATION DIAGNOSTIC (item 12; REPORT-ONLY, NOT a gate) =================================
@@ -692,7 +693,7 @@ for _lbl,_fld,_off in _LENS_FIELD:
     if _off<0:                                        # backward-only recalled players appear on −1/−2
         _psum+=sum((r.get(_fld) or r.get('v') or 0) for r in back); _nb=len(back)
     _pk=sum(pp['v'] for pp in lensPicks if pp['lens']==_off)
-    lensConservation[_lbl]={'lensYear':2026+_off,'players':_psum,'picks':_pk,'total':_psum+_pk,
+    lensConservation[_lbl]={'lensYear':_LIVE+_off,'players':_psum,'picks':_pk,'total':_psum+_pk,
                             'nPlayers':len(active)+_nb,'nPicks':sum(1 for pp in lensPicks if pp['lens']==_off)}
 _cons_now=lensConservation['now']['total'] or 1
 lensConservation['_meta']={'principle':'year-0 continuity: value converts, does not vanish (item 12)',
@@ -718,7 +719,7 @@ out={'active':active,'back':back,'cohort':coh,
      'MECH':MECH,'TYPEOFF':TYPEOFF,'CAT_BY_RANGE':CAT_BY_RANGE,'CAT_BY_CLUB':CAT_BY_CLUB,
      'RANGES':['%d-%d'%(lo,hi) for lo,hi in RANGES]+[POOL_LABEL],
      **TILT,'SCALE':round(SCALE,5),'PVC':{str(k):v for k,v in PVC.items()},
-     'BASE_YEAR':2026,                                                  # board view N maps to draft year BASE_YEAR+N
+     'BASE_YEAR':_LIVE,                                                  # board view N maps to draft year BASE_YEAR+N
      'intake':int(round(105000/_F)),                                   # Luke ground-truth entry+1 class value ~105000 (×1.0524 world); L7-rebased to the numéraire so it stays comparable with the (now-numéraire) pick-sum it supersedes. Supersedes the durable pick-sum (under-counts vs the convex board value).
      'intakePickSum':round(sum((PVC[k] if k in PVC else PVC[max(PVC)]) for k in range(1,61)) + 6*PVC.get(80,PVC[max(PVC)]) + 13*PVC.get(90,PVC[max(PVC)]) + 9*PVC.get(84,PVC[max(PVC)])),   # durable per-season pick-equiv replenishment (60 ND +6 RD +13 post-draft +9 SSP), ex-transient MSD — reference only
      'intakeFull':round(sum((PVC[k] if k in PVC else PVC[max(PVC)]) for k in range(1,61)) + 6*PVC.get(80,PVC[max(PVC)]) + 13*PVC.get(90,PVC[max(PVC)]) + 27*PVC.get(84,PVC[max(PVC)])),  # + transient MSD (9 SSP+18 MSD = 27 at pick-84 equiv)
@@ -745,9 +746,9 @@ _by_key={r['key']:r for r in active}
 _parity_fail=[]
 with _ctx.redirect_stdout(_io.StringIO()):
     for _p in players:
-        _bv=_by_key.get(_p['key'],{}).get('v'); _gv=int(round(_ev(_p,2026)/_F))   # numéraire: board v == round(engine ev / F)
+        _bv=_by_key.get(_p['key'],{}).get('v'); _gv=int(round(_ev(_p,_LIVE)/_F))   # numéraire: board v == round(engine ev / F)
         if _bv is None or abs(_bv-_gv)>_PARITY_EPS: _parity_fail.append((_p['key'],_bv,_gv))
-g['BASE_REF']=g['AGE_REF']=2026; g['_pe_clear']()
+g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
 if _parity_fail:
     raise SystemExit("EXPORT<->ENGINE PARITY GATE FAILED for %d/%d players (board v != engine gated ev, eps=%s):\n  "%(len(_parity_fail),len(active),_PARITY_EPS)
                      + "\n  ".join("%s: board=%s engine=%s"%(k,b,gg) for k,b,gg in _parity_fail[:25]))
@@ -796,7 +797,7 @@ _OV.assert_presence(active)
 # supersedes the item-343 R slot). Resurrection ref: git show a9570cb5:engine/rl_after/rl_export.py.
 if os.environ.get('RL_LEGF', '1') != '0':
     import hashlib as _hl
-    _LF_LENS = [(1, 'vP1', 2027), (2, 'vP2', 2028)]           # the forward lenses (k=0 excluded: no phantom at balanced)
+    _LF_LENS = [(1, 'vP1', _LIVE+1), (2, 'vP2', _LIVE+2)]           # the forward lenses (k=0 excluded: no phantom at balanced)
     # -- load + SEAL-VERIFY the sealed entrant structure (the §6 seal-first law; HALT on drift) --------------
     _lf_seal_path = os.path.join(os.environ.get('RL_REPO', '.'),
                                  'session_2026-07-18', 'legf5', 'sealed_entrant_structure.json')
@@ -982,7 +983,7 @@ if os.environ.get('RL_LEGF', '1') != '0':
     # class exists as players, but none of them is in the store yet, so it is still picks. Before this
     # the +2 board had no 2027 class at all and ran ~47k short of the present board for that reason.
     for _k, _fld, _yr in _LF_LENS:                                   # (1,'vP1',2027) , (2,'vP2',2028)
-        for _cls_yr in range(2027, _yr + 1):                          # +1: 2027 · +2: 2027 and 2028
+        for _cls_yr in range(_LIVE+1, _yr + 1):                          # +1: 2027 · +2: 2027 and 2028
             for _n in range(1, 65):
                 _visible.append({'lens': _k, 'labelYear': _cls_yr, 'n': _n, 'v': PVC[_n],
                                  'kind': 'pick', 'asset': 'pick', 'assetType': 'future_national_draft_pick',
@@ -1002,7 +1003,7 @@ if os.environ.get('RL_LEGF', '1') != '0':
         # the lens (= draftAssetTotals['+k']['total'], per-class x nClasses) — the number the owner judges
         # balance on. The display total (players + visible picks 1-64) stands beside it.
         _ent_full = (_PVC64 + _res_nd + _res_mech) * _o if _o > 0 else 0
-        _lc[_lbl] = {'lensYear': 2026 + _o, 'players': _ps, 'picks': _pk, 'total': _ps + _pk,
+        _lc[_lbl] = {'lensYear': _LIVE + _o, 'players': _ps, 'picks': _pk, 'total': _ps + _pk,
                      'entrant_layer_full': _ent_full, 'nClasses': (_o if _o > 0 else 0),
                      'reconciled': _ps + _ent_full,
                      'nPlayers': len(active) + _nb, 'nPicks': sum(1 for pp in _visible if pp['lens'] == _o)}
@@ -1025,8 +1026,8 @@ if os.environ.get('RL_LEGF', '1') != '0':
     # draftAssetTotals: the visible+residual -> F5 reconciliation (residuals separate; not ranked)
     _dat = {}
     for _k, _fld, _yr in _LF_LENS:
-        _nc = _yr - 2026                                                # classes on this lens (+1: 1, +2: 2)
-        _dat['+%d' % _k] = {'lensYear': _yr, 'classes': list(range(2027, _yr + 1)), 'nClasses': _nc,
+        _nc = _yr - _LIVE                                                # classes on this lens (+1: 1, +2: 2)
+        _dat['+%d' % _k] = {'lensYear': _yr, 'classes': list(range(_LIVE+1, _yr + 1)), 'nClasses': _nc,
                             'nVisiblePicks': 64 * _nc, 'visible_1_64': _PVC64 * _nc,
                             'residual_nd_tail': _res_nd * _nc, 'residual_mech': _res_mech * _nc,
                             'residual_total': (_res_nd + _res_mech) * _nc,
