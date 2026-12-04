@@ -9,3 +9,6 @@ min(signed level x board factor x age factor, star(future position, draft age, N
 asserts (#326 own-level basis, ITEM B level-preserving) and one_source_selftest state the capped expectation.
 Measured on the engine before the flight: 45 NGA pool rows; capped: toby-bedford (ND 75, 312.6 -> 153.0, active) and
 atu-bosenavulagi (ND 77, retired). Post-draft NGA (PDN, 101.0) sits below the lowest cap (133.9). No dry run (owner).
+
+Measured before the flight (a build of this tree, 494 s): board 32660fb4cef76b1d543ab45d54d75bf1, 0 player values move —
+Bedford's record carries his rating; only his entry anchor (v0) changes.

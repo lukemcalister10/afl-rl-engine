@@ -8,7 +8,7 @@
  "prereg": {
   "path": "docs/evidence/engine_nga_cap_2026-12-04/NOTE.md",
   "board_before": "32660fb4cef76b1d543ab45d54d75bf1",
-  "board_after": null,
+  "board_after": "32660fb4cef76b1d543ab45d54d75bf1",
   "reference_board": null,
   "kill_switch": null
  },
