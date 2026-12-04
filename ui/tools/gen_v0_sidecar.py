@@ -181,7 +181,9 @@ def build(board_md5, store_md5):
         # without re-deriving the key. Pool rows have no pick slot and carry none.
         if origin == 'pick-slot':
             try:
-                rec['slot'] = '%s|%s' % (MA.gfut(p), p.get('pick'))   # the ladder has no age axis
+                # draft age kept in the key (the views parse pos|age|pick); the ladder has no age axis, so every age
+                # of one position and pick carries the same entry value
+                rec['slot'] = '%s|%d|%s' % (MA.gfut(p), int(ns['_ageR'](p)), p.get('pick'))
             except Exception:                                        # noqa: BLE001
                 pass
         by_key[k] = rec

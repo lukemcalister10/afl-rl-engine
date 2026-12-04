@@ -1,0 +1,129 @@
+{
+  "byte_exact": true,
+  "commits_rewound": [],
+  "error": "4 of 21 gate(s) did not pass. ALL of them are listed \u2014 fix them together, because the next flight costs a full build.\n\n--- gate ui_222_items (exit 1)\nnode:internal/modules/cjs/loader:1430\n  const err = new Error(message);\n              ^\n\nError: Cannot find module 'playwright-core'\nRequire stack:\n- /tmp/v0wt/ui/tests/ui_222_items.test.mjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at file:///tmp/v0wt/ui/tests/ui_222_items.test.mjs:24:22\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/tmp/v0wt/ui/tests/ui_222_items.test.mjs' ]\n}\n\nNode.js v22.23.5\n\n    raw output: /tmp/v0wt/docs/evidence/engine_v0_retire_one_factor_2026-12-04/gate_ui_222_items.txt\n\n--- gate ui_defects_2026_08_21 (exit 1)\nthe 2024 cohort carries draft year 2025 \u2014 the clock rule, on real rows\n  [PASS] a null age filter matches everything\n  [PASS] an exact age matches\n  [PASS] \u2026and only that age\n  [PASS] the 20-and-under band matches 19\n  [PASS] \u2026and not 21\n  [PASS] the 29-and-over band matches 34\n  [PASS] a row with NO age drops out while an age filter is on, rather than being bucketed\n  [PASS] the bands are well-formed and cover the range in order\n  [PASS] a null eligibility filter matches everything\n  [PASS] a dual player matches his KPF eligibility\n  [PASS] \u2026AND his MID eligibility\n  [PASS] a player without the eligibility does not match\n  [PASS] an empty eligibility set matches nothing\n  [PASS] \u2026and so does an absent one\n  [PASS] every shipped row carries an eligibility set\n  [PASS] and the board really has dual-eligible players (167) \u2014 the case the modelling Position axis cannot answer\n  [PASS] \"eligible to play KPF now\" is a superset of \"modelled as KPF\"\n  [PASS] the snapshot carries all five surviving filters, so Back restores the board you were on\n  [PASS] \u2026and restore round-trips them\n\n  ------------------------------------------------------------------------\nUI ACT 2026-08-21: 1 FAIL / 180\n\n    raw output: /tmp/v0wt/docs/evidence/engine_v0_retire_one_factor_2026-12-04/gate_ui_defects_2026_08_21.txt\n\n--- gate pickvalue (exit 1)\ne inside the curve's domain\n  [PASS] RELATIONSHIP: at a fixed draft age the shipped data aggregates NOTHING \u2014 every cell is the surface's own value\n  [PASS] RELATIONSHIP: on shipped data no cell claims a sample it does not have (0 overclaims)\n  [PASS] RELATIONSHIP: pooling every draft age conserves the observations exactly \u2014 no row counted twice, none dropped ()\n  [PASS] RELATIONSHIP: every \u2248 cell on shipped data reports a real, non-degenerate range containing its mean (0 such cells, 0 malformed)\n  [PASS] RELATIONSHIP: the coverage sentence reconciles to the drawn rows for every shipped position\n  [FAIL] RELATIONSHIP: the shipped grid IS sparse \u2014 there are genuinely absent cells to show as absent\n  [PASS] RELATIONSHIP: every entry position on the shipped surface is in the board's own position vocabulary (ui/app/counting.js) \u2014 unknown: []\n  [FAIL] the shipped surface carries usable draft-age labels\n  [FAIL] RELATIONSHIP: the DERIVED default draft age is one the shipped data actually carries\n  [PASS] RELATIONSHIP: the derived default is the modal draft age, by observation count\n\n  ----------------------------------------------------------------------\nPICK VALUE TESTS: 5 of 90 FAILED\n\n    raw output: /tmp/v0wt/docs/evidence/engine_v0_retire_one_factor_2026-12-04/gate_pickvalue.txt\n\n--- gate responsive_layout (exit 1)\nnode:internal/modules/cjs/loader:1430\n  const err = new Error(message);\n              ^\n\nError: Cannot find module 'playwright-core'\nRequire stack:\n- /tmp/v0wt/ui/tests/responsive_layout.test.mjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at file:///tmp/v0wt/ui/tests/responsive_layout.test.mjs:31:22\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/tmp/v0wt/ui/tests/responsive_layout.test.mjs' ]\n}\n\nNode.js v22.23.5\n\n    raw output: /tmp/v0wt/docs/evidence/engine_v0_retire_one_factor_2026-12-04/gate_responsive_layout.txt",
+  "failed_step": "gates",
+  "restore_point": {
+    "data/expected_boot.json": "06ceb790e630f2256f50be694db3cc9c",
+    "data/release_contract.json": "12ffe3c271f3a400668af7666416d66a",
+    "data/release_lineage.json": "a23b768d8f7d74badb1a8e374111e121",
+    "data/rl_build/rl_app_data.json": "32660fb4cef76b1d543ab45d54d75bf1",
+    "data/rl_build/rl_app_data.json.srcmd5": "5a9e5e08a133395bf157944aa42828be",
+    "data/sheet_pins.json": "226b73ff64e6a6967103bfee788848a0",
+    "docs/STATE.md": "f6b2cabf425a827f2d1cdf4bef259774",
+    "docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json": "0c1cd9c78fab51d427611ad8c022af63",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r14.json": "6d68ed07fd02b5ad90b61af5789ed507",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r15.json": "1c268118a8d0737faa1ef53dc0340cda",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r16.json": "9cc8de979974e8fe93d5b817748b20cc",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r17.json": "883649ce700a611926ca3558e6f05a2c",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r18.json": "d64df0627312d9970f0cb3df6b451058",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r19.json": "db887e07047c9885f5f530ca1479646d",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r20.json": "c7ab631d8e11ecaac8093c3ae87881da",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r21.json": "265688755d05ddd416d8f7b3bcaa9e0f",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r22.json": "8799915d3dd6f6eb3c4c88f5db3342da",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r23.json": "b49802755f2cbeaacbf29e62bb25d5c2",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r24.json": "af6e688187df9cd1245f0c99d166cd3e",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r25.json": "a179b3799f8b251994d0dc7442ca4240",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r26.json": "7744e66db5d722fa3c8949601d609e36",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r27.json": "b07bd899afe8b4dd7c8b550007ac0118",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r28.json": "3c0ebb05d48282462f72e999c31721d7",
+    "docs/evidence/walkforward_retro_2026-08-29/values_r29.json": "e48c1b70a9a67b68d800fd3cf63597fe",
+    "engine/rl_after/ingestion/pos_rank_history.json": "ba78e49fdf7ebccd1366a2a9e3f9763d",
+    "engine/rl_after/ingestion/rank_history.json": "ddb7949a1258c8f307ea7a04b96346ef",
+    "engine/rl_after/ingestion/value_history.json": "1adec53501cfec65baa96bccd1c1eeb0",
+    "engine/rl_after/rl_app_data.json": "32660fb4cef76b1d543ab45d54d75bf1",
+    "engine/rl_after/rl_app_data.json.srcmd5": "5a9e5e08a133395bf157944aa42828be",
+    "engine/rl_after/rl_model_data.json": "98e1573f4290e374e202c6e8dad7c4e7",
+    "ui/app/positions_data.js": "7b798932608239e49cb467d318b62d58",
+    "ui/data/board_view_public.js": "c69688fb189d64e00ae469a6899d8064",
+    "ui/data/board_view_working.js": "60690e09145b43ad189c2de91ece51d4",
+    "ui/data/club_valuation.js": "c62782d4f7111a0ae55e5626cde48bd5",
+    "ui/data/movers.js": "73b65bd7e6fd698a0ed14bb7ecef4e47",
+    "ui/data/movers_transition.js": "87d060220ec35748b1927dee20d4a18f",
+    "ui/data/ownership.js": "3c3dbb74a4f65f7feeaa7088e65f26ac",
+    "ui/data_aux/draft_outcomes.js": "be25c7813a19b6eff550dffaeb1b9f9a",
+    "ui/data_aux/v0.js": "a387fee2b01f902fca7b50c7512d0476"
+  },
+  "restored": [
+    {
+      "action": "rewrite",
+      "path": "data/expected_boot.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/release_contract.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/release_lineage.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/rl_build/rl_app_data.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "data/rl_build/rl_app_data.json.srcmd5"
+    },
+    {
+      "action": "rewrite",
+      "path": "docs/STATE.md"
+    },
+    {
+      "action": "rewrite",
+      "path": "docs/evidence/walkforward_retro_2026-08-29/CONTROL_FAIL.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/pos_rank_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/rank_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/ingestion/value_history.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/rl_app_data.json"
+    },
+    {
+      "action": "rewrite",
+      "path": "engine/rl_after/rl_app_data.json.srcmd5"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/app/positions_data.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/board_view_public.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/board_view_working.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/club_valuation.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/movers.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/movers_transition.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data/ownership.js"
+    },
+    {
+      "action": "rewrite",
+      "path": "ui/data_aux/v0.js"
+    }
+  ]
+}
