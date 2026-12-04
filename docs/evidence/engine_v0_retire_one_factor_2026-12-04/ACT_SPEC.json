@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "act_kind": "lever-landing",
+ "act": "V0 RETIRED + ONE FACTOR: every reader of v0 (staleness caps, delisted remnant, ruck ceiling, pool-ruck cap basis, the published card v0) reads the pick-value-ladder entry value; the 1.0524 display divisor retires to 1.0 and the numeraire s is re-measured by the ORDER-28 method (H_raw 3111.43, s 0.96419). Board 32660fb4 -> 1f9ea036; picks unmoved.",
+ "date": "2026-12-04",
+ "owner_word": "Owner, 2026-12-04 (verbatim): \"any reference to v0 could instead use the pick value ladder entry value\"; \"All I want is a system where everything is valued with pick 1 as the reference. So it should always be 3000. And a player who's 6000 should be considered 2x the value of that pick\"; \"Yes, we should re measure the exchange rate and now is probably a good time\"; \"Yes, please prepare\"; \"skip the dry run for small acts\" (2026-11-24).",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/engine_v0_retire_one_factor_2026-12-04/NOTE.md",
+  "board_before": "32660fb4cef76b1d543ab45d54d75bf1",
+  "board_after": "1f9ea0360a6109f5e0e4ef1ad74df7ac",
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "identities": {
+  "moves": [
+   "board"
+  ],
+  "unmoved": [
+   "store",
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ],
+  "_doc": "engine_head moved in the flip commit (entry_anchor reads the ladder; one factor) and is carried unmoved here; the board moves (711 rows, MOVERS.csv)."
+ },
+ "column": {
+  "id": "v0-retired-one-factor-04-12",
+  "label": "04/12 v0 retired for the ladder entry value; one factor, pick 1 = 3000 (owner word)",
+  "after_round": 24
+ },
+ "lineage": {
+  "doc": "docs/evidence/engine_v0_retire_one_factor_2026-12-04/NOTE.md",
+  "owner_ruling_id": [
+   "V0_RETIRED_2026-12-04",
+   "ONE_FACTOR_2026-12-04"
+  ],
+  "owner_ruling": "Every v0 reference reads the pick-value-ladder entry value; pick 1 = 3000 is the only reference, one factor between engine and pick currency, re-measured by the ruled ORDER-28 method.",
+  "authority": "owner word 2026-12-04",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/engine_v0_retire_one_factor_2026-12-04",
+ "gates": null,
+ "commit_message": "ENGINE: v0 retired for the pick-value-ladder entry value; one factor (1.0524 retired, s re-measured), pick 1 = 3000 (owner word 2026-12-04)"
+}
