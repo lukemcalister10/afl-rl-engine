@@ -3,12 +3,12 @@
  "act_kind": "store-edit",
  "act": "THE 2026 DRAFT INTAKE: 87 new rows from the owner's completed draft sheet \u2014 62 national (picks 1-62), 10 rookie, 5 Indigenous rookies (SSP), 2 Ireland, 2 Unregistered, and 5 speculative AFFL picks (SPEC, level 0, AFL club Unlisted). Drafted positional splits carried as the development stream and the fixed drafted blend for v0.",
  "date": "2026-12-04",
- "owner_word": "Owner, 2026-12-04: \"The draft night sheet is completed and attached.\"; \"Those draft positions from the draft day sheets are their drafted positions and development positions.\"; \"Picks 63-67 - coaches took a punt on players who were not drafted hoping they'd be SSP. Put them in the engine but assign them 0 rating ... they count as a list number now.\"; \"Cody Lee is the correct name.\"; \"Locations sheet is correct\"; \"SSP for indigenous rookies. NGA cap yes.\"; \"Add unlisted to the system please.\"; on splits: \"Positional splits weighted v0 ideally we can implement from here on.\"",
+ "owner_word": "Owner, 2026-12-04: \"The draft night sheet is completed and attached.\"; \"Those draft positions from the draft day sheets are their drafted positions and development positions.\"; \"Picks 63-67 - coaches took a punt on players who were not drafted hoping they'd be SSP. Put them in the engine but assign them 0 rating ... they count as a list number now.\"; \"Cody Lee is the correct name.\"; \"Locations sheet is correct\"; \"SSP for indigenous rookies. NGA cap yes.\"; \"Add unlisted to the system please.\"; on splits: \"Positional splits weighted v0 ideally we can implement from here on.\" On the dry-run movers (store 0c8b6406, board cd9b1dda; 87 draftees in, 71 existing players -1/-2), 2026-12-04: \"Yes please proceed\".",
  "authority": "owner word on this act",
  "prereg": {
   "path": "docs/evidence/store_edit_draftees_2026-12-04/NOTE.md",
   "board_before": "1f9ea0360a6109f5e0e4ef1ad74df7ac",
-  "board_after": null,
+  "board_after": "cd9b1ddaee0ef4394fbcdaec93e5dd4b",
   "reference_board": null,
   "kill_switch": null
  },
