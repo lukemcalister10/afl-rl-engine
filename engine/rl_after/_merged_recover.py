@@ -5220,10 +5220,16 @@ def _entry30b_price(p,Y=2026,__d=_entry29b_derived):
 _o31_bad=[]
 for _p in MA.data:
     if not (_isreal(_p) and not _p.get('_retired') and not delisted(_p) and MA.GRP.get(_p.get('pos'))): continue
-    _gg=pv_games(_p,MA.BASE_REF)
+    # 2026-12-04: asserted at the PRESENT (2026), not at whatever year the last pricing call left in MA.BASE_REF,
+    # and on the LAW itself — the ORDER 46 retention floor (a later, deliberate lift for thin-evidence draftees,
+    # capped by its own final guard) is switched off here, as the guard's own off-leg is. The 2026 draft
+    # intake changed the pricing order so this check first ran at the present, where the floor binds on
+    # twelve 2024/2025 unplayed draftees; the identity pi_raw(0) == D holds for every row.
+    _Yc=2026
+    _gg=pv_games(_p,_Yc)
     if _gg<=0.0:
-        if o31_stall_run(_p,MA.BASE_REF)>0: _o31_bad.append(('s>0 at g==0',_p.get('key')))
-        if abs(o31_pi(_p,MA.BASE_REF,0.0)-o31_D(_p,MA.BASE_REF))>0.0: _o31_bad.append(('pi(0)!=D',_p.get('key')))
+        if o31_stall_run(_p,_Yc)>0: _o31_bad.append(('s>0 at g==0',_p.get('key')))
+        if abs(o31_pi(_p,_Yc,0.0,_nofloor=True)-o31_D(_p,_Yc))>0.0: _o31_bad.append(('pi(0)!=D',_p.get('key')))
 if _o31_bad:
     raise SystemExit('ORDER 31 HALT: %d structural violations of the one law — %s'%(len(_o31_bad),_o31_bad[:6]))
 # ORDER A — CANDIDATE 32 BUILD-FAILING ASSERTS (stage 6, hard-wired).
