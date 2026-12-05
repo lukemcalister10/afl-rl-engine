@@ -83,8 +83,8 @@ def _lvl_wt(p,Y):
     rows=_season_rows(p,Y); tw=sum(g*_swt(yr,Y) for yr,g,_ in rows)
     return float(sum(g*_swt(yr,Y)*a for yr,g,a in rows)/tw) if tw>0 else 0.0
 def _age_asof(p,Y):
-    a=MA.age(p)
-    return float(a-(MA.AGE_REF-Y)) if a is not None else 18.0+max(0,Y-(debutyr(p)-1))
+    a=MA.age(p); _cy=MA.clock_year                     # the one clock (rl_model.clock_year)
+    return float(a-(_cy(MA.AGE_REF)-_cy(Y))) if a is not None else 18.0+max(0,_cy(Y)-(debutyr(p)-1))
 LEVEL_RAMP=float(os.environ.get('RL_LEVEL_RAMP','14'))   # recency-wtd games for the level to count FULLY (dial)
 _SFE=_season_val('calendar_progress')            # D10 03/07/2026: season-progress proration (R14/24 convention, same dial as M3)
 def _playable_fse(p,Y):                                  # full-season-equivalent games playable since debut
@@ -117,7 +117,7 @@ def design():
 
 def _feat(p,Y):
     oh=[0.0]*len(GROUPS); oh[GIDX[MA.gfut(p)]]=1.0
-    ep=min(MA.effpk(p),KMAX); ten=max(0,Y-(debutyr(p)-1))
+    ep=min(MA.effpk(p),KMAX); ten=max(0,MA.clock_year(Y)-(debutyr(p)-1))
     f=oh+[np.log(ep), _exposure(p,Y), ten, _lvl_eff(p,Y), _age_asof(p,Y)]
     _d=_DESIGN[0]
     if _d is not None and _d.get('age_hill'):

@@ -159,6 +159,14 @@ def _fEy(Y,p=None):
     if Y==INPROG_Y:
         return 1.0 if (Y==_SITTER_Y and _fe_p_one(p)) else SEASON_FE   # the sheet's out rows: complete in the SHEET's season only
     return 1.0
+def _handover(p,Y,f):
+    """CURRENT-SEASON EVIDENCE HANDOVER. f(Ys) reads season Ys's evidence. While Y is in progress the reader
+    hands over from the completed season to the new one by calendar progress: fE*f(Y) + (1-fE)*f(Y-1).
+    A completed season (fE=1) reads f(Y) alone, as before."""
+    fe=_fEy(Y,p)
+    if Y!=INPROG_Y or fe>=1.0: return f(Y)
+    if fe<=0.0: return f(Y-1)
+    return fe*f(Y)+(1.0-fe)*f(Y-1)
 def _playable(p,Y):                                           # full-season-equivalent games playable since debut
     return cp.SEASON*(max(0,Y-cp.debutyr(p))+(_fEy(Y,p) if Y>=cp.debutyr(p) else 0.0))
 # STEP-3 CALIBRATION WIRED 2026-06-30 (candidate): per-group LDECAY + FLAT_TOL (KEY / GEN / MID+RUCK)
@@ -309,7 +317,7 @@ def _lsym_age(p):
     # (round((asof-draft_year)+18.5)) so the sealed rate and the damper index the identical transition.
     yr=p.get('year')
     if yr is None: return MA._age_at(p,MA.BASE_REF) if hasattr(MA,'_age_at') else MA.age(p)
-    return int(round((MA.BASE_REF-int(yr))+18.5))
+    return int(round((MA.clock_year(MA.BASE_REF)-int(yr))+18.5))
 def _lsym_s(a):
     if _LSYM_TAB is None or a is None: return 1.0
     st=_LSYM_TAB.get('s') or {}; ai=int(round(a))
@@ -380,7 +388,7 @@ def _upS(dL,N):
     col=[float(np.interp(dL,_UP_DLX,row)) for row in _UP_S]
     return float(np.interp(N,_UP_NY,col))
 def _eo(p,Y):                                                 # elapsed-opportunity weight = years-since-draft x exposure (NOT nq)
-    d=cp.debutyr(p); N=Y-d+1
+    d=cp.debutyr(p); N=MA.clock_year(Y)-d+1                   # clock year; the games window stays at Y
     yrw=float(np.clip((N-2)/4.0,0.0,1.0))                     # 0 at yr<=2 (young/first-yrs untouched) -> 1 by yr6
     gm=sum(x.get('games',0) for x in p['scoring'] if (d-1)<x['year']<=Y)
     exp=float(np.clip(gm/(14.0*max(N-1,1)),0.0,1.0))         # fraction of ~14-game/yr opportunity actually taken
@@ -390,13 +398,13 @@ def _lvl_eff_infer(p,Y):
     if eo<=0.0: return L0
     avs=[x['avg'] for x in p['scoring'] if x.get('games',0)>=6 and (cp.debutyr(p)-1)<x['year']<=Y]
     if not avs: return L0
-    bar=MA.REPL.get(MA.gfut(p),0.0)-3.0; N=Y-cp.debutyr(p)+1
+    bar=MA.REPL.get(MA.gfut(p),0.0)-3.0; N=MA.clock_year(Y)-cp.debutyr(p)+1
     T=min(L0, max(_upS(max(avs)-bar,N), _lvlcurr(p,Y)))       # GENTLER: floor at demonstrated production; keep realised upside
     return (1.0-eo)*L0+eo*T
 def _feat_infer(p,Y):
     oh=[0.0]*len(cp.GROUPS); oh[cp.GIDX[MA.gfut(p)]]=1.0
     ep=min(MA.effpk(p),cp.KMAX); age=cp._age_asof(p,Y)
-    ten=eff_ten(p,Y, max(0,Y-(cp.debutyr(p)-1)))             # base = original _feat tenure
+    ten=eff_ten(p,Y, max(0,MA.clock_year(Y)-(cp.debutyr(p)-1)))   # base = original _feat tenure, on the clock
     f=oh+[np.log(ep), cp._exposure(p,Y), ten, cp._lvl_eff(p,Y), age]
     _d=cp.design()                                           # REBAKE ARM 2: bound from the loaded band, wire_redesign.build()
     if _d is not None and _d.get('age_hill'):
@@ -902,8 +910,8 @@ def _uncomp_prod(pr,p,Y,bb):
     if t<=0.0: return pr
     v0p=(pr0**(1.0-w))*(t**w)                                      # log-space blend of the CAPTAIN-FREE production toward the output-proportional target
     if _UC_CAL['on']:                                             # load-time conservation calibration (C==1 here): accumulate Sum pr0, Sum v0p
-        _UC_CAL['pr0'][pos]=_UC_CAL['pr0'].get(pos,0.0)+pr0
-        _UC_CAL['v0p'][pos]=_UC_CAL['v0p'].get(pos,0.0)+v0p
+        _UC_CAL['pr0'][pos]=_UC_CAL['pr0'].get(pos,0.0)+_M3LEG[0]*pr0   # weighted by the M3 leg (1.0 off the blend)
+        _UC_CAL['v0p'][pos]=_UC_CAL['v0p'].get(pos,0.0)+_M3LEG[0]*v0p
     _C=1.0 if MA._UNCONSERVE else _UC_C.get(pos,1.0)               # §3 per-position production-side renorm; RL_UNCONSERVE=1 => C≡1 (UNFUNDED measurement, item 256/257); OFF => C[pos] (shipped, byte-exact)
     return _C*v0p+delta                                            # production-side renorm; captain delta additive & nominal
 def raw_ev(p,Y=_LIVE):
@@ -1066,7 +1074,7 @@ def _inferM1(p,Y):
     if eo<=0: return L0
     avs=[x['avg'] for x in p['scoring'] if x.get('games',0)>=6 and (cp.debutyr(p)-1)<x['year']<=Y]
     if not avs: return L0
-    bar=MA.REPL.get(MA.gfut(p),0.0)-3.0; N=Y-cp.debutyr(p)+1
+    bar=MA.REPL.get(MA.gfut(p),0.0)-3.0; N=MA.clock_year(Y)-cp.debutyr(p)+1
     T=max(_upS(max(avs)-bar,N),_lvlcurr(p,Y))                 # demonstrated-production target (realised forward ceiling | recency level)
     return (1-eo)*L0+eo*(T if _EO2 else min(L0,T))            # LEG 1 (RL_EO2): kill the min() => two-directional (UP when T>L0, DOWN when T<L0)
 def _v7(bb,p,Y):
@@ -1203,7 +1211,7 @@ def _abs_gap(p,Y):
             ret=tl[j][0]
             if ret<=Y:
                 last=prior[-1]; a=cp._age_asof(p,_LIVE)
-                age_pre=(a-(_LIVE-last)) if a is not None else None
+                age_pre=(a-(MA.clock_year(_LIVE)-last)) if a is not None else None
                 npost=sum(1 for x in p['scoring'] if x['games']>=10 and x['year']>ret and (d0-1)<x['year']<=Y)  # RETIRED schedule counter — report only
                 gpost=sum(x['games'] for x in p['scoring'] if x['games']>0 and x['year']>=ret and (d0-1)<x['year']<=Y)  # R100.11 EVIDENCE WEIGHT: games since return (return season is the first evidence)
                 best=dict(age_pre=age_pre,ret=ret,last=last,npost=npost,gpost=gpost)   # keep LATEST qualifying gap
@@ -1227,43 +1235,20 @@ def _lvl_eff_abs(p,Y):
     pen=max(0.0, Lb-Lng*(1.0-frac))                          # FULL-prior charge = shortfall below the multiplicative truth, NEVER lifting (=0 where the decay already over-charges, e.g. Jamarra). == base's (Lb-min(Lb,Lng*(1-frac))) at fade=1.
     return Lb-fade*pen                                       # the prior enters as ONE weighted term; weight pw(g)->0 on evidence => L->Lb. The shed EMERGES from the arithmetic (a returner at/above his old level ends uncharged) — no threshold, no "if level>=preabs" branch.
 cp._lvl_eff=_lvl_eff_abs
-# ==== M3 CLOCK-PIN PLUMBING (BAKE CANDIDATE v2, D7 02/07/2026 — design: session_2026-07-02/
-# m3_design_proportional_tenure.md; the D4 backtest's monkeypatch hook inventory made first-class).
-# While _M3PIN is on (ONLY inside _ev_m3's pinned evaluation of the in-progress season), the age/tenure
-# CLOCK surfaces read as Y-1: cp._age_asof -1yr · MA.age -1yr · PR.tenure -1yr (floor 1) · _eo's
-# years-since-draft N-1 (data window untouched) · _feat's explicit ten term re-based to Y-1. Evidence
-# windows, era adjust, nseas/nqual and the M2-prorated exposure clock ALL stay at Y — the pin moves the
-# CLOCKS only (using plain ev(p,Y-1) would re-prorate the decay channel M2 already prorates). With the
-# pin OFF every wrapper is an identity passthrough — byte-exact by construction (verified in the D7 cut).
-_M3PIN={'on':False}
+# ==== M3 CLOCK PIN — ONE CLOCK (rl_model.clock_year). The pinned leg of the M3 blend (_m3_blend) sets
+# MA._CLOCK_PIN; every age/tenure/seasons/grace reader then reads the in-progress season's clocks at Y-1
+# while every data window stays at Y (plain ev(p,Y-1) would re-prorate the decay channel M2 already
+# prorates). Readers: rl_model._age_at/age/seasons/los/grace_years/_v4_feats/_explicit_peak, cp._age_asof,
+# cp._feat, PR.tenure (below), _eo, _feat_infer, _inferM1, _o46/_o47 classes, o41_completed_absent and the
+# ORDER 45/49 tenure gates. With the pin off clock_year(Y)==Y: byte-exact.
 M3_INPROG_Y=int(os.environ.get('RL_M3_INPROG_Y',str(_LIVE)))
 if INPROG_Y!=_LIVE or M3_INPROG_Y!=_LIVE or int(getattr(cp,'EXPO_INPROG_Y',_LIVE))!=_LIVE:
     raise SystemExit('ONE-SEASON HALT: the in-progress year (RL_M3_INPROG_Y=%s, RL_EXPO_INPROG_Y=%s in data/model_config.json) is not '
                      'the live season rl_model.LIVE_SEASON=%s. They name the same fact; move them together.'
                      %(INPROG_Y,getattr(cp,'EXPO_INPROG_Y',None),_LIVE))      # the season in progress at the store cut
-_m3_age_asof0=cp._age_asof; _m3_age0=MA.age; _m3_ten0=PR.tenure; _m3_eo0=_eo; _m3_feat0=cp._feat
-def _m3_age_asof(p,Y):
-    a=_m3_age_asof0(p,Y)
-    return (a-1) if (_M3PIN['on'] and Y==M3_INPROG_Y) else a
-def _m3_age(p):
-    a=_m3_age0(p)
-    return (a-1) if (_M3PIN['on'] and a is not None) else a
-def _m3_ten(p,Y):
-    t=_m3_ten0(p,Y)
-    return max(1,t-1) if (_M3PIN['on'] and Y==M3_INPROG_Y) else t
-def _eo(p,Y):                                                 # pin-aware rebind; _inferM1/_lvl_eff_infer read this global
-    if not (_M3PIN['on'] and Y==M3_INPROG_Y): return _m3_eo0(p,Y)
-    d=cp.debutyr(p); N=Y-d+1-1                                # N-1: the clock; data window stays at Y
-    yrw=float(np.clip((N-2)/4.0,0.0,1.0))
-    gm=sum(x.get('games',0) for x in p['scoring'] if (d-1)<x['year']<=Y)
-    exp=float(np.clip(gm/(14.0*max(N-1,1)),0.0,1.0))
-    return yrw*exp
-def _m3_feat(p,Y):                                            # _feat's ten term uses raw Y-arithmetic, pin it explicitly
-    f=list(_m3_feat0(p,Y))
-    if _M3PIN['on'] and Y==M3_INPROG_Y:
-        f[8]=eff_ten(p,Y, max(0,(Y-1)-(cp.debutyr(p)-1)))     # index 8 = ten (6 one-hots + logep, exposure, ten, lvl, age)
-    return f
-cp._age_asof=_m3_age_asof; MA.age=_m3_age; PR.tenure=_m3_ten; cp._feat=_m3_feat
+_ten_raw=PR.tenure
+def _ten_clock(p,Y): return _ten_raw(p,MA.clock_year(Y))
+PR.tenure=_ten_clock
 # ==== W4 INTEGRATION CORE (2026-07-06, candidate) — FORWARD-VALUATION (present-vs-future) RECALIBRATION ======
 # THE AXIS: every price integrates proj_from_peak's year-k contributions at weight 21/(1.15)^k over the forward
 # horizon. The owner's ground truth (rev116/ADDENDUM): that flat weighting treats a moderate producer's year-9
@@ -1338,7 +1323,15 @@ W4_KPFSH_DEM=float(os.environ.get('RL_W4_KPFSH_DEM','0.70'))  # demonstrated-bac
 W4_KPFTOP=float(os.environ.get('RL_W4_KPFTOP','0.4'))         # top-tier segment height on the KPF reward multiplier (calibrated to "slight" — the first-cut 0.8 moved elders +25-29%, over the owner's word)
 _KPF_M0=float(os.environ.get('RL_W4_KPFM0','8.0'))            # KPF credit-regime start (pool regime 10; the #9 spread leverage 1.575 bounds the rescale at 6.35 — 8.0 is the calibrated-slight point)
 _KPF_MS=float(os.environ.get('RL_W4_KPFMS','16.0'))           # KPF credit-regime span (pool 20; leverage bound 12.7; calibrated-slight 16)
-def _kpf_LD(p,Y):
+def _kpf_LD(p,Y,neutral=None):
+    """_kpf_LD_at handed over from window Y-1 to window Y by fE (_handover). A side with no claim (None) reads
+    as the caller's neutral level (the level at which LD has no effect at that site)."""
+    def _at(_Ys):
+        _v=_kpf_LD_at(p,_Ys)
+        return neutral if _v is None else _v
+    if _kpf_LD_at(p,Y) is None and (Y!=INPROG_Y or _fEy(Y,p)>=1.0 or _kpf_LD_at(p,Y-1) is None): return None
+    return _handover(p,Y,_at)
+def _kpf_LD_at(p,Y):
     """SUSTAINED RECENT demonstrated level as-of Y: mean of the top-2 high-games seasons WITHIN Y-3..Y
     (12-bar; the in-progress season qualifies at 12·fE — D10 proration). RECENCY WINDOW (calibration 2):
     career-ever top-2 let decade-old peaks hold a demonstration claim at 35 (first-cut Gunston/Walker/Darling
@@ -1356,12 +1349,12 @@ def _kpf_LD(p,Y):
         if _st and _st.get('out'): _nuke={_SITTER_Y}                # the injured current season (register-flagged)
     _ext=min(2,len(_nuke)); _lo=Y-3-_ext                        # extend back year-for-year, capped +2
     ls=sorted((a for y,a,gg in ((x['year'],x['avg'],x.get('games',0)) for x in p['scoring'])
-               if _lo<=y<=Y and y not in _nuke and gg>=12.0*(_fEy(Y,p) if y==Y else 1.0)),reverse=True)
+               if _lo<=y<=Y and y not in _nuke and gg>0 and gg>=12.0*(_fEy(Y,p) if y==Y else 1.0)),reverse=True)
     if len(ls)>=2: return float(np.mean(ls[:2]))
     if _nuke:                                                  # fork-v fallback: exclusion left <2 healthy seasons
         _KPF_LD_FALLBACK.add(p.get('key'))
         ls0=sorted((a for y,a,gg in ((x['year'],x['avg'],x.get('games',0)) for x in p['scoring'])
-                    if Y-3<=y<=Y and gg>=12.0*(_fEy(Y,p) if y==Y else 1.0)),reverse=True)
+                    if Y-3<=y<=Y and gg>0 and gg>=12.0*(_fEy(Y,p) if y==Y else 1.0)),reverse=True)
         return float(np.mean(ls0[:2])) if len(ls0)>=2 else None
     return None
 _W4CTX={'on':None}
@@ -1375,16 +1368,16 @@ def _w4_ctx(p,Y):
     _kpf_reb=_W4KPF and pos=='KPF'                         # KPF REBALANCE T2 coordinates active
     _partial=False
     if _kpf_reb and 2<=n<PROVEN_N:                             # partial-proven KPF: top-tier sustained demonstration only
-        _LDp=_kpf_LD(p,Y)
+        _LDp=_kpf_LD(p,Y,neutral=_lvlcurr(p,Y))
         if _LDp is not None:
             _dmp=max(_lvlcurr(p,Y)-MA.REPL[pos],_LDp-MA.REPL[pos])
             _partial=_dmp>_KPF_M0                              # below the regime start ⇒ byte-identical legacy thin path
     if n>=PROVEN_N or _partial:
         Lc=_lvlcurr(p,Y); Lo=cp._lvl_eff_orig(p,Y)
         m=Lc-MA.REPL.get(pos,0.0)
-        g3=sum(x.get('games',0) for x in p['scoring'] if Y-2<=x['year']<=Y)
+        g3=_handover(p,Y,lambda _Ys: sum(x.get('games',0) for x in p['scoring'] if _Ys-2<=x['year']<=_Ys))   # 3-season games window, handed over by fE
         if _kpf_reb:
-            _LD=_kpf_LD(p,Y); dm=max(m,(_LD-MA.REPL[pos]) if _LD is not None else m)
+            _LD=_kpf_LD(p,Y,neutral=Lc); dm=max(m,(_LD-MA.REPL[pos]) if _LD is not None else m)
             ctx['gm']=float(np.clip((dm-_KPF_M0)/_KPF_MS,0.0,1.0))   # sustained-demonstration ramp, KPF spread-rescaled regime
             ctx['kt']=float(np.clip((dm-8.0)/16.0,0.0,1.0))          # top-tier segment coordinate
             ctx['cw']=1.0 if n>=PROVEN_N else n/float(PROVEN_N)      # partial-evidence convention (c=n/4), credit only — fade stays proven-gated in _w4_W
@@ -1605,14 +1598,14 @@ def _kpf_prod_efv(p,Y,L=None):
         with contextlib.redirect_stdout(io.StringIO()): return raw_ev(p,Y)*iso_eff(p,Y)   # LEG A site 1/6 (was iso_corr(gfut,effpk))
     finally: _B6PIN['L']=None
 # ===== helpers for delist + staleness =====
-def delisted(p): return bool(p.get('_retired')) or (p.get('_last_listed') is not None and p['_last_listed']<_LIVE)
+def delisted(p): return bool(p.get('_retired')) or (p.get('_last_listed') is not None and p['_last_listed']<MA.clock_year(_LIVE))   # list status reads the clock
 def draftval(p): return float(MA.PVC[min(MA.effpk(p),cp.KMAX)])
 def bestlvl(p,Y=_LIVE):
-    s=[a for y,a in [(x['year'],x['avg']) for x in p['scoring'] if x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0) and x['year']<=Y]]   # D10: 6-bar prorated in-progress
+    s=[a for y,a in [(x['year'],x['avg']) for x in p['scoring'] if x['games']>0 and x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0) and x['year']<=Y]]   # D10: 6-bar prorated in-progress
     return max(s) if s else 0.0
 def nseas(p,Y=_LIVE): return sum(1 for x in p['scoring'] if x['games']>=6 and x['year']<=Y)   # unprorated career counter (harness/diagnostic callers)
 def nseas_pro(p,Y=_LIVE):                                      # D10: qualification judged against PLAYABLE games (6-bar -> 6*fE for the in-progress season)
-    return sum(1 for x in p['scoring'] if x['year']<=Y and x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0))
+    return sum(1 for x in p['scoring'] if x['year']<=Y and x['games']>0 and x['games']>=6.0*(_fEy(Y,p) if x['year']==Y else 1.0))
 # ===== GAMES-RAMP SIT-OUT TREATMENT (D10 03/07/2026) — the retired-PVC anchor is PURGED =====
 # Replaces the flat SITOUT_RETAIN x draftval anchor (obituary: BOARD_LAYERS_OBITUARY.md; derivation:
 # session_2026-07-03/d10_ask2_derivation.md — harvest 2,465 complete-window still-listed cells 2004-2021,
@@ -1811,7 +1804,7 @@ _PR_PAR={"RD": [59.736806, 63.047636, 66.858925, 71.186053, 72.340961, 75.785723
 _PR_PAR_ALL=[58.569576, 60.560852, 64.407234, 69.651092, 71.447589, 75.634061]
 def _pr_depth(p,Y):
     """the harvest's own depth index d = Y - draftyr = Y - cp.debutyr(p) + 1, clipped to [1,6]."""
-    return int(min(max(int(Y)-int(cp.debutyr(p))+1,1),6))
+    return int(min(max(int(MA.clock_year(Y))-int(cp.debutyr(p))+1,1),6))
 def _pr_par(p,Y):
     """the pathway's playing par at this row's career depth (whole-pool par when it has no pathway)."""
     pw=_pr_pathway(p)
@@ -2965,14 +2958,19 @@ def _prod_path(p,Y):
     the same rate never worth less). Centered, unit-mass, level-preserving; nobody outside the family
     is touched."""
     e=raw_ev(p,Y)*iso_eff(p,Y)   # LEG A site 4/6 — THE BOARD PATH (feeds ev())
+    # HANDOVER: while Y is in progress the smoothing on the live row hands over from the Y-1 row to the
+    # Y row by fE (_handover); a completed season smooths its own row only, as before.
+    return _handover(p,Y,lambda _Ys: _pp_smooth(p,Y,_Ys,e))
+def _pp_smooth(p,Y,Ys,e):
+    """The smoothing of _prod_path with season Ys as the live row, priced at Y. Ys==Y is the original body."""
     # LEVEL-AXIS SMOOTHING (owner-approved 2026-10-13): the band prior is a stepwise surface in the
     # player's LEVEL, so one score could move a value by a cliff (measured: Serong +217 for +0.5 pts).
     # Price the live season at avg +/- 1.0 in 0.5 steps and take the uniform mean: a split point
     # becomes a ramp spread over two points. Every row with a live-season row; the first-evidence
     # family keeps its games-axis average below as before. Scope: Y == BASE_REF (the present board and the
     # retro re-pricings that set the clock to their own year); vM1/vM2 and backtests are not smoothed.
-    _lr=[x for x in p['scoring'] if x['year']==Y and x['games']>0]
-    if _lr and int(Y)==int(MA.BASE_REF) and not _first_evidence(p,Y):   # LIVE SEASON ONLY (blind review 2026-10-13: the -1/-2 columns and harness as-of years are untouched)
+    _lr=[x for x in p['scoring'] if x['year']==Ys and x['games']>0]
+    if _lr and int(Y)==int(MA.BASE_REF) and not _first_evidence(p,Ys):   # LIVE SEASON ONLY (blind review 2026-10-13: the -1/-2 columns and harness as-of years are untouched)
         _r=_lr[0]; _a0=_r['avg']; _out=[]
         try:
             for _d in (-1.0,-0.5,0.0,0.5,1.0):
@@ -2981,8 +2979,8 @@ def _prod_path(p,Y):
                 _out.append(raw_ev(p,Y)*iso_eff(p,Y))
         finally: _r['avg']=_a0
         return float(np.mean(_out))
-    if not _first_evidence(p,Y): return e
-    row=[x for x in p['scoring'] if x['year']==Y and x['games']>0]
+    if not _first_evidence(p,Ys): return e
+    row=[x for x in p['scoring'] if x['year']==Ys and x['games']>0]
     if not row: return e
     r=row[0]; g0=r['games']; out=[]
     try:
@@ -2999,9 +2997,12 @@ _D8Q=[0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80]
 _D8G1=[0.25789,0.25789,0.25789,0.30834,0.36155,0.42112,0.49276,0.56996,0.59452]
 _D8G2=[0.0,0.00275,0.00275,0.04319,0.08776,0.13367,0.18032,0.20098,0.20408]
 def _staleness_grade(p,Y,pos):
-    """Evidence release for the stalled-one-season population at the evaluated evidence year."""
+    """Evidence release for the stalled-one-season population; handed over from Y-1 to Y by fE (_handover)."""
+    return _handover(p,Y,lambda _Ys: _staleness_grade_at(p,_Ys,pos))
+def _staleness_grade_at(p,Y,pos):
+    """Evidence release at evidence year Y (Y-1 is read with its own bar fully played)."""
     current=[x for x in p['scoring'] if x['year']==Y]
-    current_qual=any(x['games']>=6.0*_fEy(Y,p) for x in current)
+    current_qual=any(x['games']>0 and x['games']>=6.0*_fEy(Y,p) for x in current)
     if current_qual:
         return 1.0
     live=[x for x in current if x['games']>0]
@@ -3042,7 +3043,7 @@ def ev(p,Y=_LIVE):
                 # production is not a loose residual: the demonstrated-backed slice retains SH_DEM=0.70
                 # (measured gap-recovery), only the slice beyond ALL demonstration keeps the settled 0.55.
                 # LD<=lvl_eff ⇒ eD=eP ⇒ byte-identical to the pre-rebalance take. Continuous everywhere.
-                _LD=_kpf_LD(p,Y); _le=cp._lvl_eff(p,Y)
+                _le=cp._lvl_eff(p,Y); _LD=_kpf_LD(p,Y,neutral=_le)
                 _eD=_eP if (_LD is None or _LD<=_le) else min(max(_kpf_prod_efv(p,Y,L=_LD),_eP),e)
                 e=_eP+W4_KPFSH_DEM*(min(e,_eD)-_eP)+W4_KPFSH*(e-max(_eD,_eP))
 
@@ -3101,7 +3102,7 @@ def ev(p,Y=_LIVE):
 # session_2026-07-02/m3_design_proportional_tenure.md; NOT baked until Luke's bake word) ====
 # Mid-season the age/tenure clocks advance a FULL year while the season is only fE elapsed. M3 evaluates
 # the in-progress season as a VALUE-SPACE interpolation between the full-click evaluation and the
-# clock-pinned evaluation (the _M3PIN plumbing above):  v = w*ev_click + (1-w)*ev_pin,
+# clock-pinned evaluation (rl_model.clock_year, the pin above):  v = w*ev_click + (1-w)*ev_pin,
 # w = 1 - s*(1-fE), s = clip(1 - g_Y/11, 0, 1) (M2's evidence-replacement scope, same denominator).
 # On-pace players (g_Y >= 11) have s=0 -> untouched BY CONSTRUCTION. Completed seasons (Y != the
 # in-progress season) are untouched by construction. fE = SEASON_PROG = 0.58 at this cut, recomputed per
@@ -3114,21 +3115,26 @@ _ev_click=ev                                                  # the full-click e
 def _m3_s(p,Y):
     gy=sum(x['games'] for x in p['scoring'] if x['year']==Y)
     return float(np.clip(1.0-gy/M3_DEN,0.0,1.0))
-def _ev_m3(p,Y=_LIVE):
-    v=_ev_click(p,Y)
-    if Y!=M3_INPROG_Y or M3_FE>=1.0 or delisted(p): return v  # delisted: both evals identical (no clock read) — skip the double eval
+def _m3_w(p,Y):
+    """The click-leg weight w, or None when the blend does not apply (completed season, fE=1, delisted, on pace)."""
+    if Y!=M3_INPROG_Y or M3_FE>=1.0 or delisted(p): return None
     s=_m3_s(p,Y)
-    if s<=0.0: return v                                       # on-pace: untouched by construction
-    w=1.0-s*(1.0-M3_FE)
-    _M3PIN['on']=True
-    try: vpin=_ev_click(p,Y)
-    finally: _M3PIN['on']=False
-    # ORDER 31: unrounded in ENGINE currency. Measured: rounding here and again at board-write time
-    # (int(round(ev/_F)), _F = 1.0524) moved 26 of the 89 printed-day-0 rows by one point -- e.g.
-    # 470.82 -> round 495.49 = 495 -> /1.0524 = 470.4 -> 470, against the identity's 471. One rounding,
-    # at the board, is the convention ORDER 29B's day-0 branch already used ("unrounded ON PURPOSE").
-    _m3=w*v+(1.0-w)*vpin
-    return _m3
+    if s<=0.0: return None                                    # on-pace: untouched by construction
+    return 1.0-s*(1.0-M3_FE)
+_M3LEG=[1.0]                                                  # the weight of the leg being priced (read by the UNCOMP calibration hook)
+def _m3_blend(f,p,Y):
+    """M3 over a whole evaluation f: w*f(click) + (1-w)*f(pinned clocks). Applied once, outermost (end of file),
+    so every clock in the chain, the ORDER 45/46/49 gates included, is pinned in the pinned leg."""
+    w=_m3_w(p,Y)
+    if w is None: return f(p,Y)
+    _M3LEG[0]=w
+    try: v=f(p,Y)
+    finally: _M3LEG[0]=1.0
+    MA._CLOCK_PIN[0]=True; _M3LEG[0]=1.0-w
+    try: vpin=f(p,Y)
+    finally: MA._CLOCK_PIN[0]=False; _M3LEG[0]=1.0
+    # ORDER 31: unrounded in ENGINE currency (one rounding, at the board).
+    return w*v+(1.0-w)*vpin
 # ==== PRICING FLOOR (BAKE CANDIDATE v2, D7 02/07/2026 — Luke's ruling, B5 amendment: the crater floor
 # becomes a PRICING FEATURE; prototype engine/prototypes/floor_pricing_clamp.py 66fbf0f6, D6) ====
 # D12 03/07/2026 (Luke ruling R8): floor basis RE-ANCHORED old-PVC draftval -> live V0 start value.
@@ -3143,7 +3149,7 @@ def _ev_m3(p,Y=_LIVE):
 FLOOR_YRS={1:0.45,2:0.35,3:0.28,4:0.21,5:0.13,6:0.09}         # yrs 1-6 (signed schedule)
 FLOOR_TAIL=0.05                                               # yrs 7+ FLAT (VARIANT A, as signed)
 def floor_frac(yis): return FLOOR_YRS.get(yis,FLOOR_TAIL)
-ev_prefloor=_ev_m3                                            # harnesses read this for the saves table / lower-bound re-verify
+def ev_prefloor(p,Y=_LIVE): return _m3_blend(_ev_click,p,Y)  # harnesses read this for the saves table / lower-bound re-verify
 # #326 SCOPE EXTENSION (owner ruling, addendum 5 item 1): the year-zero floor now also covers ENGINE-POOL
 # entrants, on the signed division level as its basis. Until this act the floor was national-draftees-only,
 # so a pool entrant had no entry anchor at all — the very gap the owner's words describe. The schedule
@@ -3153,7 +3159,7 @@ ev_prefloor=_ev_m3                                            # harnesses read t
 # would have excluded six of the nine divisions from the ruling. It still excludes a pickless NON-pool row,
 # which is the case it was written for. Retired/delisted/gate-synthetic rows stay out, exactly as before.
 def ev(p,Y=_LIVE):
-    v=ev_prefloor(p,Y)
+    v=_ev_click(p,Y)                                          # M3 is applied once, outermost (end of file)
     # ORDER 30B-P, STOP §5 Q4 — THE YEAR-ZERO FLOOR IS REPLACED, NOT WRAPPED. `floor_frac x entry_anchor` is
     # an ANCHOR LOWER BOUND: it is the third object in the supersession list and the ablation that identified
     # ITEM A proved it is the thing a zeroed production leg actually falls to. The ruled blend already carries
@@ -3842,6 +3848,9 @@ O32_PHIST=((2.5,0.645228057068287),(10.5,0.14783270364736742),(25.5,0.1478327036
 # stays production-only, relief can never pay above v0.
 O32_LAMBDA=1.08
 def o32_sigma_sel(p,Y):
+    """o32_sigma_sel_at handed over from the (Y-1,Y-2) pair to the (Y,Y-1) pair by fE (_handover)."""
+    return _handover(p,Y,lambda _Ys: o32_sigma_sel_at(p,_Ys))
+def o32_sigma_sel_at(p,Y):
     """The S3 threshold shape on current + most-recent-season selection: zero below ~5 games,
     rising 5-10, flat >= 10; the in-progress season prorated by its own fraction."""
     _s=0.0
@@ -4074,7 +4083,7 @@ def o32_age_gap(p,Y):
     """Δ(age at Y, class) in points per game; 0 from age 24; 0 without a birth year."""
     _by=p.get('_by')
     if not _by: return 0.0
-    _a=Y-int(_by)
+    _a=MA.clock_year(Y)-int(_by)
     if _a>=24: return 0.0
     return O32_GATE_DELTA['TALL' if MA.gfut(p) in O32_TALLPOS else 'SMALL'][max(18,min(23,int(_a)))]
 def o32_age_credit(p,Y,g):
@@ -4353,7 +4362,7 @@ def _o46_class(p,Y):
     STEP-UP (_o47_class below); the first build conflated the two and priced oliver/mccabe (cameo
     rows with 2-5 game seasons) OUT of the surface — caught by the board verification, filed."""
     _yr=int(p.get('year') or 0)
-    _t=Y-_yr+1
+    _t=MA.clock_year(Y)-_yr+1
     if not (2<=_t<=4): return False
     _by=p.get('_by')
     if not _by or _yr-int(_by)>=22: return False
@@ -4363,14 +4372,14 @@ def _o47_class(p,Y):
     tenure/entry frame. The max() structure below self-selects the tenure-3 rows (D(4)>D(3) is the
     only rising step), which is what makes the registered class 21 rows."""
     _yr=int(p.get('year') or 0)
-    _t=Y-_yr+1
+    _t=MA.clock_year(Y)-_yr+1
     if not (2<=_t<=4): return False
     _by=p.get('_by')
     if not _by or _yr-int(_by)>=22: return False
     return not any(_x.get('games',0)>=2 for _x in (p.get('scoring') or []) if _x.get('year',0)<=Y)
 def _o46_L(p,Y):
     """The measured cell, interpolated in rel across the knots — v869's conservative line."""
-    _cells=_O46_CELLS[(1 if MA.gfut(p) in _O46_TALL else 0, 1 if (Y-int(p.get('year') or Y)+1)>=4 else 0)]
+    _cells=_O46_CELLS[(1 if MA.gfut(p) in _O46_TALL else 0, 1 if (MA.clock_year(Y)-int(p.get('year') or Y)+1)>=4 else 0)]
     _sc=[_x for _x in (p.get('scoring') or []) if _x.get('year',0)<=Y]
     _g=sum(_x.get('games',0) for _x in _sc)
     if _g==0: return _cells[0]
@@ -4762,7 +4771,7 @@ def o37_surplus(p,Y):
     never played, has no day-0 v0 object, has no birth year, or carries a season the bar cannot
     read. That is the SAME fallback op_step4.py::F_new used offline, so the built board and the
     published estimate are comparable line by line rather than nearly."""
-    _ck=(id(p),p.get('key'),int(Y))
+    _ck=(id(p),p.get('key'),int(Y),MA._CLOCK_PIN[0])
     if _ck in _O37_SCACHE: return _O37_SCACHE[_ck]
     _r=None; _v=day0_v0(p); _by=p.get('_by')
     if _v is not None and _by:
@@ -4807,7 +4816,7 @@ def o37_factor(p,Y,g):
     a row with no day-0 v0, a row whose seasons carry no bar."""
     _old=max(0.0,1.0-O32_ETA*((float(g)/O32_GAMMA_D)*_math.exp(1.0-float(g)/O32_GAMMA_D)))
     _by=p.get('_by')
-    if not _by or (int(Y)-int(_by))>=O37_AGE_GATE: return _old
+    if not _by or (MA.clock_year(int(Y))-int(_by))>=O37_AGE_GATE: return _old
     _s=o37_surplus(p,Y)
     if _s is None: return _old
     _T=min(max(1.0-O37_THETA_R*(_s-O37_S0),0.0),O37_TMAX)
@@ -4892,7 +4901,7 @@ def o38_parts(p,Y):
     with entry price. wTALL/wSMALL are the games shares of the two premium classes. Then
         s_P(v) = OUT - wTALL*PG(v,'TALL') - wSMALL*PG(v,'SMALL')     EXACTLY.
     Returns None wherever o37_surplus returns None, so the fallback population is identical."""
-    _ck=(id(p),p.get('key'),int(Y))
+    _ck=(id(p),p.get('key'),int(Y),MA._CLOCK_PIN[0])
     if _ck in _O38_PCACHE: return _O38_PCACHE[_ck]
     _r=None; _by=p.get('_by')
     if _by:
@@ -5151,7 +5160,7 @@ def o41_completed_absent(p,Y):
         _gg=float(_x.get('games') or 0.0)
         if _gg>0.0: _pg[int(_x['year'])]=_gg
     _Yl=int(Y) if getattr(MA,'_LENS_FORM',None) is None else min(int(Y),int(MA._LENS_FORM))   # LENS ANCHOR (2026-10-13): a +k view has no 2027/2028 rows by definition; they are unplayed-yet, not absent
-    _y=_Yl; _floor=(int(p['year']) if p.get('year') else None)
+    _y=MA.clock_year(_Yl); _floor=(int(p['year']) if p.get('year') else None)   # pinned leg: Y-1 is not yet completed
     # a live season that BREAKS the run leaves no run at all, hence no completed season inside it.
     # THE BREAK RULE IS THE DEPTH WALK'S OWN so this object and the depth walk cannot drift.
     def _brk(_gv):
@@ -5841,36 +5850,57 @@ def _uncomp_scope(_p):                                        # valuation scope 
     return _isreal(_p) and not delisted(_p) and not _p.get('_retired')
 if MA._UNCOMP and MA.UNCOMP_S is not None:
     MA.BASE_REF=MA.AGE_REF=_LIVE; MA._pe_clear()              # pin MA's clock to the present (mirrors rl_export.py); level_now/ev = the 2026 surface
-    # (1) V_ref_b[pos] = MEDIAN captain-free price6 (pr0); RHO_DEN[pos] = MEDIAN rho_out; over the
-    #     DEMONSTRATED-PROVEN pop { gfut==pos, _nqual(_,2026) >= PROVEN_N(=4), in scope }.
-    _vb_pool={}; _rd_pool={}
-    for _p in MA.data:
-        if not _uncomp_scope(_p) or _nqual(_p,_LIVE)<PROVEN_N: continue
-        _g=MA.gfut(_p)
-        if _g not in MA.REPL: continue
-        _prev=MA._CAPT_OFF['on']; MA._CAPT_OFF['on']=True
+    # ONE CLOCK: the references are built on the board's basis — M3-blended prices over the live scope — and,
+    # while the season is in progress, handed over from the pinned basis (pinned clocks, the clock year's scope)
+    # by fE: ref = fE*ref(board basis) + (1-fE)*ref(pinned basis). fE=1 builds the board basis alone, as before.
+    def _uc_basis(pinned):
+        """(V_ref_b pools, RHO_DEN pools) on one basis. delisted() reads the clock, so the scope follows it."""
+        _vb_pool={}; _rd_pool={}
+        MA._CLOCK_PIN[0]=pinned
+        try:
+            for _p in MA.data:
+                if not _uncomp_scope(_p) or _nqual(_p,_LIVE)<PROVEN_N: continue
+                _g=MA.gfut(_p)
+                if _g not in MA.REPL: continue
+                _prev=MA._CAPT_OFF['on']; MA._CAPT_OFF['on']=True
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        try: _pr0=(price6(_p,b6(_p,_LIVE),_LIVE) if pinned
+                                   else _m3_blend(lambda _q,_Y: price6(_q,b6(_q,_Y),_Y),_p,_LIVE))
+                        except Exception: _pr0=None
+                finally: MA._CAPT_OFF['on']=_prev
+                _ro=rho_out(_p,_g)                            # ρ_num (games×recency, memo §2.1 ⟪v1.2⟫) — reached ONLY when s is set
+                if _pr0 and _pr0>0.0: _vb_pool.setdefault(_g,[]).append(float(_pr0))
+                if _ro and _ro>0.0: _rd_pool.setdefault(_g,[]).append(float(_ro))
+        finally: MA._CLOCK_PIN[0]=False
+        return _vb_pool,_rd_pool
+    def _uc_cbasis(pinned):
+        """C[pos] on one basis: one pass over the scope accumulating Sum(pr0), Sum(v0p) at the hook (C==1)."""
+        _UC_CAL['on']=True; _UC_CAL['pr0'].clear(); _UC_CAL['v0p'].clear()
+        MA._CLOCK_PIN[0]=pinned
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                try: _pr0=price6(_p,b6(_p,_LIVE),_LIVE)
-                except Exception: _pr0=None
-        finally: MA._CAPT_OFF['on']=_prev
-        _ro=rho_out(_p,_g)                                    # ρ_num (games×recency, memo §2.1 ⟪v1.2⟫) — reached ONLY when s is set
-        if _pr0 and _pr0>0.0: _vb_pool.setdefault(_g,[]).append(float(_pr0))
-        if _ro and _ro>0.0: _rd_pool.setdefault(_g,[]).append(float(_ro))
-    for _g,_vals in _vb_pool.items(): _UC_VREFB[_g]=float(np.median(_vals))
-    for _g,_vals in _rd_pool.items(): _UC_RHODEN[_g]=float(np.median(_vals))
+                for _p in MA.data:
+                    if not _uncomp_scope(_p): continue
+                    try: ev(_p,_LIVE) if pinned else _m3_blend(ev,_p,_LIVE)   # board basis: M3-blended, legs weighted (_M3LEG)
+                    except Exception: pass
+        finally: MA._CLOCK_PIN[0]=False; _UC_CAL['on']=False
+        return {_g:((_s0/_UC_CAL['v0p'].get(_g,0.0)) if _UC_CAL['v0p'].get(_g,0.0)>0.0 else 1.0) for _g,_s0 in _UC_CAL['pr0'].items()}
+    def _uc_fe(a,b):                                          # fE*board + (1-fE)*pinned, per position
+        if M3_FE>=1.0: return dict(a)
+        if M3_FE<=0.0: return dict(b)
+        return {_g:(M3_FE*a[_g]+(1.0-M3_FE)*b[_g] if (_g in a and _g in b) else a.get(_g,b.get(_g))) for _g in set(a)|set(b)}
+    # (1) V_ref_b[pos] = MEDIAN captain-free price6 (pr0); RHO_DEN[pos] = MEDIAN rho_out; over the
+    #     DEMONSTRATED-PROVEN pop { gfut==pos, _nqual(_,2026) >= PROVEN_N(=4), in scope }.
+    _vb_pool,_rd_pool=_uc_basis(False) if M3_FE>0.0 else ({},{})
+    _vb1,_rd1=_uc_basis(True) if M3_FE<1.0 else ({},{})
+    _UC_VREFB.update(_uc_fe({_g:float(np.median(_v)) for _g,_v in _vb_pool.items()},{_g:float(np.median(_v)) for _g,_v in _vb1.items()}))
+    _UC_RHODEN.update(_uc_fe({_g:float(np.median(_v)) for _g,_v in _rd_pool.items()},{_g:float(np.median(_v)) for _g,_v in _rd1.items()}))
+    if M3_FE<=0.0: _vb_pool=_vb1
     # (2) C[pos]: production-side conservation renorm (memo §3). ONE load-time pass over the valuation scope,
     #     accumulate Sum(pr0), Sum(v0p) per pos via the hook (C==1 during accumulation); C=Sum(pr0)/Sum(v0p) so
     #     the position's TOTAL captain-free production is unchanged by the map (pedigree/iso/captain nominal).
-    _UC_CAL['on']=True; _UC_CAL['pr0'].clear(); _UC_CAL['v0p'].clear()
-    with contextlib.redirect_stdout(io.StringIO()):
-        for _p in MA.data:
-            if not _uncomp_scope(_p): continue
-            try: ev(_p,_LIVE)
-            except Exception: pass
-    _UC_CAL['on']=False
-    for _g,_s0 in _UC_CAL['pr0'].items():
-        _s0p=_UC_CAL['v0p'].get(_g,0.0); _UC_C[_g]=(_s0/_s0p) if _s0p>0.0 else 1.0
+    _UC_C.update(_uc_fe(_uc_cbasis(False) if M3_FE>0.0 else {},_uc_cbasis(True) if M3_FE<1.0 else {}))
     print("=== RL_UNCOMP v1.1 LEG B: map ON (s=%.4f Delta=%.1f) | V_ref_b/RHO_DEN/C over %d proven / scope-pop ==="
           %(MA.UNCOMP_S,MA.UNCOMP_DELTA,sum(len(v) for v in _vb_pool.values())))
     for _g in sorted(_UC_VREFB):
@@ -6255,15 +6285,21 @@ if _O45:
         _g=sum(x.get('games',0) for x in _sc)
         if _g<1: return _v
         _bk=sum(1 for x in _sc if x.get('games',0)>=6)
-        if _bk and not (_O48 and _O48_W>0.0 and _bk==1
-                        and any(x.get('year')==int(Y) and x.get('games',0)>=6 for x in _sc)):
+        # ORDER 48 HANDOVER: a first banked season that is the current one keeps the taper whole; one banked in
+        # the season just completed keeps it at 1-fE while Y is in progress (0 once Y completes, as before).
+        _c48=1.0
+        if _bk and _O48 and _O48_W>0.0 and _bk==1:
+            _yb=next(x.get('year') for x in _sc if x.get('games',0)>=6)
+            _fe48=_fEy(int(Y),p) if int(Y)==INPROG_Y else 1.0
+            _c48=1.0 if _yb==int(Y) else ((1.0-_fe48) if _yb==int(Y)-1 else 0.0)
+        if _bk and not (_O48 and _O48_W>0.0 and _bk==1 and _c48>0.0):
             return _v                              # ORDER 48: the taper applies DURING a row's
                                                    # first banked season and only then (the law's
                                                    # word) — one banked season AND it is the
                                                    # current one; a completed first banked season,
                                                    # more than one, or dial off => the hard edge,
                                                    # byte-for-byte
-        _ten=_LIVE-int(p.get('year') or _LIVE)+1
+        _ten=MA.clock_year(_LIVE)-int(p.get('year') or _LIVE)+1
         if _ten<1 or _ten>4: return _v
         _by=p.get('_by')
         if not _by:
@@ -6277,7 +6313,7 @@ if _O45:
                              'fallback would hand this row the MID knots.'%(p.get('key'),_pos))
         _c=sum(x['avg']*x['games'] for x in _sc)/_g
         _L=_o45_lam(_c,_pos)
-        if _bk: _L=_L*_O48_W                                   # ORDER 48: the one-season taper
+        if _bk: _L=_L*_O48_W*_c48                              # ORDER 48: the one-season taper (x the handover)
         if _L<=0.0: return _v
         _s0=p['scoring']; p['scoring']=[]
         try:
@@ -6360,7 +6396,7 @@ if _O49:
         _sc=[x for x in (p.get('scoring') or []) if x.get('year',0)<=_LIVE]
         _g=sum(x.get('games',0) for x in _sc)
         if _g<1 or _g>_O49_GMAX: return _v
-        _ten=_LIVE-int(p.get('year') or _LIVE)+1
+        _ten=MA.clock_year(_LIVE)-int(p.get('year') or _LIVE)+1
         if _ten<1 or _ten>4: return _v
         _by=p.get('_by')
         if not _by:
@@ -6383,6 +6419,10 @@ if _O49:
     print("=== ORDER 49 AVAILABILITY EXPOSURE BLEND LIVE (owner ruling 2026-08-28, TAU=2.5) — "
           "tenure 1-4, entry age <22, 1-12 career games: final = w*played + (1-w)*sitter, "
           "w=1-exp(-g/2.5); sitter leg through the full wrapped chain ===")
+# ==== M3 — OUTERMOST (one clock): the whole chain above is priced at the click and at the pinned clocks and
+# blended by w (_m3_blend). Outermost so the ORDER 45/46/49 tenure gates are pinned with every other clock.
+_ev_chain=ev
+def ev(p,Y=_LIVE,__inner=_ev_chain): return _m3_blend(__inner,p,Y)
 print("=== AFTER (wired: delist + staleness + isotonic) — named players ===")
 print(f"{'player':22s}{'pos':8s}{'pk':>3s}{'g':>3s}{'ten':>4s}{'dlst':>5s}{'draft':>6s}{'BEFORE':>7s}{'AFTER':>7s}  reasoning")
 before={'Ronin O':526,'Will Martyn':554,'Sam Philp':714,'Oscar Ryan':570,'Tew Jiath':509,'Jakob Ryan':594,'Harrison Jones':528,'Keidean Coleman':723,'Dylan Stephens':761}

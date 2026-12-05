@@ -77,8 +77,9 @@ LIVE_SEASON=2027
 # when a board is valued AT that season (the live board in 2026, the -1 lens once 2027 is live), never to a later
 # season (owner ruling 2026-12-04 at the 2027 rollover: retire the sheet, nobody is pre-marked as missing 2027).
 SITTER_SEASON=2026
+SEASON_PROG=_season_val('calendar_progress')   # CALENDAR progress from data/season_state.json (dynamic; R14/24=0.58). Was the frozen literal 0.58.
 def _fit_bar(p,Y):
-    if Y is None or Y>=LIVE_SEASON: return _decl_bar(p)            # the live season -> the column
+    if Y is None or Y>=clock_year(LIVE_SEASON): return _decl_bar(p)   # the live season (on the clock) -> the column
     r=next((x for x in p.get('scoring') or [] if x.get('year')==Y),None)
     if r and r.get('pos'):
         es=_collapse_elig(r['pos'].replace('/',','))               # season rows separate on '/', the column on ','
@@ -147,6 +148,7 @@ def _flag_dpp_error(p,es,reason):
 def y0dpp_bar(p):
     # The §1b year-0 REMAINING-SEASON replacement bar (GRP value), or None (single-position / no lower bar).
     if not _FLEX: return None
+    if _CLOCK_PIN[0]: return None                # M3 pinned leg: year 0 is the completed clock year, nothing remains
     es=_collapse_elig(p.get('eligibilities'))
     if len(es)<2: return None
     if frozenset(es) in _CROSS_CLASS:            # item-284: cross-class combo -> DATA ERROR -> single-position + named
@@ -171,10 +173,27 @@ _LENS_FORM=None                       # LEG E (R103.3 projection law): the forwa
 _LEVEL_OVR=None                       # when set, level_now returns this (used to integrate value over the level distribution in the variance layer); None in all default/parity paths.
 def by(p): return p.get('_by') or (p['year']-18)   # FIX: _by can be present-but-None (cont.22 DOB fold-in wrote explicit None for ~302 DOB-less records); .get(key,default) would return None and crash _age_at. Guard like L367.
 def _cycle_year(p): return p['year']-(1 if p.get('type')=='MSD' else 0)   # MSD draft_year IS the debut year, so its ND/RD-cycle equivalent is -1; SSP draft_year already IS the cycle year
-def _age_at(p,ref): return max(ref-by(p), 18+(ref-_cycle_year(p)))
+# THE ONE CLOCK. Every age/tenure/seasons/grace reader takes its year through clock_year(). _CLOCK_PIN is
+# on only inside the M3 pinned leg (_merged_recover._m3_blend): there the in-progress season has not yet
+# advanced the clocks, so years from LIVE_SEASON on read one year earlier. Data windows never use it.
+_CLOCK_PIN=[False]
+def clock_year(Y): return Y-1 if (_CLOCK_PIN[0] and Y>=LIVE_SEASON) else Y
+M3_DEN=11.0                                    # = _merged_recover.M3_DEN (the on-pace floor)
+def m3_load(f,p):
+    """A load-time per-player quantity on the board's M3 basis: w*f(p) + (1-w)*[f(p) with the clock pinned],
+    w = 1 - s*(1-SEASON_PROG), s = clip(1 - live-season games/M3_DEN). w=1 (a completed season) reads f(p)."""
+    gy=sum(r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON)
+    w=1.0-min(1.0,max(0.0,1.0-gy/M3_DEN))*(1.0-SEASON_PROG)
+    if w>=1.0: return f(p)
+    v=f(p) if w>0.0 else 0.0
+    _CLOCK_PIN[0]=True
+    try: vp=f(p)
+    finally: _CLOCK_PIN[0]=False
+    return w*v+(1.0-w)*vp
+def _age_at(p,ref): ref=clock_year(ref); return max(ref-by(p), 18+(ref-_cycle_year(p)))
 def age(p): return _age_at(p,AGE_REF)
 def debut(p): return p['year'] if p['type']=='MSD' else p['year']+1   # ONLY MSD (mid-season) debuts in its draft_year; ND/RD/SSP AND post-draft signings (PDA/PDN/PDS/IRE/UNR) are off-season -> debut year+1 (fixes 2025 post-draft first-years leaking onto the -1 backward board)
-def seasons(p): return max(1,AGE_REF-debut(p))
+def seasons(p): return max(1,clock_year(AGE_REF)-debut(p))
 # ============================================================================================================
 # GRACE-A — the entry-age grace on the future-discount ladder.  ORDER 28, owner ruling #334 comment
 # 5276077959: "the diminishing seasons only counts from the second season (i.e. age 20 onwards). Same
@@ -219,7 +238,7 @@ def grace_years(p):
     """Remaining grace seasons for player p at the current AGE_REF. 0 when the dial is off."""
     if not RL_GRACE or p is None: return 0
     if (p['year']-by(p))>GRACE_MAX_ENTRY_AGE: return 0
-    return max(0,GRACE_G-max(0,AGE_REF-debut(p)))
+    return max(0,GRACE_G-max(0,clock_year(AGE_REF)-debut(p)))
 # ============================================================================================================
 # THE PRICING SPLIT — owner ruling, and RULEBOOK v2.1 law 4 (G-MONO) as amended 2026-07-28.
 #
@@ -754,7 +773,7 @@ def capt_prem(lev):
     return _capt_ruled(lev) if _CAPT else _capt_saturating(lev)
 GRACE={'KPF':2.5,'KPD':2.5,'RUCK':2.5,'MID':1.0,'SD':1.0,'SF':1.0}
 LOS_C=0.16; LOS_P=1.82                 # progressive: gentle yr2 ~.85, steepening (yr3~.57 yr4~.31 yr5~.16)
-def los(p): return AGE_REF-p['year']
+def los(p): return clock_year(AGE_REF)-p['year']
 def los_decay(p):
     g=gfut(p); s=los(p); over=max(0.0,s-GRACE.get(g,1.0)) # ITEM 271 item 4 GROUP A: drafted -> played axis (gfut); the board prices on gfut and this site read the drafted position.
     return math.exp(-LOS_C*over**LOS_P)   # yr1 -> pick value (debut signal deferred to next version)
@@ -764,7 +783,7 @@ RW_S={LIVE_SEASON:2.0,LIVE_SEASON-1:1.0,LIVE_SEASON-2:0.4,LIVE_SEASON-3:0.2}
 def level_stable(p):
     n=d=0
     for r in p['scoring']:
-        w=RW_S.get(r['year'],0)
+        w=RW_S.get(r['year']+LIVE_SEASON-clock_year(LIVE_SEASON),0)   # season weights keyed on the clock year
         if w and r['games']>=2: n+=r['avg']*r['games']*w; d+=r['games']*w
     return n/d if d else None
 SPIKE_CAP={'KPD':0.60}             # position cap on improving-form confidence (default 0.83). KPD spikes empirically revert (study: ~0.55 retention vs ~0.84 elsewhere); back-test-validated. Knob: other positions overridable for research.
@@ -1250,7 +1269,7 @@ EXP_BLEND_GAMES=float(os.environ.get('RL_EXP_BLEND_GAMES','45'))    # career gam
 def _explicit_peak(p,Y):
     pos=gfut(p) # ITEM 271 item 4 GROUP A: drafted -> played axis (gfut); the board prices on gfut and this site read the drafted position.
     if pos not in EXP_PEAK_BASE: return None
-    T=max(Y-debut(p)+1,1); ret=EXP_RETAIN[pos][min(T,4)-1]
+    T=max(clock_year(Y)-debut(p)+1,1); ret=EXP_RETAIN[pos][min(T,4)-1]
     pe=EXP_PEAK_BASE[pos]*ret+EXP_PICK_SLOPE*(math.log(min(effpk(p),70))-EXP_LOGREF)
     return clamp(pe,30.0,105.0)
 def _v4_init():
@@ -1264,16 +1283,16 @@ def _v4_bp(po,pk): return _BUSTPT[po][str(min(max(int(round(pk)),1),70))]
 def _v4_best(ss,n):
     a=sorted([x['avg'] for x in ss if x['games']>=6],reverse=True)[:n]; return float(np.mean(a)) if a else None
 def _v4_age(p,Y):
-    by=p.get('_by'); return (Y-by) if by else (Y-(debut(p)-18))
-def _v4_feats(p,Y):
-    d=debut(p); pos=gfut(p); ep=min(effpk(p),70); T=Y-d+1 # ITEM 271 item 4 GROUP A: drafted -> played axis (gfut); the board prices on gfut and this site read the drafted position.
+    Y=clock_year(Y); by=p.get('_by'); return (Y-by) if by else (Y-(debut(p)-18))
+def _v4_feats(p,Y,Ylast=None):                # Ylast: the season read as the last row (default Y)
+    d=debut(p); pos=gfut(p); ep=min(effpk(p),70); T=clock_year(Y)-d+1 # ITEM 271 item 4 GROUP A: drafted -> played axis (gfut); the board prices on gfut and this site read the drafted position.
     sub=[x for x in p['scoring'] if x['year']<=Y]; gg=sum(x['games'] for x in sub); nss=len([x for x in sub if x['games']>=6])
     b2=_v4_best(sub,2); b1=_v4_best(sub,1); maxg=max([x['games'] for x in sub],default=0)
     rs=[x for x in sub if x['games']>=6][-2:]
     recent=float(np.average([x['avg'] for x in rs],weights=[x['games'] for x in rs])) if rs else 0
-    last=[x for x in sub if x['year']==Y]; la=last[0]['avg'] if last else 0; lg=last[0]['games'] if last else 0
+    last=[x for x in sub if x['year']==(Y if Ylast is None else Ylast)]; la=last[0]['avg'] if last else 0; lg=last[0]['games'] if last else 0
     early=sum(x['games'] for x in sub if x['year']-d+1<=2); seq=[x['avg'] for x in sub if x['games']>=6]; slope=(seq[-1]-seq[0]) if len(seq)>1 else 0.0
-    bestyr=max([x['year'] for x in sub if x['games']>=6 and x['avg']==(b1 or -1)],default=Y); ysb=Y-bestyr
+    bestyr=max([x['year'] for x in sub if x['games']>=6 and x['avg']==(b1 or -1)],default=Y); ysb=max(0,clock_year(Y)-bestyr)
     return [np.log(_V4PVC[str(ep)]),ep,_POSI[pos],b2 or 0,b1 or 0,recent,la,lg,gg,nss,maxg,early,slope,ysb,_v4_age(p,Y),T,_v4_bp(pos,ep)]
 def _v4_draft_feat(p):
     pos=gfut(p)  # ITEM 271 item 4 GROUP A
@@ -1289,14 +1308,19 @@ def _v4_spike_guard(p,Y,pe):           # KPD spike caution on the PROJECTION (le
 _PE_CACHE={}
 def _pe_clear(): _PE_CACHE.clear()     # call after toggling V4_SPIKE_RETAIN or BASE_REF-independent state in tests
 def peak_est(p):                       # cont.20: learned v4 forward-projection (MEMOIZED by (player,BASE_REF)); was blended cohort+demoPeak
-    _k=(id(p),BASE_REF)
+    _k=(id(p),BASE_REF,_CLOCK_PIN[0])
     if _k in _PE_CACHE: return _PE_CACHE[_k]
     g=gfut(p); ln=level_now(p); pk=effpk(p)
     cp,tg=cohort_peak(g,pk,srel(p),p)                           # #336 AMENDMENT 2: thread the player so the cohort baseline conditions on his resolved state
     if cp is None: cp=basepk_c_p(p,g,pk)                        # #336 AMENDMENT 2 — enumerated BPK consumer 3: no track at all -> the PURE class anchor, so the resolved-state selection matters most here
     if ln is None: _PE_CACHE[_k]=cp; return cp   # no demonstrated level -> cohort prior (in-window 0-game players hit unpl_eq in value() before here)
     _v4_init(); Y=BASE_REF
-    v4pe=float(_V4MODEL.predict([_v4_feats(p,Y)])[0]) if (Y-debut(p)+1)>=1 else float(_V4MODEL.predict([_v4_draft_feat(p)])[0])
+    if (clock_year(Y)-debut(p)+1)>=1:
+        # HANDOVER: while Y is in progress the last-season row hands over from Y-1 to Y by SEASON_PROG.
+        _fe=SEASON_PROG if Y==LIVE_SEASON else 1.0
+        v4pe=float(_V4MODEL.predict([_v4_feats(p,Y)])[0]) if _fe>0.0 else 0.0
+        if _fe<1.0: v4pe=_fe*v4pe+(1.0-_fe)*float(_V4MODEL.predict([_v4_feats(p,Y,Y-1)])[0])
+    else: v4pe=float(_V4MODEL.predict([_v4_draft_feat(p)])[0])
     v4pe=_v4_spike_guard(p,Y,v4pe)
     exp=_explicit_peak(p,Y)
     if exp is not None:
@@ -1316,15 +1340,16 @@ for p in data:
     if p['_grp'] in ('ND','RD') and p['year']>=LIVE_SEASON-2 and p['pos'] in GRP and sum(r['games'] for r in p['scoring'])==0:
         q=dict(p); q['_unplayed']=True; extra.append(q)
 def active(p):
+    _ly=clock_year(LIVE_SEASON)                  # the live season on the clock (the pinned basis reads Y-1)
     if p['pos'] not in GRP or p.get('_retired'): return False
-    if p.get('_last_listed') is not None and p['_last_listed']<LIVE_SEASON: return False  # delisted before 2026 -> off Now (recalled onto back-boards)
+    if p.get('_last_listed') is not None and p['_last_listed']<_ly: return False  # delisted before 2026 -> off Now (recalled onto back-boards)
     if p.get('_unplayed') or p.get('_force_active'): return True
     played=any(r['games']>=1 for r in p['scoring'])
     # `_has26` RETIRED AS A READ (2026-10-13, Phase 0.4): the flag was set at the 2026-07-02 seed and never
     # maintained (stale on 179 rows, every one a row that LATER gained a 2026 season). It is derived from the
     # scoring rows instead. Provably the same truth for every row: the flag is never true without a 2026
     # row (0 of 2,650), and a 2026 row already satisfies year>=2024 — so the disjunction is unchanged.
-    recent=any(r['year']>=LIVE_SEASON-2 for r in p['scoring']) or p['year']>=LIVE_SEASON-2
+    recent=any(r['year']>=_ly-2 for r in p['scoring']) or p['year']>=_ly-2
     return played and recent
 players=[p for p in (data+extra) if active(p)]
 def _dkey(p): return (p['key'] or slug(p['player']))+('|u' if p.get('_unplayed') and not p['key'] else '')
@@ -1346,7 +1371,13 @@ STBL=True
 # here until just after BOARD_FACTOR, then restored: dial-on and dial-off boards share ONE currency, and
 # the numeraire s (pick_redenomination.json) is untouched either way. Dial off => nothing happens here.
 # (The stage fence `_o33_bas=_O33S; _O33S=0` ... restore after BOARD_FACTOR — was RL_O33's; nothing to fence with the ladder hard-wired off.)
-ref=np.percentile([player_raw(p,'bal') for p in played],99); SCALE=7000/ref**GAMMA   # anchor on stable basis
+ref=np.percentile([m3_load(lambda q: player_raw(q,'bal'),p) for p in played],99) if SEASON_PROG>0.0 else 0.0   # anchor on stable basis, board's M3 basis (m3_load)
+if SEASON_PROG<1.0:   # HANDOVER: while the season is in progress the anchor hands over from the pinned basis (clock-year population, pinned clocks) by fE
+    _CLOCK_PIN[0]=True
+    try: _ref1=np.percentile([player_raw(p,'bal') for p in data if active(p)],99)
+    finally: _CLOCK_PIN[0]=False
+    ref=SEASON_PROG*ref+(1.0-SEASON_PROG)*_ref1
+SCALE=7000/ref**GAMMA
 STBL=False
 for p in played: p['_pr']=player_raw(p,'bal')
 val=lambda r: round(SCALE*r**GAMMA) if r>0 else 0
@@ -1864,7 +1895,7 @@ print('#326 POOL LEVELS (N43 signed, read verbatim, LADDER currency; ND65+ = %.1
                    for _k in sorted(_POOL_LEVELS))))
 print('#326 POOL POPULATION (engine classification, re-derived at build time): %s'
       %(' · '.join('%s %d'%(_k,_POOL_DIV_COUNT[_k]) for _k in sorted(_POOL_DIV_COUNT))))
-SEASON_PROG=_season_val('calendar_progress')   # CALENDAR progress from data/season_state.json (dynamic; R14/24=0.58). Was the frozen literal 0.58.
+# SEASON_PROG (calendar progress) is read once, beside LIVE_SEASON above.
 def _playsig(g): return 1-math.exp(-g/6.0)    # saturating establishment from senior games
 def debut_factor(p):                          # step-1 debut signal on pick-anchored value; asymmetric by pick
     ep=effpk(p); s=los(p); cg=sum(r['games'] for r in p['scoring'])
@@ -1937,7 +1968,7 @@ def value(p,lens='bal'):
     relative=clamp((peak_est(p)/max(basepk_c_p(p,g,ep),40.0))**2.2, 0.40, 3.0)   # #336 AMENDMENT 2 — enumerated BPK consumer 5: the PEDIGREE PEDESTAL multiplier. His own peak against his class baseline; an established player is measured against establishers.
     # out_tilt CUT (cont.21): audited redundant with v4 — corr(out_tilt_sig, realised-v4)=-0.05, marginal R2=+0.001, coef after v4=-0.04. Same form double-count as the removed survival(). relative stays at the v4 pedigree multiplier.
     if g in('RUCK','KPF','KPD') and age(p)<=22 and relative<1.0:   # v3.4 relative-floor: young key-pos debut can't drag the pedestal below the clean pick baseline; YEAR-SCALED (more chances seen -> less lift)
-        _sc={1:1.0,2:0.8,3:0.5,4:0.2}.get(LIVE_SEASON-p['year'],0.0); relative=relative+_sc*(1.0-relative)
+        _sc={1:1.0,2:0.8,3:0.5,4:0.2}.get(clock_year(LIVE_SEASON)-p['year'],0.0); relative=relative+_sc*(1.0-relative)
     decay=max(0.0,1-(seasons(p)-1)/4.5)
     decay_eff = decay if Pz is None else min(decay, Pz)   # v3.4: establishment-P only ever PULLS DOWN (min) on the pedigree track; established players P=1 -> min=decay, untouched
     pedestal = _PVC2M[min(ep,70)]*relative*surv*decay_eff   # JOB 3 (RL_PVC2): pedigree pedestal reads the migrated curve; RL_PVC2=0 => _PVC2M is PVC => byte-exact
@@ -2062,7 +2093,7 @@ for _t in ['MSD','SSP','IRE','UNR','PDA','PDN','PDS']:
         _r=sum(established(p) for p in _gp)/len(_gp); _w=len(_gp)/(len(_gp)+_PATHK); _pathpr[_t]=_w*_r+(1-_w)*_pfloorP
 def P_estab(p):
     if established(p): return 1.0
-    g3=grp3(p); Y=LIVE_SEASON-debut(p)+1; d=debut(p)            # CLOCK FIX: Y = season ordinal (1=debut season)
+    g3=grp3(p); Y=clock_year(LIVE_SEASON)-debut(p)+1; d=debut(p)            # CLOCK FIX: Y = season ordinal (1=debut season)
     def _gm(r): return r['games']   # MSD debut-season game boost SCRUBBED 2026-07-05 (was x2.0 half-season standardisation)
     Gn=sum(_gm(r) for r in p['scoring'] if d<=r['year']<LIVE_SEASON)+(sum(r['games'] for r in p['scoring'] if r['year']==LIVE_SEASON)/SEASON_PROG if SEASON_PROG>0 else 0.0)   # round 0: no live-season games to gross up
     base=pgrid.Praw(g3,Y,Gn)*pgrid.mat_mult(entry_age(p),Gn)         # smoothed surface x mature-entry discount
