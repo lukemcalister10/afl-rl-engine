@@ -6430,7 +6430,7 @@ reason={'Ronin O':'delisted, 0g -> ~0','Will Martyn':'delisted, 0g -> ~0','Sam P
 for nm in before:
     p=find(nm)
     if not p: continue
-    print(f"{p['player'][:22]:22s}{MA.gfut(p):8s}{MA.effpk(p):3d}{nseas(p):3d}{PR.tenure(p,_LIVE):4d}{('Y' if delisted(p) else '-'):>5s}{draftval(p):6.0f}{before[nm]:7d}{ev(p):7d}  {reason[nm]}")
+    print(f"{p['player'][:22]:22s}{MA.gfut(p):8s}{MA.effpk(p):3d}{nseas(p):3d}{PR.tenure(p,_LIVE):4d}{('Y' if delisted(p) else '-'):>5s}{draftval(p):6.0f}{before[nm]:7d}{ev(p):7.0f}  {reason[nm]}")
 print("\n=== MONOTONICITY + deep-pick AFTER ===")
 for pos in ['KPF','MID']:
     for pk in [1,2,3,20,60]:
