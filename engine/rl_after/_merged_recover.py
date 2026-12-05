@@ -6423,6 +6423,11 @@ if _O49:
 # blended by w (_m3_blend). Outermost so the ORDER 45/46/49 tenure gates are pinned with every other clock.
 _ev_chain=ev
 def ev(p,Y=_LIVE,__inner=_ev_chain): return _m3_blend(__inner,p,Y)
+_entry30b_raw=_entry30b_price
+def _entry30b_price(p,Y=_LIVE):
+    """The day-0 predicate on the board's basis: M3-blended exactly as ev() is (fE=1: the raw predicate)."""
+    if _entry30b_raw(p,Y) is None: return None
+    return _m3_blend(_entry30b_raw,p,Y)
 print("=== AFTER (wired: delist + staleness + isotonic) — named players ===")
 print(f"{'player':22s}{'pos':8s}{'pk':>3s}{'g':>3s}{'ten':>4s}{'dlst':>5s}{'draft':>6s}{'BEFORE':>7s}{'AFTER':>7s}  reasoning")
 before={'Ronin O':526,'Will Martyn':554,'Sam Philp':714,'Oscar Ryan':570,'Tew Jiath':509,'Jakob Ryan':594,'Harrison Jones':528,'Keidean Coleman':723,'Dylan Stephens':761}
