@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "act_kind": "store-edit",
- "act": "THE START-OF-2027 ROLLOVER: the live season moves to 2027, round 0 (calendar 0, exposure 0; no empty 2027 rows), and the eligibility column takes the owner's 2027 positions (161 players change; 2026 is then judged on its own season record). The 2026 injury sheet stays history; picks: 2027 at its own band, 2028 at 1/3 band + 2/3 round average x0.9, 2026 picks are used; club rating 41 + 5 + 5.",
+ "act": "THE START-OF-2027 ROLLOVER: the live season moves to 2027, round 0 (calendar 0, exposure 0; no empty 2027 rows), and the eligibility column takes the owner's 2027 positions (161 players change; 2026 is then judged on its own season record); the 12 players returned or signed in 2026 (Coe, Mirkov and the PSD returns) carry no last-listed season (they are on 2027 lists), and the 11 unplayed 2024 draftees on 2027 lists stay active. The 2026 injury sheet stays history; picks: 2027 at its own band, 2028 at 1/3 band + 2/3 round average x0.9, 2026 picks are used; club rating 41 + 5 + 5.",
  "date": "2026-12-04",
  "owner_word": "Owner, 2026-12-04: \"Agree on start of 2027 update, but now that we're through the drafts, this is probably the time for it.\"; \"2026 eligibility positions are redundant. 2027 positions are eligibility only\"; on the rollover questions: \"2027 round 0 now\", \"At the rollover\" (positions), \"Retire it\" (the 2026 injury sheet), \"No, two years only\" (picks), \"51 assets: 41 + 5 + 5\".",
  "authority": "owner word on this act",
@@ -979,6 +979,133 @@
     "field": "eligibilities",
     "old": "SF",
     "new": "MID"
+   },
+   {
+    "key": "harrison-coe",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "alex-mirkov",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "george-stevens",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "bailey-banfield",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "dominic-bedendo",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "kallan-dawson",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "tyler-sellers",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "nathan-kreuger",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "liam-jones",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "james-bell",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "mitchell-knevitt",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "steely-green",
+    "field": "_last_listed",
+    "old": 2026,
+    "new": null
+   },
+   {
+    "key": "josh-smillie",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "ned-bowman",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "james-barrat",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "charlie-nicholls",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "jacob-molier",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "riak-andrew",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "jaren-carr",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "lennox-hoffman",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "river-stevens",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "aiden-riddle",
+    "field": "_force_active",
+    "add": true
+   },
+   {
+    "key": "joe-pike",
+    "field": "_force_active",
+    "add": true
    }
   ],
   "expected_movers": null

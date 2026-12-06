@@ -12,3 +12,10 @@ history); Ladder multipliers 2027 1.0, 2028 0.9; the UI reads the pick years fro
 
 This act: the eligibility column takes the 2027 positions from the owner's 2027 locations sheet (161 players change, 627
 unchanged; four draftees without a 2027 position and the six players not on the sheet keep theirs).
+
+List status at the rollover (owner word 2026-12-06, "Yes please proceed"): twelve players brought back or signed during 2026
+carried `_last_listed: 2026`, which the 2027 clock reads as a delisting. All twelve are on the owner's 2027 sheet with an AFL
+club, so the field is cleared (null = still listed, as for every other listed row): Coe, Mirkov, Stevens, Banfield, Bedendo,
+Dawson, Sellers, Kreuger, Jones, Bell, Knevitt, Steely Green. Eleven unplayed 2024 national/rookie draftees fall out of the
+engine's two-season unplayed window but are on 2027 lists; they take `_force_active`, as the earlier classes do: Smillie,
+Bowman, Barrat, Nicholls, Molier, Andrew, Carr, Hoffman, Stevens (River), Riddle, Pike.
