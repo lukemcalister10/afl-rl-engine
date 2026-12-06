@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "act_kind": "lever-landing",
+ "act": "VALUE BY YEAR: each active player's season-end value from his draft year (year 0) to last season is emitted (vYears) and shown on the player card as a chart and a year-by-year table. No value moves; the board identity moves because each active record gains the field. Board f3226fb5 -> 6f43b14a.",
+ "date": "2026-12-06",
+ "owner_word": "Owner, 2026-12-04 (verbatim): \"ideally the players year by year ratings and of year from their year 0 are visible on their pocket profile\"; 2026-12-06: \"Yes, go ahead with the player card values.\"; \"skip the dry run for small acts\" (2026-11-24).",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/card_value_by_year_2026-12-06/NOTE.md",
+  "board_before": "f3226fb5d1cf1534d4a01ec2139b9c5c",
+  "board_after": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "identities": {
+  "moves": [
+   "board"
+  ],
+  "unmoved": [
+   "store",
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ],
+  "_doc": "rl_export.py, extract_board_view.py and card.js move in the flip commit (none is a pinned identity); the board moves by the added vYears field only (every other field identical, NOTE.md)."
+ },
+ "column": {
+  "id": "value-by-year-06-12",
+  "label": "06/12 player card: value by year from the draft (no value moves; owner word)",
+  "after_round": 0
+ },
+ "lineage": {
+  "doc": "docs/evidence/card_value_by_year_2026-12-06/NOTE.md",
+  "owner_ruling_id": [
+   "VALUE_BY_YEAR_2026-12-04"
+  ],
+  "owner_ruling": "Each player's year-by-year value from his draft year (year 0) is visible on his player card.",
+  "authority": "owner word 2026-12-04, go-ahead 2026-12-06",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/card_value_by_year_2026-12-06",
+ "gates": null,
+ "commit_message": "CARD: value by year from the draft (year 0) to now on the player card; no value moves (owner word 2026-12-04)"
+}

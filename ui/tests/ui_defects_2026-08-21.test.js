@@ -948,6 +948,39 @@ section("(5) board filters — cohort year · age · live eligibility");
   B.restore({ cohortFilter: null, ageFilter: null, eligFilter: null });
 })();
 
+/* =============== VALUE BY YEAR (owner word 2026-12-04, landed 2026-12-06) ====================== */
+section("value by year — the card's season-end values from the draft (year 0) to last season");
+(function () {
+  /* "ideally the players year by year ratings and of year from their year 0 are visible on their pocket
+     profile". rl_export emits vYears {season: value at its end} per active row; the card charts and tables
+     it. Asserted as RELATIONSHIPS on the shipped board, never as figures. */
+  var ctx = makeCtx();
+  loadData(ctx, path.join("data", "board_view_working.js"));
+  loadData(ctx, path.join("data_aux", "v0.js"));
+  var W = ctx.window.__MATCHDAY_WORKING__ || {}, V = (ctx.window.__V0__ || {}).byKey || {};
+  var base = (W.stamp || {}).baseYear, ps = W.players || [];
+  var withY = ps.filter(function (p) { return p.vYears && typeof p.vYears === "object"; });
+  check(ps.length > 0 && withY.length === ps.length,
+    "every active row carries its year-by-year values", withY.length + " of " + ps.length);
+  check(withY.every(function (p) {
+    var ks = Object.keys(p.vYears).map(Number), want = [];
+    for (var y = Math.max(p.yr, 2003); y < base; y++) want.push(y);
+    return ks.join() === want.join();
+  }), "…one value per season, from the draft year to the season before the live one, none skipped");
+  check(withY.every(function (p) {
+    var vy = p.vYears, l = p.lens || [];
+    return (vy[base - 1] === undefined || vy[base - 1] === l[1]) && (vy[base - 2] === undefined || vy[base - 2] === l[0]);
+  }), "…and the last two seasons ARE the -1/-2 lens values, so the table and the lens cannot disagree");
+  /* YEAR 0 IS THE ENTRY PRICE for a player drafted at season's end: his draft-year season-end value is the
+     price the v0 sidecar publishes. A mid-season (MSD) or supplementary (SSP) selection plays in his draft
+     year, so his season-end value is not his entry price, and he is outside this assertion. */
+  var y0 = withY.filter(function (p) { return p.ty !== "MSD" && p.ty !== "SSP" && V[p.key] && V[p.key].v0 != null; });
+  var y0bad = y0.filter(function (p) { return p.vYears[p.yr] !== V[p.key].v0; });
+  check(y0.length > 0 && y0bad.length === 0,
+    "year 0 is the entry price for every end-of-season entrant (" + y0.length + " rows)",
+    JSON.stringify(y0bad.slice(0, 3).map(function (p) { return [p.key, p.vYears[p.yr], V[p.key].v0]; })));
+})();
+
 console.log("\n  " + "-".repeat(72));
 console.log(fails ? ("UI ACT 2026-08-21: " + fails + " FAIL / " + n)
                   : ("UI ACT 2026-08-21: ALL " + n + " PASS"));
