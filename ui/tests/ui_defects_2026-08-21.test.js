@@ -322,6 +322,12 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
   var issued = uniq(priced.map(function (p) { return p.year; }));
   var ledgerRounds = uniq(priced.map(function (p) { return p.round; }));
   var futureYears = issued.filter(function (y) { return y !== base; });
+  /* THE FUTURE YEAR IS THE BOARD'S BASE YEAR + 1, never a literal (restated 2026-12-06, the 2027 rollover).
+     This block was written in 2026, when "Hawthorn 2027 4th" was a future pick; at the rollover 2027
+     becomes the base year — its picks carry the projected position the ledger gives them, exactly as
+     2026's did all of 2026 — and 2028 is the year named by club + year + round. Every query below that
+     means "a later-year pick" is spelled from FY, so the block asserts the same desk on any base year. */
+  var FY = base + 1, FY2 = String(FY).slice(2);
   check(rows.length > 0 && issued.length > 1 && ledgerRounds.length > 1 && futureYears.length > 0,
     "the shipped ledger prices more than one year (" + issued.join("/") + ") over more than one round (" +
     ledgerRounds.join("/") + ") — so nothing below is vacuous");
@@ -352,22 +358,22 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
     "…and NOT ONE of those rounds is offered as a pickable asset, in any year — the desk declines them, " +
     "it is not merely missing them", T.pickRounds().join());
   check(zeroRounds.every(function (r) {
-    return ["", "hawthorn ", "hawthorn 2027 "].every(function (pre) {
+    return ["", "hawthorn ", "hawthorn " + FY + " "].every(function (pre) {
       return T.matchItems(pre + ord(r)).filter(function (x) { return x.t === "pick"; }).length === 0;
     });
   }), "…and asking for one by name offers nothing rather than a 0-SCAR row — the round is not even " +
       "search vocabulary", JSON.stringify(zeroRounds.map(function (r) { return ord(r); })));
 
   /* ---- THE CORRECTION: NO LATER YEAR CARRIES AN ORDINAL, ANYWHERE ---------------------------- */
-  var probes = ["", "5", "62", "27", "pick", "2026", "2027", "2028", "1st", "4th round 27 hawthorn",
-                "hawthorn", "hawthorn 2027", "2027 1st", "70", "pool", "north melbourne 2028 2nd"];
+  var probes = ["", "5", "62", "27", "pick", "2026", "2027", "2028", "1st", "4th round " + FY2 + " hawthorn",
+                "hawthorn", "hawthorn " + FY, FY + " 1st", "70", "pool", "north melbourne 2028 2nd"];
   var allPicks = [], allFuture = [];
   probes.forEach(function (q) {
     picksIn(q).forEach(function (r) { allPicks.push(r); if (r.year !== base) allFuture.push(r); });
   });
   check(allFuture.length > 0, "the probe battery reaches the future assets at all (" + allFuture.length + " rows)");
   check(allFuture.every(function (r) { return r.n == null; }),
-    "NOT ONE offered later-year pick carries an ordinal — a 2027 pick has no number, so the desk gives it none");
+    "NOT ONE offered later-year pick carries an ordinal — a " + FY + " pick has no number, so the desk gives it none");
   check(allFuture.every(function (r) { return !/pick\s*\d/i.test(String(r.label)) && String(r.label).indexOf("#") < 0; }),
     "…and not one of their names says 'Pick 62' or '#62' — the owner's exact complaint, closed",
     JSON.stringify(allFuture.slice(0, 3).map(function (r) { return r.label; })));
@@ -389,7 +395,7 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
   }), "…and NOT ONE name contains its projected band — the band prices the pick, it does not name it",
      JSON.stringify(banded.slice(0, 2).map(function (r) { return r.label + " <- band #" + byId[idOf(r)].low; })));
   check(banded.every(function (r) { return String(r.label).indexOf(ord(byId[idOf(r)].round)) > 0; }),
-    "…each is named by its ROUND instead ('… 2027 4th')");
+    "…each is named by its ROUND instead ('… " + FY + " 4th')");
 
   /* ---- REQUIREMENT 1: THE DISPLAY FORM IS CLUB + YEAR + ROUND -------------------------------- */
   check(allFuture.every(function (r) {
@@ -414,37 +420,37 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
     "hand", futureYears.map(function (y) { return y + ":" + T.pickName({ t: "pick", n: 62, year: y }); }).join(" "));
 
   /* ---- REQUIREMENT 2: CLUB, YEAR AND ROUND IN ANY ORDER, TOLERANT OF SHORTHAND --------------- */
-  var target = futureIn("hawthorn 2027 4th");
-  check(target.length === 1 && target[0].year === 2027 && target[0].round === 4 &&
+  var target = futureIn("hawthorn " + FY + " 4th");
+  check(target.length === 1 && target[0].year === FY && target[0].round === 4 &&
         /hawthorn/i.test(target[0].club),
-    "the owner's own phrasing — 'Hawthorn 2027 4th' — lands on exactly that one asset",
+    "the owner's own phrasing — 'Hawthorn " + FY + " 4th' — lands on exactly that one asset",
     JSON.stringify(target.map(function (r) { return r.label; })));
-  var forms = ["hawthorn 2027 4th", "4th round 27 hawthorn", "2027 4th hawthorn", "hawthorn 4th 2027",
-               "hawthorn r4 27", "hawthorn fourth 2027", "round 4 hawthorn 2027", "hawthorn's 2027 4th",
-               "pick hawthorn 2027 4th"];
+  var forms = ["hawthorn Y 4th", "4th round YY hawthorn", "Y 4th hawthorn", "hawthorn 4th Y",
+               "hawthorn r4 YY", "hawthorn fourth Y", "round 4 hawthorn Y", "hawthorn's Y 4th",
+               "pick hawthorn Y 4th"].map(function (q) { return q.replace("YY", FY2).replace("Y", FY); });
   check(forms.every(function (q) { return futureIn(q).map(idOf).join() === target.map(idOf).join(); }),
-    "…and so does every reordering and shorthand of it — club/year/round in any order, '27' for 2027, " +
+    "…and so does every reordering and shorthand of it — club/year/round in any order, '" + FY2 + "' for " + FY + ", " +
     "'4th'/'fourth'/'r4'/'round 4' for the round",
     forms.filter(function (q) { return futureIn(q).map(idOf).join() !== target.map(idOf).join(); }).join(" | "));
 
   // each named part NARROWS; an unnamed part matches everything.
-  check(futureIn("hawthorn 2027").length === ledgerRounds.filter(function (r) {
+  check(futureIn("hawthorn " + FY).length === ledgerRounds.filter(function (r) {
       return zeroRounds.indexOf(r) === -1; }).length,
-    "'hawthorn 2027' is the club's whole priced 2027 holding — one row per priced round",
-    JSON.stringify(futureIn("hawthorn 2027").map(function (r) { return r.label; })));
-  check(futureIn("hawthorn 2027").every(function (r) { return r.year === 2027 && /hawthorn/i.test(r.club); }),
+    "'hawthorn " + FY + "' is the club's whole priced " + FY + " holding — one row per priced round",
+    JSON.stringify(futureIn("hawthorn " + FY).map(function (r) { return r.label; })));
+  check(futureIn("hawthorn " + FY).every(function (r) { return r.year === FY && /hawthorn/i.test(r.club); }),
     "…and every row of it is that club in that year");
-  var r1s = futureIn("2027 1st");
-  check(r1s.length > 1 && r1s.every(function (r) { return r.year === 2027 && r.round === 1; }),
-    "'2027 1st' is every club's 2027 first — the club is the part left unnamed", String(r1s.length));
+  var r1s = futureIn(FY + " 1st");
+  check(r1s.length > 1 && r1s.every(function (r) { return r.year === FY && r.round === 1; }),
+    "'" + FY + " 1st' is every club's " + FY + " first — the club is the part left unnamed", String(r1s.length));
   check(uniq(r1s.map(function (r) { return r.club.length; })).length >= 1 &&
         Object.keys(r1s.reduce(function (s, r) { s[r.club] = 1; return s; }, {})).length === r1s.length,
     "…one row per club, no club listed twice");
 
   // PARTIAL CLUB NAMES WORK LIKE THE PLAYER SEARCH — a substring, not a whole-name match.
-  check(futureIn("hawth 2027 4th").map(idOf).join() === target.map(idOf).join(),
+  check(futureIn("hawth " + FY + " 4th").map(idOf).join() === target.map(idOf).join(),
     "a partial club name resolves exactly as a partial player name does (substring)");
-  var mel = futureIn("melbourne 2028 1st");
+  var mel = futureIn("melbourne " + FY + " 1st");
   check(mel.length > 1 && mel.every(function (r) { return /melbourne/i.test(r.club); }),
     "…and a substring that names two clubs answers with both, rather than picking one",
     JSON.stringify(mel.map(function (r) { return r.club; })));
@@ -452,7 +458,7 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
   /* ---- THE PRICES ARE THE LEDGER'S OWN. The desk computes nothing. -------------------------- */
   check(allFuture.every(function (r) { return byId[idOf(r)] && r.val === byId[idOf(r)].value; }),
     "every future pick is offered at the LEDGER's own year-weighted value — the desk re-derives no " +
-    "price (2027 = (1/3 own + 2/3 round avg) x 0.9, 2028 = round avg x 0.8, enforced in the ingest)");
+    "price (the year rule is enforced in the ingest, ui/tools/ingest_inputs.py price_pick)");
   check(allPicks.every(function (r) { return typeof r.val === "number" && isFinite(r.val) && r.val > 0; }),
     "…and the desk offers no asset it cannot price — every offered row carries a real figure");
   check(picksIn("12").every(function (r) { return r.year === base && r.val === pvc[String(r.n)]; }),
@@ -469,15 +475,26 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
       .reduce(function (s, p) { s[p.value] = 1; return s; }, {})).length;
   }
   var offeredRounds = T.pickRounds();
-  check(offeredRounds.every(function (r) { return spread(far, r) === 1; }),
-    "the FURTHEST year prices every pick in a round identically — the owner's rule, measured " +
-    "(" + far + ": " + offeredRounds.map(function (r) { return "r" + r + "=" + spread(far, r); }).join(" ") + ")");
+  /* RESTATED 2026-12-06 (the 2027 rollover). The flat year is BASE + 2 — pure round average — and it is
+     checked only while it is issued, exactly as the ingest's own check is (ingest_inputs.py load_picks).
+     Owner word 2026-12-04: two draft years after the rollover, "2027 at 1.0x, 2028 at 0.9x", 2029 not
+     issued — so the one later year is (1/3 own + 2/3 round average) x its multiplier and is not flat. */
+  var flatYear = base + 2, flatIssued = futureYears.indexOf(flatYear) !== -1;
+  if (flatIssued) {
+    check(far === flatYear && offeredRounds.every(function (r) { return spread(far, r) === 1; }),
+      "the FURTHEST year prices every pick in a round identically — the owner's rule, measured " +
+      "(" + far + ": " + offeredRounds.map(function (r) { return "r" + r + "=" + spread(far, r); }).join(" ") + ")");
+  } else {
+    check(futureYears.length === 1 && futureYears[0] === FY,
+      "no pure-round-average year is issued — the one later year is " + FY + " (owner word 2026-12-04: two " +
+      "draft years), so no year is flat", futureYears.join());
+  }
   check(offeredRounds.some(function (r) { return spread(near, r) > 1; }),
     "…and the NEARER year does not, so this year's finishing positions still move it " +
     "(" + near + ": " + offeredRounds.map(function (r) { return "r" + r + "=" + spread(near, r); }).join(" ") + ")");
   // ONE PRICE IS NOT ONE ASSET. Two clubs' furthest-year firsts cost the same and are still two rows.
   var flat = futureIn(far + " 1st");
-  check(flat.length > 1 && uniq(flat.map(function (r) { return r.val; })).length === 1,
+  if (flatIssued) check(flat.length > 1 && uniq(flat.map(function (r) { return r.val; })).length === 1,
     "two clubs' " + far + " firsts really do carry one price…", JSON.stringify(uniq(flat.map(function (r) { return r.val; }))));
   check(Object.keys(flat.reduce(function (s, r) { s[r.club] = 1; return s; }, {})).length === flat.length,
     "…and they are STILL one row per club — equal prices are never folded into one asset");
@@ -503,9 +520,9 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
   var bare27 = picksIn("27");
   check(bare27.length === 1 && bare27[0].n === 27 && bare27[0].year === base,
     "bare '27' KEEPS its established meaning — ordinal pick 27 of the base year", JSON.stringify(bare27));
-  check(futureIn("hawthorn 27").length > 0 &&
-        futureIn("hawthorn 27").every(function (r) { return r.year === 2027; }),
-    "…but '27' beside a club is the year, because nothing else it could be is on offer");
+  check(futureIn("hawthorn " + FY2).length > 0 &&
+        futureIn("hawthorn " + FY2).every(function (r) { return r.year === FY; }),
+    "…but '" + FY2 + "' beside a club is the year, because nothing else it could be is on offer");
 
   /* ---- item 6: "PICK XX" FINDS THE PICK, AND "PICK" LISTS PICKS ------------------------------ */
   var asWords = T.matchItems("pick 62"), asDigits = T.matchItems("62");

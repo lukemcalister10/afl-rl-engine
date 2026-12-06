@@ -194,8 +194,13 @@ with tempfile.TemporaryDirectory(prefix="clubprov_") as TMP:
     _live_pool_value = json.load(open(os.path.join(REAL_ENGINE, "pvc_curve_v2.json"))).get("pool_value")
     _stamp_mults = {int(y): float(m) for y, m in
                     ((b or {}).get("stamp", {}).get("yearMultipliers") or {}).items()}
-    check(sorted(_stamp_mults) == [y for y in ing.PICK_YEARS if y != ing.BASE_YEAR],
-          "CASE1 the bundle stamp declares a distance multiplier for every discounted year",
+    # RESTATED 2026-12-06 (the 2027 rollover): the owner's rollover workbook writes the base year's row too
+    # ("2027 at 1.0x, 2028 at 0.9x"), which the ingest admits only at exactly 1.0 (the base year is
+    # undiscounted, ingest_inputs.py load_picks). So: every discounted year carries a multiplier, and the
+    # base year, when it is listed at all, is listed at 1.0.
+    check(sorted(y for y in _stamp_mults if y != ing.BASE_YEAR) == [y for y in ing.PICK_YEARS if y != ing.BASE_YEAR]
+          and _stamp_mults.get(ing.BASE_YEAR, 1.0) == 1.0,
+          "CASE1 the bundle stamp declares a distance multiplier for every discounted year (the base year, if listed, at 1.0)",
           "stamp = %s" % (_stamp_mults or "none"))
     priced_ok = True
     sample = 0

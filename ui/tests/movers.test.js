@@ -544,9 +544,24 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
   // not pinned: every declared boundary beyond the pre-register restructure corresponds to a
   // boundary-bearing register entry THAT IS NOT A WEEK OF FOOTBALL. Filtered on the column id the
   // entry itself carries, which is the same key model_changes() filters on, so the two cannot drift.
+  // ...AND THE ARCHIVE IS ONE SEASON (restated 2026-12-06, the first landing after the 2027 rollover). Once
+  // the 2026 record is frozen in the archive, `prod` stops growing while the register keeps appending — the
+  // 2027 season's entries name columns on the 2027 record, never in the archive. So the count is taken over
+  // the register PREFIX the archive covers: up to and including the entry that landed the archive's last
+  // boundary board (the register is append-only and the archive frozen, so that prefix is fixed). Before the
+  // rollover the prefix is the whole register, exactly as before.
   var FINALS_PRE = ["fw1-", "fw2-", "fw3-", "fw4-", "gf-"];
-  var regB = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "release_lineage.json"), "utf8"))
-      .release_transition_register.filter(function (e) {
+  var regAll = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "release_lineage.json"), "utf8"))
+      .release_transition_register;
+  var regEnd = regAll.length;
+  if (archived26) {
+    var lastTo = (mc[mc.length - 1] || {}).to_board;
+    regEnd = 0;
+    regAll.forEach(function (e, i) { if (e && (e.destination || {}).board === lastTo) regEnd = i + 1; });
+    ok(regEnd > 0, "the archive's last boundary board is found in the register — the season's prefix is real, " +
+       "not an empty slice  (" + String(lastTo).slice(0, 8) + " at entry " + (regEnd - 1) + " of " + regAll.length + ")");
+  }
+  var regB = regAll.slice(0, regEnd).filter(function (e) {
         if (!(e && e.applies_to && e.applies_to.boundary)) return false;
         var to = String((e.applies_to.boundary || [])[1] || "");
         return !FINALS_PRE.some(function (k) { return to.indexOf(k) === 0; });

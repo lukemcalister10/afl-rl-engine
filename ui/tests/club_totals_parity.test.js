@@ -143,7 +143,21 @@ function oracleBest23(roster, broken) {
 /* THE OWNER'S 56-ASSET RATING — oracle transliteration #3 (2026-08-28). Same sorts, same ordinal
    tie-breaks, same greedy break as ingest_inputs.py rating56 and club_totals.js rating56Of. */
 const SLOT_VALUE = 150, PLAYER_SLOTS = 41, PICK_SLOTS_PER_YEAR = 5;
-const PICK_YEARS = [2026, 2027, 2028];
+/* THE ISSUED DRAFT YEARS, read here independently of club_totals.js (restated 2026-12-06, the 2027 rollover):
+   the live season off the season clock (data/season_state.json, the sole deriver's file) and every later year
+   the ledger holds a row for. Was the literal [2026, 2027, 2028]; after the rollover the used 2026 picks leave
+   the ledger and two years are issued (owner word 2026-12-04: 41 players + 5 + 5 picks), so the literal charged
+   every club five vacant 2026 slots — 750 — that the rule no longer has. Set by oracleClubs over ALL clubs, so
+   a club holding no pick in an issued year is still charged that year's vacancies. */
+let PICK_YEARS = [];
+function issuedYears(picksByTeam) {
+  const base = Number(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "season_state.json"), "utf8")).season_year);
+  const ys = {}; ys[base] = 1;
+  Object.keys(picksByTeam).forEach(function (t) {
+    (picksByTeam[t] || []).forEach(function (p) { if (p && Number(p.year) >= base) ys[Number(p.year)] = 1; });
+  });
+  return Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+}
 function oracleRating56(roster, tp) {
   const ord = function (x, y) { return x < y ? -1 : x > y ? 1 : 0; };
   const sorted = roster.slice().sort(function (a, b) {
@@ -192,6 +206,7 @@ function oracleRating56(roster, tp) {
 
 function oracleClubs(players, picksByTeam, opts) {
   opts = opts || {};
+  PICK_YEARS = issuedYears(picksByTeam);
   const rosterBy = {};
   players.forEach(function (p) {
     const t = p.affl_team;
