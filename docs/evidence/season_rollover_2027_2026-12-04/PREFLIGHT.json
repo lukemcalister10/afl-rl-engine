@@ -1,0 +1,97 @@
+[
+ {
+  "check": "spec_validate",
+  "verdict": "PASS",
+  "detail": "act \"THE START-OF-2027 ROLLOVER: the live season moves to 2027, round 0 (calendar 0, exposure 0; no empty 2027 rows), and the eligibility column takes the owner's 2027 positions (161 players change; 2026 is then judged on its own season record); the 12 players returned or signed in 2026 (Coe, Mirkov and the PSD returns) carry no last-listed season (they are on 2027 lists). The 2026 injury sheet stays history; picks: 2027 at its own band, 2028 at 1/3 band + 2/3 round average x0.9, 2026 picks are used; club rating 41 + 5 + 5.\", kind store-edit, 2 moves"
+ },
+ {
+  "check": "declared_paths",
+  "verdict": "PASS",
+  "detail": "prereg + evidence paths resolve"
+ },
+ {
+  "check": "coherent_base",
+  "verdict": "PASS",
+  "detail": "9b4ab6cd3d3785e4cf01c34b1ff884fc4ba2fac4 -> 9b4ab6cd3d37"
+ },
+ {
+  "check": "pins_vs_tree",
+  "verdict": "PASS",
+  "detail": "5 unmoved pins == tree"
+ },
+ {
+  "check": "release_contract",
+  "verdict": "PASS",
+  "detail": "release_contract: the one rejection is the season rollover (board built in 2026, clock in 2027); this act rebuilds the board and its contract gate checks it in full"
+ },
+ {
+  "check": "release_manifest",
+  "verdict": "PASS",
+  "detail": "release_manifest_check PASS"
+ },
+ {
+  "check": "mirror_parity",
+  "verdict": "PASS",
+  "detail": "acceptance mirror_parity GREEN"
+ },
+ {
+  "check": "movers_ui",
+  "verdict": "PASS",
+  "detail": "movers.test.js green"
+ },
+ {
+  "check": "proof_stash",
+  "verdict": "PASS",
+  "detail": "proof-stash tests green"
+ },
+ {
+  "check": "identity_stamps",
+  "verdict": "PASS",
+  "detail": "ALL 4 STAMPS AGREE WITH THE TREE"
+ },
+ {
+  "check": "store_sanity",
+  "verdict": "PASS",
+  "detail": "PASS \u2014 11493 season rows, none impossible."
+ },
+ {
+  "check": "store_edit_paths",
+  "verdict": "PASS",
+  "detail": "store-edit season-path tests green"
+ },
+ {
+  "check": "finals_bounds",
+  "verdict": "PASS",
+  "detail": "finals-bound tests green (spec.py and round_movers agree)"
+ },
+ {
+  "check": "clean_tree",
+  "verdict": "PASS",
+  "detail": "tree clean up to declared inputs"
+ },
+ {
+  "check": "interpreter",
+  "verdict": "PASS",
+  "detail": "build interpreter carries the pinned stack (numpy 2.4.4) \u2014 /root/rl_venv312/bin/python"
+ },
+ {
+  "check": "picks_curve",
+  "verdict": "PASS",
+  "detail": "picks/curve halt battery clean (read-only)"
+ },
+ {
+  "check": "movers_py",
+  "verdict": "PASS",
+  "detail": "test_movers_transition.py green"
+ },
+ {
+  "check": "shared_pickles",
+  "verdict": "PASS",
+  "detail": "shared pickles == tree pickles"
+ },
+ {
+  "check": "build_lock",
+  "verdict": "PASS",
+  "detail": "build-lock: FREE (last holder record: land-edit-5853 5853 2026-12-06T05:50:29Z)"
+ }
+]
