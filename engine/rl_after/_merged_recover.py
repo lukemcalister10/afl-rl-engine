@@ -1876,9 +1876,16 @@ def _ruc_head_core(pk,a):                                     # W4: SMOOTH young
     fpk=float(np.interp(float(min(pk,99)),[1.,4.,18.,30.],[0.7,1.0,1.0,0.0]))
     fage=float(np.clip((25.0-(a if a is not None else 21.0))/4.0,0.0,1.0))
     return 1.0+RUC_YRH*fpk*fage
+def _entry_age(p):
+    """Age in the player's DRAFT YEAR: a fact of his record, never the in-season clock (2026-12-06 review). Read with
+    the pin off, so a row drafted in the live season is not read a year younger inside the M3 pinned leg. Identical to
+    cp._age_asof(p, draft year) for every draft year before the live one, pinned or not."""
+    _s=MA._CLOCK_PIN[0]; MA._CLOCK_PIN[0]=False
+    try: return cp._age_asof(p, p.get('year') or (cp.debutyr(p)-1))
+    finally: MA._CLOCK_PIN[0]=_s
 def _ruc_head_mult(p,Y=_LIVE): return _ruc_head_core(MA.effpk(p),cp._age_asof(p,Y))   # PRODUCTION leg: as-of age (a 24yo producer keeps headroom; a 30yo does not)
 def _ruc_head_v0(p):                                          # V0/SCAFFOLD leg: DRAFT-TIME age (V0 is a draft-time anchor -> D14a same pos x draft-age x pick law preserved by construction)
-    return _ruc_head_core(MA.effpk(p), cp._age_asof(p, p.get('year') or (cp.debutyr(p)-1)))
+    return _ruc_head_core(MA.effpk(p), _entry_age(p))
 # ===== #326 ENTRY ANCHOR, PART 1 — THE LADDER-CURRENCY SITE (the RUCK prior cap's pick-capital basis).
 # The owner ruled (addendum 5 item 3) that a pool entrant's signed division level REPLACES the single pool
 # value in every pricing role it had, and the ruck prior cap is one of them: before this, every pool ruck's
@@ -1936,7 +1943,7 @@ def _v0_raw(p):                                              # ASK1: uncapped V0
 # draft-year) cells V0 is NON-INCREASING in RECORDED pick; downward-only projection to the in-cell running min;
 # mature-age/differing-age pairs sit in SEPARATE cells (exempt by construction); scope REAL ND (recorded==effective).
 _V0GUARD={}
-def _v0_cell(p): return (MA.gfut(p), int(round(cp._age_asof(p, p.get('year') or (cp.debutyr(p)-1)))), p.get('year'))
+def _v0_cell(p): return (MA.gfut(p), int(round(_entry_age(p))), p.get('year'))
 def _build_v0_guard():
     cells={}
     for p in MA.data:
@@ -1976,7 +1983,7 @@ _LA_HAGE=1.5       # locality bandwidth in draft-age YEARS — smooth across age
 _LA_KCONF=25.0     # confidence half-weight: n_eff = 25 gives a level half its own say
 _LA_B=2.00         # m in [0.50, 2.00], held identically by the construction
 _LA_TOL=0.005      # local-neutrality tolerance, checked at EVERY pick
-def _ageR(p): return int(round(cp._age_asof(p, p.get('year') or (cp.debutyr(p)-1))))
+def _ageR(p): return int(round(_entry_age(p)))
 # ==== LEG F6 — FREEZE _iso_dec (THE RESIDUAL WEATHER), 2026-07-18 (item 381; the SAME pattern owner-blessed
 #      for q97m 2026-07-14). WAS: _build_v0_curve() re-fit the V0 pick-curve surface (three isotonic surfaces
 #      via _iso_dec) at EVERY board/gate/panel import, over the REAL roster's _v0_raw. numpy's OpenBLAS is
