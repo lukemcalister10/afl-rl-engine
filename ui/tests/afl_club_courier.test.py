@@ -207,9 +207,26 @@ class LiveTreePlan(unittest.TestCase):
         i = OSA._column_index(rows[0], OSA.AFL_CLUB_COLUMN)
         bvw = OSA._bundle_obj(os.path.join(REPO, OSA.BVW_REL))
         by_name = {OSA.nkey(p["name"]): p["key"] for p in bvw["players"]}
+        # A sheet row OFF the board (a delisted player the owner still carries, e.g. Ben Camporeale) joins to
+        # his store row, exactly as the courier's own P5 join does: one store row by name, or of several the
+        # one carrying authored ownership. Until 2026-12-06 this read the board alone and fell over on him.
+        with open(os.path.join(REPO, OSA.STORE_REL), encoding="utf-8") as f:
+            store = json.load(f)
+        store_by_name = {}
+        for row in store:
+            store_by_name.setdefault(OSA.nkey(row.get("player", "")), []).append(row)
+        def key_of(name):
+            k = OSA.nkey(name)
+            if k in by_name:
+                return by_name[k]
+            cands = store_by_name.get(k) or []
+            if len(cands) > 1:
+                cands = [c for c in cands if c.get("affl_team")]
+            self.assertEqual(len(cands), 1, "sheet row %r joins to %d store rows" % (name, len(cands)))
+            return cands[0]["key"]
         for r in rows[1:]:
             if r and r[0].strip() and not (r[i] if i < len(r) else "").strip():
-                blank_keys.add(by_name[OSA.nkey(r[0])])
+                blank_keys.add(key_of(r[0]))
         self.assertGreater(len(blank_keys), 0)
         self.assertFalse(blank_keys & {k for k, _n, _c, _nw in self.live.club_rows})
 
