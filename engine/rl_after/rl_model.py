@@ -1337,7 +1337,12 @@ def pa(g): return PEAK_AGE[g]
 # unplayed prospects: recent national/rookie draftees not yet debuted (valued on pedigree alone, like the old engine)
 extra=[]
 for p in data:
-    if p['_grp'] in ('ND','RD') and p['year']>=LIVE_SEASON-2 and p['pos'] in GRP and sum(r['games'] for r in p['scoring'])==0:
+    # LISTED, not a draft-year window (2026-12-06, the 2027 rollover). The old test `year>=LIVE_SEASON-2` dropped the
+    # unplayed 2024 draftees still on 2027 lists. List status is the store's own fact: not retired, no last-listed season
+    # before the live one. A `_force_active` row is already on the board as itself (its pedigree copy always collapsed
+    # into it by key), so it takes no copy. On the 2026 store the board is byte-identical to the window's.
+    _ll=p.get('_last_listed')
+    if p['_grp'] in ('ND','RD') and not p.get('_retired') and (_ll is None or _ll>=LIVE_SEASON) and not p.get('_force_active') and p['pos'] in GRP and sum(r['games'] for r in p['scoring'])==0:
         q=dict(p); q['_unplayed']=True; extra.append(q)
 def active(p):
     _ly=clock_year(LIVE_SEASON)                  # the live season on the clock (the pinned basis reads Y-1)

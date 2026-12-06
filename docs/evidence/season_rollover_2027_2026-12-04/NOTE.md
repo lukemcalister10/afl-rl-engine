@@ -16,6 +16,8 @@ unchanged; four draftees without a 2027 position and the six players not on the 
 List status at the rollover (owner word 2026-12-06, "Yes please proceed"): twelve players brought back or signed during 2026
 carried `_last_listed: 2026`, which the 2027 clock reads as a delisting. All twelve are on the owner's 2027 sheet with an AFL
 club, so the field is cleared (null = still listed, as for every other listed row): Coe, Mirkov, Stevens, Banfield, Bedendo,
-Dawson, Sellers, Kreuger, Jones, Bell, Knevitt, Steely Green. Eleven unplayed 2024 national/rookie draftees fall out of the
-engine's two-season unplayed window but are on 2027 lists; they take `_force_active`, as the earlier classes do: Smillie,
-Bowman, Barrat, Nicholls, Molier, Andrew, Carr, Hoffman, Stevens (River), Riddle, Pike.
+Dawson, Sellers, Kreuger, Jones, Bell, Knevitt, Steely Green. Eleven unplayed 2024 national/rookie draftees on 2027 lists (Smillie, Bowman, Barrat, Nicholls, Molier, Andrew, Carr,
+Hoffman, River Stevens, Riddle, Pike) fell out of the engine's unplayed window (draft year within two seasons of the live
+one). The engine now reads list status instead: an unplayed draftee is current while his row is listed (not retired, no
+last-listed season before the live one). On the 2026 store that is the same set the window gave, so the 2026 board is
+unchanged; at 2027 it keeps these eleven, and the rule does not lapse at the next rollover.
