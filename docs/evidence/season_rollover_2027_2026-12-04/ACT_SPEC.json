@@ -12,6 +12,7 @@
   "reference_board": null,
   "kill_switch": null
  },
+ "coherent_base": "9b4ab6cd3d3785e4cf01c34b1ff884fc4ba2fac4",
  "edit": {
   "store": [
    {
