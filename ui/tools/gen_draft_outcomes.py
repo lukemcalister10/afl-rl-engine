@@ -304,7 +304,15 @@ def build(store_rows):
     nd, bust_record, bust_slid = apply_bust_exclusion(nd, bust_keys)
     nd.sort(key=lambda r: (r['stream_year'], r['stream_pick']))
 
+    # THE CURRENT SEASON IS THE SEASON CLOCK'S (2026-12-07). It used to be inferred as the latest year in any season
+    # row, which after a rollover still read the finished season until the new one's rows appeared. The clock
+    # (data/season_state.json, the sole deriver's file) is read when present; the row inference stays as the floor.
     season_now = max((s.get('year') or 0) for r in store_rows for s in _seasons(r))
+    try:
+        with open(os.path.join(REPO, 'data', 'season_state.json'), encoding='utf-8') as _f:
+            season_now = max(season_now, int(json.load(_f)['season_year']))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
 
     rows = []
     for r in nd:
@@ -343,8 +351,11 @@ def build(store_rows):
     cum, maturity, table = 0, None, []
     for lag in sorted(lag_counts):
         cum += lag_counts[lag]
-        share = cum / n_debut if n_debut else 0.0
-        table.append({'lag': lag, 'n': lag_counts[lag], 'cum': round(share, 4)})
+        # DECIDED ON THE PUBLISHED FIGURE (2026-12-07): the threshold is chosen off the same 4-dp share the table
+        # carries, so a reader re-deriving it from the table (draftday.js maturityFromLags) always agrees. Off the
+        # unrounded share, 0.98996 said "not yet" while the published 0.99 said "here".
+        share = round(cum / n_debut, 4) if n_debut else 0.0
+        table.append({'lag': lag, 'n': lag_counts[lag], 'cum': share})
         if maturity is None and share >= 0.99:
             maturity = lag
     if maturity is None:                       # pathological store: refuse to invent a threshold
