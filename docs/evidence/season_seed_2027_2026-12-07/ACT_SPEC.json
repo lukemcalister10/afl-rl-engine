@@ -1,0 +1,8022 @@
+{
+ "schema_version": 1,
+ "act_kind": "store-edit",
+ "act": "2027 SEASON ROWS SEEDED: every active player (798) gets a 0-game 2027 season row carrying his 2027 eligibility, so the weekly import adds each game to a row that already exists. No value moves: the board is predicted byte-identical (measured at round 0 and at a synthetic mid-season).",
+ "date": "2026-12-07",
+ "owner_word": "Owner, 2026-11-18 ruling (c): \"Every active player gets a 2027 season entry: the rollover seeds a 0-game 2027 row on every non-retired row ... Measure the board effect of the seeded rows and show it\"; 2026-12-07: \"A measured first looks good.\"",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/season_seed_2027_2026-12-07/NOTE.md",
+  "board_before": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "board_after": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "edit": {
+  "store": [
+   {
+    "key": "willem-duursma",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "zeke-uwland",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harry-dean",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "cooper-duff-tytler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "dylan-patterson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "daniel-annable",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-cumming",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "samuel-grlj",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "sullivan-robey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "jacob-farrow",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "xavier-taylor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "latrelle-pickett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "dyson-sharp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "harry-kyle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "oskar-taylor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachy-dovaston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jai-murray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "beau-addinsall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-lindsay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cameron-nairn",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "lachlan-carmichael",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "mitchell-marsh",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "aidan-schubert",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "harley-barker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "adam-sweid",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "blake-thredgold",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "louis-emmett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPF"
+    }
+   },
+   {
+    "key": "avery-thomas",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "sam-allen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "thomas-matthews",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "zane-peucker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tyan-prindable",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "hunter-holmes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-dalton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jevan-phillipou",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "max-kondogiannis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "samuel-swadling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "koby-evans",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tylah-williams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "tobyn-murray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "charlie-banfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "billy-cootee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "cody-curtin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "tai-hayes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "talor-byrne",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "koby-coulson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-ison",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "hugo-mikunda",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "max-king-syd",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "archie-ludowyke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "finnegan-davis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "kye-fincher",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "hussien-el-achkar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "noah-roberts-thomson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "zac-mccarthy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPF"
+    }
+   },
+   {
+    "key": "matthew-leray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "angus-anderson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "will-darcy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/KPD"
+    }
+   },
+   {
+    "key": "fred-rodriguez",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jack-watkins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "leon-kickett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "ollie-greeves",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "nick-driscoll",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "riley-hamilton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "noah-chamberlain",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "liam-hetherton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jai-saxena",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "toby-whan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jesse-mellor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tom-blamires",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "thomas-burton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "paddy-cross",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "will-lewis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "milan-murdock",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "balyn-o-brien",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "chris-scerri",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mitch-zadow",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jaxon-artemis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "kye-annand",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "oliver-francou",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "flynn-riley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "xavier-bamert",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "oliver-griffin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "campbell-lake",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harrison-coe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "caleb-may",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "lukas-cooke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "max-beattie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "marcus-herbert",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "alex-van-wyk",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "liam-puncher",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "joel-fitzgerald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "max-mapley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "sam-lalor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "finn-o-sullivan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jagga-smith",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sid-draper",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "levi-ashcroft",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harvey-langford",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-smillie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "tobie-travaglia",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "leo-lombard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "alix-tauru",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "xavier-lindsay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "taj-hotton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "isaac-kako",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jonty-faull",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "joe-berry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "bo-allan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "murphy-reid",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "oliver-hannaford",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harrison-oliver",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cooper-hynes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "luke-trainor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jesse-dattoli",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harry-armstrong",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "cody-angove",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "sam-marshall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ned-bowman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "matt-whitlock",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "thomas-sims",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "lachie-jaques",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jobe-shanahan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "josh-dolan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "james-barrat",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/KPD"
+    }
+   },
+   {
+    "key": "jack-whitlock",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "charlie-nicholls",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "noah-mraz",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jack-ough",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "christian-moraes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "angus-clarke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "harry-o-farrell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "riley-bice",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "ty-gallop",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jay-polkinghorne",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "hugh-boxshall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "tom-gross",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lucca-grego",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "charlie-west",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "sam-davidson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jacob-molier",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "alex-dodson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "riak-andrew",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "will-hayes-b",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jasper-alger",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "rhys-unwin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "luke-kennedy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jaren-carr",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "hamish-davis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lennox-hoffman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "river-stevens",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "zak-johnson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "logan-smith",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "archer-day-wicks",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "aiden-riddle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "tom-cochrane",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "patrick-retschko",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "joe-pike",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "eamonn-armstrong",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cillian-burke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "zak-evans",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "matt-hill",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "josaia-delana",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lachlan-gulbin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jayden-nguyen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/SF"
+    }
+   },
+   {
+    "key": "ricky-mentha",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/SF"
+    }
+   },
+   {
+    "key": "malakai-champion",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "isaiah-dudley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "ben-jepson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-lai",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-mccarthy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "zac-banch",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harrison-ramm",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "michael-sellwood",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "archie-may",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "roan-steele",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jacob-newton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "cooper-trembath",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "ewan-mackinlay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lachlan-blakiston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD/RUCK"
+    }
+   },
+   {
+    "key": "caleb-lewis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "harley-reid",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "colby-mckercher",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/SF"
+    }
+   },
+   {
+    "key": "jed-walter",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "zane-duursma",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "nick-watson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "ryley-sanders",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "caleb-windsor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "daniel-curtin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ethan-read",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "nate-caddy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "connor-o-sullivan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "phoenix-gothard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "koltyn-tholstrup",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jake-rogers",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jordan-croft",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "will-green",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "james-leake",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "darcy-wilson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "william-mccabe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/KPF"
+    }
+   },
+   {
+    "key": "taylor-goad",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "charlie-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "wil-dawson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "riley-hardeman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "caiden-cleary",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harry-demattia",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "will-graham",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "oscar-ryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lance-collard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "ashton-moir",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "archer-reid",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "logan-morris",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "mitchell-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "angus-hastie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "billy-wilson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cooper-simpson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "shaun-mannagh",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tew-jiath",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "kane-mcauliffe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luke-lloyd",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "joseph-fonti",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "joel-freijah",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "bodie-ryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "hugo-garcia",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "zane-zakostelsky",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPD"
+    }
+   },
+   {
+    "key": "patrick-snell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/KPD"
+    }
+   },
+   {
+    "key": "archie-roberts",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "calsher-dear",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "george-stevens",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harvey-thomas",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "oliver-wiltshire",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lawson-humphries",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "reece-torrent",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "finnbar-maley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "sam-clohesy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "vigo-visentini",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "matt-carroll",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "rob-monahan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "liam-o-connell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "bruce-reville",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nathan-wardius",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lachlan-bramble",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "mykelti-lefau",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "tyler-sellers",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jack-hutchinson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "max-hall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "will-mclachlan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "toby-murray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/RUCK"
+    }
+   },
+   {
+    "key": "cooper-lord",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luker-kentfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "logan-evans",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-hanily",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "campbell-gray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "aaron-cadman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "will-ashcroft",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harry-sheezel",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "george-wardlaw",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "elijah-tsatas",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "bailey-humphrey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "cameron-mackenzie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jhye-clark",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "reuben-ginbey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "mattaes-phillipou",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "oliver-hollands",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jaspa-fletcher",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jedd-busslinger",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "elijah-hewett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "matthew-jefferson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "harry-rowston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "max-michalanney",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "joshua-weddle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "edward-allan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jacob-konstanty",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "darcy-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "max-gruzewski",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "lewis-hayes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachlan-cowan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "hugh-davies",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "toby-mcmullin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jed-adams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "max-knobel",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "billy-dowling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "isaac-keeler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "joe-richards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "hugh-bond",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "bailey-macdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "steely-green",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "noah-long",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "seth-campbell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "liam-reidy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "tylar-young",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "james-o-donnell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "shadeau-brain",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "nick-madden",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "will-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "josh-draper",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "tyrell-dewar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "anthony-caminiti",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD/KPF"
+    }
+   },
+   {
+    "key": "hudson-o-keeffe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/RUCK"
+    }
+   },
+   {
+    "key": "oscar-steene",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "ryan-maric",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-buller",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jason-horne-francis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-darcy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "finn-callaghan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nick-daicos",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "mac-andrew",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "josh-rachele",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "josh-ward",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jye-amiss",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "josh-gibcus",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "neil-erasmus",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nasiah-wanganeen-milera",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-sinn",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "campbell-chesser",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "leek-aleer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "darcy-wilmot",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-brown",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "angus-sheldrick",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jacob-van-rooyen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "kai-lohmann",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "matt-johnson-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-goater",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "sam-butler-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "toby-conway",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "mitchell-knevitt",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "connor-macdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jesse-motlop",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "sam-banks",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "judson-clarke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "brady-hough",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "mitchito-owens",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "matthew-roberts",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "paul-curtis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jake-soligo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "rhett-bazzo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "blake-howes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "corey-warner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "james-tunstill",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "arthur-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "zac-taylor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "marcus-windhager",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SD"
+    }
+   },
+   {
+    "key": "oscar-adams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "harvey-harrison",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jai-serong",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "dante-visentini",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "jackson-archer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jase-burgoyne",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luke-cleary",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "luke-nankervis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "ned-long",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "karl-worner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "patrick-voss",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "ollie-dempsey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "judd-mcvee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "oisin-mullin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sandy-brock",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "bodhi-uwland",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "nicholas-martin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "jai-culley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kallan-dawson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "massimo-d-ambrosio",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "wade-derksen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "max-ramsden",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "hugo-hall-kahan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jamarra-ugle-hagan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "riley-thilthorpe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "logan-mcdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "braeden-campbell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "archie-perkins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "zach-reid",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "luke-pedlar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tanner-bruhn",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-powell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "heath-chapman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachlan-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "alex-davies",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "oliver-henry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "ryan-angwin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "finlay-macrae",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "max-holmes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jake-bowey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "bailey-laurie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "reef-mcinnes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "brayden-cook",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nathan-o-driscoll",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-berry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "joel-jeffrey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "errol-gulden",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "shannon-neale",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "corey-durdin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "samson-ryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "harry-sharp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "beau-mccreery",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "henry-smith",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "brandon-walker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "maurice-rioli-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "dominic-bedendo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jacob-wehr",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "josh-treacy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jack-ginnivan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "james-borlase",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "rhyan-mansell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "nick-murray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jai-newcombe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ned-moyle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "alex-mirkov",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "max-heath",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "james-peatling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-durham",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lachlan-mcandrew",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "cooper-sharman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "daniel-turner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "matt-rowell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "noah-anderson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luke-jackson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "lachlan-ash",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "dylan-stephens",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "hayden-young",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "caleb-serong",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "liam-henry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tom-green",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-flanders",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "kysaiah-pickett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "will-day",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "miles-bergman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cody-weightman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "brodie-kemp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "mitch-georgiades",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "sam-de-koning",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPD"
+    }
+   },
+   {
+    "key": "deven-robertson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jeremy-sharp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "josh-worrell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "finn-maginness",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "harrison-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "charlie-comben",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "trent-rivers",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "keidean-coleman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "nick-bryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "chad-warner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "francis-evans",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "hugo-ralphsmith",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "jake-riccardi",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPF"
+    }
+   },
+   {
+    "key": "ryan-byrnes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jaxon-prior",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jy-farrar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "michael-frederick",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "riley-garcia",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "bradley-close",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "connor-budarick",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "malcolm-rosas",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "sam-walsh",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-lukosius",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/KPF"
+    }
+   },
+   {
+    "key": "izak-rankine",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "max-king-stk",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "connor-rozee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ben-king",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "bailey-smith",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nick-blakey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jye-caldwell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "zak-butters",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "isaac-quaynor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jordan-clark",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "xavier-duursma",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "liam-stocker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "xavier-o-halloran",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "james-rowbottom",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "rhylee-west",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tom-sparrow",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "james-jordon",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kieren-briggs",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "bailey-williams-wc",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "laitham-vandermeer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jack-ross",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "justin-mcinerney",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "noah-answerth",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachlan-schultz",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "connor-idun",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "darcy-fort",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "toby-bedford",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "callum-wilkie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "tom-atkins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kade-chandler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harry-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jordon-sweet",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "jordon-butts",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "callum-brown-ire",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mark-keane",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "sam-wicks",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "buku-khamis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "matt-cottrell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "hayden-mclean",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "ned-reeves",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "john-noble",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cameron-rayner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "andrew-brayshaw",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luke-davies-uniacke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "adam-cerra",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "hunter-clark",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "aaron-naughton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "darcy-fogarty",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "zac-bailey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "ed-richards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-higgins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "brandon-starcevich",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "wil-powell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "oscar-allen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "tim-kelly",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "noah-balta",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "liam-ryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "brent-daniels",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "sam-taylor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "charlie-spargo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tom-de-koning",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "bayley-fritsch",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tom-mccartin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "harrison-petty",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/KPD"
+    }
+   },
+   {
+    "key": "charlie-ballard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "james-worpel",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kane-farrell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-payne",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "gryan-miers",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "ben-miller",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "brandon-zerk-thatcher",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "dylan-moore",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lloyd-meek",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "tristan-xerri",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "bailey-banfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "liam-baker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "brody-mihocek",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "joel-amartey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "james-bell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "changkuoth-jiath",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-buckley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "andrew-mcgrath",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tim-taranto",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "hugh-mccluggage",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ben-ainsworth",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "will-setterfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jack-scrimshaw",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "griffin-logue",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jack-bowes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "oliver-florent",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jy-simpkin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harry-perryman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "todd-marshall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jarrod-berry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-powell-pepper",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "timothy-english",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "isaac-cumming",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "will-hayward",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jordan-ridley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "ben-long",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "patrick-lipinski",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "shai-bolton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "willem-drew",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sean-darcy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "josh-battle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "thomas-stewart",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "brennan-cox",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "esava-ratugolea",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "darcy-cameron",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "elliot-himmelberg",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jack-graham",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "josh-daicos",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "luke-ryan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "nick-larkey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "harry-morrison",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "mitchell-lewis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jake-waterman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "sam-draper",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "peter-ladhams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "rowan-marshall",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "cameron-zurhaar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/SD"
+    }
+   },
+   {
+    "key": "jack-henry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "mitchell-hinge",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "zach-guthrie",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "toby-pink",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "darragh-joyce",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "conor-nash",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "mark-o-connor",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "jacob-weitering",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "callum-mills",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "clayton-oliver",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "darcy-parish",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jacob-hopper",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "callum-ah-chee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harry-mckay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "wayne-milera",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "charlie-curnow",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "matthew-kennedy-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "eric-hipwood",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "daniel-rioli",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "harrison-himmelberg",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-doedee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "brayden-fiorini",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ben-mckay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "ben-keays",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "josh-dunkley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "mason-redman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "tom-cole",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "matthew-flynn",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "corey-wagner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SD"
+    }
+   },
+   {
+    "key": "blake-hardwick",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "bailey-williams-wb",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "jack-silvagni",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "samuel-collins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jordan-dawson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "tom-papley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mabior-chol",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "dan-houston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "christian-petracca",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "isaac-heeney",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jordan-de-goey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "darcy-moore",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "peter-wright",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF/RUCK"
+    }
+   },
+   {
+    "key": "liam-duggan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachlan-weller",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jake-lever",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "kyle-langford",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD/KPF"
+    }
+   },
+   {
+    "key": "jayden-laverde",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jack-steele",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "touk-miller",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "brayden-maynard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "alex-neal-bullen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mitch-mcgovern",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "bailey-dale",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "caleb-daniel",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "marc-pittonet",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "oscar-mcdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "ed-langdon",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harris-andrews",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "daniel-butler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "billy-frampton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jack-sinclair",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "reilly-o-brien",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "jayden-short",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "nathan-kreuger",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "nic-newman",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lewis-melican",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "conor-mckenna",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mason-cox",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPF"
+    }
+   },
+   {
+    "key": "joshua-kelly",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "marcus-bontempelli",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "luke-mcdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "christian-salem",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "patrick-cripps",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "blake-acres",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jarman-impey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "darcy-gardiner",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "daniel-mcstay",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "zachary-merrett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "rory-lobb",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPD"
+    }
+   },
+   {
+    "key": "george-hewett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "toby-nankervis",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "alex-pearce",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "tom-barrass",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "aliir-aliir",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "darcy-byrne-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "james-sicily",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "karl-amon",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "charlie-cameron",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "lachie-whitfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-martin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jesse-hogan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jake-stringer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jackson-macrae",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "oliver-wines",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "nick-vlastuin",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-viney",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "aidan-corr",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "brodie-grundy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "mason-wood",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "tim-membrey",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jake-lloyd",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "jaeger-o-meara",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "stephen-coniglio",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "nick-haynes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jeremy-cameron",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "toby-greene",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/MID"
+    }
+   },
+   {
+    "key": "elliot-yeo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "joel-hamling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "bradley-hill",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "lachie-neale",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lincoln-mccarthy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF/SD"
+    }
+   },
+   {
+    "key": "jarrod-witts",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "rory-laird",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-crisp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "harry-cunningham",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "mark-blicavs",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/MID"
+    }
+   },
+   {
+    "key": "tom-lynch-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jack-darling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "ryan-lester",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jeremy-howe",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "luke-parker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-gunston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "max-gawn",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "liam-jones",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "patrick-dangerfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "dayne-zorko",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jamie-elliott",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "wil-parker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "ben-murphy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "kobe-mcdonald",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "indy-cotton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "scott-pendlebury",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "oscar-berry",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "patrick-carr",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "cillian-bourke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "finnbarr-roarty",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "ollie-purcell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "dougie-cochrane",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "ethan-drever",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "cody-walker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "arki-butler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "heath-mellody",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ethan-matthews",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "mitchell-harris",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "harry-van-hattum",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "caylen-murray",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "leo-steed",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "gus-teixeira",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "sam-gayfer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jake-eime",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "toby-krasna",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lochie-burrows",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "tyson-bradley",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "archie-elliott",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "george-dimer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "clancy-snell",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "wil-malady",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harvie-cooke",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "noah-williams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "george-gale",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jake-soutar",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "wil-antrobus",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jack-pickett",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "kodah-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "archie-van-dyk",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "jackson-phillips",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "benji-van-rooyen",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "gus-kennedy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "harvey-spawton-guy",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "khaled-el-souki",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "xavier-ladbrook",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD/KPF"
+    }
+   },
+   {
+    "key": "sebastian-marsic",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "archie-spencer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "jackson-watkins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "lachlan-hicks",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "gabriel-patterson",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "brady-wright",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "jordan-knapp",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kane-johnston",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "lewis-houndsome",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "sam-tassone",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "andrio-sousa",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ethan-herbert",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "angus-white",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "ben-forster",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD/MID"
+    }
+   },
+   {
+    "key": "jack-riding",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "harry-franz",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "kaie-sullivan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "sam-devers",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "aidan-mccartney",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPF"
+    }
+   },
+   {
+    "key": "blake-justice",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "anthony-long-1",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "jake-medved",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "cooper-hodge",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "keenan-boi",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "zach-stevens",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "mason-mcgroder",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "koby-lecras",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "harper-banfield",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "billy-wigmore",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "marlon-neocleous",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "tanner-armstrong",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "brandon-leary",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "memphis-webb",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "boston-dowling",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK/KPF"
+    }
+   },
+   {
+    "key": "jacob-marron",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "marcus-prasad",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "cody-templeton",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "albert-macgowan",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "max-downes",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "kai-parker",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "sonny-smiler",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "finlay-yeo",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID/SF"
+    }
+   },
+   {
+    "key": "charlie-robbins",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "cooper-craig-peters",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "MID"
+    }
+   },
+   {
+    "key": "cameron-maynard",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "cody-lee",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "jai-leach",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "josh-edwards",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "RUCK"
+    }
+   },
+   {
+    "key": "lachy-brewer",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "noah-byrne",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   },
+   {
+    "key": "jake-miles-wrency",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "KPD"
+    }
+   },
+   {
+    "key": "kobe-williams",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SF"
+    }
+   },
+   {
+    "key": "evan-boyle",
+    "field": "scoring[2027]",
+    "add": {
+     "year": 2027,
+     "avg": 0.0,
+     "games": 0,
+     "pos": "SD"
+    }
+   }
+  ],
+  "expected_movers": []
+ },
+ "identities": {
+  "moves": [
+   "store"
+  ],
+  "unmoved": [
+   "board",
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ]
+ },
+ "column": null,
+ "lineage": null,
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/season_seed_2027_2026-12-07",
+ "gates": null,
+ "commit_message": "STORE: every active player's 0-game 2027 season row seeded (798); board unmoved (owner ruling 2026-11-18, word 2026-12-07)"
+}
