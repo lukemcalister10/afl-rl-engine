@@ -1288,12 +1288,30 @@ def _synthetic_scores(sandbox_path):
             prev = cand
             break
     if prev is None:
+        # ROUND 1 OF A NEW SEASON (2026-12-07): nothing earlier in this season exists, so the fixture is shaped on
+        # the tree's latest score file of the season before. The names are still names that resolved once, which
+        # is the property this fixture needs; the scores are carried as before.
+        _rx = _re.compile(r'^R(\d+)\.csv$')
+        _all = sorted((int(_m.group(1)), f) for f in os.listdir(os.path.join(sandbox_path, 'scores'))
+                      for _m in [_rx.match(f)] if _m) if os.path.isdir(os.path.join(sandbox_path, 'scores')) else []
+        if _all:
+            prev = os.path.join(sandbox_path, 'scores', _all[-1][1])
+    if prev is None:
         raise RuntimeError('no previous score file in the sandbox to shape the fixture on')
     text = open(prev, 'rb').read().decode('cp1252')
     rows = [r for r in list(csv.reader(text.splitlines()))[1:] if r]
+    # A NAME MUST STILL BE LISTED (2026-12-07). Shaped on the previous season's file at round 1, the fixture would
+    # carry players who have since left the game (12 of 2026 R24's: Walker, Sidebottom, Rampe ...), and the
+    # catch-up preflight rightly refuses a name that resolves to nobody. Kept: names of non-retired store rows,
+    # and names an in-round identity override maps.
+    _store = json.load(open(os.path.join(sandbox_path, 'engine', 'rl_after', 'rl_model_data.json'), encoding='utf-8'))
+    _listed = {_norm(r.get('player', '')) for r in _store if not r.get('_retired')}
+    _mapped = {e.get('name') for e in (ov.get('overrides') or []) if e.get('name') not in out_of_round}
     kept = [(name, int(score)) for name, score in rows
-            if _norm(name) not in injured and name.strip() not in out_of_round]
-    data = ('Player,2026 R%d\r\n' % n
+            if _norm(name) not in injured and name.strip() not in out_of_round
+            and (_norm(name) in _listed or name.strip() in _mapped)]
+    _season = json.load(open(os.path.join(sandbox_path, 'data', 'season_state.json'), encoding='utf-8'))['season_year']
+    data = ('Player,%s R%d\r\n' % (_season, n)
             + ''.join('%s,%d\r\n' % (name, score) for name, score in kept)).encode('cp1252')
     rel = os.path.join('scores', 'R%d.csv' % n)
     dst = os.path.join(sandbox_path, rel)
