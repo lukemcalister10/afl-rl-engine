@@ -24,7 +24,22 @@ def repo_root():
     return r
 
 
+def projection():
+    """THE IN-SEASON MODEL (owner approved 2026-12-07). -> (on, calendar_progress).
+
+    Mid-season (0 < calendar progress < 1) the engine prices only COMPLETE seasons: each player's live-season
+    games are projected to a full season at his current pace (rl_model.py), the engine reads the season as
+    complete (`value` returns 1.0), and the export blends that season-end value with his frozen start-of-season
+    value by weight 1-(1-fE)^2 (rl_export.py). At round 0 and once the season is complete nothing changes."""
+    f = true_value('calendar_progress')
+    return (0.0 < f < 1.0), f
 def value(key):
+    """The season-state value the ENGINE prices on: the true value, except mid-season, when the engine prices a
+    complete (projected) season and reads 1.0 (see projection())."""
+    if projection()[0]:
+        return 1.0
+    return true_value(key)
+def true_value(key):
     """The dynamic season-state value for `key` ('calendar_progress' | 'exposure_pace'), as a float."""
     if key not in KEYS:
         raise KeyError('season-state read: %r is not a season-state value %s' % (key, KEYS))

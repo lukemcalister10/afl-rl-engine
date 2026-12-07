@@ -493,6 +493,69 @@ def player_rec(p):
             # for retired back-catalogue rows that carry no current club (never in the active player-ranking the
             # owner views). Active 804 all carry afl_club -> houston displays Collingwood, not Port Adelaide; the
             # ten club-less rows fill. affl_team (the AFFL keeper side) is a SEPARATE field, untouched.
+# ==== THE IN-SEASON BLEND (owner approved 2026-12-07: "Happy with the faster dial.") ===========================
+# Mid-season the engine has priced each player's COMPLETE season at his current pace and average (rl_model.py).
+# His board value is that season-end value blended with his frozen start-of-season value:
+#     v = (1 - w) * start + w * season_end,   w = 1 - (1 - fE)^2   (fE = true calendar progress)
+# so round 0 is the start value exactly, the season's end is the engine's end value exactly, and nothing in
+# between has a threshold. Applied AFTER every board == engine identity check above (they assert the engine's
+# own figures) and before any record is written. A player with no recorded start value (added after round 0)
+# keeps the projected value. The -1/-2 lenses are frozen seasons; the +1/+2 lenses (hidden) are not blended.
+import season_read as _SRx
+_ip_on, _ip_fe = _SRx.projection()
+_ip_w, _ip_start = 1.0, {}
+# THE PROJECTED SEASON-END VALUE, SMOOTHED IN GAMES (2026-12-07). The engine's complete-season value is jagged in
+# games played (measured: Daicos 10,056 / 9,764 / 10,900 at 22 / 23 / 24 games; Sheezel lower at 3 games than at 2),
+# and a projection moves by a game whenever a player plays or misses one. So the season-end value used here is the
+# engine's value averaged over one game either side (that averaging fading from full at the season's start to none
+# at its end), interpolated at the EXACT projected games (games so far / calendar progress), never below the games
+# already played nor above the season's rounds. -> engine currency.
+_IP_NR = None
+def _ip_vproj(p):
+    global _IP_NR
+    _row = next((x for x in (p.get('scoring') or []) if x.get('year') == _LIVE and x.get('_g_true')), None)
+    if _row is None:
+        g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+        return _ev(p, _LIVE)
+    if _IP_NR is None:
+        _IP_NR = int(json.load(open(os.path.join(_SRx.repo_root(), 'data', 'season_state.json')))['season_total_rounds'])
+    _gt, _g1 = int(_row['_g_true']), int(_row['games'])
+    _x = min(float(_IP_NR), max(float(_gt), _gt / _ip_fe))
+    _memo = {}
+    def _V(G):
+        if G not in _memo:
+            _row['games'] = G; p['games'] += G - _g1
+            try:
+                g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+                _memo[G] = _ev(p, _LIVE)
+            finally:
+                p['games'] -= G - _g1; _row['games'] = _g1
+        return _memo[G]
+    # THE SMOOTHING FADES OUT AS THE SEASON ENDS: full weight early, when a projection from a few games is noisiest,
+    # none at the season's end, so the path meets the complete season's own value continuously.
+    _a = 1.0 - _ip_fe
+    def _SV(G):
+        ks = [k for k in (G - 1, G, G + 1) if _gt <= k <= _IP_NR and k >= 1]
+        return (1.0 - _a) * _V(G) + _a * sum(_V(k) for k in ks) / len(ks)
+    _lo, _hi = int(math.floor(_x)), int(math.ceil(_x))
+    _r = _SV(_lo) if _lo == _hi else (_hi - _x) * _SV(_lo) + (_x - _lo) * _SV(_hi)
+    g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+    return _r
+if _ip_on:
+    _ip_w = 1.0 - (1.0 - _ip_fe) ** 2
+    if _TROOT and os.path.isfile(os.path.join(_TROOT, 'data', 'season_values.json')):
+        _ip_start = (json.load(open(os.path.join(_TROOT, 'data', 'season_values.json'), encoding='utf-8'))
+                     .get('start') or {}).get(str(_LIVE)) or {}
+    _ip_none = []
+    for _p in players:
+        _s = _ip_start.get(_p['key'])
+        if _s is None: _ip_none.append(_p['key']); continue
+        with _ctx.redirect_stdout(_io.StringIO()):
+            _vp = int(round(_ip_vproj(_p) / _F))
+        _p['_v'] = int(round((1.0 - _ip_w) * _s + _ip_w * _vp))
+    print('IN-SEASON BLEND: calendar %.4f -> weight %.4f on the projected season; %d blended with their start value, '
+          '%d without one (projected value kept)%s' % (_ip_fe, _ip_w, len(players) - len(_ip_none), len(_ip_none),
+          (': ' + ', '.join(_ip_none[:8])) if _ip_none else ''))
 active=[player_rec(p) for p in players]
 back=[player_rec(p) for p in g['back_extra']]   # board-history-only rows (retired players recalled for -1/-2)
 # ==== FUT-LABEL PER-ROW ASSERTION (item 271) — the board 'fut' stream carries the store's TRUE primary/
@@ -793,6 +856,11 @@ _parity_fail=[]
 with _ctx.redirect_stdout(_io.StringIO()):
     for _p in players:
         _bv=_by_key.get(_p['key'],{}).get('v'); _gv=int(round(_ev(_p,_LIVE)/_F))   # numéraire: board v == round(engine ev / F)
+        # MID-SEASON the board value is THE IN-SEASON BLEND of the engine's projected season-end value with the frozen
+        # start value (owner approved 2026-12-07): the expected figure is recomputed here from the engine's own ev and
+        # the record, by the same formula, and matched at the same eps=0.
+        if _ip_on and _ip_start.get(_p['key']) is not None:
+            _gv=int(round((1.0-_ip_w)*_ip_start[_p['key']]+_ip_w*int(round(_ip_vproj(_p)/_F))))
         if _bv is None or abs(_bv-_gv)>_PARITY_EPS: _parity_fail.append((_p['key'],_bv,_gv))
 g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
 if _parity_fail:

@@ -78,6 +78,22 @@ LIVE_SEASON=2027
 # season (owner ruling 2026-12-04 at the 2027 rollover: retire the sheet, nobody is pre-marked as missing 2027).
 SITTER_SEASON=2026
 SEASON_PROG=_season_val('calendar_progress')   # CALENDAR progress from data/season_state.json (dynamic; R14/24=0.58). Was the frozen literal 0.58.
+# ==== THE IN-SEASON MODEL: THE PROJECTED COMPLETE SEASON (owner approved 2026-12-07) ==========================
+# Mid-season the engine prices a COMPLETE season: every live-season row's games are projected to a full season at
+# the player's current pace (games so far / calendar progress, never fewer than played, never more than the
+# season's rounds), the average unchanged, and season_read hands the engine 1.0 for both progress values. The
+# export blends this season-end value with the frozen start-of-season value (rl_export.py, THE IN-SEASON BLEND).
+# Done here, in memory, before any load-time computation reads the store; the store file is not touched.
+import season_read as _SRm
+_PROJ_ON, _PROJ_FE = _SRm.projection()
+if _PROJ_ON:
+    _PROJ_NR = int(json.load(open(os.path.join(_SRm.repo_root(), 'data', 'season_state.json')))['season_total_rounds'])
+    for _p in data:
+        for _r in (_p.get('scoring') or []):
+            if _r.get('year') == LIVE_SEASON and int(_r.get('games') or 0) > 0:
+                _g0 = int(_r['games']); _g1 = max(_g0, min(_PROJ_NR, int(round(_g0 / _PROJ_FE))))
+                _r['games'] = _g1; _r['_g_true'] = _g0           # the export smooths around the exact pace (rl_export.py)
+                if isinstance(_p.get('games'), int): _p['games'] += _g1 - _g0
 def _fit_bar(p,Y):
     if Y is None or Y>=clock_year(LIVE_SEASON): return _decl_bar(p)   # the live season (on the clock) -> the column
     r=next((x for x in p.get('scoring') or [] if x.get('year')==Y),None)

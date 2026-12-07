@@ -18,6 +18,9 @@ WHEN IT IS WRITTEN:
   * `--close <year>` (at each rollover, BEFORE the live season moves on): the just-finished season's values are
     added from the landed board's present value `v` (the end-of-season figure). Existing seasons are never touched;
     a season already recorded is refused.
+  * `--start` (at each rollover, AFTER the round-0 board lands): every player's START-OF-SEASON value, the round-0
+    board's `v`, under "start" -> "<live season>". The in-season model blends each player's projected season-end
+    value with it (owner approved 2026-12-07). Refused unless the season clock is at round 0 (calendar 0).
 Both read the landed board (data/rl_build/rl_app_data.json) and write only data/season_values.json.
 """
 import argparse
@@ -37,6 +40,8 @@ def _md5(p):
 
 def _write(rec):
     rec['seasons'] = {y: dict(sorted(rec['seasons'][y].items())) for y in sorted(rec['seasons'])}
+    if 'start' in rec:
+        rec['start'] = {y: dict(sorted(rec['start'][y].items())) for y in sorted(rec['start'])}
     tmp = RECORD + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(rec, f, indent=1, sort_keys=True)
@@ -49,6 +54,7 @@ def main(argv=None):
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--init', action='store_true')
     g.add_argument('--close', type=int, metavar='YEAR')
+    g.add_argument('--start', action='store_true')
     a = ap.parse_args(argv)
     board = json.load(open(BOARD, encoding='utf-8'))
     live = int(board['BASE_YEAR'])
@@ -66,6 +72,16 @@ def main(argv=None):
                          'owner_word': 'Revalued this time, but going forward frozen is fine. (2026-12-07)',
                          'from_board': _md5(BOARD), 'live_season': live,
                          'note': 'each closed season is recorded once and never re-valued; rl_export reads it'}}
+    elif a.start:
+        st = json.load(open(os.path.join(ROOT, 'data', 'season_state.json'), encoding='utf-8'))
+        if float(st['calendar_progress']) != 0.0 or int(st['season_year']) != live:
+            sys.exit('--start records the ROUND-0 board: the season clock reads %s calendar %s and the board is valued '
+                     'for %d' % (st['season_year'], st['calendar_progress'], live))
+        rec = json.load(open(RECORD, encoding='utf-8'))
+        if str(live) in (rec.get('start') or {}):
+            sys.exit('the %d start values are already recorded; a recorded start is never rewritten' % live)
+        rec.setdefault('start', {})[str(live)] = {p['key']: p['v'] for p in active if p.get('v') is not None}
+        rec['stamp'].setdefault('started', []).append({'season': live, 'from_board': _md5(BOARD)})
     else:
         rec = json.load(open(RECORD, encoding='utf-8'))
         y = str(a.close)

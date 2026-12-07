@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "act_kind": "lever-landing",
+ "act": "THE IN-SEASON MODEL: mid-season a player's value is (1-w) x his frozen start-of-season value + w x the engine's value of his complete season at his current pace and average (smoothed over one game either side, fading to none at season's end), w = 1-(1-fE)^2. Round 0 and completed seasons are priced as before; board unmoved today (6f43b14a). Also the ORDER 41 R3 hand-off written on the ns==0 arm.",
+ "date": "2026-12-07",
+ "owner_word": "Owner, 2026-12-07 (verbatim): \"Your prototype sounds good\"; \"Happy with the faster dial.\"; \"Yes. Approved\".",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/inseason_projected_2026-12-07/NOTE.md",
+  "board_before": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "board_after": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "identities": {
+  "moves": [],
+  "unmoved": [
+   "board",
+   "store",
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ],
+  "_doc": "engine_head and rl_model moved in the flip commit (the projected complete season, the blend, the R3 hand-off) and are carried unmoved here. The board is BYTE-IDENTICAL (6f43b14a): the model is off at round 0."
+ },
+ "column": null,
+ "lineage": {
+  "doc": "docs/evidence/inseason_projected_2026-12-07/NOTE.md",
+  "owner_ruling_id": [
+   "INSEASON_PROJECTED_2026-12-07"
+  ],
+  "owner_ruling": "Mid-season value = (1-w) x start-of-season value + w x projected season-end value, w = 1-(1-fE)^2 (the faster dial).",
+  "authority": "owner word 2026-12-07",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/inseason_projected_2026-12-07",
+ "gates": null,
+ "commit_message": "ENGINE: the in-season model - projected complete season blended with the start-of-season value, the faster dial (owner word 2026-12-07)"
+}

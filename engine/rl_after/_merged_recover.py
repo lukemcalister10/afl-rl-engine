@@ -3072,7 +3072,13 @@ def ev(p,Y=_LIVE):
         # ORDER 31: UNROUNDED ON PURPOSE, exactly as ORDER 29B's day-0 branch is. The board applies
         # int(round(ev/_F)) once at write time; rounding here too would double-round and put the
         # printed-day-0 identity a point off on 26 of 89 rows. Measured, not guessed.
-        return _pv_apply(p,Y,e*_h_cut(p,Y))                    # #334 ITEM H: the ruled cuts, cell-qualified (the REPLACED arm was round(sitout_ev(p,Y,e)*_h_cut(p,Y)))
+        _e0=e*_h_cut(p,Y)                                     # #334 ITEM H: the ruled cuts, cell-qualified (the REPLACED arm was round(sitout_ev(p,Y,e)*_h_cut(p,Y)))
+        # THE R3 HAND-OFF IS WRITTEN ON THIS ARM TOO (2026-12-07). This arm returned before the stash below was written,
+        # so ORDER 41's R3 sizing read whatever an EARLIER pass had left under (row, year) — a price that depended on
+        # evaluation order, the defect the always-write rule below was introduced to end. No cap fires on this arm, so
+        # its pre-cap production leg is the leg itself.
+        _O41_PRED8[(id(p),int(Y))]=float(_e0)
+        return _pv_apply(p,Y,_e0)
     e=e*_h_cut(p,Y)                                           # #334 ITEM H on the year-1+ arm (mature nonRD reaches it; sitter cells cannot, by definition)
     # ORDER 30B-P, STOP §5 Q4 — ITEM A's anchor carry is the OTHER superseded anchor<->production blend and
     # is likewise REPLACED, not wrapped. _c_w / C_H / the ruck ceiling are NOT touched by this: they are an
