@@ -287,70 +287,35 @@ with _ctx.redirect_stdout(_io.StringIO()):
 # formed, the clock re-pinned per call, so no board value can move; the last two seasons are the emitted -1/-2 lens
 # values themselves (merged at emission), so the card's lens and its year-by-year table can never disagree.
 _YEAR0_FLOOR = 2003                                   # the walk-forward's first as-of year (s4_matrix range)
-def _vy_one(_p):
-    _yrs = {}
-    for _Y in range(max(int(_p.get('year') or _LIVE), _YEAR0_FLOOR), _LIVE - 2):
-        g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
-        _yrs[_Y] = _nb(_ev(_p, _Y))
-    return _yrs
-# THE SAVED-AND-REUSED PASS (2026-12-06). The pass costs ~440s (3,542 ev calls at round 0 of 2027), nearly doubling
-# a board build, and a COMPLETED season's value does not change from one round to the next — so the result is saved
-# outside the repo beside the lander's proof stash and reused while its inputs stand still. The key is every input a
-# past-season value can read EXCEPT the live season: the engine's own source (every .py under this directory), every
-# pin in data/expected_boot.json but the board/store/round, the injury-sheet pin, and the whole population with the
-# live season taken out of each record (its scoring rows, the career games total, the _has26 flag). A key miss, an
-# unreadable entry or an unwritable directory computes the pass in full; a hit is never trusted blind — SENTINEL:
-# 40 players drawn by the key are recomputed from scratch, and ONE mismatch discards the entry and recomputes every
-# player. So a cache can only ever save time: the values are the fresh pass's values or the build recomputes them.
-import hashlib as _vh, json as _vj
-_VY_DIR = '/home/user/.landing_proof_stash/vyears'
-def _vy_key():
-    h = _vh.sha256()
-    _ed = os.path.dirname(os.path.abspath(__file__))
-    for _dp, _dn, _fn in sorted(os.walk(_ed)):
-        _dn.sort()
-        for _f in sorted(_fn):
-            if _f.endswith('.py'):
-                h.update(_f.encode()); h.update(open(os.path.join(_dp, _f), 'rb').read())
-    _eb = _vj.load(open(os.path.join(_TROOT, 'data', 'expected_boot.json')))
-    h.update(_vj.dumps({k: v for k, v in _eb.items() if not k.startswith('_') and k not in
-                        ('board', 'store', 'as_of_round', 'balanced_board_md5', 'tag', 'register')}, sort_keys=True).encode())
-    _sp = os.path.join(_TROOT, 'data', 'sheet_pins.json')
-    if os.path.exists(_sp): h.update(open(_sp, 'rb').read())
-    h.update(str(_LIVE).encode())
-    for _r in data:
-        _q = {k: v for k, v in _r.items() if k not in ('games', '_has26', 'scoring')}
-        _q['scoring'] = [x for x in (_r.get('scoring') or []) if (x.get('year') or 0) < _LIVE]
-        h.update(_vj.dumps(_q, sort_keys=True, default=str).encode())
-    return h.hexdigest()[:24]
-_vy_saved, _vy_path = None, None
-try:
-    if _TROOT:
-        _vy_path = os.path.join(_VY_DIR, 'vyears_%s.json' % _vy_key())
-        if os.path.isfile(_vy_path):
-            _vy_saved = {k: {int(y): v for y, v in d.items()} for k, d in _vj.load(open(_vy_path)).items()}
-except Exception:
-    _vy_saved = None
+# ==== PAST SEASONS ARE FROZEN (owner word 2026-12-07: "Revalued this time, but going forward frozen is fine.") ====
+# A closed season's value is recorded once (data/season_values.json, written by tools/record_season_values.py) and
+# read here, never re-valued: the card's year-by-year table AND the -1/-2 lenses take the recorded figure wherever the
+# record has one. Only a season the record lacks is computed (a returning retiree, a season not yet closed into it).
+# The -1/-2 ev calls in the players loop above still RUN, unchanged: the engine carries ambient state from one call
+# to the next, and skipping them would move the forward-lens values formed after them. Their results are replaced.
+# This replaced the saved-and-reused pass of 2026-12-06 (its sentinel caught past values drifting with the season).
+import json as _vj
+_SV = {}
+if _TROOT and os.path.isfile(os.path.join(_TROOT, 'data', 'season_values.json')):
+    _SV = {int(y): d for y, d in _vj.load(open(os.path.join(_TROOT, 'data', 'season_values.json'),
+                                                encoding='utf-8'))['seasons'].items()}
+_vy_computed = 0
 with _ctx.redirect_stdout(_io.StringIO()):
-    if _vy_saved is not None and all(_p['key'] in _vy_saved for _p in players):
-        _keys = sorted(_p['key'] for _p in players)
-        _seed = int(_vh.md5(_vy_path.encode()).hexdigest(), 16)
-        _sample = [_keys[(_seed // (i + 1)) % len(_keys)] for i in range(40)]
-        _byk = {_p['key']: _p for _p in players}
-        if any(_vy_one(_byk[k]) != _vy_saved[k] for k in _sample):
-            _vy_saved = None                               # the sentinel fired: the entry is not trusted at all
     for _p in players:
-        _p['_vYearsOld'] = _vy_saved[_p['key']] if _vy_saved is not None else _vy_one(_p)
-print('YEAR-BY-YEAR: %s' % ('reused the saved pass (40-player sentinel exact)' if _vy_saved is not None
-                             else 'computed in full'))
-if _vy_saved is None and _vy_path:
-    try:
-        os.makedirs(_VY_DIR, exist_ok=True)
-        _tmp = _vy_path + '.tmp'
-        _vj.dump({_p['key']: _p['_vYearsOld'] for _p in players}, open(_tmp, 'w'), sort_keys=True)
-        os.replace(_tmp, _vy_path)
-    except Exception:
-        pass
+        _k = _p['key']
+        for _Y, _f in ((_LIVE - 2, '_vM2'), (_LIVE - 1, '_vM1')):
+            if _k in _SV.get(_Y, {}):
+                _p[_f] = _SV[_Y][_k]
+        _yrs = {}
+        for _Y in range(max(int(_p.get('year') or _LIVE), _YEAR0_FLOOR), _LIVE - 2):
+            if _k in _SV.get(_Y, {}):
+                _yrs[_Y] = _SV[_Y][_k]
+            else:
+                g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()
+                _yrs[_Y] = _nb(_ev(_p, _Y)); _vy_computed += 1
+        _p['_vYearsOld'] = _yrs
+print('PAST SEASONS: %d recorded season(s) read from data/season_values.json; %d player-season(s) computed (not in '
+      'the record)' % (len(_SV), _vy_computed))
 g['BASE_REF']=g['AGE_REF']=_LIVE; g['_pe_clear']()  # the ev loop advanced the clock to the last as-of year; re-pin to the present so the DISPLAY layer (peak_est/level_now/track/...) reads 2026, as the prior 2-instance display did
 # ==== SURVIVAL HAZARD ON THE FORWARD LENSES — owner ruling SURVIVAL_H2_2026-10-14 (D-H = "H2"), CAPPED; F1 ==
 # THE RULE: exit risk on +1/+2 is probability-based survival, spread across each age cohort by EVIDENCE, the

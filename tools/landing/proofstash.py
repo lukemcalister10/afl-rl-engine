@@ -48,7 +48,7 @@ def _md5_bytes(b):
 
 #: THE KEY SCHEMA. Bumped whenever what the key covers changes, so every stash written under the
 #: old coverage misses rather than confirms. 2 = Phase 0.5 (2026-10-13), `_build_inputs` added.
-KEY_SCHEMA = 2
+KEY_SCHEMA = 3   # 3 = data/season_values.json (the frozen past seasons) joins BUILD_INPUT_FILES, 2026-12-07
 
 #: Inputs the build READS that PIN_MEASURERS does not cover, each md5'd into both keys (Phase 0.5,
 #: 2026-10-13). Before this the sitter sheet and season_state.json were outside the key, so a cached
@@ -56,7 +56,7 @@ KEY_SCHEMA = 2
 #: The sheet is whichever file data/sheet_pins.json names; the three pickles are the surfaces the
 #: build loads (v0surf is also a PIN_MEASURERS entry — it is repeated here so it is in the key even
 #: when the act declares it as moving).
-BUILD_INPUT_FILES = ('data/season_state.json', 'data/q97m.pkl', 'data/cm_400.pkl', 'data/v0surf.pkl',
+BUILD_INPUT_FILES = ('data/season_state.json', 'data/season_values.json', 'data/q97m.pkl', 'data/cm_400.pkl', 'data/v0surf.pkl',
                      'engine/rl_after/season_read.py',   # the season-state reader is an engine input the pins do not cover
                      'engine/rl_after/survival_hazard.py', 'data/survival_hazard.json')   # the survival calibration (2026-10-14)
 SHEET_PINS = 'data/sheet_pins.json'

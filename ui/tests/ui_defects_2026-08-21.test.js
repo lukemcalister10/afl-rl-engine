@@ -988,6 +988,20 @@ section("value by year — the card's season-end values from the draft (year 0) 
     var vy = p.vYears, l = p.lens || [];
     return (vy[base - 1] === undefined || vy[base - 1] === l[1]) && (vy[base - 2] === undefined || vy[base - 2] === l[0]);
   }), "…and the last two seasons ARE the -1/-2 lens values, so the table and the lens cannot disagree");
+  /* PAST SEASONS ARE FROZEN (owner word 2026-12-07): every season the record holds for a player is shown as the
+     recorded figure, never re-valued (data/season_values.json, tools/record_season_values.py). */
+  var SVp = path.join(UI, "..", "data", "season_values.json");
+  var SV = fs.existsSync(SVp) ? (JSON.parse(fs.readFileSync(SVp, "utf8")).seasons || {}) : null;
+  check(SV && Object.keys(SV).length > 0, "the frozen record of closed seasons is present (" + (SV ? Object.keys(SV).length : 0) + " seasons)");
+  var svBad = [];
+  withY.forEach(function (p) {
+    Object.keys(p.vYears).forEach(function (y) {
+      var rec = (SV && SV[y]) ? SV[y][p.key] : undefined;
+      if (rec !== undefined && rec !== p.vYears[y]) svBad.push([p.key, y, p.vYears[y], rec]);
+    });
+  });
+  check(SV && svBad.length === 0, "…and every recorded season on the card IS the recorded figure", JSON.stringify(svBad.slice(0, 3)));
+
   /* YEAR 0 IS THE ENTRY PRICE for a player drafted at season's end: his draft-year season-end value is the
      price the v0 sidecar publishes. A mid-season (MSD) or supplementary (SSP) selection plays in his draft
      year, so his season-end value is not his entry price, and he is outside this assertion. */
