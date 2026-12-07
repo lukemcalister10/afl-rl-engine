@@ -1,0 +1,41 @@
+====================================================================================================
+CLAIMS CHECK — VALUE BY YEAR: each active player's season-end value from his draft year (year 0) to last season is emitted (vYears) and shown on the player card as a chart and a year-by-year table. No value moves; the board identity moves because each active record gains the field. Board f3226fb5 -> 6f43b14a.
+  act type   : lever-landing
+  date       : 2026-12-06   base: 42d133c5b80a1bd284f18b3f2cab2948e3317dc7
+  owner word : Owner, 2026-12-04 (verbatim): "ideally the players year by year ratings and of year from their year 0 are visible on their pocket profile"; 2026-12-06: "Yes, go ahead with the player card values."; "skip the dry run for small acts" (2026-11-24).
+  tree       : /home/user/afl-rl-engine
+====================================================================================================
+  ACTIVATION  day0_rebase                              off
+
+  OK   file_md5     the published board of record                  md5 6f43b14ab61d53cf87d7bf4b135bb1c8 (claimed 6f43b14ab61d53cf87d7bf4b135bb1c8)
+  OK   file_md5     the store                                      md5 1946f2b88f2050e61c50a8d0263fbd4a (claimed 1946f2b88f2050e61c50a8d0263fbd4a)
+  OK   json_field   expected_boot.board                            board = '6f43b14ab61d53cf87d7bf4b135bb1c8' (claimed '6f43b14ab61d53cf87d7bf4b135bb1c8')
+  OK   json_field   expected_boot.engine_head                      engine_head = 'a73defaa3b1527660b802fec327c8060' (claimed 'a73defaa3b1527660b802fec327c8060')
+  OK   json_field   the round, HELD by a lever landing             as_of_round = 0 (claimed 0)
+  OK   json_field   the release seal                               contract_sha256 = '43bdc9ce2dd5d2f6001bf237b57854b63773dd3536f1d6c45d49c7d2676e4649' (claimed '43bdc9ce2dd5d2f6001bf237b57854b63773dd3536f1d6c45d49c7d2676e4649')
+  OK   board_count  board rows                                     active.rows = 798 (claimed 798)
+  OK   gate         release_manifest_check                         exit 0 (expected PASS)
+  OK   gate         release_contract_check                         exit 0 (expected PASS)
+  OK   gate         acceptance_runner                              exit 0 (expected PASS)
+  OK   gate         movers_transition                              exit 0 (expected PASS)
+  OK   gate         finals_report                                  exit 0 (expected PASS)
+  OK   gate         board_invariants                               exit 0 (expected PASS)
+  OK   gate         movers_ui                                      exit 0 (expected PASS)
+  OK   gate         ui_222_items                                   exit 0 (expected PASS)
+  OK   gate         ui_defects_2026_08_21                          exit 0 (expected PASS)
+  OK   gate         universe                                       exit 0 (expected PASS)
+  OK   gate         draftday                                       exit 0 (expected PASS)
+  OK   gate         pickvalue                                      exit 0 (expected PASS)
+  OK   gate         release_seam                                   exit 0 (expected PASS)
+  OK   gate         adoption_gate                                  exit 0 (expected PASS)
+  OK   gate         club_totals_parity                             exit 0 (expected PASS)
+  OK   gate         counting_rule                                  exit 0 (expected PASS)
+  OK   gate         ownership_sidecar                              exit 0 (expected PASS)
+  OK   gate         ownership_single_source                        exit 0 (expected PASS)
+  OK   gate         responsive_layout                              exit 0 (expected PASS)
+  OK   gate         extract_seam                                   exit 0 (expected PASS)
+  OK   gate         club_curve_provenance                          exit 0 (expected PASS)
+  OK   unmoved      BYTE-UNMOVED by this lever-landing             md5 1946f2b88f2050e61c50a8d0263fbd4a (claimed 1946f2b88f2050e61c50a8d0263fbd4a)
+
+CLAIMS: 29 of 29 verified against the tree; 0 shape problem(s)
+VERDICT: GREEN — every claim recomputed and held

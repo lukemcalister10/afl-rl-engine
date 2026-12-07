@@ -19,7 +19,7 @@ measurement made while this file was written, not a claim carried over from the 
 
 | identity | pinned value | carrier | re-hashed from | verdict |
 |---|---|---|---|---|
-| board | `f3226fb5d1cf1534d4a01ec2139b9c5c` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
+| board | `6f43b14ab61d53cf87d7bf4b135bb1c8` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
 | store | `1946f2b88f2050e61c50a8d0263fbd4a` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
 | engine_head | `a73defaa3b1527660b802fec327c8060` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
 | rl_model | `a6a50e3177dfa64e250ac0d50db93328` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
@@ -29,7 +29,7 @@ measurement made while this file was written, not a claim carried over from the 
 
 | release fact | value | carrier |
 |---|---|---|
-| contract seal | `854ae725ed1138c49463900dc43c05cfe940d1616b6d2f421c97927c00158c9c` | data/release_contract.json:contract_sha256 |
+| contract seal | `43bdc9ce2dd5d2f6001bf237b57854b63773dd3536f1d6c45d49c7d2676e4649` | data/release_contract.json:contract_sha256 |
 | config seal | `0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93` | data/release_contract.json:config_sha256 |
 | release version | v2.11-final-rc1-PROVISIONAL | data/release_contract.json:release_version |
 | round (as_of_round) | 0 | data/release_contract.json:as_of_round |
@@ -58,21 +58,21 @@ gate claimed by name (process law P5).
 
 ## LINEAGE TIP
 
-`data/release_lineage.json` — the append-only out-of-round transition register, 47 entries.
+`data/release_lineage.json` — the append-only out-of-round transition register, 48 entries.
 
 | field | value |
 |---|---|
-| column | season-2027-04-12 |
+| column | value-by-year-06-12 |
 | after round | 0 |
-| board moved | `cd9b1ddaee0ef4394fbcdaec93e5dd4b` → `f3226fb5d1cf1534d4a01ec2139b9c5c` |
-| identities moved | board, store |
-| owner ruling id | SEASON_ROLLOVER_2027_2026-12-04 |
+| board moved | `f3226fb5d1cf1534d4a01ec2139b9c5c` → `6f43b14ab61d53cf87d7bf4b135bb1c8` |
+| identities moved | board |
+| owner ruling id | VALUE_BY_YEAR_2026-12-04 |
 
 ## GENERATION STAMP
 
 | field | value |
 |---|---|
-| generated at commit | `115a7ea1b4fd741a7ee61de096e028d1ca481e07` |
+| generated at commit | `42d133c5b80a1bd284f18b3f2cab2948e3317dc7` |
 | tool | `tools/landing/state.py` |
 | written by | land lever (step `state`) · land round (step `state`) · python3 -m tools.landing.state write |
 | freshness gate | `acceptance::state_file` — regenerates this file on the current tree and compares byte-for-byte |

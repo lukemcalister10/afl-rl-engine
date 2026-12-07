@@ -8,5592 +8,6399 @@
       "label": "04/12 the 2027 season opens: round 0, 2027 eligibilities (owner word)",
       "registered_at": "2026-12-04",
       "seq": 0
+    },
+    {
+      "after_round": 0,
+      "board": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+      "id": "value-by-year-06-12",
+      "kind": "out_of_round",
+      "label": "06/12 player card: value by year from the draft (no value moves; owner word)",
+      "registered_at": "2026-12-06",
+      "seq": 1
     }
   ],
   "kind": "weekly_value_history",
   "players": {
     "aaron-cadman": {
       "by_round": {
-        "season-2027-04-12": 2277
+        "season-2027-04-12": 2277,
+        "value-by-year-06-12": 2277
       },
       "name": "Aaron Cadman",
       "stable_player_id": null
     },
     "aaron-naughton": {
       "by_round": {
-        "season-2027-04-12": 1586
+        "season-2027-04-12": 1586,
+        "value-by-year-06-12": 1586
       },
       "name": "Aaron Naughton",
       "stable_player_id": null
     },
     "adam-cerra": {
       "by_round": {
-        "season-2027-04-12": 1245
+        "season-2027-04-12": 1245,
+        "value-by-year-06-12": 1245
       },
       "name": "Adam Cerra",
       "stable_player_id": null
     },
     "adam-sweid": {
       "by_round": {
-        "season-2027-04-12": 250
+        "season-2027-04-12": 250,
+        "value-by-year-06-12": 250
       },
       "name": "Adam Sweid",
       "stable_player_id": null
     },
     "aidan-corr": {
       "by_round": {
-        "season-2027-04-12": 16
+        "season-2027-04-12": 16,
+        "value-by-year-06-12": 16
       },
       "name": "Aidan Corr",
       "stable_player_id": null
     },
     "aidan-mccartney": {
       "by_round": {
-        "season-2027-04-12": 215
+        "season-2027-04-12": 215,
+        "value-by-year-06-12": 215
       },
       "name": "Aidan McCartney",
       "stable_player_id": null
     },
     "aidan-schubert": {
       "by_round": {
-        "season-2027-04-12": 527
+        "season-2027-04-12": 527,
+        "value-by-year-06-12": 527
       },
       "name": "Aidan Schubert",
       "stable_player_id": null
     },
     "aiden-riddle": {
       "by_round": {
-        "season-2027-04-12": 260
+        "season-2027-04-12": 260,
+        "value-by-year-06-12": 260
       },
       "name": "Aiden Riddle",
       "stable_player_id": null
     },
     "albert-macgowan": {
       "by_round": {
-        "season-2027-04-12": 212
+        "season-2027-04-12": 212,
+        "value-by-year-06-12": 212
       },
       "name": "Albert MacGowan",
       "stable_player_id": null
     },
     "alex-davies": {
       "by_round": {
-        "season-2027-04-12": 429
+        "season-2027-04-12": 429,
+        "value-by-year-06-12": 429
       },
       "name": "Alex Davies",
       "stable_player_id": null
     },
     "alex-dodson": {
       "by_round": {
-        "season-2027-04-12": 144
+        "season-2027-04-12": 144,
+        "value-by-year-06-12": 144
       },
       "name": "Alex Dodson",
       "stable_player_id": null
     },
     "alex-mirkov": {
       "by_round": {
-        "season-2027-04-12": 80
+        "season-2027-04-12": 80,
+        "value-by-year-06-12": 80
       },
       "name": "Alex Mirkov",
       "stable_player_id": null
     },
     "alex-neal-bullen": {
       "by_round": {
-        "season-2027-04-12": 419
+        "season-2027-04-12": 419,
+        "value-by-year-06-12": 419
       },
       "name": "Alex Neal-Bullen",
       "stable_player_id": null
     },
     "alex-pearce": {
       "by_round": {
-        "season-2027-04-12": 15
+        "season-2027-04-12": 15,
+        "value-by-year-06-12": 15
       },
       "name": "Alex Pearce",
       "stable_player_id": null
     },
     "alex-van-wyk": {
       "by_round": {
-        "season-2027-04-12": 423
+        "season-2027-04-12": 423,
+        "value-by-year-06-12": 423
       },
       "name": "Alex Van Wyk",
       "stable_player_id": null
     },
     "aliir-aliir": {
       "by_round": {
-        "season-2027-04-12": 833
+        "season-2027-04-12": 833,
+        "value-by-year-06-12": 833
       },
       "name": "Aliir Aliir",
       "stable_player_id": null
     },
     "alix-tauru": {
       "by_round": {
-        "season-2027-04-12": 703
+        "season-2027-04-12": 703,
+        "value-by-year-06-12": 703
       },
       "name": "Alix Tauru",
       "stable_player_id": null
     },
     "andrew-brayshaw": {
       "by_round": {
-        "season-2027-04-12": 2857
+        "season-2027-04-12": 2857,
+        "value-by-year-06-12": 2857
       },
       "name": "Andrew Brayshaw",
       "stable_player_id": null
     },
     "andrew-mcgrath": {
       "by_round": {
-        "season-2027-04-12": 1163
+        "season-2027-04-12": 1163,
+        "value-by-year-06-12": 1163
       },
       "name": "Andrew McGrath",
       "stable_player_id": null
     },
     "andrio-sousa": {
       "by_round": {
-        "season-2027-04-12": 355
+        "season-2027-04-12": 355,
+        "value-by-year-06-12": 355
       },
       "name": "Andrio Sousa",
       "stable_player_id": null
     },
     "angus-anderson": {
       "by_round": {
-        "season-2027-04-12": 277
+        "season-2027-04-12": 277,
+        "value-by-year-06-12": 277
       },
       "name": "Angus Anderson",
       "stable_player_id": null
     },
     "angus-clarke": {
       "by_round": {
-        "season-2027-04-12": 622
+        "season-2027-04-12": 622,
+        "value-by-year-06-12": 622
       },
       "name": "Angus Clarke",
       "stable_player_id": null
     },
     "angus-hastie": {
       "by_round": {
-        "season-2027-04-12": 194
+        "season-2027-04-12": 194,
+        "value-by-year-06-12": 194
       },
       "name": "Angus Hastie",
       "stable_player_id": null
     },
     "angus-sheldrick": {
       "by_round": {
-        "season-2027-04-12": 752
+        "season-2027-04-12": 752,
+        "value-by-year-06-12": 752
       },
       "name": "Angus Sheldrick",
       "stable_player_id": null
     },
     "angus-white": {
       "by_round": {
-        "season-2027-04-12": 357
+        "season-2027-04-12": 357,
+        "value-by-year-06-12": 357
       },
       "name": "Angus White",
       "stable_player_id": null
     },
     "anthony-caminiti": {
       "by_round": {
-        "season-2027-04-12": 888
+        "season-2027-04-12": 888,
+        "value-by-year-06-12": 888
       },
       "name": "Anthony Caminiti",
       "stable_player_id": null
     },
     "anthony-long-1": {
       "by_round": {
-        "season-2027-04-12": 264
+        "season-2027-04-12": 264,
+        "value-by-year-06-12": 264
       },
       "name": "Anthony Long",
       "stable_player_id": null
     },
     "archer-day-wicks": {
       "by_round": {
-        "season-2027-04-12": 375
+        "season-2027-04-12": 375,
+        "value-by-year-06-12": 375
       },
       "name": "Archer Day-Wicks",
       "stable_player_id": null
     },
     "archer-reid": {
       "by_round": {
-        "season-2027-04-12": 421
+        "season-2027-04-12": 421,
+        "value-by-year-06-12": 421
       },
       "name": "Archer Reid",
       "stable_player_id": null
     },
     "archie-elliott": {
       "by_round": {
-        "season-2027-04-12": 616
+        "season-2027-04-12": 616,
+        "value-by-year-06-12": 616
       },
       "name": "Archie Elliott",
       "stable_player_id": null
     },
     "archie-ludowyke": {
       "by_round": {
-        "season-2027-04-12": 223
+        "season-2027-04-12": 223,
+        "value-by-year-06-12": 223
       },
       "name": "Archie Ludowyke",
       "stable_player_id": null
     },
     "archie-may": {
       "by_round": {
-        "season-2027-04-12": 391
+        "season-2027-04-12": 391,
+        "value-by-year-06-12": 391
       },
       "name": "Archie May",
       "stable_player_id": null
     },
     "archie-perkins": {
       "by_round": {
-        "season-2027-04-12": 288
+        "season-2027-04-12": 288,
+        "value-by-year-06-12": 288
       },
       "name": "Archie Perkins",
       "stable_player_id": null
     },
     "archie-roberts": {
       "by_round": {
-        "season-2027-04-12": 4030
+        "season-2027-04-12": 4030,
+        "value-by-year-06-12": 4030
       },
       "name": "Archie Roberts",
       "stable_player_id": null
     },
     "archie-spencer": {
       "by_round": {
-        "season-2027-04-12": 455
+        "season-2027-04-12": 455,
+        "value-by-year-06-12": 455
       },
       "name": "Archie Spencer",
       "stable_player_id": null
     },
     "archie-van-dyk": {
       "by_round": {
-        "season-2027-04-12": 814
+        "season-2027-04-12": 814,
+        "value-by-year-06-12": 814
       },
       "name": "Archie Van Dyk",
       "stable_player_id": null
     },
     "arki-butler": {
       "by_round": {
-        "season-2027-04-12": 1923
+        "season-2027-04-12": 1923,
+        "value-by-year-06-12": 1923
       },
       "name": "Arki Butler",
       "stable_player_id": null
     },
     "arthur-jones": {
       "by_round": {
-        "season-2027-04-12": 308
+        "season-2027-04-12": 308,
+        "value-by-year-06-12": 308
       },
       "name": "Arthur Jones",
       "stable_player_id": null
     },
     "ashton-moir": {
       "by_round": {
-        "season-2027-04-12": 239
+        "season-2027-04-12": 239,
+        "value-by-year-06-12": 239
       },
       "name": "Ashton Moir",
       "stable_player_id": null
     },
     "avery-thomas": {
       "by_round": {
-        "season-2027-04-12": 250
+        "season-2027-04-12": 250,
+        "value-by-year-06-12": 250
       },
       "name": "Avery Thomas",
       "stable_player_id": null
     },
     "bailey-banfield": {
       "by_round": {
-        "season-2027-04-12": 14
+        "season-2027-04-12": 14,
+        "value-by-year-06-12": 14
       },
       "name": "Bailey Banfield",
       "stable_player_id": null
     },
     "bailey-dale": {
       "by_round": {
-        "season-2027-04-12": 1955
+        "season-2027-04-12": 1955,
+        "value-by-year-06-12": 1955
       },
       "name": "Bailey Dale",
       "stable_player_id": null
     },
     "bailey-humphrey": {
       "by_round": {
-        "season-2027-04-12": 2521
+        "season-2027-04-12": 2521,
+        "value-by-year-06-12": 2521
       },
       "name": "Bailey Humphrey",
       "stable_player_id": null
     },
     "bailey-laurie": {
       "by_round": {
-        "season-2027-04-12": 116
+        "season-2027-04-12": 116,
+        "value-by-year-06-12": 116
       },
       "name": "Bailey Laurie",
       "stable_player_id": null
     },
     "bailey-macdonald": {
       "by_round": {
-        "season-2027-04-12": 130
+        "season-2027-04-12": 130,
+        "value-by-year-06-12": 130
       },
       "name": "Bailey Macdonald",
       "stable_player_id": null
     },
     "bailey-smith": {
       "by_round": {
-        "season-2027-04-12": 6311
+        "season-2027-04-12": 6311,
+        "value-by-year-06-12": 6311
       },
       "name": "Bailey Smith",
       "stable_player_id": null
     },
     "bailey-williams-wb": {
       "by_round": {
-        "season-2027-04-12": 661
+        "season-2027-04-12": 661,
+        "value-by-year-06-12": 661
       },
       "name": "Bailey Williams",
       "stable_player_id": null
     },
     "bailey-williams-wc": {
       "by_round": {
-        "season-2027-04-12": 2210
+        "season-2027-04-12": 2210,
+        "value-by-year-06-12": 2210
       },
       "name": "Bailey J. Williams",
       "stable_player_id": null
     },
     "balyn-o-brien": {
       "by_round": {
-        "season-2027-04-12": 259
+        "season-2027-04-12": 259,
+        "value-by-year-06-12": 259
       },
       "name": "Balyn O'Brien",
       "stable_player_id": null
     },
     "bayley-fritsch": {
       "by_round": {
-        "season-2027-04-12": 276
+        "season-2027-04-12": 276,
+        "value-by-year-06-12": 276
       },
       "name": "Bayley Fritsch",
       "stable_player_id": null
     },
     "beau-addinsall": {
       "by_round": {
-        "season-2027-04-12": 1276
+        "season-2027-04-12": 1276,
+        "value-by-year-06-12": 1276
       },
       "name": "Beau Addinsall",
       "stable_player_id": null
     },
     "beau-mccreery": {
       "by_round": {
-        "season-2027-04-12": 239
+        "season-2027-04-12": 239,
+        "value-by-year-06-12": 239
       },
       "name": "Beau McCreery",
       "stable_player_id": null
     },
     "ben-ainsworth": {
       "by_round": {
-        "season-2027-04-12": 403
+        "season-2027-04-12": 403,
+        "value-by-year-06-12": 403
       },
       "name": "Ben Ainsworth",
       "stable_player_id": null
     },
     "ben-forster": {
       "by_round": {
-        "season-2027-04-12": 350
+        "season-2027-04-12": 350,
+        "value-by-year-06-12": 350
       },
       "name": "Ben Forster",
       "stable_player_id": null
     },
     "ben-jepson": {
       "by_round": {
-        "season-2027-04-12": 64
+        "season-2027-04-12": 64,
+        "value-by-year-06-12": 64
       },
       "name": "Ben Jepson",
       "stable_player_id": null
     },
     "ben-keays": {
       "by_round": {
-        "season-2027-04-12": 390
+        "season-2027-04-12": 390,
+        "value-by-year-06-12": 390
       },
       "name": "Ben Keays",
       "stable_player_id": null
     },
     "ben-king": {
       "by_round": {
-        "season-2027-04-12": 254
+        "season-2027-04-12": 254,
+        "value-by-year-06-12": 254
       },
       "name": "Ben King",
       "stable_player_id": null
     },
     "ben-long": {
       "by_round": {
-        "season-2027-04-12": 16
+        "season-2027-04-12": 16,
+        "value-by-year-06-12": 16
       },
       "name": "Ben Long",
       "stable_player_id": null
     },
     "ben-mckay": {
       "by_round": {
-        "season-2027-04-12": 40
+        "season-2027-04-12": 40,
+        "value-by-year-06-12": 40
       },
       "name": "Ben McKay",
       "stable_player_id": null
     },
     "ben-miller": {
       "by_round": {
-        "season-2027-04-12": 1089
+        "season-2027-04-12": 1089,
+        "value-by-year-06-12": 1089
       },
       "name": "Ben Miller",
       "stable_player_id": null
     },
     "ben-murphy": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Ben Murphy",
       "stable_player_id": null
     },
     "benji-van-rooyen": {
       "by_round": {
-        "season-2027-04-12": 1057
+        "season-2027-04-12": 1057,
+        "value-by-year-06-12": 1057
       },
       "name": "Benji van Rooyen",
       "stable_player_id": null
     },
     "billy-cootee": {
       "by_round": {
-        "season-2027-04-12": 204
+        "season-2027-04-12": 204,
+        "value-by-year-06-12": 204
       },
       "name": "Billy Cootee",
       "stable_player_id": null
     },
     "billy-dowling": {
       "by_round": {
-        "season-2027-04-12": 170
+        "season-2027-04-12": 170,
+        "value-by-year-06-12": 170
       },
       "name": "Billy Dowling",
       "stable_player_id": null
     },
     "billy-frampton": {
       "by_round": {
-        "season-2027-04-12": 67
+        "season-2027-04-12": 67,
+        "value-by-year-06-12": 67
       },
       "name": "Billy Frampton",
       "stable_player_id": null
     },
     "billy-wigmore": {
       "by_round": {
-        "season-2027-04-12": 0
+        "season-2027-04-12": 0,
+        "value-by-year-06-12": 0
       },
       "name": "Billy Wigmore",
       "stable_player_id": null
     },
     "billy-wilson": {
       "by_round": {
-        "season-2027-04-12": 1029
+        "season-2027-04-12": 1029,
+        "value-by-year-06-12": 1029
       },
       "name": "Billy Wilson",
       "stable_player_id": null
     },
     "blake-acres": {
       "by_round": {
-        "season-2027-04-12": 81
+        "season-2027-04-12": 81,
+        "value-by-year-06-12": 81
       },
       "name": "Blake Acres",
       "stable_player_id": null
     },
     "blake-hardwick": {
       "by_round": {
-        "season-2027-04-12": 577
+        "season-2027-04-12": 577,
+        "value-by-year-06-12": 577
       },
       "name": "Blake Hardwick",
       "stable_player_id": null
     },
     "blake-howes": {
       "by_round": {
-        "season-2027-04-12": 307
+        "season-2027-04-12": 307,
+        "value-by-year-06-12": 307
       },
       "name": "Blake Howes",
       "stable_player_id": null
     },
     "blake-justice": {
       "by_round": {
-        "season-2027-04-12": 264
+        "season-2027-04-12": 264,
+        "value-by-year-06-12": 264
       },
       "name": "Blake Justice",
       "stable_player_id": null
     },
     "blake-thredgold": {
       "by_round": {
-        "season-2027-04-12": 372
+        "season-2027-04-12": 372,
+        "value-by-year-06-12": 372
       },
       "name": "Blake Thredgold",
       "stable_player_id": null
     },
     "bo-allan": {
       "by_round": {
-        "season-2027-04-12": 667
+        "season-2027-04-12": 667,
+        "value-by-year-06-12": 667
       },
       "name": "Bo Allan",
       "stable_player_id": null
     },
     "bodhi-uwland": {
       "by_round": {
-        "season-2027-04-12": 4334
+        "season-2027-04-12": 4334,
+        "value-by-year-06-12": 4334
       },
       "name": "Bodhi Uwland",
       "stable_player_id": null
     },
     "bodie-ryan": {
       "by_round": {
-        "season-2027-04-12": 109
+        "season-2027-04-12": 109,
+        "value-by-year-06-12": 109
       },
       "name": "Bodie Ryan",
       "stable_player_id": null
     },
     "boston-dowling": {
       "by_round": {
-        "season-2027-04-12": 372
+        "season-2027-04-12": 372,
+        "value-by-year-06-12": 372
       },
       "name": "Boston Dowling",
       "stable_player_id": null
     },
     "bradley-close": {
       "by_round": {
-        "season-2027-04-12": 28
+        "season-2027-04-12": 28,
+        "value-by-year-06-12": 28
       },
       "name": "Bradley Close",
       "stable_player_id": null
     },
     "bradley-hill": {
       "by_round": {
-        "season-2027-04-12": 1116
+        "season-2027-04-12": 1116,
+        "value-by-year-06-12": 1116
       },
       "name": "Bradley Hill",
       "stable_player_id": null
     },
     "brady-hough": {
       "by_round": {
-        "season-2027-04-12": 369
+        "season-2027-04-12": 369,
+        "value-by-year-06-12": 369
       },
       "name": "Brady Hough",
       "stable_player_id": null
     },
     "brady-wright": {
       "by_round": {
-        "season-2027-04-12": 373
+        "season-2027-04-12": 373,
+        "value-by-year-06-12": 373
       },
       "name": "Brady Wright",
       "stable_player_id": null
     },
     "braeden-campbell": {
       "by_round": {
-        "season-2027-04-12": 610
+        "season-2027-04-12": 610,
+        "value-by-year-06-12": 610
       },
       "name": "Braeden Campbell",
       "stable_player_id": null
     },
     "brandon-leary": {
       "by_round": {
-        "season-2027-04-12": 0
+        "season-2027-04-12": 0,
+        "value-by-year-06-12": 0
       },
       "name": "Brandon Leary",
       "stable_player_id": null
     },
     "brandon-starcevich": {
       "by_round": {
-        "season-2027-04-12": 24
+        "season-2027-04-12": 24,
+        "value-by-year-06-12": 24
       },
       "name": "Brandon Starcevich",
       "stable_player_id": null
     },
     "brandon-walker": {
       "by_round": {
-        "season-2027-04-12": 55
+        "season-2027-04-12": 55,
+        "value-by-year-06-12": 55
       },
       "name": "Brandon Walker",
       "stable_player_id": null
     },
     "brandon-zerk-thatcher": {
       "by_round": {
-        "season-2027-04-12": 82
+        "season-2027-04-12": 82,
+        "value-by-year-06-12": 82
       },
       "name": "Brandon Zerk-Thatcher",
       "stable_player_id": null
     },
     "brayden-cook": {
       "by_round": {
-        "season-2027-04-12": 685
+        "season-2027-04-12": 685,
+        "value-by-year-06-12": 685
       },
       "name": "Brayden Cook",
       "stable_player_id": null
     },
     "brayden-fiorini": {
       "by_round": {
-        "season-2027-04-12": 664
+        "season-2027-04-12": 664,
+        "value-by-year-06-12": 664
       },
       "name": "Brayden Fiorini",
       "stable_player_id": null
     },
     "brayden-maynard": {
       "by_round": {
-        "season-2027-04-12": 579
+        "season-2027-04-12": 579,
+        "value-by-year-06-12": 579
       },
       "name": "Brayden Maynard",
       "stable_player_id": null
     },
     "brennan-cox": {
       "by_round": {
-        "season-2027-04-12": 236
+        "season-2027-04-12": 236,
+        "value-by-year-06-12": 236
       },
       "name": "Brennan Cox",
       "stable_player_id": null
     },
     "brent-daniels": {
       "by_round": {
-        "season-2027-04-12": 1284
+        "season-2027-04-12": 1284,
+        "value-by-year-06-12": 1284
       },
       "name": "Brent Daniels",
       "stable_player_id": null
     },
     "brodie-grundy": {
       "by_round": {
-        "season-2027-04-12": 4082
+        "season-2027-04-12": 4082,
+        "value-by-year-06-12": 4082
       },
       "name": "Brodie Grundy",
       "stable_player_id": null
     },
     "brodie-kemp": {
       "by_round": {
-        "season-2027-04-12": 722
+        "season-2027-04-12": 722,
+        "value-by-year-06-12": 722
       },
       "name": "Brodie Kemp",
       "stable_player_id": null
     },
     "brody-mihocek": {
       "by_round": {
-        "season-2027-04-12": 44
+        "season-2027-04-12": 44,
+        "value-by-year-06-12": 44
       },
       "name": "Brody Mihocek",
       "stable_player_id": null
     },
     "bruce-reville": {
       "by_round": {
-        "season-2027-04-12": 83
+        "season-2027-04-12": 83,
+        "value-by-year-06-12": 83
       },
       "name": "Bruce Reville",
       "stable_player_id": null
     },
     "buku-khamis": {
       "by_round": {
-        "season-2027-04-12": 142
+        "season-2027-04-12": 142,
+        "value-by-year-06-12": 142
       },
       "name": "Buku Khamis",
       "stable_player_id": null
     },
     "caiden-cleary": {
       "by_round": {
-        "season-2027-04-12": 493
+        "season-2027-04-12": 493,
+        "value-by-year-06-12": 493
       },
       "name": "Caiden Cleary",
       "stable_player_id": null
     },
     "caleb-daniel": {
       "by_round": {
-        "season-2027-04-12": 1314
+        "season-2027-04-12": 1314,
+        "value-by-year-06-12": 1314
       },
       "name": "Caleb Daniel",
       "stable_player_id": null
     },
     "caleb-lewis": {
       "by_round": {
-        "season-2027-04-12": 150
+        "season-2027-04-12": 150,
+        "value-by-year-06-12": 150
       },
       "name": "Caleb Lewis",
       "stable_player_id": null
     },
     "caleb-may": {
       "by_round": {
-        "season-2027-04-12": 254
+        "season-2027-04-12": 254,
+        "value-by-year-06-12": 254
       },
       "name": "Caleb May",
       "stable_player_id": null
     },
     "caleb-serong": {
       "by_round": {
-        "season-2027-04-12": 4494
+        "season-2027-04-12": 4494,
+        "value-by-year-06-12": 4494
       },
       "name": "Caleb Serong",
       "stable_player_id": null
     },
     "caleb-windsor": {
       "by_round": {
-        "season-2027-04-12": 1236
+        "season-2027-04-12": 1236,
+        "value-by-year-06-12": 1236
       },
       "name": "Caleb Windsor",
       "stable_player_id": null
     },
     "callum-ah-chee": {
       "by_round": {
-        "season-2027-04-12": 33
+        "season-2027-04-12": 33,
+        "value-by-year-06-12": 33
       },
       "name": "Callum Ah Chee",
       "stable_player_id": null
     },
     "callum-brown-ire": {
       "by_round": {
-        "season-2027-04-12": 45
+        "season-2027-04-12": 45,
+        "value-by-year-06-12": 45
       },
       "name": "Callum M. Brown",
       "stable_player_id": null
     },
     "callum-mills": {
       "by_round": {
-        "season-2027-04-12": 2094
+        "season-2027-04-12": 2094,
+        "value-by-year-06-12": 2094
       },
       "name": "Callum Mills",
       "stable_player_id": null
     },
     "callum-wilkie": {
       "by_round": {
-        "season-2027-04-12": 3792
+        "season-2027-04-12": 3792,
+        "value-by-year-06-12": 3792
       },
       "name": "Callum Wilkie",
       "stable_player_id": null
     },
     "calsher-dear": {
       "by_round": {
-        "season-2027-04-12": 601
+        "season-2027-04-12": 601,
+        "value-by-year-06-12": 601
       },
       "name": "Calsher Dear",
       "stable_player_id": null
     },
     "cameron-mackenzie": {
       "by_round": {
-        "season-2027-04-12": 1695
+        "season-2027-04-12": 1695,
+        "value-by-year-06-12": 1695
       },
       "name": "Cameron Mackenzie",
       "stable_player_id": null
     },
     "cameron-maynard": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Cameron Maynard",
       "stable_player_id": null
     },
     "cameron-nairn": {
       "by_round": {
-        "season-2027-04-12": 502
+        "season-2027-04-12": 502,
+        "value-by-year-06-12": 502
       },
       "name": "Cameron Nairn",
       "stable_player_id": null
     },
     "cameron-rayner": {
       "by_round": {
-        "season-2027-04-12": 884
+        "season-2027-04-12": 884,
+        "value-by-year-06-12": 884
       },
       "name": "Cameron Rayner",
       "stable_player_id": null
     },
     "cameron-zurhaar": {
       "by_round": {
-        "season-2027-04-12": 331
+        "season-2027-04-12": 331,
+        "value-by-year-06-12": 331
       },
       "name": "Cameron Zurhaar",
       "stable_player_id": null
     },
     "campbell-chesser": {
       "by_round": {
-        "season-2027-04-12": 168
+        "season-2027-04-12": 168,
+        "value-by-year-06-12": 168
       },
       "name": "Campbell Chesser",
       "stable_player_id": null
     },
     "campbell-gray": {
       "by_round": {
-        "season-2027-04-12": 293
+        "season-2027-04-12": 293,
+        "value-by-year-06-12": 293
       },
       "name": "Campbell Gray",
       "stable_player_id": null
     },
     "campbell-lake": {
       "by_round": {
-        "season-2027-04-12": 242
+        "season-2027-04-12": 242,
+        "value-by-year-06-12": 242
       },
       "name": "Campbell Lake",
       "stable_player_id": null
     },
     "caylen-murray": {
       "by_round": {
-        "season-2027-04-12": 1430
+        "season-2027-04-12": 1430,
+        "value-by-year-06-12": 1430
       },
       "name": "Caylen Murray",
       "stable_player_id": null
     },
     "chad-warner": {
       "by_round": {
-        "season-2027-04-12": 3918
+        "season-2027-04-12": 3918,
+        "value-by-year-06-12": 3918
       },
       "name": "Chad Warner",
       "stable_player_id": null
     },
     "changkuoth-jiath": {
       "by_round": {
-        "season-2027-04-12": 69
+        "season-2027-04-12": 69,
+        "value-by-year-06-12": 69
       },
       "name": "Changkuoth Jiath",
       "stable_player_id": null
     },
     "charlie-ballard": {
       "by_round": {
-        "season-2027-04-12": 98
+        "season-2027-04-12": 98,
+        "value-by-year-06-12": 98
       },
       "name": "Charlie Ballard",
       "stable_player_id": null
     },
     "charlie-banfield": {
       "by_round": {
-        "season-2027-04-12": 509
+        "season-2027-04-12": 509,
+        "value-by-year-06-12": 509
       },
       "name": "Charlie Banfield",
       "stable_player_id": null
     },
     "charlie-cameron": {
       "by_round": {
-        "season-2027-04-12": 218
+        "season-2027-04-12": 218,
+        "value-by-year-06-12": 218
       },
       "name": "Charlie Cameron",
       "stable_player_id": null
     },
     "charlie-comben": {
       "by_round": {
-        "season-2027-04-12": 712
+        "season-2027-04-12": 712,
+        "value-by-year-06-12": 712
       },
       "name": "Charlie Comben",
       "stable_player_id": null
     },
     "charlie-curnow": {
       "by_round": {
-        "season-2027-04-12": 1378
+        "season-2027-04-12": 1378,
+        "value-by-year-06-12": 1378
       },
       "name": "Charlie Curnow",
       "stable_player_id": null
     },
     "charlie-edwards": {
       "by_round": {
-        "season-2027-04-12": 515
+        "season-2027-04-12": 515,
+        "value-by-year-06-12": 515
       },
       "name": "Charlie Edwards",
       "stable_player_id": null
     },
     "charlie-nicholls": {
       "by_round": {
-        "season-2027-04-12": 341
+        "season-2027-04-12": 341,
+        "value-by-year-06-12": 341
       },
       "name": "Charlie Nicholls",
       "stable_player_id": null
     },
     "charlie-robbins": {
       "by_round": {
-        "season-2027-04-12": 212
+        "season-2027-04-12": 212,
+        "value-by-year-06-12": 212
       },
       "name": "Charlie Robbins",
       "stable_player_id": null
     },
     "charlie-spargo": {
       "by_round": {
-        "season-2027-04-12": 30
+        "season-2027-04-12": 30,
+        "value-by-year-06-12": 30
       },
       "name": "Charlie Spargo",
       "stable_player_id": null
     },
     "charlie-west": {
       "by_round": {
-        "season-2027-04-12": 342
+        "season-2027-04-12": 342,
+        "value-by-year-06-12": 342
       },
       "name": "Charlie West",
       "stable_player_id": null
     },
     "chris-scerri": {
       "by_round": {
-        "season-2027-04-12": 289
+        "season-2027-04-12": 289,
+        "value-by-year-06-12": 289
       },
       "name": "Chris Scerri",
       "stable_player_id": null
     },
     "christian-moraes": {
       "by_round": {
-        "season-2027-04-12": 713
+        "season-2027-04-12": 713,
+        "value-by-year-06-12": 713
       },
       "name": "Christian Moraes",
       "stable_player_id": null
     },
     "christian-petracca": {
       "by_round": {
-        "season-2027-04-12": 1846
+        "season-2027-04-12": 1846,
+        "value-by-year-06-12": 1846
       },
       "name": "Christian Petracca",
       "stable_player_id": null
     },
     "christian-salem": {
       "by_round": {
-        "season-2027-04-12": 84
+        "season-2027-04-12": 84,
+        "value-by-year-06-12": 84
       },
       "name": "Christian Salem",
       "stable_player_id": null
     },
     "cillian-bourke": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Cillian Bourke",
       "stable_player_id": null
     },
     "cillian-burke": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Cillian Burke",
       "stable_player_id": null
     },
     "clancy-snell": {
       "by_round": {
-        "season-2027-04-12": 651
+        "season-2027-04-12": 651,
+        "value-by-year-06-12": 651
       },
       "name": "Clancy Snell",
       "stable_player_id": null
     },
     "clayton-oliver": {
       "by_round": {
-        "season-2027-04-12": 2359
+        "season-2027-04-12": 2359,
+        "value-by-year-06-12": 2359
       },
       "name": "Clayton Oliver",
       "stable_player_id": null
     },
     "cody-angove": {
       "by_round": {
-        "season-2027-04-12": 433
+        "season-2027-04-12": 433,
+        "value-by-year-06-12": 433
       },
       "name": "Cody Angove",
       "stable_player_id": null
     },
     "cody-curtin": {
       "by_round": {
-        "season-2027-04-12": 352
+        "season-2027-04-12": 352,
+        "value-by-year-06-12": 352
       },
       "name": "Cody Curtin",
       "stable_player_id": null
     },
     "cody-lee": {
       "by_round": {
-        "season-2027-04-12": 160
+        "season-2027-04-12": 160,
+        "value-by-year-06-12": 160
       },
       "name": "Cody Lee",
       "stable_player_id": null
     },
     "cody-templeton": {
       "by_round": {
-        "season-2027-04-12": 207
+        "season-2027-04-12": 207,
+        "value-by-year-06-12": 207
       },
       "name": "Cody Templeton",
       "stable_player_id": null
     },
     "cody-walker": {
       "by_round": {
-        "season-2027-04-12": 2587
+        "season-2027-04-12": 2587,
+        "value-by-year-06-12": 2587
       },
       "name": "Cody Walker",
       "stable_player_id": null
     },
     "cody-weightman": {
       "by_round": {
-        "season-2027-04-12": 126
+        "season-2027-04-12": 126,
+        "value-by-year-06-12": 126
       },
       "name": "Cody Weightman",
       "stable_player_id": null
     },
     "colby-mckercher": {
       "by_round": {
-        "season-2027-04-12": 4633
+        "season-2027-04-12": 4633,
+        "value-by-year-06-12": 4633
       },
       "name": "Colby McKercher",
       "stable_player_id": null
     },
     "connor-budarick": {
       "by_round": {
-        "season-2027-04-12": 145
+        "season-2027-04-12": 145,
+        "value-by-year-06-12": 145
       },
       "name": "Connor Budarick",
       "stable_player_id": null
     },
     "connor-idun": {
       "by_round": {
-        "season-2027-04-12": 2533
+        "season-2027-04-12": 2533,
+        "value-by-year-06-12": 2533
       },
       "name": "Connor Idun",
       "stable_player_id": null
     },
     "connor-macdonald": {
       "by_round": {
-        "season-2027-04-12": 3158
+        "season-2027-04-12": 3158,
+        "value-by-year-06-12": 3158
       },
       "name": "Connor MacDonald",
       "stable_player_id": null
     },
     "connor-o-sullivan": {
       "by_round": {
-        "season-2027-04-12": 2766
+        "season-2027-04-12": 2766,
+        "value-by-year-06-12": 2766
       },
       "name": "Connor O'Sullivan",
       "stable_player_id": null
     },
     "connor-rozee": {
       "by_round": {
-        "season-2027-04-12": 3345
+        "season-2027-04-12": 3345,
+        "value-by-year-06-12": 3345
       },
       "name": "Connor Rozee",
       "stable_player_id": null
     },
     "conor-mckenna": {
       "by_round": {
-        "season-2027-04-12": 9
+        "season-2027-04-12": 9,
+        "value-by-year-06-12": 9
       },
       "name": "Conor McKenna",
       "stable_player_id": null
     },
     "conor-nash": {
       "by_round": {
-        "season-2027-04-12": 333
+        "season-2027-04-12": 333,
+        "value-by-year-06-12": 333
       },
       "name": "Conor Nash",
       "stable_player_id": null
     },
     "cooper-craig-peters": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Cooper Craig-Peters",
       "stable_player_id": null
     },
     "cooper-duff-tytler": {
       "by_round": {
-        "season-2027-04-12": 1848
+        "season-2027-04-12": 1848,
+        "value-by-year-06-12": 1848
       },
       "name": "Cooper Duff-Tytler",
       "stable_player_id": null
     },
     "cooper-hodge": {
       "by_round": {
-        "season-2027-04-12": 222
+        "season-2027-04-12": 222,
+        "value-by-year-06-12": 222
       },
       "name": "Cooper Hodge",
       "stable_player_id": null
     },
     "cooper-hynes": {
       "by_round": {
-        "season-2027-04-12": 1244
+        "season-2027-04-12": 1244,
+        "value-by-year-06-12": 1244
       },
       "name": "Cooper Hynes",
       "stable_player_id": null
     },
     "cooper-lord": {
       "by_round": {
-        "season-2027-04-12": 1272
+        "season-2027-04-12": 1272,
+        "value-by-year-06-12": 1272
       },
       "name": "Cooper Lord",
       "stable_player_id": null
     },
     "cooper-sharman": {
       "by_round": {
-        "season-2027-04-12": 501
+        "season-2027-04-12": 501,
+        "value-by-year-06-12": 501
       },
       "name": "Cooper Sharman",
       "stable_player_id": null
     },
     "cooper-simpson": {
       "by_round": {
-        "season-2027-04-12": 210
+        "season-2027-04-12": 210,
+        "value-by-year-06-12": 210
       },
       "name": "Cooper Simpson",
       "stable_player_id": null
     },
     "cooper-trembath": {
       "by_round": {
-        "season-2027-04-12": 1754
+        "season-2027-04-12": 1754,
+        "value-by-year-06-12": 1754
       },
       "name": "Cooper Trembath",
       "stable_player_id": null
     },
     "corey-durdin": {
       "by_round": {
-        "season-2027-04-12": 93
+        "season-2027-04-12": 93,
+        "value-by-year-06-12": 93
       },
       "name": "Corey Durdin",
       "stable_player_id": null
     },
     "corey-wagner": {
       "by_round": {
-        "season-2027-04-12": 60
+        "season-2027-04-12": 60,
+        "value-by-year-06-12": 60
       },
       "name": "Corey Wagner",
       "stable_player_id": null
     },
     "corey-warner": {
       "by_round": {
-        "season-2027-04-12": 108
+        "season-2027-04-12": 108,
+        "value-by-year-06-12": 108
       },
       "name": "Corey Warner",
       "stable_player_id": null
     },
     "dan-houston": {
       "by_round": {
-        "season-2027-04-12": 1122
+        "season-2027-04-12": 1122,
+        "value-by-year-06-12": 1122
       },
       "name": "Dan Houston",
       "stable_player_id": null
     },
     "daniel-annable": {
       "by_round": {
-        "season-2027-04-12": 1305
+        "season-2027-04-12": 1305,
+        "value-by-year-06-12": 1305
       },
       "name": "Daniel Annable",
       "stable_player_id": null
     },
     "daniel-butler": {
       "by_round": {
-        "season-2027-04-12": 4
+        "season-2027-04-12": 4,
+        "value-by-year-06-12": 4
       },
       "name": "Daniel Butler",
       "stable_player_id": null
     },
     "daniel-curtin": {
       "by_round": {
-        "season-2027-04-12": 2503
+        "season-2027-04-12": 2503,
+        "value-by-year-06-12": 2503
       },
       "name": "Daniel Curtin",
       "stable_player_id": null
     },
     "daniel-mcstay": {
       "by_round": {
-        "season-2027-04-12": 362
+        "season-2027-04-12": 362,
+        "value-by-year-06-12": 362
       },
       "name": "Daniel McStay",
       "stable_player_id": null
     },
     "daniel-rioli": {
       "by_round": {
-        "season-2027-04-12": 742
+        "season-2027-04-12": 742,
+        "value-by-year-06-12": 742
       },
       "name": "Daniel Rioli",
       "stable_player_id": null
     },
     "daniel-turner": {
       "by_round": {
-        "season-2027-04-12": 1848
+        "season-2027-04-12": 1848,
+        "value-by-year-06-12": 1848
       },
       "name": "Daniel Turner",
       "stable_player_id": null
     },
     "dante-visentini": {
       "by_round": {
-        "season-2027-04-12": 729
+        "season-2027-04-12": 729,
+        "value-by-year-06-12": 729
       },
       "name": "Dante Visentini",
       "stable_player_id": null
     },
     "darcy-byrne-jones": {
       "by_round": {
-        "season-2027-04-12": 296
+        "season-2027-04-12": 296,
+        "value-by-year-06-12": 296
       },
       "name": "Darcy Byrne-Jones",
       "stable_player_id": null
     },
     "darcy-cameron": {
       "by_round": {
-        "season-2027-04-12": 1640
+        "season-2027-04-12": 1640,
+        "value-by-year-06-12": 1640
       },
       "name": "Darcy Cameron",
       "stable_player_id": null
     },
     "darcy-fogarty": {
       "by_round": {
-        "season-2027-04-12": 809
+        "season-2027-04-12": 809,
+        "value-by-year-06-12": 809
       },
       "name": "Darcy Fogarty",
       "stable_player_id": null
     },
     "darcy-fort": {
       "by_round": {
-        "season-2027-04-12": 73
+        "season-2027-04-12": 73,
+        "value-by-year-06-12": 73
       },
       "name": "Darcy Fort",
       "stable_player_id": null
     },
     "darcy-gardiner": {
       "by_round": {
-        "season-2027-04-12": 13
+        "season-2027-04-12": 13,
+        "value-by-year-06-12": 13
       },
       "name": "Darcy Gardiner",
       "stable_player_id": null
     },
     "darcy-jones": {
       "by_round": {
-        "season-2027-04-12": 1571
+        "season-2027-04-12": 1571,
+        "value-by-year-06-12": 1571
       },
       "name": "Darcy Jones",
       "stable_player_id": null
     },
     "darcy-moore": {
       "by_round": {
-        "season-2027-04-12": 200
+        "season-2027-04-12": 200,
+        "value-by-year-06-12": 200
       },
       "name": "Darcy Moore",
       "stable_player_id": null
     },
     "darcy-parish": {
       "by_round": {
-        "season-2027-04-12": 651
+        "season-2027-04-12": 651,
+        "value-by-year-06-12": 651
       },
       "name": "Darcy Parish",
       "stable_player_id": null
     },
     "darcy-wilmot": {
       "by_round": {
-        "season-2027-04-12": 3018
+        "season-2027-04-12": 3018,
+        "value-by-year-06-12": 3018
       },
       "name": "Darcy Wilmot",
       "stable_player_id": null
     },
     "darcy-wilson": {
       "by_round": {
-        "season-2027-04-12": 2921
+        "season-2027-04-12": 2921,
+        "value-by-year-06-12": 2921
       },
       "name": "Darcy Wilson",
       "stable_player_id": null
     },
     "darragh-joyce": {
       "by_round": {
-        "season-2027-04-12": 6
+        "season-2027-04-12": 6,
+        "value-by-year-06-12": 6
       },
       "name": "Darragh Joyce",
       "stable_player_id": null
     },
     "dayne-zorko": {
       "by_round": {
-        "season-2027-04-12": 998
+        "season-2027-04-12": 998,
+        "value-by-year-06-12": 998
       },
       "name": "Dayne Zorko",
       "stable_player_id": null
     },
     "deven-robertson": {
       "by_round": {
-        "season-2027-04-12": 103
+        "season-2027-04-12": 103,
+        "value-by-year-06-12": 103
       },
       "name": "Deven Robertson",
       "stable_player_id": null
     },
     "dominic-bedendo": {
       "by_round": {
-        "season-2027-04-12": 48
+        "season-2027-04-12": 48,
+        "value-by-year-06-12": 48
       },
       "name": "Dominic Bedendo",
       "stable_player_id": null
     },
     "dougie-cochrane": {
       "by_round": {
-        "season-2027-04-12": 2820
+        "season-2027-04-12": 2820,
+        "value-by-year-06-12": 2820
       },
       "name": "Dougie Cochrane",
       "stable_player_id": null
     },
     "dylan-moore": {
       "by_round": {
-        "season-2027-04-12": 1420
+        "season-2027-04-12": 1420,
+        "value-by-year-06-12": 1420
       },
       "name": "Dylan Moore",
       "stable_player_id": null
     },
     "dylan-patterson": {
       "by_round": {
-        "season-2027-04-12": 1197
+        "season-2027-04-12": 1197,
+        "value-by-year-06-12": 1197
       },
       "name": "Dylan Patterson",
       "stable_player_id": null
     },
     "dylan-stephens": {
       "by_round": {
-        "season-2027-04-12": 655
+        "season-2027-04-12": 655,
+        "value-by-year-06-12": 655
       },
       "name": "Dylan Stephens",
       "stable_player_id": null
     },
     "dyson-sharp": {
       "by_round": {
-        "season-2027-04-12": 3195
+        "season-2027-04-12": 3195,
+        "value-by-year-06-12": 3195
       },
       "name": "Dyson Sharp",
       "stable_player_id": null
     },
     "eamonn-armstrong": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Eamonn Armstrong",
       "stable_player_id": null
     },
     "ed-langdon": {
       "by_round": {
-        "season-2027-04-12": 214
+        "season-2027-04-12": 214,
+        "value-by-year-06-12": 214
       },
       "name": "Ed Langdon",
       "stable_player_id": null
     },
     "ed-richards": {
       "by_round": {
-        "season-2027-04-12": 4230
+        "season-2027-04-12": 4230,
+        "value-by-year-06-12": 4230
       },
       "name": "Ed Richards",
       "stable_player_id": null
     },
     "edward-allan": {
       "by_round": {
-        "season-2027-04-12": 849
+        "season-2027-04-12": 849,
+        "value-by-year-06-12": 849
       },
       "name": "Edward Allan",
       "stable_player_id": null
     },
     "elijah-hewett": {
       "by_round": {
-        "season-2027-04-12": 603
+        "season-2027-04-12": 603,
+        "value-by-year-06-12": 603
       },
       "name": "Elijah Hewett",
       "stable_player_id": null
     },
     "elijah-tsatas": {
       "by_round": {
-        "season-2027-04-12": 880
+        "season-2027-04-12": 880,
+        "value-by-year-06-12": 880
       },
       "name": "Elijah Tsatas",
       "stable_player_id": null
     },
     "elliot-himmelberg": {
       "by_round": {
-        "season-2027-04-12": 110
+        "season-2027-04-12": 110,
+        "value-by-year-06-12": 110
       },
       "name": "Elliott Himmelberg",
       "stable_player_id": null
     },
     "elliot-yeo": {
       "by_round": {
-        "season-2027-04-12": 61
+        "season-2027-04-12": 61,
+        "value-by-year-06-12": 61
       },
       "name": "Elliot Yeo",
       "stable_player_id": null
     },
     "eric-hipwood": {
       "by_round": {
-        "season-2027-04-12": 75
+        "season-2027-04-12": 75,
+        "value-by-year-06-12": 75
       },
       "name": "Eric Hipwood",
       "stable_player_id": null
     },
     "errol-gulden": {
       "by_round": {
-        "season-2027-04-12": 8085
+        "season-2027-04-12": 8085,
+        "value-by-year-06-12": 8085
       },
       "name": "Errol Gulden",
       "stable_player_id": null
     },
     "esava-ratugolea": {
       "by_round": {
-        "season-2027-04-12": 224
+        "season-2027-04-12": 224,
+        "value-by-year-06-12": 224
       },
       "name": "Esava Ratugolea",
       "stable_player_id": null
     },
     "ethan-drever": {
       "by_round": {
-        "season-2027-04-12": 2938
+        "season-2027-04-12": 2938,
+        "value-by-year-06-12": 2938
       },
       "name": "Ethan Drever",
       "stable_player_id": null
     },
     "ethan-herbert": {
       "by_round": {
-        "season-2027-04-12": 397
+        "season-2027-04-12": 397,
+        "value-by-year-06-12": 397
       },
       "name": "Ethan Herbert",
       "stable_player_id": null
     },
     "ethan-matthews": {
       "by_round": {
-        "season-2027-04-12": 1839
+        "season-2027-04-12": 1839,
+        "value-by-year-06-12": 1839
       },
       "name": "Ethan Matthews",
       "stable_player_id": null
     },
     "ethan-read": {
       "by_round": {
-        "season-2027-04-12": 587
+        "season-2027-04-12": 587,
+        "value-by-year-06-12": 587
       },
       "name": "Ethan Read",
       "stable_player_id": null
     },
     "evan-boyle": {
       "by_round": {
-        "season-2027-04-12": 87
+        "season-2027-04-12": 87,
+        "value-by-year-06-12": 87
       },
       "name": "Evan Boyle",
       "stable_player_id": null
     },
     "ewan-mackinlay": {
       "by_round": {
-        "season-2027-04-12": 134
+        "season-2027-04-12": 134,
+        "value-by-year-06-12": 134
       },
       "name": "Ewan Mackinlay",
       "stable_player_id": null
     },
     "finlay-macrae": {
       "by_round": {
-        "season-2027-04-12": 50
+        "season-2027-04-12": 50,
+        "value-by-year-06-12": 50
       },
       "name": "Finlay Macrae",
       "stable_player_id": null
     },
     "finlay-yeo": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Finlay Yeo",
       "stable_player_id": null
     },
     "finn-callaghan": {
       "by_round": {
-        "season-2027-04-12": 5716
+        "season-2027-04-12": 5716,
+        "value-by-year-06-12": 5716
       },
       "name": "Finn Callaghan",
       "stable_player_id": null
     },
     "finn-maginness": {
       "by_round": {
-        "season-2027-04-12": 77
+        "season-2027-04-12": 77,
+        "value-by-year-06-12": 77
       },
       "name": "Finn Maginness",
       "stable_player_id": null
     },
     "finn-o-sullivan": {
       "by_round": {
-        "season-2027-04-12": 2880
+        "season-2027-04-12": 2880,
+        "value-by-year-06-12": 2880
       },
       "name": "Finn O'Sullivan",
       "stable_player_id": null
     },
     "finnbar-maley": {
       "by_round": {
-        "season-2027-04-12": 182
+        "season-2027-04-12": 182,
+        "value-by-year-06-12": 182
       },
       "name": "Finnbar Maley",
       "stable_player_id": null
     },
     "finnbarr-roarty": {
       "by_round": {
-        "season-2027-04-12": 53
+        "season-2027-04-12": 53,
+        "value-by-year-06-12": 53
       },
       "name": "Finnbarr Roarty",
       "stable_player_id": null
     },
     "finnegan-davis": {
       "by_round": {
-        "season-2027-04-12": 78
+        "season-2027-04-12": 78,
+        "value-by-year-06-12": 78
       },
       "name": "Finnegan Davis",
       "stable_player_id": null
     },
     "flynn-riley": {
       "by_round": {
-        "season-2027-04-12": 405
+        "season-2027-04-12": 405,
+        "value-by-year-06-12": 405
       },
       "name": "Flynn Riley",
       "stable_player_id": null
     },
     "francis-evans": {
       "by_round": {
-        "season-2027-04-12": 848
+        "season-2027-04-12": 848,
+        "value-by-year-06-12": 848
       },
       "name": "Francis Evans",
       "stable_player_id": null
     },
     "fred-rodriguez": {
       "by_round": {
-        "season-2027-04-12": 91
+        "season-2027-04-12": 91,
+        "value-by-year-06-12": 91
       },
       "name": "Fred Rodriguez",
       "stable_player_id": null
     },
     "gabriel-patterson": {
       "by_round": {
-        "season-2027-04-12": 394
+        "season-2027-04-12": 394,
+        "value-by-year-06-12": 394
       },
       "name": "Gabriel Patterson",
       "stable_player_id": null
     },
     "george-dimer": {
       "by_round": {
-        "season-2027-04-12": 594
+        "season-2027-04-12": 594,
+        "value-by-year-06-12": 594
       },
       "name": "George Dimer",
       "stable_player_id": null
     },
     "george-gale": {
       "by_round": {
-        "season-2027-04-12": 805
+        "season-2027-04-12": 805,
+        "value-by-year-06-12": 805
       },
       "name": "George Gale",
       "stable_player_id": null
     },
     "george-hewett": {
       "by_round": {
-        "season-2027-04-12": 1910
+        "season-2027-04-12": 1910,
+        "value-by-year-06-12": 1910
       },
       "name": "George Hewett",
       "stable_player_id": null
     },
     "george-stevens": {
       "by_round": {
-        "season-2027-04-12": 140
+        "season-2027-04-12": 140,
+        "value-by-year-06-12": 140
       },
       "name": "George Stevens",
       "stable_player_id": null
     },
     "george-wardlaw": {
       "by_round": {
-        "season-2027-04-12": 3258
+        "season-2027-04-12": 3258,
+        "value-by-year-06-12": 3258
       },
       "name": "George Wardlaw",
       "stable_player_id": null
     },
     "griffin-logue": {
       "by_round": {
-        "season-2027-04-12": 132
+        "season-2027-04-12": 132,
+        "value-by-year-06-12": 132
       },
       "name": "Griffin Logue",
       "stable_player_id": null
     },
     "gryan-miers": {
       "by_round": {
-        "season-2027-04-12": 1798
+        "season-2027-04-12": 1798,
+        "value-by-year-06-12": 1798
       },
       "name": "Gryan Miers",
       "stable_player_id": null
     },
     "gus-kennedy": {
       "by_round": {
-        "season-2027-04-12": 454
+        "season-2027-04-12": 454,
+        "value-by-year-06-12": 454
       },
       "name": "Gus Kennedy",
       "stable_player_id": null
     },
     "gus-teixeira": {
       "by_round": {
-        "season-2027-04-12": 1207
+        "season-2027-04-12": 1207,
+        "value-by-year-06-12": 1207
       },
       "name": "Gus Teixeira",
       "stable_player_id": null
     },
     "hamish-davis": {
       "by_round": {
-        "season-2027-04-12": 710
+        "season-2027-04-12": 710,
+        "value-by-year-06-12": 710
       },
       "name": "Hamish Davis",
       "stable_player_id": null
     },
     "harley-barker": {
       "by_round": {
-        "season-2027-04-12": 484
+        "season-2027-04-12": 484,
+        "value-by-year-06-12": 484
       },
       "name": "Harley Barker",
       "stable_player_id": null
     },
     "harley-reid": {
       "by_round": {
-        "season-2027-04-12": 4091
+        "season-2027-04-12": 4091,
+        "value-by-year-06-12": 4091
       },
       "name": "Harley Reid",
       "stable_player_id": null
     },
     "harper-banfield": {
       "by_round": {
-        "season-2027-04-12": 129
+        "season-2027-04-12": 129,
+        "value-by-year-06-12": 129
       },
       "name": "Harper Banfield",
       "stable_player_id": null
     },
     "harris-andrews": {
       "by_round": {
-        "season-2027-04-12": 1690
+        "season-2027-04-12": 1690,
+        "value-by-year-06-12": 1690
       },
       "name": "Harris Andrews",
       "stable_player_id": null
     },
     "harrison-coe": {
       "by_round": {
-        "season-2027-04-12": 254
+        "season-2027-04-12": 254,
+        "value-by-year-06-12": 254
       },
       "name": "Harrison Coe",
       "stable_player_id": null
     },
     "harrison-himmelberg": {
       "by_round": {
-        "season-2027-04-12": 234
+        "season-2027-04-12": 234,
+        "value-by-year-06-12": 234
       },
       "name": "Harrison Himmelberg",
       "stable_player_id": null
     },
     "harrison-jones": {
       "by_round": {
-        "season-2027-04-12": 157
+        "season-2027-04-12": 157,
+        "value-by-year-06-12": 157
       },
       "name": "Harrison Jones",
       "stable_player_id": null
     },
     "harrison-oliver": {
       "by_round": {
-        "season-2027-04-12": 362
+        "season-2027-04-12": 362,
+        "value-by-year-06-12": 362
       },
       "name": "Harrison Oliver",
       "stable_player_id": null
     },
     "harrison-petty": {
       "by_round": {
-        "season-2027-04-12": 397
+        "season-2027-04-12": 397,
+        "value-by-year-06-12": 397
       },
       "name": "Harrison Petty",
       "stable_player_id": null
     },
     "harrison-ramm": {
       "by_round": {
-        "season-2027-04-12": 339
+        "season-2027-04-12": 339,
+        "value-by-year-06-12": 339
       },
       "name": "Harrison Ramm",
       "stable_player_id": null
     },
     "harry-armstrong": {
       "by_round": {
-        "season-2027-04-12": 529
+        "season-2027-04-12": 529,
+        "value-by-year-06-12": 529
       },
       "name": "Harry Armstrong",
       "stable_player_id": null
     },
     "harry-cunningham": {
       "by_round": {
-        "season-2027-04-12": 3
+        "season-2027-04-12": 3,
+        "value-by-year-06-12": 3
       },
       "name": "Harry Cunningham",
       "stable_player_id": null
     },
     "harry-dean": {
       "by_round": {
-        "season-2027-04-12": 2777
+        "season-2027-04-12": 2777,
+        "value-by-year-06-12": 2777
       },
       "name": "Harry Dean",
       "stable_player_id": null
     },
     "harry-demattia": {
       "by_round": {
-        "season-2027-04-12": 342
+        "season-2027-04-12": 342,
+        "value-by-year-06-12": 342
       },
       "name": "Harry DeMattia",
       "stable_player_id": null
     },
     "harry-edwards": {
       "by_round": {
-        "season-2027-04-12": 163
+        "season-2027-04-12": 163,
+        "value-by-year-06-12": 163
       },
       "name": "Harry Edwards",
       "stable_player_id": null
     },
     "harry-franz": {
       "by_round": {
-        "season-2027-04-12": 375
+        "season-2027-04-12": 375,
+        "value-by-year-06-12": 375
       },
       "name": "Harry Franz",
       "stable_player_id": null
     },
     "harry-kyle": {
       "by_round": {
-        "season-2027-04-12": 844
+        "season-2027-04-12": 844,
+        "value-by-year-06-12": 844
       },
       "name": "Harry Kyle",
       "stable_player_id": null
     },
     "harry-mckay": {
       "by_round": {
-        "season-2027-04-12": 1745
+        "season-2027-04-12": 1745,
+        "value-by-year-06-12": 1745
       },
       "name": "Harry McKay",
       "stable_player_id": null
     },
     "harry-morrison": {
       "by_round": {
-        "season-2027-04-12": 59
+        "season-2027-04-12": 59,
+        "value-by-year-06-12": 59
       },
       "name": "Harry Morrison",
       "stable_player_id": null
     },
     "harry-o-farrell": {
       "by_round": {
-        "season-2027-04-12": 474
+        "season-2027-04-12": 474,
+        "value-by-year-06-12": 474
       },
       "name": "Harry O'Farrell",
       "stable_player_id": null
     },
     "harry-perryman": {
       "by_round": {
-        "season-2027-04-12": 121
+        "season-2027-04-12": 121,
+        "value-by-year-06-12": 121
       },
       "name": "Harry Perryman",
       "stable_player_id": null
     },
     "harry-rowston": {
       "by_round": {
-        "season-2027-04-12": 525
+        "season-2027-04-12": 525,
+        "value-by-year-06-12": 525
       },
       "name": "Harry Rowston",
       "stable_player_id": null
     },
     "harry-sharp": {
       "by_round": {
-        "season-2027-04-12": 106
+        "season-2027-04-12": 106,
+        "value-by-year-06-12": 106
       },
       "name": "Harry Sharp",
       "stable_player_id": null
     },
     "harry-sheezel": {
       "by_round": {
-        "season-2027-04-12": 11434
+        "season-2027-04-12": 11434,
+        "value-by-year-06-12": 11434
       },
       "name": "Harry Sheezel",
       "stable_player_id": null
     },
     "harry-van-hattum": {
       "by_round": {
-        "season-2027-04-12": 1350
+        "season-2027-04-12": 1350,
+        "value-by-year-06-12": 1350
       },
       "name": "Harry van Hattum",
       "stable_player_id": null
     },
     "harvey-harrison": {
       "by_round": {
-        "season-2027-04-12": 90
+        "season-2027-04-12": 90,
+        "value-by-year-06-12": 90
       },
       "name": "Harvey Harrison",
       "stable_player_id": null
     },
     "harvey-langford": {
       "by_round": {
-        "season-2027-04-12": 1996
+        "season-2027-04-12": 1996,
+        "value-by-year-06-12": 1996
       },
       "name": "Harvey Langford",
       "stable_player_id": null
     },
     "harvey-spawton-guy": {
       "by_round": {
-        "season-2027-04-12": 527
+        "season-2027-04-12": 527,
+        "value-by-year-06-12": 527
       },
       "name": "Harvey Spawton-Guy",
       "stable_player_id": null
     },
     "harvey-thomas": {
       "by_round": {
-        "season-2027-04-12": 1912
+        "season-2027-04-12": 1912,
+        "value-by-year-06-12": 1912
       },
       "name": "Harvey Thomas",
       "stable_player_id": null
     },
     "harvie-cooke": {
       "by_round": {
-        "season-2027-04-12": 681
+        "season-2027-04-12": 681,
+        "value-by-year-06-12": 681
       },
       "name": "Harvie Cooke",
       "stable_player_id": null
     },
     "hayden-mclean": {
       "by_round": {
-        "season-2027-04-12": 298
+        "season-2027-04-12": 298,
+        "value-by-year-06-12": 298
       },
       "name": "Hayden McLean",
       "stable_player_id": null
     },
     "hayden-young": {
       "by_round": {
-        "season-2027-04-12": 2005
+        "season-2027-04-12": 2005,
+        "value-by-year-06-12": 2005
       },
       "name": "Hayden Young",
       "stable_player_id": null
     },
     "heath-chapman": {
       "by_round": {
-        "season-2027-04-12": 434
+        "season-2027-04-12": 434,
+        "value-by-year-06-12": 434
       },
       "name": "Heath Chapman",
       "stable_player_id": null
     },
     "heath-mellody": {
       "by_round": {
-        "season-2027-04-12": 1931
+        "season-2027-04-12": 1931,
+        "value-by-year-06-12": 1931
       },
       "name": "Heath Mellody",
       "stable_player_id": null
     },
     "henry-smith": {
       "by_round": {
-        "season-2027-04-12": 134
+        "season-2027-04-12": 134,
+        "value-by-year-06-12": 134
       },
       "name": "Henry Smith",
       "stable_player_id": null
     },
     "hudson-o-keeffe": {
       "by_round": {
-        "season-2027-04-12": 47
+        "season-2027-04-12": 47,
+        "value-by-year-06-12": 47
       },
       "name": "Hudson O'Keeffe",
       "stable_player_id": null
     },
     "hugh-bond": {
       "by_round": {
-        "season-2027-04-12": 138
+        "season-2027-04-12": 138,
+        "value-by-year-06-12": 138
       },
       "name": "Hugh Bond",
       "stable_player_id": null
     },
     "hugh-boxshall": {
       "by_round": {
-        "season-2027-04-12": 827
+        "season-2027-04-12": 827,
+        "value-by-year-06-12": 827
       },
       "name": "Hugh Boxshall",
       "stable_player_id": null
     },
     "hugh-davies": {
       "by_round": {
-        "season-2027-04-12": 187
+        "season-2027-04-12": 187,
+        "value-by-year-06-12": 187
       },
       "name": "Hugh Davies",
       "stable_player_id": null
     },
     "hugh-mccluggage": {
       "by_round": {
-        "season-2027-04-12": 1535
+        "season-2027-04-12": 1535,
+        "value-by-year-06-12": 1535
       },
       "name": "Hugh McCluggage",
       "stable_player_id": null
     },
     "hugo-garcia": {
       "by_round": {
-        "season-2027-04-12": 3000
+        "season-2027-04-12": 3000,
+        "value-by-year-06-12": 3000
       },
       "name": "Hugo Garcia",
       "stable_player_id": null
     },
     "hugo-hall-kahan": {
       "by_round": {
-        "season-2027-04-12": 637
+        "season-2027-04-12": 637,
+        "value-by-year-06-12": 637
       },
       "name": "Hugo Hall-Kahan",
       "stable_player_id": null
     },
     "hugo-mikunda": {
       "by_round": {
-        "season-2027-04-12": 133
+        "season-2027-04-12": 133,
+        "value-by-year-06-12": 133
       },
       "name": "Hugo Mikunda",
       "stable_player_id": null
     },
     "hugo-ralphsmith": {
       "by_round": {
-        "season-2027-04-12": 177
+        "season-2027-04-12": 177,
+        "value-by-year-06-12": 177
       },
       "name": "Hugo Ralphsmith",
       "stable_player_id": null
     },
     "hunter-clark": {
       "by_round": {
-        "season-2027-04-12": 73
+        "season-2027-04-12": 73,
+        "value-by-year-06-12": 73
       },
       "name": "Hunter Clark",
       "stable_player_id": null
     },
     "hunter-holmes": {
       "by_round": {
-        "season-2027-04-12": 337
+        "season-2027-04-12": 337,
+        "value-by-year-06-12": 337
       },
       "name": "Hunter Holmes",
       "stable_player_id": null
     },
     "hussien-el-achkar": {
       "by_round": {
-        "season-2027-04-12": 432
+        "season-2027-04-12": 432,
+        "value-by-year-06-12": 432
       },
       "name": "Hussien El Achkar",
       "stable_player_id": null
     },
     "indy-cotton": {
       "by_round": {
-        "season-2027-04-12": 46
+        "season-2027-04-12": 46,
+        "value-by-year-06-12": 46
       },
       "name": "Indy Cotton",
       "stable_player_id": null
     },
     "isaac-cumming": {
       "by_round": {
-        "season-2027-04-12": 68
+        "season-2027-04-12": 68,
+        "value-by-year-06-12": 68
       },
       "name": "Isaac Cumming",
       "stable_player_id": null
     },
     "isaac-heeney": {
       "by_round": {
-        "season-2027-04-12": 3956
+        "season-2027-04-12": 3956,
+        "value-by-year-06-12": 3956
       },
       "name": "Isaac Heeney",
       "stable_player_id": null
     },
     "isaac-kako": {
       "by_round": {
-        "season-2027-04-12": 863
+        "season-2027-04-12": 863,
+        "value-by-year-06-12": 863
       },
       "name": "Isaac Kako",
       "stable_player_id": null
     },
     "isaac-keeler": {
       "by_round": {
-        "season-2027-04-12": 182
+        "season-2027-04-12": 182,
+        "value-by-year-06-12": 182
       },
       "name": "Isaac Keeler",
       "stable_player_id": null
     },
     "isaac-quaynor": {
       "by_round": {
-        "season-2027-04-12": 678
+        "season-2027-04-12": 678,
+        "value-by-year-06-12": 678
       },
       "name": "Isaac Quaynor",
       "stable_player_id": null
     },
     "isaiah-dudley": {
       "by_round": {
-        "season-2027-04-12": 217
+        "season-2027-04-12": 217,
+        "value-by-year-06-12": 217
       },
       "name": "Isaiah Dudley",
       "stable_player_id": null
     },
     "izak-rankine": {
       "by_round": {
-        "season-2027-04-12": 5053
+        "season-2027-04-12": 5053,
+        "value-by-year-06-12": 5053
       },
       "name": "Izak Rankine",
       "stable_player_id": null
     },
     "jack-bowes": {
       "by_round": {
-        "season-2027-04-12": 76
+        "season-2027-04-12": 76,
+        "value-by-year-06-12": 76
       },
       "name": "Jack Bowes",
       "stable_player_id": null
     },
     "jack-buckley": {
       "by_round": {
-        "season-2027-04-12": 616
+        "season-2027-04-12": 616,
+        "value-by-year-06-12": 616
       },
       "name": "Jack Buckley",
       "stable_player_id": null
     },
     "jack-buller": {
       "by_round": {
-        "season-2027-04-12": 107
+        "season-2027-04-12": 107,
+        "value-by-year-06-12": 107
       },
       "name": "Jack Buller",
       "stable_player_id": null
     },
     "jack-crisp": {
       "by_round": {
-        "season-2027-04-12": 369
+        "season-2027-04-12": 369,
+        "value-by-year-06-12": 369
       },
       "name": "Jack Crisp",
       "stable_player_id": null
     },
     "jack-dalton": {
       "by_round": {
-        "season-2027-04-12": 477
+        "season-2027-04-12": 477,
+        "value-by-year-06-12": 477
       },
       "name": "Jack Dalton",
       "stable_player_id": null
     },
     "jack-darling": {
       "by_round": {
-        "season-2027-04-12": 126
+        "season-2027-04-12": 126,
+        "value-by-year-06-12": 126
       },
       "name": "Jack Darling",
       "stable_player_id": null
     },
     "jack-ginnivan": {
       "by_round": {
-        "season-2027-04-12": 2156
+        "season-2027-04-12": 2156,
+        "value-by-year-06-12": 2156
       },
       "name": "Jack Ginnivan",
       "stable_player_id": null
     },
     "jack-graham": {
       "by_round": {
-        "season-2027-04-12": 809
+        "season-2027-04-12": 809,
+        "value-by-year-06-12": 809
       },
       "name": "Jack Graham",
       "stable_player_id": null
     },
     "jack-gunston": {
       "by_round": {
-        "season-2027-04-12": 675
+        "season-2027-04-12": 675,
+        "value-by-year-06-12": 675
       },
       "name": "Jack Gunston",
       "stable_player_id": null
     },
     "jack-henry": {
       "by_round": {
-        "season-2027-04-12": 190
+        "season-2027-04-12": 190,
+        "value-by-year-06-12": 190
       },
       "name": "Jack Henry",
       "stable_player_id": null
     },
     "jack-higgins": {
       "by_round": {
-        "season-2027-04-12": 120
+        "season-2027-04-12": 120,
+        "value-by-year-06-12": 120
       },
       "name": "Jack Higgins",
       "stable_player_id": null
     },
     "jack-hutchinson": {
       "by_round": {
-        "season-2027-04-12": 108
+        "season-2027-04-12": 108,
+        "value-by-year-06-12": 108
       },
       "name": "Jack Hutchinson",
       "stable_player_id": null
     },
     "jack-ison": {
       "by_round": {
-        "season-2027-04-12": 476
+        "season-2027-04-12": 476,
+        "value-by-year-06-12": 476
       },
       "name": "Jack Ison",
       "stable_player_id": null
     },
     "jack-lukosius": {
       "by_round": {
-        "season-2027-04-12": 581
+        "season-2027-04-12": 581,
+        "value-by-year-06-12": 581
       },
       "name": "Jack Lukosius",
       "stable_player_id": null
     },
     "jack-martin": {
       "by_round": {
-        "season-2027-04-12": 13
+        "season-2027-04-12": 13,
+        "value-by-year-06-12": 13
       },
       "name": "Jack Martin",
       "stable_player_id": null
     },
     "jack-ough": {
       "by_round": {
-        "season-2027-04-12": 298
+        "season-2027-04-12": 298,
+        "value-by-year-06-12": 298
       },
       "name": "Jack Ough",
       "stable_player_id": null
     },
     "jack-payne": {
       "by_round": {
-        "season-2027-04-12": 258
+        "season-2027-04-12": 258,
+        "value-by-year-06-12": 258
       },
       "name": "Jack Payne",
       "stable_player_id": null
     },
     "jack-pickett": {
       "by_round": {
-        "season-2027-04-12": 603
+        "season-2027-04-12": 603,
+        "value-by-year-06-12": 603
       },
       "name": "Jack Pickett",
       "stable_player_id": null
     },
     "jack-riding": {
       "by_round": {
-        "season-2027-04-12": 323
+        "season-2027-04-12": 323,
+        "value-by-year-06-12": 323
       },
       "name": "Jack Riding",
       "stable_player_id": null
     },
     "jack-ross": {
       "by_round": {
-        "season-2027-04-12": 2187
+        "season-2027-04-12": 2187,
+        "value-by-year-06-12": 2187
       },
       "name": "Jack Ross",
       "stable_player_id": null
     },
     "jack-scrimshaw": {
       "by_round": {
-        "season-2027-04-12": 171
+        "season-2027-04-12": 171,
+        "value-by-year-06-12": 171
       },
       "name": "Jack Scrimshaw",
       "stable_player_id": null
     },
     "jack-silvagni": {
       "by_round": {
-        "season-2027-04-12": 722
+        "season-2027-04-12": 722,
+        "value-by-year-06-12": 722
       },
       "name": "Jack Silvagni",
       "stable_player_id": null
     },
     "jack-sinclair": {
       "by_round": {
-        "season-2027-04-12": 3326
+        "season-2027-04-12": 3326,
+        "value-by-year-06-12": 3326
       },
       "name": "Jack Sinclair",
       "stable_player_id": null
     },
     "jack-steele": {
       "by_round": {
-        "season-2027-04-12": 1163
+        "season-2027-04-12": 1163,
+        "value-by-year-06-12": 1163
       },
       "name": "Jack Steele",
       "stable_player_id": null
     },
     "jack-viney": {
       "by_round": {
-        "season-2027-04-12": 504
+        "season-2027-04-12": 504,
+        "value-by-year-06-12": 504
       },
       "name": "Jack Viney",
       "stable_player_id": null
     },
     "jack-watkins": {
       "by_round": {
-        "season-2027-04-12": 69
+        "season-2027-04-12": 69,
+        "value-by-year-06-12": 69
       },
       "name": "Jack Watkins",
       "stable_player_id": null
     },
     "jack-whitlock": {
       "by_round": {
-        "season-2027-04-12": 1042
+        "season-2027-04-12": 1042,
+        "value-by-year-06-12": 1042
       },
       "name": "Jack Whitlock",
       "stable_player_id": null
     },
     "jackson-archer": {
       "by_round": {
-        "season-2027-04-12": 30
+        "season-2027-04-12": 30,
+        "value-by-year-06-12": 30
       },
       "name": "Jackson Archer",
       "stable_player_id": null
     },
     "jackson-macrae": {
       "by_round": {
-        "season-2027-04-12": 133
+        "season-2027-04-12": 133,
+        "value-by-year-06-12": 133
       },
       "name": "Jackson Macrae",
       "stable_player_id": null
     },
     "jackson-phillips": {
       "by_round": {
-        "season-2027-04-12": 712
+        "season-2027-04-12": 712,
+        "value-by-year-06-12": 712
       },
       "name": "Jackson Phillips",
       "stable_player_id": null
     },
     "jackson-watkins": {
       "by_round": {
-        "season-2027-04-12": 556
+        "season-2027-04-12": 556,
+        "value-by-year-06-12": 556
       },
       "name": "Jackson Watkins",
       "stable_player_id": null
     },
     "jacob-farrow": {
       "by_round": {
-        "season-2027-04-12": 2134
+        "season-2027-04-12": 2134,
+        "value-by-year-06-12": 2134
       },
       "name": "Jacob Farrow",
       "stable_player_id": null
     },
     "jacob-hopper": {
       "by_round": {
-        "season-2027-04-12": 107
+        "season-2027-04-12": 107,
+        "value-by-year-06-12": 107
       },
       "name": "Jacob Hopper",
       "stable_player_id": null
     },
     "jacob-konstanty": {
       "by_round": {
-        "season-2027-04-12": 195
+        "season-2027-04-12": 195,
+        "value-by-year-06-12": 195
       },
       "name": "Jacob Konstanty",
       "stable_player_id": null
     },
     "jacob-marron": {
       "by_round": {
-        "season-2027-04-12": 204
+        "season-2027-04-12": 204,
+        "value-by-year-06-12": 204
       },
       "name": "Jacob Marron",
       "stable_player_id": null
     },
     "jacob-molier": {
       "by_round": {
-        "season-2027-04-12": 177
+        "season-2027-04-12": 177,
+        "value-by-year-06-12": 177
       },
       "name": "Jacob Molier",
       "stable_player_id": null
     },
     "jacob-newton": {
       "by_round": {
-        "season-2027-04-12": 192
+        "season-2027-04-12": 192,
+        "value-by-year-06-12": 192
       },
       "name": "Jacob Newton",
       "stable_player_id": null
     },
     "jacob-van-rooyen": {
       "by_round": {
-        "season-2027-04-12": 1951
+        "season-2027-04-12": 1951,
+        "value-by-year-06-12": 1951
       },
       "name": "Jacob Van Rooyen",
       "stable_player_id": null
     },
     "jacob-wehr": {
       "by_round": {
-        "season-2027-04-12": 10
+        "season-2027-04-12": 10,
+        "value-by-year-06-12": 10
       },
       "name": "Jacob Wehr",
       "stable_player_id": null
     },
     "jacob-weitering": {
       "by_round": {
-        "season-2027-04-12": 1286
+        "season-2027-04-12": 1286,
+        "value-by-year-06-12": 1286
       },
       "name": "Jacob Weitering",
       "stable_player_id": null
     },
     "jaeger-o-meara": {
       "by_round": {
-        "season-2027-04-12": 11
+        "season-2027-04-12": 11,
+        "value-by-year-06-12": 11
       },
       "name": "Jaeger O'Meara",
       "stable_player_id": null
     },
     "jagga-smith": {
       "by_round": {
-        "season-2027-04-12": 5023
+        "season-2027-04-12": 5023,
+        "value-by-year-06-12": 5023
       },
       "name": "Jagga Smith",
       "stable_player_id": null
     },
     "jai-culley": {
       "by_round": {
-        "season-2027-04-12": 225
+        "season-2027-04-12": 225,
+        "value-by-year-06-12": 225
       },
       "name": "Jai Culley",
       "stable_player_id": null
     },
     "jai-leach": {
       "by_round": {
-        "season-2027-04-12": 160
+        "season-2027-04-12": 160,
+        "value-by-year-06-12": 160
       },
       "name": "Jai Leach",
       "stable_player_id": null
     },
     "jai-murray": {
       "by_round": {
-        "season-2027-04-12": 1126
+        "season-2027-04-12": 1126,
+        "value-by-year-06-12": 1126
       },
       "name": "Jai Murray",
       "stable_player_id": null
     },
     "jai-newcombe": {
       "by_round": {
-        "season-2027-04-12": 4719
+        "season-2027-04-12": 4719,
+        "value-by-year-06-12": 4719
       },
       "name": "Jai Newcombe",
       "stable_player_id": null
     },
     "jai-saxena": {
       "by_round": {
-        "season-2027-04-12": 23
+        "season-2027-04-12": 23,
+        "value-by-year-06-12": 23
       },
       "name": "Jai Saxena",
       "stable_player_id": null
     },
     "jai-serong": {
       "by_round": {
-        "season-2027-04-12": 971
+        "season-2027-04-12": 971,
+        "value-by-year-06-12": 971
       },
       "name": "Jai Serong",
       "stable_player_id": null
     },
     "jake-bowey": {
       "by_round": {
-        "season-2027-04-12": 4244
+        "season-2027-04-12": 4244,
+        "value-by-year-06-12": 4244
       },
       "name": "Jake Bowey",
       "stable_player_id": null
     },
     "jake-eime": {
       "by_round": {
-        "season-2027-04-12": 1188
+        "season-2027-04-12": 1188,
+        "value-by-year-06-12": 1188
       },
       "name": "Jake Eime",
       "stable_player_id": null
     },
     "jake-lever": {
       "by_round": {
-        "season-2027-04-12": 217
+        "season-2027-04-12": 217,
+        "value-by-year-06-12": 217
       },
       "name": "Jake Lever",
       "stable_player_id": null
     },
     "jake-lloyd": {
       "by_round": {
-        "season-2027-04-12": 368
+        "season-2027-04-12": 368,
+        "value-by-year-06-12": 368
       },
       "name": "Jake Lloyd",
       "stable_player_id": null
     },
     "jake-medved": {
       "by_round": {
-        "season-2027-04-12": 166
+        "season-2027-04-12": 166,
+        "value-by-year-06-12": 166
       },
       "name": "Jake Medved",
       "stable_player_id": null
     },
     "jake-miles-wrency": {
       "by_round": {
-        "season-2027-04-12": 91
+        "season-2027-04-12": 91,
+        "value-by-year-06-12": 91
       },
       "name": "Jake Miles-Wrency",
       "stable_player_id": null
     },
     "jake-riccardi": {
       "by_round": {
-        "season-2027-04-12": 282
+        "season-2027-04-12": 282,
+        "value-by-year-06-12": 282
       },
       "name": "Jake Riccardi",
       "stable_player_id": null
     },
     "jake-rogers": {
       "by_round": {
-        "season-2027-04-12": 347
+        "season-2027-04-12": 347,
+        "value-by-year-06-12": 347
       },
       "name": "Jake Rogers",
       "stable_player_id": null
     },
     "jake-soligo": {
       "by_round": {
-        "season-2027-04-12": 1799
+        "season-2027-04-12": 1799,
+        "value-by-year-06-12": 1799
       },
       "name": "Jake Soligo",
       "stable_player_id": null
     },
     "jake-soutar": {
       "by_round": {
-        "season-2027-04-12": 554
+        "season-2027-04-12": 554,
+        "value-by-year-06-12": 554
       },
       "name": "Jake Soutar",
       "stable_player_id": null
     },
     "jake-stringer": {
       "by_round": {
-        "season-2027-04-12": 109
+        "season-2027-04-12": 109,
+        "value-by-year-06-12": 109
       },
       "name": "Jake Stringer",
       "stable_player_id": null
     },
     "jake-waterman": {
       "by_round": {
-        "season-2027-04-12": 1086
+        "season-2027-04-12": 1086,
+        "value-by-year-06-12": 1086
       },
       "name": "Jake Waterman",
       "stable_player_id": null
     },
     "jamarra-ugle-hagan": {
       "by_round": {
-        "season-2027-04-12": 178
+        "season-2027-04-12": 178,
+        "value-by-year-06-12": 178
       },
       "name": "Jamarra Ugle-Hagan",
       "stable_player_id": null
     },
     "james-barrat": {
       "by_round": {
-        "season-2027-04-12": 332
+        "season-2027-04-12": 332,
+        "value-by-year-06-12": 332
       },
       "name": "James Barrat",
       "stable_player_id": null
     },
     "james-bell": {
       "by_round": {
-        "season-2027-04-12": 6
+        "season-2027-04-12": 6,
+        "value-by-year-06-12": 6
       },
       "name": "James Bell",
       "stable_player_id": null
     },
     "james-borlase": {
       "by_round": {
-        "season-2027-04-12": 349
+        "season-2027-04-12": 349,
+        "value-by-year-06-12": 349
       },
       "name": "James Borlase",
       "stable_player_id": null
     },
     "james-jordon": {
       "by_round": {
-        "season-2027-04-12": 209
+        "season-2027-04-12": 209,
+        "value-by-year-06-12": 209
       },
       "name": "James Jordon",
       "stable_player_id": null
     },
     "james-leake": {
       "by_round": {
-        "season-2027-04-12": 609
+        "season-2027-04-12": 609,
+        "value-by-year-06-12": 609
       },
       "name": "James Leake",
       "stable_player_id": null
     },
     "james-o-donnell": {
       "by_round": {
-        "season-2027-04-12": 611
+        "season-2027-04-12": 611,
+        "value-by-year-06-12": 611
       },
       "name": "James O'Donnell",
       "stable_player_id": null
     },
     "james-peatling": {
       "by_round": {
-        "season-2027-04-12": 1078
+        "season-2027-04-12": 1078,
+        "value-by-year-06-12": 1078
       },
       "name": "James Peatling",
       "stable_player_id": null
     },
     "james-rowbottom": {
       "by_round": {
-        "season-2027-04-12": 1291
+        "season-2027-04-12": 1291,
+        "value-by-year-06-12": 1291
       },
       "name": "James Rowbottom",
       "stable_player_id": null
     },
     "james-sicily": {
       "by_round": {
-        "season-2027-04-12": 1260
+        "season-2027-04-12": 1260,
+        "value-by-year-06-12": 1260
       },
       "name": "James Sicily",
       "stable_player_id": null
     },
     "james-tunstill": {
       "by_round": {
-        "season-2027-04-12": 156
+        "season-2027-04-12": 156,
+        "value-by-year-06-12": 156
       },
       "name": "James Tunstill",
       "stable_player_id": null
     },
     "james-worpel": {
       "by_round": {
-        "season-2027-04-12": 393
+        "season-2027-04-12": 393,
+        "value-by-year-06-12": 393
       },
       "name": "James Worpel",
       "stable_player_id": null
     },
     "jamie-elliott": {
       "by_round": {
-        "season-2027-04-12": 21
+        "season-2027-04-12": 21,
+        "value-by-year-06-12": 21
       },
       "name": "Jamie Elliott",
       "stable_player_id": null
     },
     "jaren-carr": {
       "by_round": {
-        "season-2027-04-12": 31
+        "season-2027-04-12": 31,
+        "value-by-year-06-12": 31
       },
       "name": "Jaren Carr",
       "stable_player_id": null
     },
     "jarman-impey": {
       "by_round": {
-        "season-2027-04-12": 654
+        "season-2027-04-12": 654,
+        "value-by-year-06-12": 654
       },
       "name": "Jarman Impey",
       "stable_player_id": null
     },
     "jarrod-berry": {
       "by_round": {
-        "season-2027-04-12": 363
+        "season-2027-04-12": 363,
+        "value-by-year-06-12": 363
       },
       "name": "Jarrod Berry",
       "stable_player_id": null
     },
     "jarrod-witts": {
       "by_round": {
-        "season-2027-04-12": 204
+        "season-2027-04-12": 204,
+        "value-by-year-06-12": 204
       },
       "name": "Jarrod Witts",
       "stable_player_id": null
     },
     "jase-burgoyne": {
       "by_round": {
-        "season-2027-04-12": 2776
+        "season-2027-04-12": 2776,
+        "value-by-year-06-12": 2776
       },
       "name": "Jase Burgoyne",
       "stable_player_id": null
     },
     "jason-horne-francis": {
       "by_round": {
-        "season-2027-04-12": 5524
+        "season-2027-04-12": 5524,
+        "value-by-year-06-12": 5524
       },
       "name": "Jason Horne-Francis",
       "stable_player_id": null
     },
     "jaspa-fletcher": {
       "by_round": {
-        "season-2027-04-12": 2630
+        "season-2027-04-12": 2630,
+        "value-by-year-06-12": 2630
       },
       "name": "Jaspa Fletcher",
       "stable_player_id": null
     },
     "jasper-alger": {
       "by_round": {
-        "season-2027-04-12": 249
+        "season-2027-04-12": 249,
+        "value-by-year-06-12": 249
       },
       "name": "Jasper Alger",
       "stable_player_id": null
     },
     "jaxon-artemis": {
       "by_round": {
-        "season-2027-04-12": 322
+        "season-2027-04-12": 322,
+        "value-by-year-06-12": 322
       },
       "name": "Jaxon Artemis",
       "stable_player_id": null
     },
     "jaxon-prior": {
       "by_round": {
-        "season-2027-04-12": 418
+        "season-2027-04-12": 418,
+        "value-by-year-06-12": 418
       },
       "name": "Jaxon Prior",
       "stable_player_id": null
     },
     "jay-polkinghorne": {
       "by_round": {
-        "season-2027-04-12": 375
+        "season-2027-04-12": 375,
+        "value-by-year-06-12": 375
       },
       "name": "Jay Polkinghorne",
       "stable_player_id": null
     },
     "jayden-laverde": {
       "by_round": {
-        "season-2027-04-12": 266
+        "season-2027-04-12": 266,
+        "value-by-year-06-12": 266
       },
       "name": "Jayden Laverde",
       "stable_player_id": null
     },
     "jayden-nguyen": {
       "by_round": {
-        "season-2027-04-12": 270
+        "season-2027-04-12": 270,
+        "value-by-year-06-12": 270
       },
       "name": "Jayden Nguyen",
       "stable_player_id": null
     },
     "jayden-short": {
       "by_round": {
-        "season-2027-04-12": 948
+        "season-2027-04-12": 948,
+        "value-by-year-06-12": 948
       },
       "name": "Jayden Short",
       "stable_player_id": null
     },
     "jed-adams": {
       "by_round": {
-        "season-2027-04-12": 188
+        "season-2027-04-12": 188,
+        "value-by-year-06-12": 188
       },
       "name": "Jed Adams",
       "stable_player_id": null
     },
     "jed-walter": {
       "by_round": {
-        "season-2027-04-12": 1102
+        "season-2027-04-12": 1102,
+        "value-by-year-06-12": 1102
       },
       "name": "Jed Walter",
       "stable_player_id": null
     },
     "jedd-busslinger": {
       "by_round": {
-        "season-2027-04-12": 815
+        "season-2027-04-12": 815,
+        "value-by-year-06-12": 815
       },
       "name": "Jedd Busslinger",
       "stable_player_id": null
     },
     "jeremy-cameron": {
       "by_round": {
-        "season-2027-04-12": 720
+        "season-2027-04-12": 720,
+        "value-by-year-06-12": 720
       },
       "name": "Jeremy Cameron",
       "stable_player_id": null
     },
     "jeremy-howe": {
       "by_round": {
-        "season-2027-04-12": 167
+        "season-2027-04-12": 167,
+        "value-by-year-06-12": 167
       },
       "name": "Jeremy Howe",
       "stable_player_id": null
     },
     "jeremy-sharp": {
       "by_round": {
-        "season-2027-04-12": 159
+        "season-2027-04-12": 159,
+        "value-by-year-06-12": 159
       },
       "name": "Jeremy Sharp",
       "stable_player_id": null
     },
     "jesse-dattoli": {
       "by_round": {
-        "season-2027-04-12": 510
+        "season-2027-04-12": 510,
+        "value-by-year-06-12": 510
       },
       "name": "Jesse Dattoli",
       "stable_player_id": null
     },
     "jesse-hogan": {
       "by_round": {
-        "season-2027-04-12": 346
+        "season-2027-04-12": 346,
+        "value-by-year-06-12": 346
       },
       "name": "Jesse Hogan",
       "stable_player_id": null
     },
     "jesse-mellor": {
       "by_round": {
-        "season-2027-04-12": 43
+        "season-2027-04-12": 43,
+        "value-by-year-06-12": 43
       },
       "name": "Jesse Mellor",
       "stable_player_id": null
     },
     "jesse-motlop": {
       "by_round": {
-        "season-2027-04-12": 155
+        "season-2027-04-12": 155,
+        "value-by-year-06-12": 155
       },
       "name": "Jesse Motlop",
       "stable_player_id": null
     },
     "jevan-phillipou": {
       "by_round": {
-        "season-2027-04-12": 209
+        "season-2027-04-12": 209,
+        "value-by-year-06-12": 209
       },
       "name": "Jevan Phillipou",
       "stable_player_id": null
     },
     "jhye-clark": {
       "by_round": {
-        "season-2027-04-12": 754
+        "season-2027-04-12": 754,
+        "value-by-year-06-12": 754
       },
       "name": "Jhye Clark",
       "stable_player_id": null
     },
     "jobe-shanahan": {
       "by_round": {
-        "season-2027-04-12": 1341
+        "season-2027-04-12": 1341,
+        "value-by-year-06-12": 1341
       },
       "name": "Jobe Shanahan",
       "stable_player_id": null
     },
     "joe-berry": {
       "by_round": {
-        "season-2027-04-12": 1088
+        "season-2027-04-12": 1088,
+        "value-by-year-06-12": 1088
       },
       "name": "Joe Berry",
       "stable_player_id": null
     },
     "joe-pike": {
       "by_round": {
-        "season-2027-04-12": 260
+        "season-2027-04-12": 260,
+        "value-by-year-06-12": 260
       },
       "name": "Joe Pike",
       "stable_player_id": null
     },
     "joe-richards": {
       "by_round": {
-        "season-2027-04-12": 990
+        "season-2027-04-12": 990,
+        "value-by-year-06-12": 990
       },
       "name": "Joe Richards",
       "stable_player_id": null
     },
     "joel-amartey": {
       "by_round": {
-        "season-2027-04-12": 121
+        "season-2027-04-12": 121,
+        "value-by-year-06-12": 121
       },
       "name": "Joel Amartey",
       "stable_player_id": null
     },
     "joel-fitzgerald": {
       "by_round": {
-        "season-2027-04-12": 303
+        "season-2027-04-12": 303,
+        "value-by-year-06-12": 303
       },
       "name": "Joel Fitzgerald",
       "stable_player_id": null
     },
     "joel-freijah": {
       "by_round": {
-        "season-2027-04-12": 3016
+        "season-2027-04-12": 3016,
+        "value-by-year-06-12": 3016
       },
       "name": "Joel Freijah",
       "stable_player_id": null
     },
     "joel-hamling": {
       "by_round": {
-        "season-2027-04-12": 10
+        "season-2027-04-12": 10,
+        "value-by-year-06-12": 10
       },
       "name": "Joel Hamling",
       "stable_player_id": null
     },
     "joel-jeffrey": {
       "by_round": {
-        "season-2027-04-12": 1550
+        "season-2027-04-12": 1550,
+        "value-by-year-06-12": 1550
       },
       "name": "Joel Jeffrey",
       "stable_player_id": null
     },
     "john-noble": {
       "by_round": {
-        "season-2027-04-12": 2466
+        "season-2027-04-12": 2466,
+        "value-by-year-06-12": 2466
       },
       "name": "John Noble",
       "stable_player_id": null
     },
     "jonty-faull": {
       "by_round": {
-        "season-2027-04-12": 643
+        "season-2027-04-12": 643,
+        "value-by-year-06-12": 643
       },
       "name": "Jonty Faull",
       "stable_player_id": null
     },
     "jordan-clark": {
       "by_round": {
-        "season-2027-04-12": 3279
+        "season-2027-04-12": 3279,
+        "value-by-year-06-12": 3279
       },
       "name": "Jordan Clark",
       "stable_player_id": null
     },
     "jordan-croft": {
       "by_round": {
-        "season-2027-04-12": 514
+        "season-2027-04-12": 514,
+        "value-by-year-06-12": 514
       },
       "name": "Jordan Croft",
       "stable_player_id": null
     },
     "jordan-dawson": {
       "by_round": {
-        "season-2027-04-12": 3011
+        "season-2027-04-12": 3011,
+        "value-by-year-06-12": 3011
       },
       "name": "Jordan Dawson",
       "stable_player_id": null
     },
     "jordan-de-goey": {
       "by_round": {
-        "season-2027-04-12": 1383
+        "season-2027-04-12": 1383,
+        "value-by-year-06-12": 1383
       },
       "name": "Jordan De Goey",
       "stable_player_id": null
     },
     "jordan-knapp": {
       "by_round": {
-        "season-2027-04-12": 609
+        "season-2027-04-12": 609,
+        "value-by-year-06-12": 609
       },
       "name": "Jordan Knapp",
       "stable_player_id": null
     },
     "jordan-ridley": {
       "by_round": {
-        "season-2027-04-12": 780
+        "season-2027-04-12": 780,
+        "value-by-year-06-12": 780
       },
       "name": "Jordan Ridley",
       "stable_player_id": null
     },
     "jordon-butts": {
       "by_round": {
-        "season-2027-04-12": 51
+        "season-2027-04-12": 51,
+        "value-by-year-06-12": 51
       },
       "name": "Jordon Butts",
       "stable_player_id": null
     },
     "jordon-sweet": {
       "by_round": {
-        "season-2027-04-12": 2700
+        "season-2027-04-12": 2700,
+        "value-by-year-06-12": 2700
       },
       "name": "Jordon Sweet",
       "stable_player_id": null
     },
     "josaia-delana": {
       "by_round": {
-        "season-2027-04-12": 261
+        "season-2027-04-12": 261,
+        "value-by-year-06-12": 261
       },
       "name": "Josaia Delana",
       "stable_player_id": null
     },
     "joseph-fonti": {
       "by_round": {
-        "season-2027-04-12": 519
+        "season-2027-04-12": 519,
+        "value-by-year-06-12": 519
       },
       "name": "Joseph Fonti",
       "stable_player_id": null
     },
     "josh-battle": {
       "by_round": {
-        "season-2027-04-12": 1907
+        "season-2027-04-12": 1907,
+        "value-by-year-06-12": 1907
       },
       "name": "Josh Battle",
       "stable_player_id": null
     },
     "josh-daicos": {
       "by_round": {
-        "season-2027-04-12": 2226
+        "season-2027-04-12": 2226,
+        "value-by-year-06-12": 2226
       },
       "name": "Josh Daicos",
       "stable_player_id": null
     },
     "josh-dolan": {
       "by_round": {
-        "season-2027-04-12": 336
+        "season-2027-04-12": 336,
+        "value-by-year-06-12": 336
       },
       "name": "Josh Dolan",
       "stable_player_id": null
     },
     "josh-draper": {
       "by_round": {
-        "season-2027-04-12": 263
+        "season-2027-04-12": 263,
+        "value-by-year-06-12": 263
       },
       "name": "Josh Draper",
       "stable_player_id": null
     },
     "josh-dunkley": {
       "by_round": {
-        "season-2027-04-12": 1469
+        "season-2027-04-12": 1469,
+        "value-by-year-06-12": 1469
       },
       "name": "Josh Dunkley",
       "stable_player_id": null
     },
     "josh-edwards": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Josh Edwards",
       "stable_player_id": null
     },
     "josh-gibcus": {
       "by_round": {
-        "season-2027-04-12": 292
+        "season-2027-04-12": 292,
+        "value-by-year-06-12": 292
       },
       "name": "Josh Gibcus",
       "stable_player_id": null
     },
     "josh-goater": {
       "by_round": {
-        "season-2027-04-12": 75
+        "season-2027-04-12": 75,
+        "value-by-year-06-12": 75
       },
       "name": "Josh Goater",
       "stable_player_id": null
     },
     "josh-lai": {
       "by_round": {
-        "season-2027-04-12": 433
+        "season-2027-04-12": 433,
+        "value-by-year-06-12": 433
       },
       "name": "Josh Lai",
       "stable_player_id": null
     },
     "josh-lindsay": {
       "by_round": {
-        "season-2027-04-12": 1592
+        "season-2027-04-12": 1592,
+        "value-by-year-06-12": 1592
       },
       "name": "Josh Lindsay",
       "stable_player_id": null
     },
     "josh-rachele": {
       "by_round": {
-        "season-2027-04-12": 1975
+        "season-2027-04-12": 1975,
+        "value-by-year-06-12": 1975
       },
       "name": "Josh Rachele",
       "stable_player_id": null
     },
     "josh-sinn": {
       "by_round": {
-        "season-2027-04-12": 205
+        "season-2027-04-12": 205,
+        "value-by-year-06-12": 205
       },
       "name": "Josh Sinn",
       "stable_player_id": null
     },
     "josh-smillie": {
       "by_round": {
-        "season-2027-04-12": 933
+        "season-2027-04-12": 933,
+        "value-by-year-06-12": 933
       },
       "name": "Josh Smillie",
       "stable_player_id": null
     },
     "josh-treacy": {
       "by_round": {
-        "season-2027-04-12": 5211
+        "season-2027-04-12": 5211,
+        "value-by-year-06-12": 5211
       },
       "name": "Josh Treacy",
       "stable_player_id": null
     },
     "josh-ward": {
       "by_round": {
-        "season-2027-04-12": 2962
+        "season-2027-04-12": 2962,
+        "value-by-year-06-12": 2962
       },
       "name": "Josh Ward",
       "stable_player_id": null
     },
     "josh-worrell": {
       "by_round": {
-        "season-2027-04-12": 3165
+        "season-2027-04-12": 3165,
+        "value-by-year-06-12": 3165
       },
       "name": "Josh Worrell",
       "stable_player_id": null
     },
     "joshua-kelly": {
       "by_round": {
-        "season-2027-04-12": 764
+        "season-2027-04-12": 764,
+        "value-by-year-06-12": 764
       },
       "name": "Joshua Kelly",
       "stable_player_id": null
     },
     "joshua-weddle": {
       "by_round": {
-        "season-2027-04-12": 1508
+        "season-2027-04-12": 1508,
+        "value-by-year-06-12": 1508
       },
       "name": "Joshua Weddle",
       "stable_player_id": null
     },
     "judd-mcvee": {
       "by_round": {
-        "season-2027-04-12": 277
+        "season-2027-04-12": 277,
+        "value-by-year-06-12": 277
       },
       "name": "Judd McVee",
       "stable_player_id": null
     },
     "judson-clarke": {
       "by_round": {
-        "season-2027-04-12": 27
+        "season-2027-04-12": 27,
+        "value-by-year-06-12": 27
       },
       "name": "Judson Clarke",
       "stable_player_id": null
     },
     "justin-mcinerney": {
       "by_round": {
-        "season-2027-04-12": 1497
+        "season-2027-04-12": 1497,
+        "value-by-year-06-12": 1497
       },
       "name": "Justin McInerney",
       "stable_player_id": null
     },
     "jy-farrar": {
       "by_round": {
-        "season-2027-04-12": 40
+        "season-2027-04-12": 40,
+        "value-by-year-06-12": 40
       },
       "name": "Jy Farrar",
       "stable_player_id": null
     },
     "jy-simpkin": {
       "by_round": {
-        "season-2027-04-12": 889
+        "season-2027-04-12": 889,
+        "value-by-year-06-12": 889
       },
       "name": "Jy Simpkin",
       "stable_player_id": null
     },
     "jye-amiss": {
       "by_round": {
-        "season-2027-04-12": 1416
+        "season-2027-04-12": 1416,
+        "value-by-year-06-12": 1416
       },
       "name": "Jye Amiss",
       "stable_player_id": null
     },
     "jye-caldwell": {
       "by_round": {
-        "season-2027-04-12": 1122
+        "season-2027-04-12": 1122,
+        "value-by-year-06-12": 1122
       },
       "name": "Jye Caldwell",
       "stable_player_id": null
     },
     "kade-chandler": {
       "by_round": {
-        "season-2027-04-12": 1161
+        "season-2027-04-12": 1161,
+        "value-by-year-06-12": 1161
       },
       "name": "Kade Chandler",
       "stable_player_id": null
     },
     "kai-lohmann": {
       "by_round": {
-        "season-2027-04-12": 1068
+        "season-2027-04-12": 1068,
+        "value-by-year-06-12": 1068
       },
       "name": "Kai Lohmann",
       "stable_player_id": null
     },
     "kai-parker": {
       "by_round": {
-        "season-2027-04-12": 255
+        "season-2027-04-12": 255,
+        "value-by-year-06-12": 255
       },
       "name": "Kai Parker",
       "stable_player_id": null
     },
     "kaie-sullivan": {
       "by_round": {
-        "season-2027-04-12": 287
+        "season-2027-04-12": 287,
+        "value-by-year-06-12": 287
       },
       "name": "Kaie Sullivan",
       "stable_player_id": null
     },
     "kallan-dawson": {
       "by_round": {
-        "season-2027-04-12": 31
+        "season-2027-04-12": 31,
+        "value-by-year-06-12": 31
       },
       "name": "Kallan Dawson",
       "stable_player_id": null
     },
     "kane-farrell": {
       "by_round": {
-        "season-2027-04-12": 1381
+        "season-2027-04-12": 1381,
+        "value-by-year-06-12": 1381
       },
       "name": "Kane Farrell",
       "stable_player_id": null
     },
     "kane-johnston": {
       "by_round": {
-        "season-2027-04-12": 341
+        "season-2027-04-12": 341,
+        "value-by-year-06-12": 341
       },
       "name": "Kane Johnston",
       "stable_player_id": null
     },
     "kane-mcauliffe": {
       "by_round": {
-        "season-2027-04-12": 1112
+        "season-2027-04-12": 1112,
+        "value-by-year-06-12": 1112
       },
       "name": "Kane McAuliffe",
       "stable_player_id": null
     },
     "karl-amon": {
       "by_round": {
-        "season-2027-04-12": 273
+        "season-2027-04-12": 273,
+        "value-by-year-06-12": 273
       },
       "name": "Karl Amon",
       "stable_player_id": null
     },
     "karl-worner": {
       "by_round": {
-        "season-2027-04-12": 1602
+        "season-2027-04-12": 1602,
+        "value-by-year-06-12": 1602
       },
       "name": "Karl Worner",
       "stable_player_id": null
     },
     "keenan-boi": {
       "by_round": {
-        "season-2027-04-12": 207
+        "season-2027-04-12": 207,
+        "value-by-year-06-12": 207
       },
       "name": "Keenan Boi",
       "stable_player_id": null
     },
     "keidean-coleman": {
       "by_round": {
-        "season-2027-04-12": 775
+        "season-2027-04-12": 775,
+        "value-by-year-06-12": 775
       },
       "name": "Keidean Coleman",
       "stable_player_id": null
     },
     "khaled-el-souki": {
       "by_round": {
-        "season-2027-04-12": 414
+        "season-2027-04-12": 414,
+        "value-by-year-06-12": 414
       },
       "name": "Khaled El Souki",
       "stable_player_id": null
     },
     "kieren-briggs": {
       "by_round": {
-        "season-2027-04-12": 2090
+        "season-2027-04-12": 2090,
+        "value-by-year-06-12": 2090
       },
       "name": "Kieren Briggs",
       "stable_player_id": null
     },
     "kobe-mcdonald": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Kobe McDonald",
       "stable_player_id": null
     },
     "kobe-williams": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Kobe Williams",
       "stable_player_id": null
     },
     "koby-coulson": {
       "by_round": {
-        "season-2027-04-12": 218
+        "season-2027-04-12": 218,
+        "value-by-year-06-12": 218
       },
       "name": "Koby Coulson",
       "stable_player_id": null
     },
     "koby-evans": {
       "by_round": {
-        "season-2027-04-12": 199
+        "season-2027-04-12": 199,
+        "value-by-year-06-12": 199
       },
       "name": "Koby Evans",
       "stable_player_id": null
     },
     "koby-lecras": {
       "by_round": {
-        "season-2027-04-12": 181
+        "season-2027-04-12": 181,
+        "value-by-year-06-12": 181
       },
       "name": "Koby LeCras",
       "stable_player_id": null
     },
     "kodah-edwards": {
       "by_round": {
-        "season-2027-04-12": 675
+        "season-2027-04-12": 675,
+        "value-by-year-06-12": 675
       },
       "name": "Kodah Edwards",
       "stable_player_id": null
     },
     "koltyn-tholstrup": {
       "by_round": {
-        "season-2027-04-12": 1617
+        "season-2027-04-12": 1617,
+        "value-by-year-06-12": 1617
       },
       "name": "Koltyn Tholstrup",
       "stable_player_id": null
     },
     "kye-annand": {
       "by_round": {
-        "season-2027-04-12": 373
+        "season-2027-04-12": 373,
+        "value-by-year-06-12": 373
       },
       "name": "Kye Annand",
       "stable_player_id": null
     },
     "kye-fincher": {
       "by_round": {
-        "season-2027-04-12": 135
+        "season-2027-04-12": 135,
+        "value-by-year-06-12": 135
       },
       "name": "Kye Fincher",
       "stable_player_id": null
     },
     "kyle-langford": {
       "by_round": {
-        "season-2027-04-12": 521
+        "season-2027-04-12": 521,
+        "value-by-year-06-12": 521
       },
       "name": "Kyle Langford",
       "stable_player_id": null
     },
     "kysaiah-pickett": {
       "by_round": {
-        "season-2027-04-12": 4417
+        "season-2027-04-12": 4417,
+        "value-by-year-06-12": 4417
       },
       "name": "Kysaiah Pickett",
       "stable_player_id": null
     },
     "lachie-jaques": {
       "by_round": {
-        "season-2027-04-12": 578
+        "season-2027-04-12": 578,
+        "value-by-year-06-12": 578
       },
       "name": "Lachie Jaques",
       "stable_player_id": null
     },
     "lachie-neale": {
       "by_round": {
-        "season-2027-04-12": 1934
+        "season-2027-04-12": 1934,
+        "value-by-year-06-12": 1934
       },
       "name": "Lachie Neale",
       "stable_player_id": null
     },
     "lachie-whitfield": {
       "by_round": {
-        "season-2027-04-12": 2328
+        "season-2027-04-12": 2328,
+        "value-by-year-06-12": 2328
       },
       "name": "Lachie Whitfield",
       "stable_player_id": null
     },
     "lachlan-ash": {
       "by_round": {
-        "season-2027-04-12": 5692
+        "season-2027-04-12": 5692,
+        "value-by-year-06-12": 5692
       },
       "name": "Lachlan Ash",
       "stable_player_id": null
     },
     "lachlan-blakiston": {
       "by_round": {
-        "season-2027-04-12": 78
+        "season-2027-04-12": 78,
+        "value-by-year-06-12": 78
       },
       "name": "Lachlan Blakiston",
       "stable_player_id": null
     },
     "lachlan-bramble": {
       "by_round": {
-        "season-2027-04-12": 58
+        "season-2027-04-12": 58,
+        "value-by-year-06-12": 58
       },
       "name": "Lachlan Bramble",
       "stable_player_id": null
     },
     "lachlan-carmichael": {
       "by_round": {
-        "season-2027-04-12": 493
+        "season-2027-04-12": 493,
+        "value-by-year-06-12": 493
       },
       "name": "Lachlan Carmichael",
       "stable_player_id": null
     },
     "lachlan-cowan": {
       "by_round": {
-        "season-2027-04-12": 639
+        "season-2027-04-12": 639,
+        "value-by-year-06-12": 639
       },
       "name": "Lachlan Cowan",
       "stable_player_id": null
     },
     "lachlan-gulbin": {
       "by_round": {
-        "season-2027-04-12": 268
+        "season-2027-04-12": 268,
+        "value-by-year-06-12": 268
       },
       "name": "Lachlan Gulbin",
       "stable_player_id": null
     },
     "lachlan-hicks": {
       "by_round": {
-        "season-2027-04-12": 565
+        "season-2027-04-12": 565,
+        "value-by-year-06-12": 565
       },
       "name": "Lachlan Hicks",
       "stable_player_id": null
     },
     "lachlan-jones": {
       "by_round": {
-        "season-2027-04-12": 177
+        "season-2027-04-12": 177,
+        "value-by-year-06-12": 177
       },
       "name": "Lachlan Jones",
       "stable_player_id": null
     },
     "lachlan-mcandrew": {
       "by_round": {
-        "season-2027-04-12": 1257
+        "season-2027-04-12": 1257,
+        "value-by-year-06-12": 1257
       },
       "name": "Lachlan McAndrew",
       "stable_player_id": null
     },
     "lachlan-schultz": {
       "by_round": {
-        "season-2027-04-12": 695
+        "season-2027-04-12": 695,
+        "value-by-year-06-12": 695
       },
       "name": "Lachlan Schultz",
       "stable_player_id": null
     },
     "lachlan-weller": {
       "by_round": {
-        "season-2027-04-12": 49
+        "season-2027-04-12": 49,
+        "value-by-year-06-12": 49
       },
       "name": "Lachlan Weller",
       "stable_player_id": null
     },
     "lachy-brewer": {
       "by_round": {
-        "season-2027-04-12": 95
+        "season-2027-04-12": 95,
+        "value-by-year-06-12": 95
       },
       "name": "Lachy Brewer",
       "stable_player_id": null
     },
     "lachy-dovaston": {
       "by_round": {
-        "season-2027-04-12": 675
+        "season-2027-04-12": 675,
+        "value-by-year-06-12": 675
       },
       "name": "Lachy Dovaston",
       "stable_player_id": null
     },
     "laitham-vandermeer": {
       "by_round": {
-        "season-2027-04-12": 19
+        "season-2027-04-12": 19,
+        "value-by-year-06-12": 19
       },
       "name": "Laitham Vandermeer",
       "stable_player_id": null
     },
     "lance-collard": {
       "by_round": {
-        "season-2027-04-12": 121
+        "season-2027-04-12": 121,
+        "value-by-year-06-12": 121
       },
       "name": "Lance Collard",
       "stable_player_id": null
     },
     "latrelle-pickett": {
       "by_round": {
-        "season-2027-04-12": 516
+        "season-2027-04-12": 516,
+        "value-by-year-06-12": 516
       },
       "name": "Latrelle Pickett",
       "stable_player_id": null
     },
     "lawson-humphries": {
       "by_round": {
-        "season-2027-04-12": 1835
+        "season-2027-04-12": 1835,
+        "value-by-year-06-12": 1835
       },
       "name": "Lawson Humphries",
       "stable_player_id": null
     },
     "leek-aleer": {
       "by_round": {
-        "season-2027-04-12": 252
+        "season-2027-04-12": 252,
+        "value-by-year-06-12": 252
       },
       "name": "Leek Aleer",
       "stable_player_id": null
     },
     "lennox-hoffman": {
       "by_round": {
-        "season-2027-04-12": 111
+        "season-2027-04-12": 111,
+        "value-by-year-06-12": 111
       },
       "name": "Lennox Hoffman",
       "stable_player_id": null
     },
     "leo-lombard": {
       "by_round": {
-        "season-2027-04-12": 1840
+        "season-2027-04-12": 1840,
+        "value-by-year-06-12": 1840
       },
       "name": "Leo Lombard",
       "stable_player_id": null
     },
     "leo-steed": {
       "by_round": {
-        "season-2027-04-12": 1427
+        "season-2027-04-12": 1427,
+        "value-by-year-06-12": 1427
       },
       "name": "Leo Steed",
       "stable_player_id": null
     },
     "leon-kickett": {
       "by_round": {
-        "season-2027-04-12": 86
+        "season-2027-04-12": 86,
+        "value-by-year-06-12": 86
       },
       "name": "Leon Kickett",
       "stable_player_id": null
     },
     "levi-ashcroft": {
       "by_round": {
-        "season-2027-04-12": 3697
+        "season-2027-04-12": 3697,
+        "value-by-year-06-12": 3697
       },
       "name": "Levi Ashcroft",
       "stable_player_id": null
     },
     "lewis-hayes": {
       "by_round": {
-        "season-2027-04-12": 356
+        "season-2027-04-12": 356,
+        "value-by-year-06-12": 356
       },
       "name": "Lewis Hayes",
       "stable_player_id": null
     },
     "lewis-houndsome": {
       "by_round": {
-        "season-2027-04-12": 400
+        "season-2027-04-12": 400,
+        "value-by-year-06-12": 400
       },
       "name": "Lewis Houndsome",
       "stable_player_id": null
     },
     "lewis-melican": {
       "by_round": {
-        "season-2027-04-12": 30
+        "season-2027-04-12": 30,
+        "value-by-year-06-12": 30
       },
       "name": "Lewis Melican",
       "stable_player_id": null
     },
     "liam-baker": {
       "by_round": {
-        "season-2027-04-12": 505
+        "season-2027-04-12": 505,
+        "value-by-year-06-12": 505
       },
       "name": "Liam Baker",
       "stable_player_id": null
     },
     "liam-duggan": {
       "by_round": {
-        "season-2027-04-12": 240
+        "season-2027-04-12": 240,
+        "value-by-year-06-12": 240
       },
       "name": "Liam Duggan",
       "stable_player_id": null
     },
     "liam-henry": {
       "by_round": {
-        "season-2027-04-12": 112
+        "season-2027-04-12": 112,
+        "value-by-year-06-12": 112
       },
       "name": "Liam Henry",
       "stable_player_id": null
     },
     "liam-hetherton": {
       "by_round": {
-        "season-2027-04-12": 82
+        "season-2027-04-12": 82,
+        "value-by-year-06-12": 82
       },
       "name": "Liam Hetherton",
       "stable_player_id": null
     },
     "liam-jones": {
       "by_round": {
-        "season-2027-04-12": 8
+        "season-2027-04-12": 8,
+        "value-by-year-06-12": 8
       },
       "name": "Liam Jones",
       "stable_player_id": null
     },
     "liam-o-connell": {
       "by_round": {
-        "season-2027-04-12": 99
+        "season-2027-04-12": 99,
+        "value-by-year-06-12": 99
       },
       "name": "Liam O'Connell",
       "stable_player_id": null
     },
     "liam-puncher": {
       "by_round": {
-        "season-2027-04-12": 177
+        "season-2027-04-12": 177,
+        "value-by-year-06-12": 177
       },
       "name": "Liam Puncher",
       "stable_player_id": null
     },
     "liam-reidy": {
       "by_round": {
-        "season-2027-04-12": 60
+        "season-2027-04-12": 60,
+        "value-by-year-06-12": 60
       },
       "name": "Liam Reidy",
       "stable_player_id": null
     },
     "liam-ryan": {
       "by_round": {
-        "season-2027-04-12": 10
+        "season-2027-04-12": 10,
+        "value-by-year-06-12": 10
       },
       "name": "Liam Ryan",
       "stable_player_id": null
     },
     "liam-stocker": {
       "by_round": {
-        "season-2027-04-12": 48
+        "season-2027-04-12": 48,
+        "value-by-year-06-12": 48
       },
       "name": "Liam Stocker",
       "stable_player_id": null
     },
     "lincoln-mccarthy": {
       "by_round": {
-        "season-2027-04-12": 11
+        "season-2027-04-12": 11,
+        "value-by-year-06-12": 11
       },
       "name": "Lincoln McCarthy",
       "stable_player_id": null
     },
     "lloyd-meek": {
       "by_round": {
-        "season-2027-04-12": 1554
+        "season-2027-04-12": 1554,
+        "value-by-year-06-12": 1554
       },
       "name": "Lloyd Meek",
       "stable_player_id": null
     },
     "lochie-burrows": {
       "by_round": {
-        "season-2027-04-12": 875
+        "season-2027-04-12": 875,
+        "value-by-year-06-12": 875
       },
       "name": "Lochie Burrows",
       "stable_player_id": null
     },
     "logan-evans": {
       "by_round": {
-        "season-2027-04-12": 1491
+        "season-2027-04-12": 1491,
+        "value-by-year-06-12": 1491
       },
       "name": "Logan Evans",
       "stable_player_id": null
     },
     "logan-mcdonald": {
       "by_round": {
-        "season-2027-04-12": 1401
+        "season-2027-04-12": 1401,
+        "value-by-year-06-12": 1401
       },
       "name": "Logan McDonald",
       "stable_player_id": null
     },
     "logan-morris": {
       "by_round": {
-        "season-2027-04-12": 3076
+        "season-2027-04-12": 3076,
+        "value-by-year-06-12": 3076
       },
       "name": "Logan Morris",
       "stable_player_id": null
     },
     "logan-smith": {
       "by_round": {
-        "season-2027-04-12": 396
+        "season-2027-04-12": 396,
+        "value-by-year-06-12": 396
       },
       "name": "Logan Smith",
       "stable_player_id": null
     },
     "louis-emmett": {
       "by_round": {
-        "season-2027-04-12": 696
+        "season-2027-04-12": 696,
+        "value-by-year-06-12": 696
       },
       "name": "Louis Emmett",
       "stable_player_id": null
     },
     "lucca-grego": {
       "by_round": {
-        "season-2027-04-12": 65
+        "season-2027-04-12": 65,
+        "value-by-year-06-12": 65
       },
       "name": "Lucca Grego",
       "stable_player_id": null
     },
     "lukas-cooke": {
       "by_round": {
-        "season-2027-04-12": 229
+        "season-2027-04-12": 229,
+        "value-by-year-06-12": 229
       },
       "name": "Lukas Cooke",
       "stable_player_id": null
     },
     "luke-cleary": {
       "by_round": {
-        "season-2027-04-12": 46
+        "season-2027-04-12": 46,
+        "value-by-year-06-12": 46
       },
       "name": "Luke Cleary",
       "stable_player_id": null
     },
     "luke-davies-uniacke": {
       "by_round": {
-        "season-2027-04-12": 3212
+        "season-2027-04-12": 3212,
+        "value-by-year-06-12": 3212
       },
       "name": "Luke Davies-Uniacke",
       "stable_player_id": null
     },
     "luke-jackson": {
       "by_round": {
-        "season-2027-04-12": 10777
+        "season-2027-04-12": 10777,
+        "value-by-year-06-12": 10777
       },
       "name": "Luke Jackson",
       "stable_player_id": null
     },
     "luke-kennedy": {
       "by_round": {
-        "season-2027-04-12": 341
+        "season-2027-04-12": 341,
+        "value-by-year-06-12": 341
       },
       "name": "Luke Kennedy",
       "stable_player_id": null
     },
     "luke-lloyd": {
       "by_round": {
-        "season-2027-04-12": 193
+        "season-2027-04-12": 193,
+        "value-by-year-06-12": 193
       },
       "name": "Luke Lloyd",
       "stable_player_id": null
     },
     "luke-mcdonald": {
       "by_round": {
-        "season-2027-04-12": 21
+        "season-2027-04-12": 21,
+        "value-by-year-06-12": 21
       },
       "name": "Luke McDonald",
       "stable_player_id": null
     },
     "luke-nankervis": {
       "by_round": {
-        "season-2027-04-12": 497
+        "season-2027-04-12": 497,
+        "value-by-year-06-12": 497
       },
       "name": "Luke Nankervis",
       "stable_player_id": null
     },
     "luke-parker": {
       "by_round": {
-        "season-2027-04-12": 1242
+        "season-2027-04-12": 1242,
+        "value-by-year-06-12": 1242
       },
       "name": "Luke Parker",
       "stable_player_id": null
     },
     "luke-pedlar": {
       "by_round": {
-        "season-2027-04-12": 143
+        "season-2027-04-12": 143,
+        "value-by-year-06-12": 143
       },
       "name": "Luke Pedlar",
       "stable_player_id": null
     },
     "luke-ryan": {
       "by_round": {
-        "season-2027-04-12": 1236
+        "season-2027-04-12": 1236,
+        "value-by-year-06-12": 1236
       },
       "name": "Luke Ryan",
       "stable_player_id": null
     },
     "luke-trainor": {
       "by_round": {
-        "season-2027-04-12": 937
+        "season-2027-04-12": 937,
+        "value-by-year-06-12": 937
       },
       "name": "Luke Trainor",
       "stable_player_id": null
     },
     "luker-kentfield": {
       "by_round": {
-        "season-2027-04-12": 170
+        "season-2027-04-12": 170,
+        "value-by-year-06-12": 170
       },
       "name": "Luker Kentfield",
       "stable_player_id": null
     },
     "mabior-chol": {
       "by_round": {
-        "season-2027-04-12": 180
+        "season-2027-04-12": 180,
+        "value-by-year-06-12": 180
       },
       "name": "Mabior Chol",
       "stable_player_id": null
     },
     "mac-andrew": {
       "by_round": {
-        "season-2027-04-12": 4174
+        "season-2027-04-12": 4174,
+        "value-by-year-06-12": 4174
       },
       "name": "Mac Andrew",
       "stable_player_id": null
     },
     "malakai-champion": {
       "by_round": {
-        "season-2027-04-12": 183
+        "season-2027-04-12": 183,
+        "value-by-year-06-12": 183
       },
       "name": "Malakai Champion",
       "stable_player_id": null
     },
     "malcolm-rosas": {
       "by_round": {
-        "season-2027-04-12": 49
+        "season-2027-04-12": 49,
+        "value-by-year-06-12": 49
       },
       "name": "Malcolm Rosas",
       "stable_player_id": null
     },
     "marc-pittonet": {
       "by_round": {
-        "season-2027-04-12": 553
+        "season-2027-04-12": 553,
+        "value-by-year-06-12": 553
       },
       "name": "Marc Pittonet",
       "stable_player_id": null
     },
     "marcus-bontempelli": {
       "by_round": {
-        "season-2027-04-12": 3991
+        "season-2027-04-12": 3991,
+        "value-by-year-06-12": 3991
       },
       "name": "Marcus Bontempelli",
       "stable_player_id": null
     },
     "marcus-herbert": {
       "by_round": {
-        "season-2027-04-12": 926
+        "season-2027-04-12": 926,
+        "value-by-year-06-12": 926
       },
       "name": "Marcus Herbert",
       "stable_player_id": null
     },
     "marcus-prasad": {
       "by_round": {
-        "season-2027-04-12": 201
+        "season-2027-04-12": 201,
+        "value-by-year-06-12": 201
       },
       "name": "Marcus Prasad",
       "stable_player_id": null
     },
     "marcus-windhager": {
       "by_round": {
-        "season-2027-04-12": 1889
+        "season-2027-04-12": 1889,
+        "value-by-year-06-12": 1889
       },
       "name": "Marcus Windhager",
       "stable_player_id": null
     },
     "mark-blicavs": {
       "by_round": {
-        "season-2027-04-12": 57
+        "season-2027-04-12": 57,
+        "value-by-year-06-12": 57
       },
       "name": "Mark Blicavs",
       "stable_player_id": null
     },
     "mark-keane": {
       "by_round": {
-        "season-2027-04-12": 1637
+        "season-2027-04-12": 1637,
+        "value-by-year-06-12": 1637
       },
       "name": "Mark Keane",
       "stable_player_id": null
     },
     "mark-o-connor": {
       "by_round": {
-        "season-2027-04-12": 24
+        "season-2027-04-12": 24,
+        "value-by-year-06-12": 24
       },
       "name": "Mark O'Connor",
       "stable_player_id": null
     },
     "marlon-neocleous": {
       "by_round": {
-        "season-2027-04-12": 0
+        "season-2027-04-12": 0,
+        "value-by-year-06-12": 0
       },
       "name": "Marlon Neocleous",
       "stable_player_id": null
     },
     "mason-cox": {
       "by_round": {
-        "season-2027-04-12": 2
+        "season-2027-04-12": 2,
+        "value-by-year-06-12": 2
       },
       "name": "Mason Cox",
       "stable_player_id": null
     },
     "mason-mcgroder": {
       "by_round": {
-        "season-2027-04-12": 365
+        "season-2027-04-12": 365,
+        "value-by-year-06-12": 365
       },
       "name": "Mason McGroder",
       "stable_player_id": null
     },
     "mason-redman": {
       "by_round": {
-        "season-2027-04-12": 1020
+        "season-2027-04-12": 1020,
+        "value-by-year-06-12": 1020
       },
       "name": "Mason Redman",
       "stable_player_id": null
     },
     "mason-wood": {
       "by_round": {
-        "season-2027-04-12": 89
+        "season-2027-04-12": 89,
+        "value-by-year-06-12": 89
       },
       "name": "Mason Wood",
       "stable_player_id": null
     },
     "massimo-d-ambrosio": {
       "by_round": {
-        "season-2027-04-12": 1987
+        "season-2027-04-12": 1987,
+        "value-by-year-06-12": 1987
       },
       "name": "Massimo D'Ambrosio",
       "stable_player_id": null
     },
     "matt-carroll": {
       "by_round": {
-        "season-2027-04-12": 666
+        "season-2027-04-12": 666,
+        "value-by-year-06-12": 666
       },
       "name": "Matt Carroll",
       "stable_player_id": null
     },
     "matt-cottrell": {
       "by_round": {
-        "season-2027-04-12": 161
+        "season-2027-04-12": 161,
+        "value-by-year-06-12": 161
       },
       "name": "Matt Cottrell",
       "stable_player_id": null
     },
     "matt-hill": {
       "by_round": {
-        "season-2027-04-12": 36
+        "season-2027-04-12": 36,
+        "value-by-year-06-12": 36
       },
       "name": "Matt Hill",
       "stable_player_id": null
     },
     "matt-johnson-1": {
       "by_round": {
-        "season-2027-04-12": 1161
+        "season-2027-04-12": 1161,
+        "value-by-year-06-12": 1161
       },
       "name": "Matt Johnson",
       "stable_player_id": null
     },
     "matt-rowell": {
       "by_round": {
-        "season-2027-04-12": 5157
+        "season-2027-04-12": 5157,
+        "value-by-year-06-12": 5157
       },
       "name": "Matt Rowell",
       "stable_player_id": null
     },
     "matt-whitlock": {
       "by_round": {
-        "season-2027-04-12": 298
+        "season-2027-04-12": 298,
+        "value-by-year-06-12": 298
       },
       "name": "Matt Whitlock",
       "stable_player_id": null
     },
     "mattaes-phillipou": {
       "by_round": {
-        "season-2027-04-12": 1841
+        "season-2027-04-12": 1841,
+        "value-by-year-06-12": 1841
       },
       "name": "Mattaes Phillipou",
       "stable_player_id": null
     },
     "matthew-flynn": {
       "by_round": {
-        "season-2027-04-12": 635
+        "season-2027-04-12": 635,
+        "value-by-year-06-12": 635
       },
       "name": "Matthew Flynn",
       "stable_player_id": null
     },
     "matthew-jefferson": {
       "by_round": {
-        "season-2027-04-12": 404
+        "season-2027-04-12": 404,
+        "value-by-year-06-12": 404
       },
       "name": "Matthew Jefferson",
       "stable_player_id": null
     },
     "matthew-kennedy-1": {
       "by_round": {
-        "season-2027-04-12": 735
+        "season-2027-04-12": 735,
+        "value-by-year-06-12": 735
       },
       "name": "Matthew Kennedy",
       "stable_player_id": null
     },
     "matthew-leray": {
       "by_round": {
-        "season-2027-04-12": 103
+        "season-2027-04-12": 103,
+        "value-by-year-06-12": 103
       },
       "name": "Matthew LeRay",
       "stable_player_id": null
     },
     "matthew-roberts": {
       "by_round": {
-        "season-2027-04-12": 1543
+        "season-2027-04-12": 1543,
+        "value-by-year-06-12": 1543
       },
       "name": "Matthew Roberts",
       "stable_player_id": null
     },
     "maurice-rioli-1": {
       "by_round": {
-        "season-2027-04-12": 70
+        "season-2027-04-12": 70,
+        "value-by-year-06-12": 70
       },
       "name": "Maurice Rioli",
       "stable_player_id": null
     },
     "max-beattie": {
       "by_round": {
-        "season-2027-04-12": 121
+        "season-2027-04-12": 121,
+        "value-by-year-06-12": 121
       },
       "name": "Max Beattie",
       "stable_player_id": null
     },
     "max-downes": {
       "by_round": {
-        "season-2027-04-12": 207
+        "season-2027-04-12": 207,
+        "value-by-year-06-12": 207
       },
       "name": "Max Downes",
       "stable_player_id": null
     },
     "max-gawn": {
       "by_round": {
-        "season-2027-04-12": 3513
+        "season-2027-04-12": 3513,
+        "value-by-year-06-12": 3513
       },
       "name": "Max Gawn",
       "stable_player_id": null
     },
     "max-gruzewski": {
       "by_round": {
-        "season-2027-04-12": 461
+        "season-2027-04-12": 461,
+        "value-by-year-06-12": 461
       },
       "name": "Max Gruzewski",
       "stable_player_id": null
     },
     "max-hall": {
       "by_round": {
-        "season-2027-04-12": 2927
+        "season-2027-04-12": 2927,
+        "value-by-year-06-12": 2927
       },
       "name": "Max Hall",
       "stable_player_id": null
     },
     "max-heath": {
       "by_round": {
-        "season-2027-04-12": 483
+        "season-2027-04-12": 483,
+        "value-by-year-06-12": 483
       },
       "name": "Max Heath",
       "stable_player_id": null
     },
     "max-holmes": {
       "by_round": {
-        "season-2027-04-12": 7836
+        "season-2027-04-12": 7836,
+        "value-by-year-06-12": 7836
       },
       "name": "Max Holmes",
       "stable_player_id": null
     },
     "max-king-stk": {
       "by_round": {
-        "season-2027-04-12": 303
+        "season-2027-04-12": 303,
+        "value-by-year-06-12": 303
       },
       "name": "Max King",
       "stable_player_id": null
     },
     "max-king-syd": {
       "by_round": {
-        "season-2027-04-12": 131
+        "season-2027-04-12": 131,
+        "value-by-year-06-12": 131
       },
       "name": "Maxwell King",
       "stable_player_id": null
     },
     "max-knobel": {
       "by_round": {
-        "season-2027-04-12": 313
+        "season-2027-04-12": 313,
+        "value-by-year-06-12": 313
       },
       "name": "Max Knobel",
       "stable_player_id": null
     },
     "max-kondogiannis": {
       "by_round": {
-        "season-2027-04-12": 402
+        "season-2027-04-12": 402,
+        "value-by-year-06-12": 402
       },
       "name": "Max Kondogiannis",
       "stable_player_id": null
     },
     "max-mapley": {
       "by_round": {
-        "season-2027-04-12": 254
+        "season-2027-04-12": 254,
+        "value-by-year-06-12": 254
       },
       "name": "Max Mapley",
       "stable_player_id": null
     },
     "max-michalanney": {
       "by_round": {
-        "season-2027-04-12": 568
+        "season-2027-04-12": 568,
+        "value-by-year-06-12": 568
       },
       "name": "Max Michalanney",
       "stable_player_id": null
     },
     "max-ramsden": {
       "by_round": {
-        "season-2027-04-12": 54
+        "season-2027-04-12": 54,
+        "value-by-year-06-12": 54
       },
       "name": "Max Ramsden",
       "stable_player_id": null
     },
     "memphis-webb": {
       "by_round": {
-        "season-2027-04-12": 0
+        "season-2027-04-12": 0,
+        "value-by-year-06-12": 0
       },
       "name": "Memphis Webb",
       "stable_player_id": null
     },
     "michael-frederick": {
       "by_round": {
-        "season-2027-04-12": 112
+        "season-2027-04-12": 112,
+        "value-by-year-06-12": 112
       },
       "name": "Michael Frederick",
       "stable_player_id": null
     },
     "michael-sellwood": {
       "by_round": {
-        "season-2027-04-12": 306
+        "season-2027-04-12": 306,
+        "value-by-year-06-12": 306
       },
       "name": "Michael Sellwood",
       "stable_player_id": null
     },
     "milan-murdock": {
       "by_round": {
-        "season-2027-04-12": 365
+        "season-2027-04-12": 365,
+        "value-by-year-06-12": 365
       },
       "name": "Milan Murdock",
       "stable_player_id": null
     },
     "miles-bergman": {
       "by_round": {
-        "season-2027-04-12": 1030
+        "season-2027-04-12": 1030,
+        "value-by-year-06-12": 1030
       },
       "name": "Miles Bergman",
       "stable_player_id": null
     },
     "mitch-georgiades": {
       "by_round": {
-        "season-2027-04-12": 1652
+        "season-2027-04-12": 1652,
+        "value-by-year-06-12": 1652
       },
       "name": "Mitch Georgiades",
       "stable_player_id": null
     },
     "mitch-mcgovern": {
       "by_round": {
-        "season-2027-04-12": 27
+        "season-2027-04-12": 27,
+        "value-by-year-06-12": 27
       },
       "name": "Mitch McGovern",
       "stable_player_id": null
     },
     "mitch-zadow": {
       "by_round": {
-        "season-2027-04-12": 123
+        "season-2027-04-12": 123,
+        "value-by-year-06-12": 123
       },
       "name": "Mitch Zadow",
       "stable_player_id": null
     },
     "mitchell-edwards": {
       "by_round": {
-        "season-2027-04-12": 2154
+        "season-2027-04-12": 2154,
+        "value-by-year-06-12": 2154
       },
       "name": "Mitchell Edwards",
       "stable_player_id": null
     },
     "mitchell-harris": {
       "by_round": {
-        "season-2027-04-12": 1056
+        "season-2027-04-12": 1056,
+        "value-by-year-06-12": 1056
       },
       "name": "Mitchell Harris",
       "stable_player_id": null
     },
     "mitchell-hinge": {
       "by_round": {
-        "season-2027-04-12": 465
+        "season-2027-04-12": 465,
+        "value-by-year-06-12": 465
       },
       "name": "Mitchell Hinge",
       "stable_player_id": null
     },
     "mitchell-knevitt": {
       "by_round": {
-        "season-2027-04-12": 238
+        "season-2027-04-12": 238,
+        "value-by-year-06-12": 238
       },
       "name": "Mitchell Knevitt",
       "stable_player_id": null
     },
     "mitchell-lewis": {
       "by_round": {
-        "season-2027-04-12": 868
+        "season-2027-04-12": 868,
+        "value-by-year-06-12": 868
       },
       "name": "Mitchell Lewis",
       "stable_player_id": null
     },
     "mitchell-marsh": {
       "by_round": {
-        "season-2027-04-12": 534
+        "season-2027-04-12": 534,
+        "value-by-year-06-12": 534
       },
       "name": "Mitchell Marsh",
       "stable_player_id": null
     },
     "mitchito-owens": {
       "by_round": {
-        "season-2027-04-12": 2211
+        "season-2027-04-12": 2211,
+        "value-by-year-06-12": 2211
       },
       "name": "Mitchito Owens",
       "stable_player_id": null
     },
     "murphy-reid": {
       "by_round": {
-        "season-2027-04-12": 3465
+        "season-2027-04-12": 3465,
+        "value-by-year-06-12": 3465
       },
       "name": "Murphy Reid",
       "stable_player_id": null
     },
     "mykelti-lefau": {
       "by_round": {
-        "season-2027-04-12": 117
+        "season-2027-04-12": 117,
+        "value-by-year-06-12": 117
       },
       "name": "Mykelti Lefau",
       "stable_player_id": null
     },
     "nasiah-wanganeen-milera": {
       "by_round": {
-        "season-2027-04-12": 9867
+        "season-2027-04-12": 9867,
+        "value-by-year-06-12": 9867
       },
       "name": "Nasiah Wanganeen-Milera",
       "stable_player_id": null
     },
     "nate-caddy": {
       "by_round": {
-        "season-2027-04-12": 1775
+        "season-2027-04-12": 1775,
+        "value-by-year-06-12": 1775
       },
       "name": "Nate Caddy",
       "stable_player_id": null
     },
     "nathan-kreuger": {
       "by_round": {
-        "season-2027-04-12": 17
+        "season-2027-04-12": 17,
+        "value-by-year-06-12": 17
       },
       "name": "Nathan Kreuger",
       "stable_player_id": null
     },
     "nathan-o-driscoll": {
       "by_round": {
-        "season-2027-04-12": 250
+        "season-2027-04-12": 250,
+        "value-by-year-06-12": 250
       },
       "name": "Nathan O'Driscoll",
       "stable_player_id": null
     },
     "nathan-wardius": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Nathan Wardius",
       "stable_player_id": null
     },
     "ned-bowman": {
       "by_round": {
-        "season-2027-04-12": 175
+        "season-2027-04-12": 175,
+        "value-by-year-06-12": 175
       },
       "name": "Ned Bowman",
       "stable_player_id": null
     },
     "ned-long": {
       "by_round": {
-        "season-2027-04-12": 1440
+        "season-2027-04-12": 1440,
+        "value-by-year-06-12": 1440
       },
       "name": "Ned Long",
       "stable_player_id": null
     },
     "ned-moyle": {
       "by_round": {
-        "season-2027-04-12": 2251
+        "season-2027-04-12": 2251,
+        "value-by-year-06-12": 2251
       },
       "name": "Ned Moyle",
       "stable_player_id": null
     },
     "ned-reeves": {
       "by_round": {
-        "season-2027-04-12": 293
+        "season-2027-04-12": 293,
+        "value-by-year-06-12": 293
       },
       "name": "Ned Reeves",
       "stable_player_id": null
     },
     "neil-erasmus": {
       "by_round": {
-        "season-2027-04-12": 999
+        "season-2027-04-12": 999,
+        "value-by-year-06-12": 999
       },
       "name": "Neil Erasmus",
       "stable_player_id": null
     },
     "nic-newman": {
       "by_round": {
-        "season-2027-04-12": 710
+        "season-2027-04-12": 710,
+        "value-by-year-06-12": 710
       },
       "name": "Nic Newman",
       "stable_player_id": null
     },
     "nicholas-martin": {
       "by_round": {
-        "season-2027-04-12": 4114
+        "season-2027-04-12": 4114,
+        "value-by-year-06-12": 4114
       },
       "name": "Nicholas Martin",
       "stable_player_id": null
     },
     "nick-blakey": {
       "by_round": {
-        "season-2027-04-12": 4291
+        "season-2027-04-12": 4291,
+        "value-by-year-06-12": 4291
       },
       "name": "Nick Blakey",
       "stable_player_id": null
     },
     "nick-bryan": {
       "by_round": {
-        "season-2027-04-12": 749
+        "season-2027-04-12": 749,
+        "value-by-year-06-12": 749
       },
       "name": "Nick Bryan",
       "stable_player_id": null
     },
     "nick-daicos": {
       "by_round": {
-        "season-2027-04-12": 11166
+        "season-2027-04-12": 11166,
+        "value-by-year-06-12": 11166
       },
       "name": "Nick Daicos",
       "stable_player_id": null
     },
     "nick-driscoll": {
       "by_round": {
-        "season-2027-04-12": 91
+        "season-2027-04-12": 91,
+        "value-by-year-06-12": 91
       },
       "name": "Nick Driscoll",
       "stable_player_id": null
     },
     "nick-haynes": {
       "by_round": {
-        "season-2027-04-12": 158
+        "season-2027-04-12": 158,
+        "value-by-year-06-12": 158
       },
       "name": "Nick Haynes",
       "stable_player_id": null
     },
     "nick-larkey": {
       "by_round": {
-        "season-2027-04-12": 581
+        "season-2027-04-12": 581,
+        "value-by-year-06-12": 581
       },
       "name": "Nick Larkey",
       "stable_player_id": null
     },
     "nick-madden": {
       "by_round": {
-        "season-2027-04-12": 1275
+        "season-2027-04-12": 1275,
+        "value-by-year-06-12": 1275
       },
       "name": "Nick Madden",
       "stable_player_id": null
     },
     "nick-murray": {
       "by_round": {
-        "season-2027-04-12": 440
+        "season-2027-04-12": 440,
+        "value-by-year-06-12": 440
       },
       "name": "Nick Murray",
       "stable_player_id": null
     },
     "nick-vlastuin": {
       "by_round": {
-        "season-2027-04-12": 109
+        "season-2027-04-12": 109,
+        "value-by-year-06-12": 109
       },
       "name": "Nick Vlastuin",
       "stable_player_id": null
     },
     "nick-watson": {
       "by_round": {
-        "season-2027-04-12": 4149
+        "season-2027-04-12": 4149,
+        "value-by-year-06-12": 4149
       },
       "name": "Nick Watson",
       "stable_player_id": null
     },
     "noah-anderson": {
       "by_round": {
-        "season-2027-04-12": 5663
+        "season-2027-04-12": 5663,
+        "value-by-year-06-12": 5663
       },
       "name": "Noah Anderson",
       "stable_player_id": null
     },
     "noah-answerth": {
       "by_round": {
-        "season-2027-04-12": 16
+        "season-2027-04-12": 16,
+        "value-by-year-06-12": 16
       },
       "name": "Noah Answerth",
       "stable_player_id": null
     },
     "noah-balta": {
       "by_round": {
-        "season-2027-04-12": 406
+        "season-2027-04-12": 406,
+        "value-by-year-06-12": 406
       },
       "name": "Noah Balta",
       "stable_player_id": null
     },
     "noah-byrne": {
       "by_round": {
-        "season-2027-04-12": 87
+        "season-2027-04-12": 87,
+        "value-by-year-06-12": 87
       },
       "name": "Noah Byrne",
       "stable_player_id": null
     },
     "noah-chamberlain": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Noah Chamberlain",
       "stable_player_id": null
     },
     "noah-long": {
       "by_round": {
-        "season-2027-04-12": 127
+        "season-2027-04-12": 127,
+        "value-by-year-06-12": 127
       },
       "name": "Noah Long",
       "stable_player_id": null
     },
     "noah-mraz": {
       "by_round": {
-        "season-2027-04-12": 861
+        "season-2027-04-12": 861,
+        "value-by-year-06-12": 861
       },
       "name": "Noah Mraz",
       "stable_player_id": null
     },
     "noah-roberts-thomson": {
       "by_round": {
-        "season-2027-04-12": 254
+        "season-2027-04-12": 254,
+        "value-by-year-06-12": 254
       },
       "name": "Noah Roberts-Thomson",
       "stable_player_id": null
     },
     "noah-williams": {
       "by_round": {
-        "season-2027-04-12": 833
+        "season-2027-04-12": 833,
+        "value-by-year-06-12": 833
       },
       "name": "Noah Williams",
       "stable_player_id": null
     },
     "oisin-mullin": {
       "by_round": {
-        "season-2027-04-12": 27
+        "season-2027-04-12": 27,
+        "value-by-year-06-12": 27
       },
       "name": "Oisin Mullin",
       "stable_player_id": null
     },
     "oliver-florent": {
       "by_round": {
-        "season-2027-04-12": 1128
+        "season-2027-04-12": 1128,
+        "value-by-year-06-12": 1128
       },
       "name": "Oliver Florent",
       "stable_player_id": null
     },
     "oliver-francou": {
       "by_round": {
-        "season-2027-04-12": 412
+        "season-2027-04-12": 412,
+        "value-by-year-06-12": 412
       },
       "name": "Oliver Francou",
       "stable_player_id": null
     },
     "oliver-griffin": {
       "by_round": {
-        "season-2027-04-12": 88
+        "season-2027-04-12": 88,
+        "value-by-year-06-12": 88
       },
       "name": "Oliver Griffin",
       "stable_player_id": null
     },
     "oliver-hannaford": {
       "by_round": {
-        "season-2027-04-12": 249
+        "season-2027-04-12": 249,
+        "value-by-year-06-12": 249
       },
       "name": "Oliver Hannaford",
       "stable_player_id": null
     },
     "oliver-henry": {
       "by_round": {
-        "season-2027-04-12": 393
+        "season-2027-04-12": 393,
+        "value-by-year-06-12": 393
       },
       "name": "Oliver Henry",
       "stable_player_id": null
     },
     "oliver-hollands": {
       "by_round": {
-        "season-2027-04-12": 1596
+        "season-2027-04-12": 1596,
+        "value-by-year-06-12": 1596
       },
       "name": "Oliver Hollands",
       "stable_player_id": null
     },
     "oliver-wiltshire": {
       "by_round": {
-        "season-2027-04-12": 76
+        "season-2027-04-12": 76,
+        "value-by-year-06-12": 76
       },
       "name": "Oliver Wiltshire",
       "stable_player_id": null
     },
     "oliver-wines": {
       "by_round": {
-        "season-2027-04-12": 411
+        "season-2027-04-12": 411,
+        "value-by-year-06-12": 411
       },
       "name": "Oliver Wines",
       "stable_player_id": null
     },
     "ollie-dempsey": {
       "by_round": {
-        "season-2027-04-12": 2556
+        "season-2027-04-12": 2556,
+        "value-by-year-06-12": 2556
       },
       "name": "Ollie Dempsey",
       "stable_player_id": null
     },
     "ollie-greeves": {
       "by_round": {
-        "season-2027-04-12": 344
+        "season-2027-04-12": 344,
+        "value-by-year-06-12": 344
       },
       "name": "Ollie Greeves",
       "stable_player_id": null
     },
     "ollie-purcell": {
       "by_round": {
-        "season-2027-04-12": 108
+        "season-2027-04-12": 108,
+        "value-by-year-06-12": 108
       },
       "name": "Ollie Purcell",
       "stable_player_id": null
     },
     "oscar-adams": {
       "by_round": {
-        "season-2027-04-12": 154
+        "season-2027-04-12": 154,
+        "value-by-year-06-12": 154
       },
       "name": "Oscar Adams",
       "stable_player_id": null
     },
     "oscar-allen": {
       "by_round": {
-        "season-2027-04-12": 153
+        "season-2027-04-12": 153,
+        "value-by-year-06-12": 153
       },
       "name": "Oscar Allen",
       "stable_player_id": null
     },
     "oscar-berry": {
       "by_round": {
-        "season-2027-04-12": 54
+        "season-2027-04-12": 54,
+        "value-by-year-06-12": 54
       },
       "name": "Oscar Berry",
       "stable_player_id": null
     },
     "oscar-mcdonald": {
       "by_round": {
-        "season-2027-04-12": 103
+        "season-2027-04-12": 103,
+        "value-by-year-06-12": 103
       },
       "name": "Oscar McDonald",
       "stable_player_id": null
     },
     "oscar-ryan": {
       "by_round": {
-        "season-2027-04-12": 276
+        "season-2027-04-12": 276,
+        "value-by-year-06-12": 276
       },
       "name": "Oscar Ryan",
       "stable_player_id": null
     },
     "oscar-steene": {
       "by_round": {
-        "season-2027-04-12": 412
+        "season-2027-04-12": 412,
+        "value-by-year-06-12": 412
       },
       "name": "Oscar Steene",
       "stable_player_id": null
     },
     "oskar-taylor": {
       "by_round": {
-        "season-2027-04-12": 624
+        "season-2027-04-12": 624,
+        "value-by-year-06-12": 624
       },
       "name": "Oskar Taylor",
       "stable_player_id": null
     },
     "paddy-cross": {
       "by_round": {
-        "season-2027-04-12": 120
+        "season-2027-04-12": 120,
+        "value-by-year-06-12": 120
       },
       "name": "Paddy Cross",
       "stable_player_id": null
     },
     "patrick-carr": {
       "by_round": {
-        "season-2027-04-12": 56
+        "season-2027-04-12": 56,
+        "value-by-year-06-12": 56
       },
       "name": "Patrick Carr",
       "stable_player_id": null
     },
     "patrick-cripps": {
       "by_round": {
-        "season-2027-04-12": 1441
+        "season-2027-04-12": 1441,
+        "value-by-year-06-12": 1441
       },
       "name": "Patrick Cripps",
       "stable_player_id": null
     },
     "patrick-dangerfield": {
       "by_round": {
-        "season-2027-04-12": 172
+        "season-2027-04-12": 172,
+        "value-by-year-06-12": 172
       },
       "name": "Patrick Dangerfield",
       "stable_player_id": null
     },
     "patrick-lipinski": {
       "by_round": {
-        "season-2027-04-12": 732
+        "season-2027-04-12": 732,
+        "value-by-year-06-12": 732
       },
       "name": "Patrick Lipinski",
       "stable_player_id": null
     },
     "patrick-retschko": {
       "by_round": {
-        "season-2027-04-12": 874
+        "season-2027-04-12": 874,
+        "value-by-year-06-12": 874
       },
       "name": "Patrick Retschko",
       "stable_player_id": null
     },
     "patrick-snell": {
       "by_round": {
-        "season-2027-04-12": 166
+        "season-2027-04-12": 166,
+        "value-by-year-06-12": 166
       },
       "name": "Patrick Snell",
       "stable_player_id": null
     },
     "patrick-voss": {
       "by_round": {
-        "season-2027-04-12": 1263
+        "season-2027-04-12": 1263,
+        "value-by-year-06-12": 1263
       },
       "name": "Patrick Voss",
       "stable_player_id": null
     },
     "paul-curtis": {
       "by_round": {
-        "season-2027-04-12": 1613
+        "season-2027-04-12": 1613,
+        "value-by-year-06-12": 1613
       },
       "name": "Paul Curtis",
       "stable_player_id": null
     },
     "peter-ladhams": {
       "by_round": {
-        "season-2027-04-12": 164
+        "season-2027-04-12": 164,
+        "value-by-year-06-12": 164
       },
       "name": "Peter Ladhams",
       "stable_player_id": null
     },
     "peter-wright": {
       "by_round": {
-        "season-2027-04-12": 1336
+        "season-2027-04-12": 1336,
+        "value-by-year-06-12": 1336
       },
       "name": "Peter Wright",
       "stable_player_id": null
     },
     "phoenix-gothard": {
       "by_round": {
-        "season-2027-04-12": 1622
+        "season-2027-04-12": 1622,
+        "value-by-year-06-12": 1622
       },
       "name": "Phoenix Gothard",
       "stable_player_id": null
     },
     "reece-torrent": {
       "by_round": {
-        "season-2027-04-12": 26
+        "season-2027-04-12": 26,
+        "value-by-year-06-12": 26
       },
       "name": "Reece Torrent",
       "stable_player_id": null
     },
     "reef-mcinnes": {
       "by_round": {
-        "season-2027-04-12": 104
+        "season-2027-04-12": 104,
+        "value-by-year-06-12": 104
       },
       "name": "Reef McInnes",
       "stable_player_id": null
     },
     "reilly-o-brien": {
       "by_round": {
-        "season-2027-04-12": 1314
+        "season-2027-04-12": 1314,
+        "value-by-year-06-12": 1314
       },
       "name": "Reilly O'Brien",
       "stable_player_id": null
     },
     "reuben-ginbey": {
       "by_round": {
-        "season-2027-04-12": 2425
+        "season-2027-04-12": 2425,
+        "value-by-year-06-12": 2425
       },
       "name": "Reuben Ginbey",
       "stable_player_id": null
     },
     "rhett-bazzo": {
       "by_round": {
-        "season-2027-04-12": 484
+        "season-2027-04-12": 484,
+        "value-by-year-06-12": 484
       },
       "name": "Rhett Bazzo",
       "stable_player_id": null
     },
     "rhyan-mansell": {
       "by_round": {
-        "season-2027-04-12": 57
+        "season-2027-04-12": 57,
+        "value-by-year-06-12": 57
       },
       "name": "Rhyan Mansell",
       "stable_player_id": null
     },
     "rhylee-west": {
       "by_round": {
-        "season-2027-04-12": 272
+        "season-2027-04-12": 272,
+        "value-by-year-06-12": 272
       },
       "name": "Rhylee West",
       "stable_player_id": null
     },
     "rhys-unwin": {
       "by_round": {
-        "season-2027-04-12": 140
+        "season-2027-04-12": 140,
+        "value-by-year-06-12": 140
       },
       "name": "Rhys Unwin",
       "stable_player_id": null
     },
     "riak-andrew": {
       "by_round": {
-        "season-2027-04-12": 259
+        "season-2027-04-12": 259,
+        "value-by-year-06-12": 259
       },
       "name": "Riak Andrew",
       "stable_player_id": null
     },
     "ricky-mentha": {
       "by_round": {
-        "season-2027-04-12": 23
+        "season-2027-04-12": 23,
+        "value-by-year-06-12": 23
       },
       "name": "Ricky Mentha",
       "stable_player_id": null
     },
     "riley-bice": {
       "by_round": {
-        "season-2027-04-12": 354
+        "season-2027-04-12": 354,
+        "value-by-year-06-12": 354
       },
       "name": "Riley Bice",
       "stable_player_id": null
     },
     "riley-garcia": {
       "by_round": {
-        "season-2027-04-12": 85
+        "season-2027-04-12": 85,
+        "value-by-year-06-12": 85
       },
       "name": "Riley Garcia",
       "stable_player_id": null
     },
     "riley-hamilton": {
       "by_round": {
-        "season-2027-04-12": 224
+        "season-2027-04-12": 224,
+        "value-by-year-06-12": 224
       },
       "name": "Riley Hamilton",
       "stable_player_id": null
     },
     "riley-hardeman": {
       "by_round": {
-        "season-2027-04-12": 405
+        "season-2027-04-12": 405,
+        "value-by-year-06-12": 405
       },
       "name": "Riley Hardeman",
       "stable_player_id": null
     },
     "riley-thilthorpe": {
       "by_round": {
-        "season-2027-04-12": 4638
+        "season-2027-04-12": 4638,
+        "value-by-year-06-12": 4638
       },
       "name": "Riley Thilthorpe",
       "stable_player_id": null
     },
     "river-stevens": {
       "by_round": {
-        "season-2027-04-12": 44
+        "season-2027-04-12": 44,
+        "value-by-year-06-12": 44
       },
       "name": "River Stevens",
       "stable_player_id": null
     },
     "roan-steele": {
       "by_round": {
-        "season-2027-04-12": 88
+        "season-2027-04-12": 88,
+        "value-by-year-06-12": 88
       },
       "name": "Roan Steele",
       "stable_player_id": null
     },
     "rob-monahan": {
       "by_round": {
-        "season-2027-04-12": 37
+        "season-2027-04-12": 37,
+        "value-by-year-06-12": 37
       },
       "name": "Rob Monahan",
       "stable_player_id": null
     },
     "rory-laird": {
       "by_round": {
-        "season-2027-04-12": 761
+        "season-2027-04-12": 761,
+        "value-by-year-06-12": 761
       },
       "name": "Rory Laird",
       "stable_player_id": null
     },
     "rory-lobb": {
       "by_round": {
-        "season-2027-04-12": 309
+        "season-2027-04-12": 309,
+        "value-by-year-06-12": 309
       },
       "name": "Rory Lobb",
       "stable_player_id": null
     },
     "rowan-marshall": {
       "by_round": {
-        "season-2027-04-12": 1532
+        "season-2027-04-12": 1532,
+        "value-by-year-06-12": 1532
       },
       "name": "Rowan Marshall",
       "stable_player_id": null
     },
     "ryan-angwin": {
       "by_round": {
-        "season-2027-04-12": 500
+        "season-2027-04-12": 500,
+        "value-by-year-06-12": 500
       },
       "name": "Ryan Angwin",
       "stable_player_id": null
     },
     "ryan-byrnes": {
       "by_round": {
-        "season-2027-04-12": 142
+        "season-2027-04-12": 142,
+        "value-by-year-06-12": 142
       },
       "name": "Ryan Byrnes",
       "stable_player_id": null
     },
     "ryan-lester": {
       "by_round": {
-        "season-2027-04-12": 42
+        "season-2027-04-12": 42,
+        "value-by-year-06-12": 42
       },
       "name": "Ryan Lester",
       "stable_player_id": null
     },
     "ryan-maric": {
       "by_round": {
-        "season-2027-04-12": 1433
+        "season-2027-04-12": 1433,
+        "value-by-year-06-12": 1433
       },
       "name": "Ryan Maric",
       "stable_player_id": null
     },
     "ryley-sanders": {
       "by_round": {
-        "season-2027-04-12": 3528
+        "season-2027-04-12": 3528,
+        "value-by-year-06-12": 3528
       },
       "name": "Ryley Sanders",
       "stable_player_id": null
     },
     "sam-allen": {
       "by_round": {
-        "season-2027-04-12": 423
+        "season-2027-04-12": 423,
+        "value-by-year-06-12": 423
       },
       "name": "Sam Allen",
       "stable_player_id": null
     },
     "sam-banks": {
       "by_round": {
-        "season-2027-04-12": 858
+        "season-2027-04-12": 858,
+        "value-by-year-06-12": 858
       },
       "name": "Sam Banks",
       "stable_player_id": null
     },
     "sam-berry": {
       "by_round": {
-        "season-2027-04-12": 2997
+        "season-2027-04-12": 2997,
+        "value-by-year-06-12": 2997
       },
       "name": "Sam Berry",
       "stable_player_id": null
     },
     "sam-butler-1": {
       "by_round": {
-        "season-2027-04-12": 140
+        "season-2027-04-12": 140,
+        "value-by-year-06-12": 140
       },
       "name": "Sam Butler",
       "stable_player_id": null
     },
     "sam-clohesy": {
       "by_round": {
-        "season-2027-04-12": 346
+        "season-2027-04-12": 346,
+        "value-by-year-06-12": 346
       },
       "name": "Sam Clohesy",
       "stable_player_id": null
     },
     "sam-cumming": {
       "by_round": {
-        "season-2027-04-12": 2431
+        "season-2027-04-12": 2431,
+        "value-by-year-06-12": 2431
       },
       "name": "Sam Cumming",
       "stable_player_id": null
     },
     "sam-darcy": {
       "by_round": {
-        "season-2027-04-12": 5638
+        "season-2027-04-12": 5638,
+        "value-by-year-06-12": 5638
       },
       "name": "Sam Darcy",
       "stable_player_id": null
     },
     "sam-davidson": {
       "by_round": {
-        "season-2027-04-12": 83
+        "season-2027-04-12": 83,
+        "value-by-year-06-12": 83
       },
       "name": "Sam Davidson",
       "stable_player_id": null
     },
     "sam-de-koning": {
       "by_round": {
-        "season-2027-04-12": 933
+        "season-2027-04-12": 933,
+        "value-by-year-06-12": 933
       },
       "name": "Sam De Koning",
       "stable_player_id": null
     },
     "sam-devers": {
       "by_round": {
-        "season-2027-04-12": 170
+        "season-2027-04-12": 170,
+        "value-by-year-06-12": 170
       },
       "name": "Sam Devers",
       "stable_player_id": null
     },
     "sam-draper": {
       "by_round": {
-        "season-2027-04-12": 552
+        "season-2027-04-12": 552,
+        "value-by-year-06-12": 552
       },
       "name": "Sam Draper",
       "stable_player_id": null
     },
     "sam-durham": {
       "by_round": {
-        "season-2027-04-12": 2351
+        "season-2027-04-12": 2351,
+        "value-by-year-06-12": 2351
       },
       "name": "Sam Durham",
       "stable_player_id": null
     },
     "sam-flanders": {
       "by_round": {
-        "season-2027-04-12": 2474
+        "season-2027-04-12": 2474,
+        "value-by-year-06-12": 2474
       },
       "name": "Sam Flanders",
       "stable_player_id": null
     },
     "sam-gayfer": {
       "by_round": {
-        "season-2027-04-12": 1006
+        "season-2027-04-12": 1006,
+        "value-by-year-06-12": 1006
       },
       "name": "Sam Gayfer",
       "stable_player_id": null
     },
     "sam-lalor": {
       "by_round": {
-        "season-2027-04-12": 3648
+        "season-2027-04-12": 3648,
+        "value-by-year-06-12": 3648
       },
       "name": "Sam Lalor",
       "stable_player_id": null
     },
     "sam-marshall": {
       "by_round": {
-        "season-2027-04-12": 580
+        "season-2027-04-12": 580,
+        "value-by-year-06-12": 580
       },
       "name": "Sam Marshall",
       "stable_player_id": null
     },
     "sam-powell-pepper": {
       "by_round": {
-        "season-2027-04-12": 230
+        "season-2027-04-12": 230,
+        "value-by-year-06-12": 230
       },
       "name": "Sam Powell-Pepper",
       "stable_player_id": null
     },
     "sam-tassone": {
       "by_round": {
-        "season-2027-04-12": 237
+        "season-2027-04-12": 237,
+        "value-by-year-06-12": 237
       },
       "name": "Sam Tassone",
       "stable_player_id": null
     },
     "sam-taylor": {
       "by_round": {
-        "season-2027-04-12": 1232
+        "season-2027-04-12": 1232,
+        "value-by-year-06-12": 1232
       },
       "name": "Sam Taylor",
       "stable_player_id": null
     },
     "sam-walsh": {
       "by_round": {
-        "season-2027-04-12": 3374
+        "season-2027-04-12": 3374,
+        "value-by-year-06-12": 3374
       },
       "name": "Sam Walsh",
       "stable_player_id": null
     },
     "sam-wicks": {
       "by_round": {
-        "season-2027-04-12": 30
+        "season-2027-04-12": 30,
+        "value-by-year-06-12": 30
       },
       "name": "Sam Wicks",
       "stable_player_id": null
     },
     "samson-ryan": {
       "by_round": {
-        "season-2027-04-12": 158
+        "season-2027-04-12": 158,
+        "value-by-year-06-12": 158
       },
       "name": "Samson Ryan",
       "stable_player_id": null
     },
     "samuel-collins": {
       "by_round": {
-        "season-2027-04-12": 637
+        "season-2027-04-12": 637,
+        "value-by-year-06-12": 637
       },
       "name": "Samuel Collins",
       "stable_player_id": null
     },
     "samuel-grlj": {
       "by_round": {
-        "season-2027-04-12": 1830
+        "season-2027-04-12": 1830,
+        "value-by-year-06-12": 1830
       },
       "name": "Samuel Grlj",
       "stable_player_id": null
     },
     "samuel-swadling": {
       "by_round": {
-        "season-2027-04-12": 1308
+        "season-2027-04-12": 1308,
+        "value-by-year-06-12": 1308
       },
       "name": "Samuel Swadling",
       "stable_player_id": null
     },
     "sandy-brock": {
       "by_round": {
-        "season-2027-04-12": 171
+        "season-2027-04-12": 171,
+        "value-by-year-06-12": 171
       },
       "name": "Sandy Brock",
       "stable_player_id": null
     },
     "scott-pendlebury": {
       "by_round": {
-        "season-2027-04-12": 356
+        "season-2027-04-12": 356,
+        "value-by-year-06-12": 356
       },
       "name": "Scott Pendlebury",
       "stable_player_id": null
     },
     "sean-darcy": {
       "by_round": {
-        "season-2027-04-12": 796
+        "season-2027-04-12": 796,
+        "value-by-year-06-12": 796
       },
       "name": "Sean Darcy",
       "stable_player_id": null
     },
     "sebastian-marsic": {
       "by_round": {
-        "season-2027-04-12": 468
+        "season-2027-04-12": 468,
+        "value-by-year-06-12": 468
       },
       "name": "Sebastian Marsic",
       "stable_player_id": null
     },
     "seth-campbell": {
       "by_round": {
-        "season-2027-04-12": 885
+        "season-2027-04-12": 885,
+        "value-by-year-06-12": 885
       },
       "name": "Seth Campbell",
       "stable_player_id": null
     },
     "shadeau-brain": {
       "by_round": {
-        "season-2027-04-12": 85
+        "season-2027-04-12": 85,
+        "value-by-year-06-12": 85
       },
       "name": "Shadeau Brain",
       "stable_player_id": null
     },
     "shai-bolton": {
       "by_round": {
-        "season-2027-04-12": 2016
+        "season-2027-04-12": 2016,
+        "value-by-year-06-12": 2016
       },
       "name": "Shai Bolton",
       "stable_player_id": null
     },
     "shannon-neale": {
       "by_round": {
-        "season-2027-04-12": 2257
+        "season-2027-04-12": 2257,
+        "value-by-year-06-12": 2257
       },
       "name": "Shannon Neale",
       "stable_player_id": null
     },
     "shaun-mannagh": {
       "by_round": {
-        "season-2027-04-12": 977
+        "season-2027-04-12": 977,
+        "value-by-year-06-12": 977
       },
       "name": "Shaun Mannagh",
       "stable_player_id": null
     },
     "sid-draper": {
       "by_round": {
-        "season-2027-04-12": 942
+        "season-2027-04-12": 942,
+        "value-by-year-06-12": 942
       },
       "name": "Sid Draper",
       "stable_player_id": null
     },
     "sonny-smiler": {
       "by_round": {
-        "season-2027-04-12": 100
+        "season-2027-04-12": 100,
+        "value-by-year-06-12": 100
       },
       "name": "Sonny Smiler",
       "stable_player_id": null
     },
     "steely-green": {
       "by_round": {
-        "season-2027-04-12": 122
+        "season-2027-04-12": 122,
+        "value-by-year-06-12": 122
       },
       "name": "Steely Green",
       "stable_player_id": null
     },
     "stephen-coniglio": {
       "by_round": {
-        "season-2027-04-12": 242
+        "season-2027-04-12": 242,
+        "value-by-year-06-12": 242
       },
       "name": "Stephen Coniglio",
       "stable_player_id": null
     },
     "sullivan-robey": {
       "by_round": {
-        "season-2027-04-12": 3193
+        "season-2027-04-12": 3193,
+        "value-by-year-06-12": 3193
       },
       "name": "Sullivan Robey",
       "stable_player_id": null
     },
     "tai-hayes": {
       "by_round": {
-        "season-2027-04-12": 143
+        "season-2027-04-12": 143,
+        "value-by-year-06-12": 143
       },
       "name": "Tai Hayes",
       "stable_player_id": null
     },
     "taj-hotton": {
       "by_round": {
-        "season-2027-04-12": 2032
+        "season-2027-04-12": 2032,
+        "value-by-year-06-12": 2032
       },
       "name": "Taj Hotton",
       "stable_player_id": null
     },
     "talor-byrne": {
       "by_round": {
-        "season-2027-04-12": 633
+        "season-2027-04-12": 633,
+        "value-by-year-06-12": 633
       },
       "name": "Talor Byrne",
       "stable_player_id": null
     },
     "tanner-armstrong": {
       "by_round": {
-        "season-2027-04-12": 0
+        "season-2027-04-12": 0,
+        "value-by-year-06-12": 0
       },
       "name": "Tanner Armstrong",
       "stable_player_id": null
     },
     "tanner-bruhn": {
       "by_round": {
-        "season-2027-04-12": 2086
+        "season-2027-04-12": 2086,
+        "value-by-year-06-12": 2086
       },
       "name": "Tanner Bruhn",
       "stable_player_id": null
     },
     "taylor-goad": {
       "by_round": {
-        "season-2027-04-12": 708
+        "season-2027-04-12": 708,
+        "value-by-year-06-12": 708
       },
       "name": "Taylor Goad",
       "stable_player_id": null
     },
     "tew-jiath": {
       "by_round": {
-        "season-2027-04-12": 110
+        "season-2027-04-12": 110,
+        "value-by-year-06-12": 110
       },
       "name": "Tew Jiath",
       "stable_player_id": null
     },
     "thomas-burton": {
       "by_round": {
-        "season-2027-04-12": 234
+        "season-2027-04-12": 234,
+        "value-by-year-06-12": 234
       },
       "name": "Thomas Burton",
       "stable_player_id": null
     },
     "thomas-matthews": {
       "by_round": {
-        "season-2027-04-12": 228
+        "season-2027-04-12": 228,
+        "value-by-year-06-12": 228
       },
       "name": "Thomas Matthews",
       "stable_player_id": null
     },
     "thomas-sims": {
       "by_round": {
-        "season-2027-04-12": 558
+        "season-2027-04-12": 558,
+        "value-by-year-06-12": 558
       },
       "name": "Thomas Sims",
       "stable_player_id": null
     },
     "thomas-stewart": {
       "by_round": {
-        "season-2027-04-12": 939
+        "season-2027-04-12": 939,
+        "value-by-year-06-12": 939
       },
       "name": "Thomas Stewart",
       "stable_player_id": null
     },
     "tim-kelly": {
       "by_round": {
-        "season-2027-04-12": 711
+        "season-2027-04-12": 711,
+        "value-by-year-06-12": 711
       },
       "name": "Tim Kelly",
       "stable_player_id": null
     },
     "tim-membrey": {
       "by_round": {
-        "season-2027-04-12": 113
+        "season-2027-04-12": 113,
+        "value-by-year-06-12": 113
       },
       "name": "Tim Membrey",
       "stable_player_id": null
     },
     "tim-taranto": {
       "by_round": {
-        "season-2027-04-12": 2549
+        "season-2027-04-12": 2549,
+        "value-by-year-06-12": 2549
       },
       "name": "Tim Taranto",
       "stable_player_id": null
     },
     "timothy-english": {
       "by_round": {
-        "season-2027-04-12": 3409
+        "season-2027-04-12": 3409,
+        "value-by-year-06-12": 3409
       },
       "name": "Timothy English",
       "stable_player_id": null
     },
     "tobie-travaglia": {
       "by_round": {
-        "season-2027-04-12": 508
+        "season-2027-04-12": 508,
+        "value-by-year-06-12": 508
       },
       "name": "Tobie Travaglia",
       "stable_player_id": null
     },
     "toby-bedford": {
       "by_round": {
-        "season-2027-04-12": 334
+        "season-2027-04-12": 334,
+        "value-by-year-06-12": 334
       },
       "name": "Toby Bedford",
       "stable_player_id": null
     },
     "toby-conway": {
       "by_round": {
-        "season-2027-04-12": 458
+        "season-2027-04-12": 458,
+        "value-by-year-06-12": 458
       },
       "name": "Toby Conway",
       "stable_player_id": null
     },
     "toby-greene": {
       "by_round": {
-        "season-2027-04-12": 789
+        "season-2027-04-12": 789,
+        "value-by-year-06-12": 789
       },
       "name": "Toby Greene",
       "stable_player_id": null
     },
     "toby-krasna": {
       "by_round": {
-        "season-2027-04-12": 1134
+        "season-2027-04-12": 1134,
+        "value-by-year-06-12": 1134
       },
       "name": "Toby Krasna",
       "stable_player_id": null
     },
     "toby-mcmullin": {
       "by_round": {
-        "season-2027-04-12": 143
+        "season-2027-04-12": 143,
+        "value-by-year-06-12": 143
       },
       "name": "Toby McMullin",
       "stable_player_id": null
     },
     "toby-murray": {
       "by_round": {
-        "season-2027-04-12": 233
+        "season-2027-04-12": 233,
+        "value-by-year-06-12": 233
       },
       "name": "Toby Murray",
       "stable_player_id": null
     },
     "toby-nankervis": {
       "by_round": {
-        "season-2027-04-12": 2136
+        "season-2027-04-12": 2136,
+        "value-by-year-06-12": 2136
       },
       "name": "Toby Nankervis",
       "stable_player_id": null
     },
     "toby-pink": {
       "by_round": {
-        "season-2027-04-12": 83
+        "season-2027-04-12": 83,
+        "value-by-year-06-12": 83
       },
       "name": "Toby Pink",
       "stable_player_id": null
     },
     "toby-whan": {
       "by_round": {
-        "season-2027-04-12": 23
+        "season-2027-04-12": 23,
+        "value-by-year-06-12": 23
       },
       "name": "Toby Whan",
       "stable_player_id": null
     },
     "tobyn-murray": {
       "by_round": {
-        "season-2027-04-12": 213
+        "season-2027-04-12": 213,
+        "value-by-year-06-12": 213
       },
       "name": "Tobyn Murray",
       "stable_player_id": null
     },
     "todd-marshall": {
       "by_round": {
-        "season-2027-04-12": 104
+        "season-2027-04-12": 104,
+        "value-by-year-06-12": 104
       },
       "name": "Todd Marshall",
       "stable_player_id": null
     },
     "tom-atkins": {
       "by_round": {
-        "season-2027-04-12": 282
+        "season-2027-04-12": 282,
+        "value-by-year-06-12": 282
       },
       "name": "Tom Atkins",
       "stable_player_id": null
     },
     "tom-barrass": {
       "by_round": {
-        "season-2027-04-12": 46
+        "season-2027-04-12": 46,
+        "value-by-year-06-12": 46
       },
       "name": "Tom Barrass",
       "stable_player_id": null
     },
     "tom-blamires": {
       "by_round": {
-        "season-2027-04-12": 147
+        "season-2027-04-12": 147,
+        "value-by-year-06-12": 147
       },
       "name": "Tom Blamires",
       "stable_player_id": null
     },
     "tom-brown": {
       "by_round": {
-        "season-2027-04-12": 419
+        "season-2027-04-12": 419,
+        "value-by-year-06-12": 419
       },
       "name": "Tom Brown",
       "stable_player_id": null
     },
     "tom-cochrane": {
       "by_round": {
-        "season-2027-04-12": 137
+        "season-2027-04-12": 137,
+        "value-by-year-06-12": 137
       },
       "name": "Tom Cochrane",
       "stable_player_id": null
     },
     "tom-cole": {
       "by_round": {
-        "season-2027-04-12": 87
+        "season-2027-04-12": 87,
+        "value-by-year-06-12": 87
       },
       "name": "Tom Cole",
       "stable_player_id": null
     },
     "tom-de-koning": {
       "by_round": {
-        "season-2027-04-12": 1696
+        "season-2027-04-12": 1696,
+        "value-by-year-06-12": 1696
       },
       "name": "Tom De Koning",
       "stable_player_id": null
     },
     "tom-doedee": {
       "by_round": {
-        "season-2027-04-12": 32
+        "season-2027-04-12": 32,
+        "value-by-year-06-12": 32
       },
       "name": "Tom Doedee",
       "stable_player_id": null
     },
     "tom-green": {
       "by_round": {
-        "season-2027-04-12": 5409
+        "season-2027-04-12": 5409,
+        "value-by-year-06-12": 5409
       },
       "name": "Tom Green",
       "stable_player_id": null
     },
     "tom-gross": {
       "by_round": {
-        "season-2027-04-12": 423
+        "season-2027-04-12": 423,
+        "value-by-year-06-12": 423
       },
       "name": "Tom Gross",
       "stable_player_id": null
     },
     "tom-hanily": {
       "by_round": {
-        "season-2027-04-12": 217
+        "season-2027-04-12": 217,
+        "value-by-year-06-12": 217
       },
       "name": "Tom Hanily",
       "stable_player_id": null
     },
     "tom-lynch-1": {
       "by_round": {
-        "season-2027-04-12": 10
+        "season-2027-04-12": 10,
+        "value-by-year-06-12": 10
       },
       "name": "Tom Lynch",
       "stable_player_id": null
     },
     "tom-mccarthy": {
       "by_round": {
-        "season-2027-04-12": 1441
+        "season-2027-04-12": 1441,
+        "value-by-year-06-12": 1441
       },
       "name": "Tom McCarthy",
       "stable_player_id": null
     },
     "tom-mccartin": {
       "by_round": {
-        "season-2027-04-12": 1505
+        "season-2027-04-12": 1505,
+        "value-by-year-06-12": 1505
       },
       "name": "Tom McCartin",
       "stable_player_id": null
     },
     "tom-papley": {
       "by_round": {
-        "season-2027-04-12": 546
+        "season-2027-04-12": 546,
+        "value-by-year-06-12": 546
       },
       "name": "Tom Papley",
       "stable_player_id": null
     },
     "tom-powell": {
       "by_round": {
-        "season-2027-04-12": 1907
+        "season-2027-04-12": 1907,
+        "value-by-year-06-12": 1907
       },
       "name": "Tom Powell",
       "stable_player_id": null
     },
     "tom-sparrow": {
       "by_round": {
-        "season-2027-04-12": 1199
+        "season-2027-04-12": 1199,
+        "value-by-year-06-12": 1199
       },
       "name": "Tom Sparrow",
       "stable_player_id": null
     },
     "touk-miller": {
       "by_round": {
-        "season-2027-04-12": 2527
+        "season-2027-04-12": 2527,
+        "value-by-year-06-12": 2527
       },
       "name": "Touk Miller",
       "stable_player_id": null
     },
     "trent-rivers": {
       "by_round": {
-        "season-2027-04-12": 1557
+        "season-2027-04-12": 1557,
+        "value-by-year-06-12": 1557
       },
       "name": "Trent Rivers",
       "stable_player_id": null
     },
     "tristan-xerri": {
       "by_round": {
-        "season-2027-04-12": 7410
+        "season-2027-04-12": 7410,
+        "value-by-year-06-12": 7410
       },
       "name": "Tristan Xerri",
       "stable_player_id": null
     },
     "ty-gallop": {
       "by_round": {
-        "season-2027-04-12": 1180
+        "season-2027-04-12": 1180,
+        "value-by-year-06-12": 1180
       },
       "name": "Ty Gallop",
       "stable_player_id": null
     },
     "tyan-prindable": {
       "by_round": {
-        "season-2027-04-12": 355
+        "season-2027-04-12": 355,
+        "value-by-year-06-12": 355
       },
       "name": "Tyan Prindable",
       "stable_player_id": null
     },
     "tylah-williams": {
       "by_round": {
-        "season-2027-04-12": 195
+        "season-2027-04-12": 195,
+        "value-by-year-06-12": 195
       },
       "name": "Tylah Williams",
       "stable_player_id": null
     },
     "tylar-young": {
       "by_round": {
-        "season-2027-04-12": 362
+        "season-2027-04-12": 362,
+        "value-by-year-06-12": 362
       },
       "name": "Tylar Young",
       "stable_player_id": null
     },
     "tyler-sellers": {
       "by_round": {
-        "season-2027-04-12": 71
+        "season-2027-04-12": 71,
+        "value-by-year-06-12": 71
       },
       "name": "Tyler Sellers",
       "stable_player_id": null
     },
     "tyrell-dewar": {
       "by_round": {
-        "season-2027-04-12": 102
+        "season-2027-04-12": 102,
+        "value-by-year-06-12": 102
       },
       "name": "Tyrell Dewar",
       "stable_player_id": null
     },
     "tyson-bradley": {
       "by_round": {
-        "season-2027-04-12": 657
+        "season-2027-04-12": 657,
+        "value-by-year-06-12": 657
       },
       "name": "Tyson Bradley",
       "stable_player_id": null
     },
     "vigo-visentini": {
       "by_round": {
-        "season-2027-04-12": 273
+        "season-2027-04-12": 273,
+        "value-by-year-06-12": 273
       },
       "name": "Vigo Visentini",
       "stable_player_id": null
     },
     "wade-derksen": {
       "by_round": {
-        "season-2027-04-12": 224
+        "season-2027-04-12": 224,
+        "value-by-year-06-12": 224
       },
       "name": "Wade Derksen",
       "stable_player_id": null
     },
     "wayne-milera": {
       "by_round": {
-        "season-2027-04-12": 1704
+        "season-2027-04-12": 1704,
+        "value-by-year-06-12": 1704
       },
       "name": "Wayne Milera",
       "stable_player_id": null
     },
     "wil-antrobus": {
       "by_round": {
-        "season-2027-04-12": 564
+        "season-2027-04-12": 564,
+        "value-by-year-06-12": 564
       },
       "name": "Wil Antrobus",
       "stable_player_id": null
     },
     "wil-dawson": {
       "by_round": {
-        "season-2027-04-12": 396
+        "season-2027-04-12": 396,
+        "value-by-year-06-12": 396
       },
       "name": "Wil Dawson",
       "stable_player_id": null
     },
     "wil-malady": {
       "by_round": {
-        "season-2027-04-12": 634
+        "season-2027-04-12": 634,
+        "value-by-year-06-12": 634
       },
       "name": "Wil Malady",
       "stable_player_id": null
     },
     "wil-parker": {
       "by_round": {
-        "season-2027-04-12": 67
+        "season-2027-04-12": 67,
+        "value-by-year-06-12": 67
       },
       "name": "Wil Parker",
       "stable_player_id": null
     },
     "wil-powell": {
       "by_round": {
-        "season-2027-04-12": 867
+        "season-2027-04-12": 867,
+        "value-by-year-06-12": 867
       },
       "name": "Wil Powell",
       "stable_player_id": null
     },
     "will-ashcroft": {
       "by_round": {
-        "season-2027-04-12": 7700
+        "season-2027-04-12": 7700,
+        "value-by-year-06-12": 7700
       },
       "name": "Will Ashcroft",
       "stable_player_id": null
     },
     "will-darcy": {
       "by_round": {
-        "season-2027-04-12": 257
+        "season-2027-04-12": 257,
+        "value-by-year-06-12": 257
       },
       "name": "Will Darcy",
       "stable_player_id": null
     },
     "will-day": {
       "by_round": {
-        "season-2027-04-12": 1749
+        "season-2027-04-12": 1749,
+        "value-by-year-06-12": 1749
       },
       "name": "Will Day",
       "stable_player_id": null
     },
     "will-edwards": {
       "by_round": {
-        "season-2027-04-12": 241
+        "season-2027-04-12": 241,
+        "value-by-year-06-12": 241
       },
       "name": "Will Edwards",
       "stable_player_id": null
     },
     "will-graham": {
       "by_round": {
-        "season-2027-04-12": 1356
+        "season-2027-04-12": 1356,
+        "value-by-year-06-12": 1356
       },
       "name": "Will Graham",
       "stable_player_id": null
     },
     "will-green": {
       "by_round": {
-        "season-2027-04-12": 724
+        "season-2027-04-12": 724,
+        "value-by-year-06-12": 724
       },
       "name": "Will Green",
       "stable_player_id": null
     },
     "will-hayes-b": {
       "by_round": {
-        "season-2027-04-12": 242
+        "season-2027-04-12": 242,
+        "value-by-year-06-12": 242
       },
       "name": "Will Hayes",
       "stable_player_id": null
     },
     "will-hayward": {
       "by_round": {
-        "season-2027-04-12": 294
+        "season-2027-04-12": 294,
+        "value-by-year-06-12": 294
       },
       "name": "Will Hayward",
       "stable_player_id": null
     },
     "will-lewis": {
       "by_round": {
-        "season-2027-04-12": 106
+        "season-2027-04-12": 106,
+        "value-by-year-06-12": 106
       },
       "name": "Will Lewis",
       "stable_player_id": null
     },
     "will-mclachlan": {
       "by_round": {
-        "season-2027-04-12": 105
+        "season-2027-04-12": 105,
+        "value-by-year-06-12": 105
       },
       "name": "Will McLachlan",
       "stable_player_id": null
     },
     "will-setterfield": {
       "by_round": {
-        "season-2027-04-12": 1029
+        "season-2027-04-12": 1029,
+        "value-by-year-06-12": 1029
       },
       "name": "Will Setterfield",
       "stable_player_id": null
     },
     "willem-drew": {
       "by_round": {
-        "season-2027-04-12": 634
+        "season-2027-04-12": 634,
+        "value-by-year-06-12": 634
       },
       "name": "Willem Drew",
       "stable_player_id": null
     },
     "willem-duursma": {
       "by_round": {
-        "season-2027-04-12": 3735
+        "season-2027-04-12": 3735,
+        "value-by-year-06-12": 3735
       },
       "name": "Willem Duursma",
       "stable_player_id": null
     },
     "william-mccabe": {
       "by_round": {
-        "season-2027-04-12": 352
+        "season-2027-04-12": 352,
+        "value-by-year-06-12": 352
       },
       "name": "William McCabe",
       "stable_player_id": null
     },
     "xavier-bamert": {
       "by_round": {
-        "season-2027-04-12": 423
+        "season-2027-04-12": 423,
+        "value-by-year-06-12": 423
       },
       "name": "Xavier Bamert",
       "stable_player_id": null
     },
     "xavier-duursma": {
       "by_round": {
-        "season-2027-04-12": 251
+        "season-2027-04-12": 251,
+        "value-by-year-06-12": 251
       },
       "name": "Xavier Duursma",
       "stable_player_id": null
     },
     "xavier-ladbrook": {
       "by_round": {
-        "season-2027-04-12": 461
+        "season-2027-04-12": 461,
+        "value-by-year-06-12": 461
       },
       "name": "Xavier Ladbrook",
       "stable_player_id": null
     },
     "xavier-lindsay": {
       "by_round": {
-        "season-2027-04-12": 1439
+        "season-2027-04-12": 1439,
+        "value-by-year-06-12": 1439
       },
       "name": "Xavier Lindsay",
       "stable_player_id": null
     },
     "xavier-o-halloran": {
       "by_round": {
-        "season-2027-04-12": 48
+        "season-2027-04-12": 48,
+        "value-by-year-06-12": 48
       },
       "name": "Xavier O'Halloran",
       "stable_player_id": null
     },
     "xavier-taylor": {
       "by_round": {
-        "season-2027-04-12": 854
+        "season-2027-04-12": 854,
+        "value-by-year-06-12": 854
       },
       "name": "Xavier Taylor",
       "stable_player_id": null
     },
     "zac-bailey": {
       "by_round": {
-        "season-2027-04-12": 3379
+        "season-2027-04-12": 3379,
+        "value-by-year-06-12": 3379
       },
       "name": "Zac Bailey",
       "stable_player_id": null
     },
     "zac-banch": {
       "by_round": {
-        "season-2027-04-12": 108
+        "season-2027-04-12": 108,
+        "value-by-year-06-12": 108
       },
       "name": "Zac Banch",
       "stable_player_id": null
     },
     "zac-mccarthy": {
       "by_round": {
-        "season-2027-04-12": 149
+        "season-2027-04-12": 149,
+        "value-by-year-06-12": 149
       },
       "name": "Zac McCarthy",
       "stable_player_id": null
     },
     "zac-taylor": {
       "by_round": {
-        "season-2027-04-12": 266
+        "season-2027-04-12": 266,
+        "value-by-year-06-12": 266
       },
       "name": "Zac Taylor",
       "stable_player_id": null
     },
     "zach-guthrie": {
       "by_round": {
-        "season-2027-04-12": 366
+        "season-2027-04-12": 366,
+        "value-by-year-06-12": 366
       },
       "name": "Zach Guthrie",
       "stable_player_id": null
     },
     "zach-reid": {
       "by_round": {
-        "season-2027-04-12": 1365
+        "season-2027-04-12": 1365,
+        "value-by-year-06-12": 1365
       },
       "name": "Zach Reid",
       "stable_player_id": null
     },
     "zach-stevens": {
       "by_round": {
-        "season-2027-04-12": 184
+        "season-2027-04-12": 184,
+        "value-by-year-06-12": 184
       },
       "name": "Zach Stevens",
       "stable_player_id": null
     },
     "zachary-merrett": {
       "by_round": {
-        "season-2027-04-12": 2526
+        "season-2027-04-12": 2526,
+        "value-by-year-06-12": 2526
       },
       "name": "Zachary Merrett",
       "stable_player_id": null
     },
     "zak-butters": {
       "by_round": {
-        "season-2027-04-12": 6698
+        "season-2027-04-12": 6698,
+        "value-by-year-06-12": 6698
       },
       "name": "Zak Butters",
       "stable_player_id": null
     },
     "zak-evans": {
       "by_round": {
-        "season-2027-04-12": 113
+        "season-2027-04-12": 113,
+        "value-by-year-06-12": 113
       },
       "name": "Zak Evans",
       "stable_player_id": null
     },
     "zak-johnson": {
       "by_round": {
-        "season-2027-04-12": 419
+        "season-2027-04-12": 419,
+        "value-by-year-06-12": 419
       },
       "name": "Zak Johnson",
       "stable_player_id": null
     },
     "zane-duursma": {
       "by_round": {
-        "season-2027-04-12": 439
+        "season-2027-04-12": 439,
+        "value-by-year-06-12": 439
       },
       "name": "Zane Duursma",
       "stable_player_id": null
     },
     "zane-peucker": {
       "by_round": {
-        "season-2027-04-12": 323
+        "season-2027-04-12": 323,
+        "value-by-year-06-12": 323
       },
       "name": "Zane Peucker",
       "stable_player_id": null
     },
     "zane-zakostelsky": {
       "by_round": {
-        "season-2027-04-12": 245
+        "season-2027-04-12": 245,
+        "value-by-year-06-12": 245
       },
       "name": "Zane Zakostelsky",
       "stable_player_id": null
     },
     "zeke-uwland": {
       "by_round": {
-        "season-2027-04-12": 1939
+        "season-2027-04-12": 1939,
+        "value-by-year-06-12": 1939
       },
       "name": "Zeke Uwland",
       "stable_player_id": null

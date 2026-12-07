@@ -1,0 +1,13 @@
+$ python3 ui/tools/ownership_store_apply.py verify
+(cwd /home/user/afl-rl-engine)
+
+  store file                             1946f2b88f2050e61c50a8d0263fbd4a
+  expected_boot.store                    1946f2b88f2050e61c50a8d0263fbd4a
+  release_contract.identities.store      1946f2b88f2050e61c50a8d0263fbd4a
+  season_state.source_store_md5          1946f2b88f2050e61c50a8d0263fbd4a
+  rl_app_data.json.srcmd5.source_md5     1946f2b88f2050e61c50a8d0263fbd4a
+  board_view_working.stamp.store_md5     1946f2b88f2050e61c50a8d0263fbd4a
+  v0.js.stamp.store                      1946f2b88f2050e61c50a8d0263fbd4a
+  seven-way store coherence: PASS
+
+[exit 0]
