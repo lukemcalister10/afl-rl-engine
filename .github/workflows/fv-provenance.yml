@@ -46,9 +46,10 @@ jobs:
 
   fv-provenance:
     runs-on: ubuntu-24.04
-    # 60, was 30 (2026-12-07): the suite ran 28-29 min and the rollover push crossed 30; the player card's
-    # year-by-year pass adds ~7 min to each fresh export (a CI runner keeps no saved pass).
-    timeout-minutes: 60
+    # 90, was 30 (2026-12-07): the suite ran 28-29 min and the rollover push crossed 30; the player card's
+    # year-by-year pass then pushed it past 60 (several full exports, each paying the pass). The writable home above
+    # lets only the first pay it. The pass leaves every build when past seasons are frozen (docs/plan/WORKLIST.md).
+    timeout-minutes: 90
     env:
       RL_REPO: ${{ github.workspace }}
       CLAUDE_PROJECT_DIR: ${{ github.workspace }}
@@ -74,6 +75,11 @@ jobs:
       - name: Create engine absolute-path root (/home/claude/...)
         # The engine hard-codes /home/claude/... absolute paths for the frozen pkls + vendored unidecode.
         run: sudo mkdir -p /home/claude && sudo chown -R "$USER":"$USER" /home/claude
+
+      - name: Writable home for the saved year-by-year pass (/home/user/.landing_proof_stash/vyears)
+        # rl_export saves the player card's year-by-year pass there and reuses it (40-player sentinel) while its
+        # inputs stand still; without a writable /home/user every export in this suite paid the full pass.
+        run: sudo mkdir -p /home/user && sudo chown -R "$USER":"$USER" /home/user
 
       - name: Provision pinned env (setup_env.sh)
         # The board is only reproducible on the pinned numpy/scipy/sklearn wheels (item 392); the suite

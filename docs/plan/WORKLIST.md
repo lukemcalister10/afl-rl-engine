@@ -9,7 +9,7 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
 - [ ] CI has been red on main since the rollover push (d1774541): final-integration failed on round-0 checks (fixed
       in 42d133c5, with invariant_proof's lens years, which the rollover spec's own gate list had left out);
       fv-provenance hit its 30-minute limit (it ran 28-29 min before; the year-by-year pass adds ~7 min per fresh
-      CI build). fv-provenance timeout-minutes 30 -> 60 (with this file). Confirm CI green on the push.
+      CI build). Raise fv-provenance timeout-minutes 30 -> 60 after the card lands; confirm CI green on the push.
 - [x] Lander round-0 fixes so any landing can pass its self-test on a 2027 tree: 401af6dd, d16e8bf2.
 
 ## Next: the in-season act (owner word 2026-12-06: "do 1-4 after this")
@@ -26,7 +26,9 @@ One act, one movers list for owner approval:
 - [ ] Check briefs P5-3 and P5-6 against items 1 and 4 before building, so the same code is not done twice.
 
 ## Before 2027 round 1
-- [ ] Seeding: every active player gets a 0-game 2027 row (owner: "A measured first looks good", 2026-12-07; his
+- [x] Seeding LANDED 48bbafd6 (store a272e1df, board 6f43b14a unmoved, 798 rows). Its gate found the Draft Day data
+      reading 2026 as the current season and a rounding split in its maturity threshold: fixed e2f4bdfe.
+      Was: every active player gets a 0-game 2027 row (owner: "A measured first looks good", 2026-12-07; his
       ruling 2026-11-18 (c)). MEASURED: board byte-identical at round 0 (6f43b14a, 798 rows seeded) AND at a
       synthetic mid-season (round 12, half the players with 11 games: e123628b both ways). Lands as a
       store-only act, board unmoved. Mid-season adds (MSD/signings) need their row added with them.
@@ -75,4 +77,5 @@ One act, one movers list for owner approval:
 
 ## Done this stretch
 - Player card value by year landed fd594d07; lander round-0 fixes 401af6dd, d16e8bf2; 2027 checks 42d133c5.
+- 2027 season rows seeded 48bbafd6; Draft Day season/threshold fix e2f4bdfe.
 - 2027 rollover landed d1774541 (board f3226fb5); five rollover gates restated 115a7ea1.
