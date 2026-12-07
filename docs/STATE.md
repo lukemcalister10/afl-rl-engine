@@ -20,7 +20,7 @@ measurement made while this file was written, not a claim carried over from the 
 | identity | pinned value | carrier | re-hashed from | verdict |
 |---|---|---|---|---|
 | board | `6f43b14ab61d53cf87d7bf4b135bb1c8` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
-| store | `1946f2b88f2050e61c50a8d0263fbd4a` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
+| store | `a272e1df1048ac7d9cb51eb515d4472d` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
 | engine_head | `a73defaa3b1527660b802fec327c8060` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
 | rl_model | `a6a50e3177dfa64e250ac0d50db93328` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
 | balanced_board_md5 | `f4126b629ea4d4135b4c0ad0f1b29508` | data/expected_boot.json | (no in-tree artifact) | not in tree |
@@ -29,7 +29,7 @@ measurement made while this file was written, not a claim carried over from the 
 
 | release fact | value | carrier |
 |---|---|---|
-| contract seal | `43bdc9ce2dd5d2f6001bf237b57854b63773dd3536f1d6c45d49c7d2676e4649` | data/release_contract.json:contract_sha256 |
+| contract seal | `b78f2378825d822ff1f7d9bd5352e5dc5ac6443589f9566c47c5ac2c92e9e3f3` | data/release_contract.json:contract_sha256 |
 | config seal | `0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93` | data/release_contract.json:config_sha256 |
 | release version | v2.11-final-rc1-PROVISIONAL | data/release_contract.json:release_version |
 | round (as_of_round) | 0 | data/release_contract.json:as_of_round |
@@ -72,7 +72,7 @@ gate claimed by name (process law P5).
 
 | field | value |
 |---|---|
-| generated at commit | `42d133c5b80a1bd284f18b3f2cab2948e3317dc7` |
+| generated at commit | `e2f4bdfe48ec160fb21f8955d9761ded1885b054` |
 | tool | `tools/landing/state.py` |
 | written by | land lever (step `state`) · land round (step `state`) · python3 -m tools.landing.state write |
 | freshness gate | `acceptance::state_file` — regenerates this file on the current tree and compares byte-for-byte |

@@ -1,0 +1,41 @@
+====================================================================================================
+CLAIMS CHECK — 2027 SEASON ROWS SEEDED: every active player (798) gets a 0-game 2027 season row carrying his 2027 eligibility, so the weekly import adds each game to a row that already exists. No value moves: the board is predicted byte-identical (measured at round 0 and at a synthetic mid-season).
+  act type   : store-edit
+  date       : 2026-12-07   base: e2f4bdfe48ec160fb21f8955d9761ded1885b054
+  owner word : Owner, 2026-11-18 ruling (c): "Every active player gets a 2027 season entry: the rollover seeds a 0-game 2027 row on every non-retired row ... Measure the board effect of the seeded rows and show it"; 2026-12-07: "A measured first looks good."
+  tree       : /home/user/afl-rl-engine
+====================================================================================================
+  ACTIVATION  day0_rebase                              off
+
+  OK   file_md5     the published board of record                  md5 6f43b14ab61d53cf87d7bf4b135bb1c8 (claimed 6f43b14ab61d53cf87d7bf4b135bb1c8)
+  OK   file_md5     the store                                      md5 a272e1df1048ac7d9cb51eb515d4472d (claimed a272e1df1048ac7d9cb51eb515d4472d)
+  OK   json_field   expected_boot.board                            board = '6f43b14ab61d53cf87d7bf4b135bb1c8' (claimed '6f43b14ab61d53cf87d7bf4b135bb1c8')
+  OK   json_field   expected_boot.engine_head                      engine_head = 'a73defaa3b1527660b802fec327c8060' (claimed 'a73defaa3b1527660b802fec327c8060')
+  OK   json_field   the round, HELD by a store edit                as_of_round = 0 (claimed 0)
+  OK   json_field   the release seal                               contract_sha256 = 'b78f2378825d822ff1f7d9bd5352e5dc5ac6443589f9566c47c5ac2c92e9e3f3' (claimed 'b78f2378825d822ff1f7d9bd5352e5dc5ac6443589f9566c47c5ac2c92e9e3f3')
+  OK   board_count  board rows                                     active.rows = 798 (claimed 798)
+  OK   gate         release_manifest_check                         exit 0 (expected PASS)
+  OK   gate         release_contract_check                         exit 0 (expected PASS)
+  OK   gate         acceptance_runner                              exit 0 (expected PASS)
+  OK   gate         movers_transition                              exit 0 (expected PASS)
+  OK   gate         finals_report                                  exit 0 (expected PASS)
+  OK   gate         board_invariants                               exit 0 (expected PASS)
+  OK   gate         movers_ui                                      exit 0 (expected PASS)
+  OK   gate         ui_222_items                                   exit 0 (expected PASS)
+  OK   gate         ui_defects_2026_08_21                          exit 0 (expected PASS)
+  OK   gate         universe                                       exit 0 (expected PASS)
+  OK   gate         draftday                                       exit 0 (expected PASS)
+  OK   gate         pickvalue                                      exit 0 (expected PASS)
+  OK   gate         release_seam                                   exit 0 (expected PASS)
+  OK   gate         adoption_gate                                  exit 0 (expected PASS)
+  OK   gate         club_totals_parity                             exit 0 (expected PASS)
+  OK   gate         counting_rule                                  exit 0 (expected PASS)
+  OK   gate         ownership_sidecar                              exit 0 (expected PASS)
+  OK   gate         ownership_single_source                        exit 0 (expected PASS)
+  OK   gate         responsive_layout                              exit 0 (expected PASS)
+  OK   gate         extract_seam                                   exit 0 (expected PASS)
+  OK   gate         club_curve_provenance                          exit 0 (expected PASS)
+  OK   unmoved      BYTE-UNMOVED by this store-edit                md5 226b73ff64e6a6967103bfee788848a0 (claimed 226b73ff64e6a6967103bfee788848a0)
+
+CLAIMS: 29 of 29 verified against the tree; 0 shape problem(s)
+VERDICT: GREEN — every claim recomputed and held
