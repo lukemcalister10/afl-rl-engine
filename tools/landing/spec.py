@@ -197,7 +197,9 @@ def _validate_round(doc):
     if not isinstance(rnd, dict):
         bad.append('round must be an object: {"number", "scores", "arming", "identity_overrides"}')
         return bad
-    if not str(rnd.get('number') or '').isdigit():
+    # `is None`, never `or ''`: round 0 is a real round (the season's opening state after a rollover), and
+    # `0 or ''` read it as missing — which refused the self-test's round rehearsal on every 2027 tree (2026-12-07).
+    if rnd.get('number') is None or not str(rnd.get('number')).isdigit():
         bad.append('round.number is required and must be the round being applied')
 
     scores = rnd.get('scores')

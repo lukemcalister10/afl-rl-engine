@@ -3719,7 +3719,10 @@ def advance(ctx):
     # `round_mismatch` fault injects INTO A VALIDATED SPEC, mid-flight. Without this the fault is
     # no longer a mismatch at all: min(99, 24) is 24, the tree is at 24, and the postcondition
     # below happily agrees. The step that owns the round asserts the round.
-    if n > FINALS_FEED_CEILING or n < 1:
+    # The floor is 1 for a round that APPLIES scores; a REHEARSAL (no scores) holds the round the tree stands on,
+    # and after a rollover that is round 0 — refused here until 2026-12-07, which failed the self-test's round
+    # rehearsal on every 2027 tree.
+    if n > FINALS_FEED_CEILING or n < (1 if rnd.get('scores') else 0):
         raise StepError('the act declares round %d. The season runs to feed round %d (the Grand '
                         'Final); there is no week past it, and the calendar hold must never be '
                         'read as licence for any number above %d to name a tree standing at %d.'
@@ -4038,6 +4041,14 @@ def movers_page(ctx):
     n = int(ctx.spec['round']['number'])
     rep_rel = 'engine/rl_after/ingestion/movers/movers_R%d.json' % n
     rep_path = _p(ctx, rep_rel)
+    # ROUND 0 HAS NO PAGE (2026-12-07). After a rollover the tree stands on round 0 of the new season: no round
+    # has been applied, so no report of record exists (the previous season's reports are archived with it). A
+    # REHEARSAL (no scores) standing there renders nothing and says so; a round that applies scores never
+    # reaches this, because the advance step refuses round 0 for it.
+    if n == 0 and not ctx.spec['round'].get('scores'):
+        ctx.log('round 0 REHEARSAL: no round of this season has been applied, so there is no movers report '
+                'of record and no page to render.')
+        return {'rendered': False, 'round': 0, 'reason': 'season opening: no report before round 1'}
     if not os.path.isfile(rep_path):
         raise StepError('there is no movers report of record at %s. The page is RENDERED FROM the '
                         'report the advance transaction wrote; it is never composed from the board.'
