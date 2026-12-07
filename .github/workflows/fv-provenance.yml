@@ -46,7 +46,9 @@ jobs:
 
   fv-provenance:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 60, was 30 (2026-12-07): the suite ran 28-29 min and the rollover push crossed 30; the player card's
+    # year-by-year pass adds ~7 min to each fresh export (a CI runner keeps no saved pass).
+    timeout-minutes: 60
     env:
       RL_REPO: ${{ github.workspace }}
       CLAUDE_PROJECT_DIR: ${{ github.workspace }}
