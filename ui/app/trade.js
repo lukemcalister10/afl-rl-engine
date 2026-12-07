@@ -389,7 +389,9 @@ MD.trade = (function () {
           if (year != null) return null;                       // two years is not a query anyone means
           year = nn; continue;
         }
-        if (t.length === 2 && base != null && years.indexOf(2000 + nn) !== -1 && 2000 + nn !== base) {
+        // the base year too (2026-12-07, owner agreed): "hawthorn 27" / "27 1st" name the base year's picks; a bare
+        // "27" still resolves to pick 27 below, because only a club or a round makes it a year.
+        if (t.length === 2 && base != null && years.indexOf(2000 + nn) !== -1) {
           if (dual != null) return null;
           dual = nn; continue;                                 // year-or-ordinal; resolved below
         }
@@ -462,7 +464,9 @@ MD.trade = (function () {
          a number, so it is offered under its number rather than as a club/round concept. */
       ledger().assets.forEach(function (a) {
         if (out.length >= PICK_ROWS) return;
-        if (a.n != null && pq.club == null) return;   // base-year rows answer a club query, not a bare round
+        // A BASE-YEAR ROW answers a club query or a ROUND query ("2027 1st" lists every club's 2027 first, owner
+        // agreed 2026-12-07), under its number; a bare later year ("2028") still lists only that year.
+        if (a.n != null && pq.club == null && pq.round == null) return;
         if (pq.year != null && a.year !== pq.year) return;
         if (pq.round != null && a.round !== pq.round) return;
         if (pq.club != null && !clubHit(a, pq.club)) return;

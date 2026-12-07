@@ -524,6 +524,23 @@ section("(b2) trade — future picks are club + year + round, never an ordinal (
         futureIn("hawthorn " + FY2).every(function (r) { return r.year === FY; }),
     "…but '" + FY2 + "' beside a club is the year, because nothing else it could be is on offer");
 
+  /* THE BASE YEAR BY ROUND (owner agreed 2026-12-07): "2027 1st" lists every club's base-year first, each under
+     its NUMBER (the base year's own language), and "hawthorn 27" is that club's base-year holding. */
+  var B2 = String(base).slice(2);
+  var baseR1 = picksIn(base + " 1st");
+  var ledgerBaseR1 = priced.filter(function (p) { return p.year === base && p.round === 1; });
+  check(baseR1.length === ledgerBaseR1.length && baseR1.length > 1 &&
+        baseR1.every(function (r) { return r.year === base && r.n >= 1 && r.n <= 64; }),
+    "'" + base + " 1st' lists every club's " + base + " first, each named by its pick number",
+    baseR1.length + " of " + ledgerBaseR1.length);
+  check(Object.keys(baseR1.reduce(function (s, r) { s[r.n] = 1; return s; }, {})).length === baseR1.length,
+    "…one row per pick, none twice");
+  check(picksIn(B2 + " 1st").map(function (r) { return r.n; }).join() === baseR1.map(function (r) { return r.n; }).join(),
+    "…and '" + B2 + " 1st' is the same query");
+  check(picksIn("hawthorn " + B2).map(function (r) { return r.n; }).join() ===
+        picksIn("hawthorn " + base).map(function (r) { return r.n; }).join() && picksIn("hawthorn " + B2).length > 0,
+    "'hawthorn " + B2 + "' is Hawthorn's " + base + " holding, as 'hawthorn " + base + "' is");
+
   /* ---- item 6: "PICK XX" FINDS THE PICK, AND "PICK" LISTS PICKS ------------------------------ */
   var asWords = T.matchItems("pick 62"), asDigits = T.matchItems("62");
   check(JSON.stringify(asWords) === JSON.stringify(asDigits),
