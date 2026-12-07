@@ -267,11 +267,14 @@ def main():
     vis2 = [p for p in lp if p['lens'] == 2 and not p.get('residual')]
     # EVERY CLASS NOT YET ON THE BOARD RIDES THE LENS (owner ruling 2026-10-13/14, landed 8686f4b8): the +1
     # view carries the 2027 class; the +2 view carries 2027 AND 2028 — 64 picks per class.
-    CLASSES = {1: (2027,), 2: (2027, 2028)}
-    ck('(12) exactly 64 visible 2027 national-draft placeholders (+1)', len(vis1) == 64, len(vis1))
-    ck('(12) exactly 64 visible placeholders per class on +2 (2027 and 2028)',
+    # The classes follow the board's base year (restated 2026-12-07, the 2027 rollover: was the literal
+    # {1: (2027,), 2: (2027, 2028)}, true only while the base year was 2026).
+    _B = int(F['BASE_YEAR'])
+    CLASSES = {1: (_B + 1,), 2: (_B + 1, _B + 2)}
+    ck('(12) exactly 64 visible %d national-draft placeholders (+1)' % (_B + 1), len(vis1) == 64, len(vis1))
+    ck('(12) exactly 64 visible placeholders per class on +2 (%d and %d)' % (_B + 1, _B + 2),
        len(vis2) == 128 and all(sum(1 for p in vis2 if p['labelYear'] == y) == 64 for y in CLASSES[2]), len(vis2))
-    ck('(12) all visible labelYear correct (+1: 2027; +2: 2027/2028)',
+    ck('(12) all visible labelYear correct (+1: %d; +2: %d/%d)' % (_B + 1, _B + 1, _B + 2),
        all(p['labelYear'] in CLASSES[1] for p in vis1) and all(p['labelYear'] in CLASSES[2] for p in vis2))
     ck('(12) zero visible future placeholders on the current player ladder',
        not any(p.get('asset') == 'pick' for p in fa) and not any('pick' in (p.get('kind') or '') for p in fa))

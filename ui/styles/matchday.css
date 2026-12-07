@@ -394,14 +394,16 @@ h2.sec .meta{color:var(--faint);font-family:var(--mono);letter-spacing:0;text-tr
 /* ---- #139 item 3: the player card's weekly history ---- */
 .histwrap{margin-top:8px;overflow-x:auto}          /* wide table scrolls in its own region, never the page */
 .histtbl{width:100%;border-collapse:collapse;font-size:12px;min-width:34rem}
-.histtbl th{font-family:var(--cond);font-weight:700;font-size:10px;letter-spacing:.16em;
+/* the card's value-by-year table: the history table's look, three columns, so no scroll width */
+.yeartbl{width:100%;border-collapse:collapse;font-size:12px}
+.histtbl th,.yeartbl th{font-family:var(--cond);font-weight:700;font-size:10px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--faint);text-align:left;padding:6px 8px;
   border-bottom:1px solid var(--edge);white-space:nowrap}
-.histtbl th.num,.histtbl td.num{text-align:right}
-.histtbl td{padding:7px 8px;border-bottom:1px solid var(--edge);color:var(--text);
+.histtbl th.num,.histtbl td.num,.yeartbl th.num,.yeartbl td.num{text-align:right}
+.histtbl td,.yeartbl td{padding:7px 8px;border-bottom:1px solid var(--edge);color:var(--text);
   font-family:var(--mono);white-space:nowrap}
-.histtbl tbody tr:hover{background:var(--card-2)}
-.histtbl .hpt{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+.histtbl tbody tr:hover,.yeartbl tbody tr:hover{background:var(--card-2)}
+.histtbl .hpt,.yeartbl .hpt{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   color:var(--dim);white-space:normal}
 /* the out-of-round restructure point is visibly not a week of football */
 .histtbl tr.hmodel{background:rgba(200,240,74,.045)}

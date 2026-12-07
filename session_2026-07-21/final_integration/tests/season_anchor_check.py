@@ -160,9 +160,12 @@ def check_current_round(root=None):
                    and sm.get('derivation_policy_id') == S.policy_id(),
                    S.policy_id()[:12]))
     # The two are distinct concepts and must not be silently collapsed into one dial.
+    # ROUND 0 (2026-12-07, the 2027 rollover): before any round both are 0 by their own derivations (no round
+    # elapsed, no game played), so they cannot differ; distinctness is asserted from round 1 on.
     checks.append(('current round R%d: calendar_progress and exposure_pace are DISTINCT concepts, separately '
-                   'derived' % rnd,
-                   derived['calendar_progress'] != derived['exposure_pace'],
+                   'derived (both 0 at round 0, before any round)' % rnd,
+                   (derived['calendar_progress'] != derived['exposure_pace']) if rnd > 0 else
+                   (derived['calendar_progress'] == 0.0 and derived['exposure_pace'] == 0.0),
                    '%s vs %s' % (derived['calendar_progress'], derived['exposure_pace'])))
     return checks, derived
 

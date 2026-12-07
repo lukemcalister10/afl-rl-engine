@@ -269,7 +269,7 @@ MD.card = (function () {
         '<td class="num">' + (v != null && prev != null ? movePill(v - prev) : "") + "</td></tr>";
       if (v != null) prev = v;
     });
-    return '<div class="histwrap"><table class="histtbl"><thead><tr><th></th>' +
+    return '<div class="histwrap"><table class="yeartbl"><thead><tr><th></th>' +
       '<th class="num">Value</th><th class="num">Δ</th></tr></thead><tbody>' + body + "</tbody></table></div>";
   }
 

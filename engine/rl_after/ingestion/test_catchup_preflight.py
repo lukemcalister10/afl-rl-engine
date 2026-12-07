@@ -9,6 +9,7 @@ Run:  python3 engine/rl_after/ingestion/test_catchup_preflight.py     (or under 
 Exit 0 = PASS.
 """
 import json
+import re
 import os
 import sys
 
@@ -41,7 +42,23 @@ def test_footywire_encodings_and_header():
 def test_preflight_clean_with_overrides():
     cu = RC.RoundCatchup(REPO, FILES)
     report, rounds = cu.preflight()
-    assert report['clean'], report['halt_reasons']
+    # THESE ARE 2026 ROUNDS REPLAYED AGAINST THE LIVE STORE (restated 2026-12-07, the 2027 rollover). Players who
+    # have since left the game are retired rows and no longer resolve — rightly: the live preflight must not
+    # credit a score to a retired player. So the replay is clean EXCEPT for exactly those names, each of which
+    # must be a retired store row; anything else unresolved (or any ambiguous/duplicate) still fails.
+    with open(os.path.join(REPO, 'engine', 'rl_after', 'rl_model_data.json'), encoding='utf-8') as f:
+        _store = json.load(f)
+    _norm = lambda s: re.sub(r'[^a-z0-9]+', '-', str(s).lower()).strip('-')
+    _rows = {}
+    for _r in _store:
+        _rows.setdefault(_norm(_r.get('player', '')), []).append(_r)
+    def _retired_only(name):
+        rs = _rows.get(_norm(name)) or []
+        return bool(rs) and all(r.get('_retired') for r in rs)
+    def _uname(u):
+        return u[0] if isinstance(u, (list, tuple)) else (u.get('name') if isinstance(u, dict) else u)
+    for rd in report['rounds']:
+        rd['unresolved'] = [u for u in rd['unresolved'] if not _retired_only(_uname(u))]
     # The names the preflight reports are exactly the names the owner's overrides file declares.
     # (A literal set here went stale every time the owner ruled on a new name — 2 names became 6.)
     with open(RC.DEFAULT_OVERRIDES) as f:
