@@ -12,18 +12,18 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       CI build). Raise fv-provenance timeout-minutes 30 -> 60 after the card lands; confirm CI green on the push.
 - [x] Lander round-0 fixes so any landing can pass its self-test on a 2027 tree: 401af6dd, d16e8bf2.
 
-## Next: the in-season act (owner word 2026-12-06: "do 1-4 after this")
-One act, one movers list for owner approval:
-- [ ] 1. In-season smoothing: threshold steps; the mid-season dip when the M3 weight snaps at 11 games.
-- [ ] 2. In-progress-season blend fixes: the reference counted twice (fE·w); the KPF `_partial` gate step at fE=1;
-      UNCOMP C over-weighting.
-- [ ] 3. The O41 `_O41_PRED8` ordering bug.
-- [ ] 4. The -1 yr (2026) lens formed without a clock re-pin: 59 players about 0.1% off (Daicos 11,166 shipped,
-      11,155 re-pinned). Decide together with brief P5-3 (as-at -1/-2 boards), which replaces these lenses.
-- [ ] #6. The club pop-up's positions (ui/app/positions_data.js, from AFFL_Player_Locations.csv "Position/s")
-      take the 2027 positions: 162 players differ today (owner word 2026-12-07: "fold into the 1-4 act").
-- [ ] #10. A round-only pick search ("2027 1st") lists every club's current-year pick (owner agreed 2026-12-06).
-- [ ] Check briefs P5-3 and P5-6 against items 1 and 4 before building, so the same code is not done twice.
+## Done: the in-season act (owner word 2026-12-06: "do 1-4 after this")
+- [x] LANDED ceb50dc5 (board 6f43b14a unmoved today; engine flip 90cb579e). Mid-season value =
+      (1-w) x frozen start-of-season value + w x the engine's value of the complete season at current pace,
+      w = 1-(1-fE)^2 (the faster dial, owner word 2026-12-07), smoothed over +/-1 game, fading to none at season end.
+- [x] 1. Smoothing / the mid-season dip: replaced by the projected-season model above.
+- [x] 2. In-progress-season blend fixes: superseded; mid-season the engine no longer runs the partial-season
+      weights (season_read.value() reads a complete season), so the double-counted reference, the KPF `_partial`
+      step and UNCOMP C over-weighting no longer apply.
+- [x] 3. The O41 `_O41_PRED8` ordering bug: written on the ns==0 arm (in 90cb579e); board identical.
+- [x] 4. The -1 yr lens: the freeze recorded the shipped values (Daicos 11,166), so the lens is read, not re-formed.
+- [x] #6. Club pop-up positions take the 2027 positions.
+- [x] #10. A round-only pick search lists every club's current-year pick.
 
 ## Before 2027 round 1
 - [x] Seeding LANDED 48bbafd6 (store a272e1df, board 6f43b14a unmoved, 798 rows). Its gate found the Draft Day data
@@ -32,7 +32,7 @@ One act, one movers list for owner approval:
       ruling 2026-11-18 (c)). MEASURED: board byte-identical at round 0 (6f43b14a, 798 rows seeded) AND at a
       synthetic mid-season (round 12, half the players with 11 games: e123628b both ways). Lands as a
       store-only act, board unmoved. Mid-season adds (MSD/signings) need their row added with them.
-- [ ] FREEZE PAST SEASONS (owner word 2026-12-07: "Revalued this time, but going forward frozen is fine").
+- [x] FREEZE PAST SEASONS, LANDED 8cd58e45 (owner word 2026-12-07: "Revalued this time, but going forward frozen is fine").
       The card lands with today's re-valued figures; from then on a closed season's values are recorded once and
       never re-valued (they drift otherwise: synthetic mid-season moved 461 players' <=2024 values, Daicos 2024
       10,428 -> 10,270). Covers the card's year table and the -1/-2 lenses. Build it in the 1-4 act with P5-3 and
@@ -46,6 +46,13 @@ One act, one movers list for owner approval:
 - [ ] Engine guard: o38_mono takes log(v0 x factor) and crashes the whole build when a row with entry price 0
       has live-season games (the five SPEC picks: Wigmore, Leary, Neocleous, Webb, Armstrong). Cannot happen
       while they are unlisted; guard it so a bad input is named, not a crash.
+
+- [ ] Lander gap: a store-edit act whose board does not move may carry `lineage: null`, and then no release-history
+      entry is written, breaking the chain for the next act (found 2026-12-08: the seeding act; recorded after the
+      fact in e45c21d6). Make spec validation require a lineage block whenever `store` moves.
+- [ ] Rollover runbook steps added by this stretch: before the flip, `tools/record_season_values.py --close <year>`;
+      after the round-0 board lands, `--start`; seed every active player's 0-game row for the new season (with a
+      lineage block); check CI after pushing.
 
 ## Tidy-ups (owner-agreed order)
 - [ ] P4-3 engine changes inside the lander (ends the hand re-pin/restamp; ~12 hand flips this month).
@@ -62,6 +69,14 @@ One act, one movers list for owner approval:
 - [ ] P5-1 / P5-2 / P5-4 engine consolidation (board unmoved).
 
 ## Value-model acts (each needs owner word and a movers list)
+- [ ] Season-end severity, measured 2026-12-07 (engine's complete-season view, not the in-season blend):
+      peak-age stars who drop 15 a game lose 22-60% (Xerri -57%, Rowell -60%); in a world where everyone repeats
+      2026 the median player ends -26% and the board total -17% (762k -> 635k); late picks/rookies who play every
+      game at 40 a game GAIN (Van Rooyen +32%, Dowling +83%) while a top pick doing the same equals not playing.
+- [ ] Engine game-count cliffs (complete-season value jagged in games played): Daicos 10,056 / 9,764 / 10,900 at
+      22 / 23 / 24 games; Butters falls at 24; Sheezel lower at 3 games than 2 (the 3-game qualifier). The in-season
+      blend smooths over +/-1 game, but the cliffs remain at season end and in history; fixing them at source moves
+      today's board.
 - [ ] P5-3 as-at -1/-2 boards; retirees off the board (banks are stale: seasons 2025/2024, pre-intake).
 - [ ] P5-5 veteran damper.
 - [ ] P5-6 grid-surface smoothing.
