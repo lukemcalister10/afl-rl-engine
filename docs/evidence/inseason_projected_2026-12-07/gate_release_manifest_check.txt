@@ -1,0 +1,106 @@
+$ python3 release_manifest_check.py
+
+RELEASE MANIFEST — carrier coherence over the full identity set
+  root: /home/user/afl-rl-engine
+
+  STORE  [computed md5 engine/rl_after/rl_model_data.json]
+    (truth)                                       a272e1df1048ac7d9cb51eb515d4472d                                 
+    expected_boot.store                           a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    release_contract.identities.store             a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    season_state.source_store_md5                 a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    rl_app_data.srcmd5.source_md5                 a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    board_view_working.stamp.store_md5            a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    board_view_working.stamp.store                a272e1df                                                         OK
+    board_view_working.stamp.release.store        a272e1df1048ac7d9cb51eb515d4472d                                 OK
+    book_stable_seal.store_md5                    b4d23810                                                         SEALED-LAG  <<< SEALED-LAG (expected a272e1df)
+    -> 8 carriers, COHERENT (1 sealed carrier lagging — see below)
+
+  BOARD  [computed md5 data/rl_build/rl_app_data.json]
+    (truth)                                       6f43b14ab61d53cf87d7bf4b135bb1c8                                 
+    expected_boot.board                           6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    release_contract.identities.board             6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    rl_app_data.srcmd5.own_md5                    6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    board_view_working.stamp.board_md5            6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    board_view_working.stamp.board                6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    board_view_working.stamp.srcmd5               6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    board_view_working.stamp.release.board        6f43b14ab61d53cf87d7bf4b135bb1c8                                 OK
+    -> 7 carriers, COHERENT
+
+  ENGINE_HEAD  [computed md5 engine/rl_after/_merged_recover.py]
+    (truth)                                       0229b4bd26ade1cae3e6ecb0cf55b815                                 
+    expected_boot.engine_head                     0229b4bd26ade1cae3e6ecb0cf55b815                                 OK
+    release_contract.identities.engine_head       0229b4bd26ade1cae3e6ecb0cf55b815                                 OK
+    board_view_working.stamp.engine               0229b4bd                                                         OK
+    board_view_working.stamp.release.engine_head  0229b4bd26ade1cae3e6ecb0cf55b815                                 OK
+    book_stable_seal.head_md5                     17243c16                                                         SEALED-LAG  <<< SEALED-LAG (expected 0229b4bd)
+    -> 5 carriers, COHERENT (1 sealed carrier lagging — see below)
+
+  RL_MODEL  [computed md5 engine/rl_after/rl_model.py]
+    (truth)                                       160144605bf1788e147e6bc36fcdea3b                                 
+    expected_boot.rl_model                        160144605bf1788e147e6bc36fcdea3b                                 OK
+    release_contract.identities.rl_model          160144605bf1788e147e6bc36fcdea3b                                 OK
+    board_view_working.stamp.release.rl_model     160144605bf1788e147e6bc36fcdea3b                                 OK
+    -> 3 carriers, COHERENT
+
+  FV  [computed fv tree hash (fv_provenance)]
+    (truth)                                       b30c8c09b9ad136406d5c9b002c960ae108951e6fa1afe80aaf782be1a25c7f2 
+    expected_boot.fv                              b30c8c09b9ad136406d5c9b002c960ae108951e6fa1afe80aaf782be1a25c7f2 OK
+    release_contract.identities.fv                b30c8c09b9ad136406d5c9b002c960ae108951e6fa1afe80aaf782be1a25c7f2 OK
+    board_view_working.stamp.release.fv           b30c8c09b9ad136406d5c9b002c960ae108951e6fa1afe80aaf782be1a25c7f2 OK
+    -> 3 carriers, COHERENT
+
+  CONFIG  [computed manifest hash (config_manifest)]
+    (truth)                                       0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93 
+    expected_boot.config                          0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93 OK
+    release_contract.config_sha256                0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93 OK
+    board_view_working.stamp.config               0c084abb26bd                                                     OK
+    board_view_working.stamp.release.config       0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93 OK
+    book_stable_seal.config                       d4f3c3cf8707350dd4c48d7a78ed85c4207cd33d274daf74bb9b99760afadae4 SEALED-LAG  <<< SEALED-LAG (expected 0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93)
+    -> 5 carriers, COHERENT (1 sealed carrier lagging — see below)
+
+  REGISTER  [anchor data/expected_boot.json (FROZEN 2026-10-14: the LTI register is retired)]
+    (truth)                                       652d83e87780e415a01a2de6d8b3cc57                                 
+    expected_boot.register                        652d83e87780e415a01a2de6d8b3cc57                                 OK
+    release_contract.identities.register          652d83e87780e415a01a2de6d8b3cc57                                 OK
+    board_view_working.stamp.register             652d83e8                                                         OK
+    board_view_working.stamp.release.register     652d83e87780e415a01a2de6d8b3cc57                                 OK
+    -> 4 carriers, COHERENT
+
+  AS_OF_ROUND  [anchor data/expected_boot.json]
+    (truth)                                       0                                                                
+    expected_boot.as_of_round                     0                                                                OK
+    release_contract.as_of_round                  0                                                                OK
+    season_state.as_of_round                      0                                                                OK
+    board_view_working.stamp.asOfRound            0                                                                OK
+    board_view_working.stamp.release.as_of_round  0                                                                OK
+    -> 5 carriers, COHERENT
+
+  SHEET  [computed md5 docs/owner_annotations/SITTER_2026_v1.csv]
+    (truth)                                       61ef3e61a685909784c1d6eb23859788                                 
+    sheet_pins.sheet_md5                          61ef3e61a685909784c1d6eb23859788                                 OK
+    -> 1 carriers, COHERENT
+
+  SHEET_ROWS  [computed csv row count docs/owner_annotations/SITTER_2026_v1.csv]
+    (truth)                                       219                                                              
+    sheet_pins.sheet_rows                         219                                                              OK
+    -> 1 carriers, COHERENT
+
+  SHEET_INJURED_Y  [computed injured=Y count docs/owner_annotations/SITTER_2026_v1.csv]
+    (truth)                                       34                                                               
+    sheet_pins.sheet_injured_y                    34                                                               OK
+    -> 1 carriers, COHERENT
+
+  43 carrier fields across 11 identities and 8 files: 40 coherent, 0 incoherent, 3 sealed-lag
+
+  SEALED-LAG — a freeze-stamp naming the state it was SEALED against, not the
+  state the tree is in. Legitimate between seals; reported, never gating:
+    book_stable_seal.store_md5                   sealed against b4d23810, tree is now a272e1df
+    book_stable_seal.head_md5                    sealed against 17243c16, tree is now 0229b4bd
+    book_stable_seal.config                      sealed against d4f3c3cf8707350dd4c48d7a78ed85c4207cd33d274daf74bb9b99760afadae4, tree is now 0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93
+    (i.e. the artifact these stamps belong to has not been re-sealed since the
+     tree last moved. That is information, not a defect — but a gate that
+     consumes the seal as a baseline is comparing against the older state.)
+
+  RELEASE MANIFEST COHERENCE: PASS
+
+[exit 0]

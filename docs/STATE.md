@@ -21,15 +21,15 @@ measurement made while this file was written, not a claim carried over from the 
 |---|---|---|---|---|
 | board | `6f43b14ab61d53cf87d7bf4b135bb1c8` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
 | store | `a272e1df1048ac7d9cb51eb515d4472d` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
-| engine_head | `a73defaa3b1527660b802fec327c8060` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
-| rl_model | `a6a50e3177dfa64e250ac0d50db93328` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
+| engine_head | `0229b4bd26ade1cae3e6ecb0cf55b815` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
+| rl_model | `160144605bf1788e147e6bc36fcdea3b` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
 | balanced_board_md5 | `f4126b629ea4d4135b4c0ad0f1b29508` | data/expected_boot.json | (no in-tree artifact) | not in tree |
 | register | `652d83e87780e415a01a2de6d8b3cc57` | data/expected_boot.json | (no in-tree artifact) | not in tree |
 | config | `0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93` | data/expected_boot.json | config_manifest.manifest_hash | agrees |
 
 | release fact | value | carrier |
 |---|---|---|
-| contract seal | `b78f2378825d822ff1f7d9bd5352e5dc5ac6443589f9566c47c5ac2c92e9e3f3` | data/release_contract.json:contract_sha256 |
+| contract seal | `68bf6c78b6ddbd4220da623c28501753139728c3191d13e55c79c608690df073` | data/release_contract.json:contract_sha256 |
 | config seal | `0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93` | data/release_contract.json:config_sha256 |
 | release version | v2.11-final-rc1-PROVISIONAL | data/release_contract.json:release_version |
 | round (as_of_round) | 0 | data/release_contract.json:as_of_round |
@@ -58,21 +58,21 @@ gate claimed by name (process law P5).
 
 ## LINEAGE TIP
 
-`data/release_lineage.json` — the append-only out-of-round transition register, 48 entries.
+`data/release_lineage.json` — the append-only out-of-round transition register, 49 entries.
 
 | field | value |
 |---|---|
-| column | value-by-year-06-12 |
-| after round | 0 |
-| board moved | `f3226fb5d1cf1534d4a01ec2139b9c5c` → `6f43b14ab61d53cf87d7bf4b135bb1c8` |
-| identities moved | board |
-| owner ruling id | VALUE_BY_YEAR_2026-12-04 |
+| column | (none) |
+| after round | (none) |
+| board moved | `?` → `?` |
+| identities moved | (none) |
+| owner ruling id | SEASON_SEED_2027_2026-12-07 |
 
 ## GENERATION STAMP
 
 | field | value |
 |---|---|
-| generated at commit | `e2f4bdfe48ec160fb21f8955d9761ded1885b054` |
+| generated at commit | `e45c21d6af25ec28f0aa0179928b2e8758a2e92b` |
 | tool | `tools/landing/state.py` |
 | written by | land lever (step `state`) · land round (step `state`) · python3 -m tools.landing.state write |
 | freshness gate | `acceptance::state_file` — regenerates this file on the current tree and compares byte-for-byte |
