@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "act_kind": "store-edit",
+ "act": "AFFL LIST CORRECTIONS: Van Dyk to Fremantle, Kane Johnston to Brisbane, Will Lorenz to Port Adelaide (off the AFL list, as Stone and Perez), George Stevens delisted (retired, _last_listed 2026; AFFL Geelong). Stevens leaves the active board.",
+ "date": "2026-12-08",
+ "owner_word": "Owner, 2026-12-08: \"Van Dyk was drafted to Fremantle. Kane Johnston was drafted to Brisbane on AFFL, should not be on Adelaide. Harley Barker should be at Geelong. Fred Rodriguez should be at West Coast. Lorenz is at Port now, as he is trialling with the bulldogs in real AFL. So treat him like Stone and Perez please. Stevens is at Geelong on AFFL. Treat him like Perez/Stone/Lorenz\" and \"Process all the changes that aside.\"",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/store_edit_lists_2026-12-08/NOTE.md",
+  "board_before": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+  "board_after": null,
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "edit": {
+  "store": [
+   {
+    "key": "archie-van-dyk",
+    "field": "affl_team",
+    "old": "Geelong Cats",
+    "new": "Fremantle Dockers"
+   },
+   {
+    "key": "kane-johnston",
+    "field": "affl_team",
+    "old": "Adelaide Crows",
+    "new": "Brisbane Lions"
+   },
+   {
+    "key": "will-lorenz",
+    "field": "affl_team",
+    "old": "Free Agents",
+    "new": "Port Adelaide Power"
+   },
+   {
+    "key": "george-stevens",
+    "field": "_retired",
+    "old": false,
+    "new": true
+   },
+   {
+    "key": "george-stevens",
+    "field": "_last_listed",
+    "old": null,
+    "new": 2026
+   }
+  ],
+  "expected_movers": null,
+  "_doc_expected_movers": "Stevens leaves the active board; other rows may move a point in the pool-normalisation rounding. Printed, not asserted (no dry run, small act)."
+ },
+ "identities": {
+  "moves": [
+   "store",
+   "board"
+  ],
+  "unmoved": [
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ]
+ },
+ "column": {
+  "id": "lists-08-12",
+  "label": "08/12 AFFL list corrections; Stevens delisted (owner word)",
+  "after_round": 0
+ },
+ "lineage": {
+  "doc": "docs/evidence/store_edit_lists_2026-12-08/NOTE.md",
+  "owner_ruling_id": [
+   "LISTS_2026-12-08"
+  ],
+  "owner_ruling": "The owner's AFFL list corrections after the 2026 draft and trades.",
+  "authority": "owner word 2026-12-08",
+  "kind": "owner-store-edit",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/store_edit_lists_2026-12-08",
+ "gates": null
+}

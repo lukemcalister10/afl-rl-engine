@@ -313,7 +313,7 @@ Patrick Dangerfield,Port Adelaide Power,G-FWD,GEE
 Sam De Koning,Port Adelaide Power,"RUCK,K-DEF",GEE
 Tom Atkins,Port Adelaide Power,MID,GEE
 Mitchell Knevitt,Richmond Tigers,"MID,G-FWD",SYD
-George Stevens,Geelong Cats,MID,GEE
+George Stevens,Geelong Cats,MID,
 Jacob Molier,St Kilda Saints,RUCK,GEE
 Lennox Hoffman,St Kilda Saints,G-DEF,GEE
 Shaun Mannagh,Sydney Swans,G-FWD,GEE
@@ -799,7 +799,7 @@ Tyler Brockman,Free Agents,G-FWD,
 Tyler Welsh,Free Agents,"G-FWD,K-FWD",
 Tyson Stengle,Free Agents,G-FWD,
 Will Brodie,Free Agents,MID,
-Will Lorenz,Free Agents,MID,
+Will Lorenz,Port Adelaide Power,MID,
 Xavier Walsh,Free Agents,"K-FWD,G-FWD",
 Zac Fisher,Free Agents,G-FWD,
 Zac Walker,Free Agents,"K-DEF,G-DEF",
@@ -839,7 +839,7 @@ Jake Soutar,Melbourne Demons,K-DEF,WCE
 Wil Antrobus,Melbourne Demons,G-DEF,PA
 Jack Pickett,Collingwood Magpies,K-FWD,ESS
 Kodah Edwards,Geelong Cats,MID,BRI
-Archie Van Dyk,Geelong Cats,MID,BRI
+Archie Van Dyk,Fremantle Dockers,MID,BRI
 Jackson Phillips,Adelaide Crows,MID,BRI
 Benji van Rooyen,Carlton Blues,RUCK,HAW
 Gus Kennedy,Fremantle Dockers,"G-DEF,MID",COL
@@ -853,7 +853,7 @@ Lachlan Hicks,Carlton Blues,MID,GEE
 Gabriel Patterson,Geelong Cats,"MID,G-FWD",PA
 Brady Wright,Fremantle Dockers,K-FWD,SYD
 Jordan Knapp,Hawthorn Hawks,MID,COL
-Kane Johnston,Adelaide Crows,K-FWD,FRE
+Kane Johnston,Brisbane Lions,K-FWD,FRE
 Lewis Houndsome,West Coast Eagles,RUCK,STK
 Sam Tassone,Melbourne Demons,"G-DEF,MID",ADE
 Andrio Sousa,Adelaide Crows,MID,GWS
