@@ -2777,6 +2777,37 @@
    ],
    "invariants": {},
    "_measured_note": "moved/unchanged are MEASURED by tools/landing (steps._measure_sides), not asserted: every `source` identity is re-hashed from the committed tree at 42d133c via git show, every `destination` identity from the live tree, and each side is cross-checked against THAT TREE'S OWN data/expected_boot.json before the entry is composed."
+  },
+  {
+   "_doc": "OUT-OF-ROUND STORE WRITE, RECORDED AFTER THE FACT (2026-12-08). The 2027 season-rows act (48bbafd6, owner ruling 2026-11-18 (c), word 2026-12-07 \"A measured first looks good.\") seeded every active player's 0-game 2027 season row: store 1946f2b8 -> a272e1df, board 6f43b14a unmoved (measured byte-identical at round 0 and at a synthetic mid-season). Its spec carried no lineage block, so the lander appended no entry and this register's chain stopped at the store before it; this entry closes that gap. Store-only: no `board` key on source or destination, by the same rule the ownership store writes follow.",
+   "kind": "movers_release_transition",
+   "schema_version": 2,
+   "owner_approved": true,
+   "owner_ruling_id": [
+    "SEASON_SEED_2027_2026-12-07"
+   ],
+   "owner_ruling": "Every active player carries a 0-game 2027 season row from round 0 (seeded, board unmoved).",
+   "authority": "owner ruling 2026-11-18 (c); owner word 2026-12-07",
+   "source": {
+    "release_version": "v2.11-final-rc1-PROVISIONAL",
+    "store": "1946f2b88f2050e61c50a8d0263fbd4a",
+    "as_of_round": 0
+   },
+   "destination": {
+    "release_version": "v2.11-final-rc1-PROVISIONAL",
+    "store": "a272e1df1048ac7d9cb51eb515d4472d",
+    "as_of_round": 0
+   },
+   "invariants": {
+    "store_moved_by_transition": {
+     "from": "1946f2b88f2050e61c50a8d0263fbd4a",
+     "to": "a272e1df1048ac7d9cb51eb515d4472d"
+    },
+    "board_unmoved_by_transition": "6f43b14ab61d53cf87d7bf4b135bb1c8",
+    "declares_no_landing_board": "this transition moves the STORE only; it is a pointer note to the boundary reader and must never supersede a board-boundary record (round_movers.model_changes)",
+    "fields_written": "scoring[2027] season adds (798 rows, 0 games)",
+    "landed_by": "commit 48bbafd6 (tools/land edit, docs/evidence/season_seed_2027_2026-12-07)"
+   }
   }
  ]
 }
