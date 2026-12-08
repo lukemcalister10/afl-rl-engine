@@ -152,17 +152,21 @@ def load(kind, key):
 
 
 # ---- the selftest pass marker (the S7 half of S13) -------------------------------------------
-def lander_fingerprint(lander_dir, spec_path, base):
-    """md5 over every tools/landing/*.py byte + the spec bytes + the coherent base — the selftest
-    proves THE LANDER against a spec on a base; unchanged all three, the proof stands."""
+def lander_fingerprint(lander_dir, base, season_year=None):
+    """md5 over every tools/landing/*.py byte + the coherent base + the season.
+
+    The selftest proves THE LANDER on its own fixture specs (selftest.main is never handed the act's
+    spec), so the act spec is not part of what it proves and is not in the key (owner word
+    2026-12-08). The season IS in the key: a new season's tree shape (round 0, empty current-season
+    rows) is what broke the fixtures last time, so the first landing of each season re-proves it.
+    """
     h = hashlib.md5()
     for name in sorted(os.listdir(lander_dir)):
         if name.endswith('.py'):
             with open(os.path.join(lander_dir, name), 'rb') as f:
                 h.update(name.encode() + b'\0' + f.read() + b'\0')
-    with open(spec_path, 'rb') as f:
-        h.update(f.read())
-    h.update((base or 'HEAD').encode())
+    h.update((base or 'HEAD').encode() + b'\0')
+    h.update(str(season_year).encode())
     return h.hexdigest()
 
 

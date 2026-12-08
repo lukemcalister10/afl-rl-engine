@@ -116,20 +116,25 @@ def _preflight_selftest(a, doc):
     ev = tempfile.mkdtemp(prefix='preflight_lander_selftest_')
     base = doc.get('coherent_base') or None
 
-    # SHRINK S13/S7 (owner word 2026-08-28): the selftest proves THE LANDER against a spec on a
-    # base. Byte-identical lander + spec + base => the standing proof stands — re-proving the
+    # SHRINK S13/S7 (owner word 2026-08-28): the selftest proves THE LANDER on a base.
+    # Byte-identical lander + base => the standing proof stands — re-proving the
     # identical abort ladder cost ~11 min on every retry of the combined-build landing (~10 runs
     # in one night, one informative). The marker lives outside the repo, records the pass it
-    # stands on, and ANY byte moving in tools/landing/ or the spec (or LANDING_SELFTEST=force)
-    # runs the full 43 legs again.
+    # stands on, and ANY byte moving in tools/landing/, a new season, or LANDING_SELFTEST=force
+    # runs the full self-test again. The act spec is not in the key (owner word 2026-12-08): the
+    # self-test runs on its own fixture specs and never reads the act's.
     _here = os.path.dirname(os.path.abspath(__file__))
-    _fp = PS.lander_fingerprint(_here, a.spec, base)
+    try:
+        _sy = json.load(open(os.path.join(a.root, 'data', 'season_state.json'))).get('season_year')
+    except Exception:
+        _sy = None
+    _fp = PS.lander_fingerprint(_here, base, _sy)
     if os.environ.get('LANDING_SELFTEST') != 'force' and PS.selftest_passed(_fp):
         print('=' * 102)
-        print('PRE-TRANSACTION SELF-TEST — STANDING PROOF (S13/S7): lander + spec + base are '
-              'byte-identical to an already-passed run (fingerprint %s).' % _fp[:12])
+        print('PRE-TRANSACTION SELF-TEST — STANDING PROOF (S13/S7): lander + base + season are '
+              'identical to an already-passed run (fingerprint %s).' % _fp[:12])
         print('  Re-run it any time with LANDING_SELFTEST=force; any byte moving in '
-              'tools/landing/ or the spec re-runs it automatically.')
+              'tools/landing/ or a new season re-runs it automatically.')
         print('=' * 102)
         return None
     print('=' * 102)
