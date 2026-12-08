@@ -47,6 +47,11 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       has live-season games (the five SPEC picks: Wigmore, Leary, Neocleous, Webb, Armstrong). Cannot happen
       while they are unlisted; guard it so a bad input is named, not a crash.
 
+- [ ] Ownership courier gap (found 2026-12-08): `ui/tools/ownership_store_apply.py apply` moves the store but does not
+      re-anchor ui/data/movers.js when the season has no reports yet, so movers_ui goes red until
+      round_movers.rederive_unreported is run by hand (done in the list-corrections commit). Make the courier do it.
+- [ ] AFFL list limits (owner 2026-12-08): Brisbane (Jeremy Sharp kept unlodged), Geelong and West Coast (drafted one
+      too many) each hold one player over the limit; the owner is resolving with the league. Then one ownership courier.
 - [ ] Lander gap: a store-edit act whose board does not move may carry `lineage: null`, and then no release-history
       entry is written, breaking the chain for the next act (found 2026-12-08: the seeding act; recorded after the
       fact in e45c21d6). Make spec validation require a lineage block whenever `store` moves.
