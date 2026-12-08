@@ -34,7 +34,7 @@ Everything below applies, plus what makes it a round:
 - **Speculative picks.** A score row that resolves to a SPEC / "Unlisted" row is refused by name
   (finals weeks too): sign him to his AFL club with a store edit first.
 - **Bounds.** `tools/ingest_bounds.py` uses round limits measured on 2026 R21-R24 (non-player median
-  ≤ 3%, any one ≤ max(500 pts, 50%)); finals weeks keep theirs.
+  ≤ 5%, re-set on the in-season R1 measurement; any one ≤ max(500 pts, 50%)); finals weeks keep theirs.
 
 ## What it does, in order
 

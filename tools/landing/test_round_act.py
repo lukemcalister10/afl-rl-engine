@@ -128,6 +128,33 @@ def main():
     ok(ST.round_act_number(s) == 1 and ST.round_act_number(bad) is None,
        'steps.round_act_number reads the marker, and None without it')
 
+    # ---- 1b. the contract stamps the progress the engine PRICES at (the in-season model) -----------
+    import release_contract as RCT
+    import importlib.util
+    _sr_spec = importlib.util.spec_from_file_location(
+        '_season_read_t', os.path.join(ROOT, 'engine', 'rl_after', 'season_read.py'))
+    SR = importlib.util.module_from_spec(_sr_spec)
+    _sr_spec.loader.exec_module(SR)
+    t = tempfile.mkdtemp(prefix='round_act_sr_')
+    old_repo = os.environ.get('RL_REPO')
+    try:
+        os.makedirs(os.path.join(t, 'data'))
+        agree = []
+        for cal in (0.0, 0.04, 0.5, 0.96, 1.0):
+            json.dump({'calendar_progress': cal, 'exposure_pace': 0.0},
+                      open(os.path.join(t, 'data', 'season_state.json'), 'w'))
+            os.environ['RL_REPO'] = t
+            agree.append(RCT.priced_season_prog(cal) == SR.value('calendar_progress'))
+        ok(all(agree), 'release_contract.priced_season_prog == season_read.value at 0, 0.04, 0.5, 0.96, 1.0')
+        ok(RCT.priced_season_prog(0.04) == 1.0 and RCT.priced_season_prog(0.0) == 0.0,
+           'mid-season the contract stamps 1.0 (the board\'s SEASON_PROG), at round 0 the calendar')
+    finally:
+        if old_repo is None:
+            os.environ.pop('RL_REPO', None)
+        else:
+            os.environ['RL_REPO'] = old_repo
+        shutil.rmtree(t, ignore_errors=True)
+
     # ---- 2. the season clock advance -------------------------------------------------------------
     root = scratch()
     try:

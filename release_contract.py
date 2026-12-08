@@ -438,6 +438,21 @@ def restamp_bake_identities(root, measured, frozen_extra=(), dry_run=False):
     return report
 
 
+def priced_season_prog(calendar_progress):
+    """The season progress the ENGINE PRICES AT, which is what the board stamps as SEASON_PROG and what
+    `season_metadata.season_prog` is bound to (check 8 above).
+
+    THE IN-SEASON MODEL (owner approved 2026-12-07, engine/rl_after/season_read.py) made this differ from
+    the calendar mid-season: while 0 < calendar_progress < 1 the engine prices a COMPLETE projected season
+    and reads the progress as 1.0 (`season_read.value`), so the board stamps SEASON_PROG 1.0; at round 0
+    and once the season is complete it is the calendar itself. Stamping the calendar here instead refused
+    the first mid-season landing ("season_prog 0.04 != board SEASON_PROG 1.0", the synthetic 2027 R1,
+    2026-12-08). The rule mirrors `season_read.value` and nothing else; check 8 still binds the stamp to the
+    board the build actually produced, so a drift between the two copies is a red, never a silent pass."""
+    cal = float(calendar_progress)
+    return 1.0 if 0.0 < cal < 1.0 else cal
+
+
 def restamp_dynamic(root, as_of_round, store_md5, board_md5, season_state):
     """Re-stamp the DYNAMIC fields of <root>/data/release_contract.json to a newly-accepted round and
     recompute the deterministic self-hash (supervisor 3rd review req 3 — one coherent weekly authority).
@@ -472,7 +487,7 @@ def restamp_dynamic(root, as_of_round, store_md5, board_md5, season_state):
     sm['as_of_round'] = aor
     sm['calendar_progress'] = cal
     sm['exposure_pace'] = float(season_state['exposure_pace'])
-    sm['season_prog'] = cal                          # the board's SEASON_PROG == calendar_progress (same dial)
+    sm['season_prog'] = priced_season_prog(cal)      # the board's SEASON_PROG: the progress the engine prices at
     sm['derivation_policy_id'] = season_state['derivation_policy_id']
     sm['season_year'] = int(season_state['season_year'])
     sm['season_total_rounds'] = int(season_state['season_total_rounds'])

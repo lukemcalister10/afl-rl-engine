@@ -25,15 +25,18 @@ landed through the round lane (R21-R24, their movers reports in engine/rl_after/
 movers_2026/). A round moves far more than a finals week: ~400 players play, every non-player gains a
 DNP, and the calendar itself advances a round. Measured on the non-players:
 
-    median |move|      R21 0.938%  R22 0.926%  R23 0.980%  R24 0.994%      -> limit 3.0%
+    median |move|      R21 0.938%  R22 0.926%  R23 0.980%  R24 0.994%      -> limit 5.0%
     largest single     R21 357 pts (Hastie 33.9%)  R22 292 pts  R23 227 pts  R24 154 pts (Chesser 28.5%)
                                                                            -> limit max(500 pts, 50%)
     players moved      364/409  369/409  400/411  393/409                  -> at least half (unchanged)
 
-The median limit is three times the largest real round and still catches the failure this gate exists
-for: the calendar stretch repriced every completed season by ~17%. The single limit sits above every
-measured round (FW2's 60-point limit would refuse every one of them). A file is a round when its
-resolved list names a feed round of 24 or less; a finals week keeps the limits above, unchanged.
+THE IN-SEASON MODEL MOVES NON-PLAYERS MORE (measured 2026-12-08 on the synthetic 2027 R1, the first
+round priced under it): non-player median 2.50%, largest 239 pts / 7.1%. Round 1 is the largest blend
+step of the season (the weight 1-(1-fE)^2 rises fastest at fE = 0), and a 0-game projection drags
+every non-player a little. So the median limit is twice that, 5.0% — still a third of the failure this
+gate exists for: the calendar stretch repriced every completed season by ~17%. The single limit sits
+above every measured round (FW2's 60-point limit would refuse every one of them). A file is a round
+when its resolved list names a feed round of 24 or less; a finals week keeps the limits above.
 
 It compares the board being landed (the working tree) with the board it replaces (HEAD, which is
 the inputs commit — the board is untouched there). Exit 0 = within limits; 1 = refuse the week.
@@ -52,7 +55,7 @@ SINGLE_LIMIT_PTS = 60
 SINGLE_LIMIT_PCT = 10.0
 #: a HOME-AND-AWAY ROUND's limits (measured on R21-R24; see the header)
 HOME_AND_AWAY_ROUNDS = 24
-ROUND_MEDIAN_LIMIT_PCT = 3.0
+ROUND_MEDIAN_LIMIT_PCT = 5.0
 ROUND_SINGLE_LIMIT_PTS = 500
 ROUND_SINGLE_LIMIT_PCT = 50.0
 
