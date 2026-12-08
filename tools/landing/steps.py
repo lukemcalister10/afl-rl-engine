@@ -177,6 +177,56 @@ DEFAULT_GATES = (
 )
 
 
+#: CI'S PER-PUSH CHECKS THAT DEFAULT_GATES DID NOT CARRY (owner word 2026-12-08). The in-season act
+#: landed green on 21 gates and went red on push: CI's final-integration job ran a season-reader
+#: test the lander never ran. These eight cost about 26 s together (measured 2026-12-08). Every
+#: real landing runs them on top of whatever list its spec names, and preflight's `ci_parity` check
+#: refuses a launch if CI's job names a script that no landing gate runs, so the lists cannot drift.
+CI_GATES = (
+    {'name': 'season_progress', 'argv': ['python3', 'session_2026-07-21/final_integration/tests/season_progress_test.py']},
+    {'name': 'season_state_fenced', 'argv': ['python3', 'session_2026-07-21/final_integration/tests/season_state_fenced_test.py']},
+    {'name': 'club_valuation_current', 'argv': ['python3', 'ui/tests/test_club_valuation_current.py']},
+    {'name': 'ownership_store_apply', 'argv': ['python3', 'ui/tests/ownership_store_apply.test.py']},
+    {'name': 'season_anchor', 'argv': ['python3', 'session_2026-07-21/final_integration/tests/season_anchor_check.py']},
+    {'name': 'bundle_equality', 'argv': ['python3', 'tools/probe_bundle_equality.py']},
+    {'name': 'weekly_updater', 'argv': ['python3', 'engine/rl_after/ingestion/test_weekly_updater.py']},
+    {'name': 'catchup_preflight', 'argv': ['python3', 'engine/rl_after/ingestion/test_catchup_preflight.py']},
+)
+
+#: The CI workflow whose per-push scripts every landing must also run.
+CI_WORKFLOW_REL = os.path.join('.github', 'workflows', 'final-integration.yml')
+
+
+def landing_gates(spec, selftest=False):
+    """The gates a landing runs: the spec's list (or DEFAULT_GATES), and on a real landing also
+    DEFAULT_GATES and CI_GATES, de-duplicated by name. A spec's list ADDS gates; it can no longer
+    drop a standing one (the 2027 rollover's list left out board_invariants and CI went red).
+    The self-test's practice landings keep their cheap fixture list."""
+    out = list(spec.get('gates') or DEFAULT_GATES)
+    if not selftest:
+        names = {g['name'] for g in out}
+        for g in DEFAULT_GATES + CI_GATES:
+            if g['name'] not in names:
+                out.append(g)
+                names.add(g['name'])
+    return out
+
+
+def ci_scripts_not_gated(root, gates=None):
+    """-> the scripts CI's final-integration job runs with python3/node that no landing gate runs."""
+    import re
+    gates = landing_gates({}) if gates is None else gates
+    gated = {tok for g in gates for tok in g['argv']}
+    pat = re.compile(r'^\s*(?:-\s*)?(?:run:\s*)?(?:python3(?:\.\d+)?|node)\s+(\S+\.(?:py|js|mjs))\b')
+    missing = []
+    with open(os.path.join(root, CI_WORKFLOW_REL), encoding='utf-8') as f:
+        for line in f:
+            m = pat.match(line)
+            if m and m.group(1) not in gated:
+                missing.append(m.group(1))
+    return missing
+
+
 def is_no_op(spec):
     """A declared rehearsal: the act predicts the board it already has and moves no identity."""
     pre = spec.get('prereg') or {}
@@ -3075,7 +3125,7 @@ def gates(ctx):
     """
     ctx.fault_point('gates')
     rows, failed = [], []
-    for g in (ctx.spec.get('gates') or DEFAULT_GATES):
+    for g in landing_gates(ctx.spec, selftest=bool(ctx.opts.selftest)):
         if 'fv_provenance' in ' '.join(g['argv']):
             raise StepError('a gate names the fv-provenance suite. It overwrites a shared pickle and '
                             'is never run on the shared box (PLAN_v6 2a.1).')

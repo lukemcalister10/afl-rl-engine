@@ -347,6 +347,17 @@ def run_preflight(root, spec_path, out=print):
                ('FAIL', ([l for l in o.splitlines() if 'FAIL' in l] or [o.strip()[:200]])[0][:200])
     check('movers_py', _movers_py)
 
+    # 8e · CI parity (owner word 2026-12-08): every script CI's final-integration job runs is also a
+    #      landing gate, so a landed act is an act CI passes. The in-season act landed and then went
+    #      red on push for want of this.
+    def _ci_parity():
+        from . import steps as _ST
+        miss = _ST.ci_scripts_not_gated(root)
+        return ('PASS', 'every final-integration script is a landing gate') if not miss else \
+               ('FAIL', 'CI runs %d script(s) no landing gate runs: %s — add them to steps.CI_GATES'
+                % (len(miss), ', '.join(miss)))
+    check('ci_parity', _ci_parity)
+
     # 9 · shared pickles vs this tree (attempts 2+5 — isolation makes this non-fatal, so it is a
     #     NOTE, but a mismatch means some other tree bootstrapped last; say so before launching)
     def _pickles():

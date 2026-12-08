@@ -123,12 +123,7 @@ def _preflight_selftest(a, doc):
     # stands on, and ANY byte moving in tools/landing/, a new season, or LANDING_SELFTEST=force
     # runs the full self-test again. The act spec is not in the key (owner word 2026-12-08): the
     # self-test runs on its own fixture specs and never reads the act's.
-    _here = os.path.dirname(os.path.abspath(__file__))
-    try:
-        _sy = json.load(open(os.path.join(a.root, 'data', 'season_state.json'))).get('season_year')
-    except Exception:
-        _sy = None
-    _fp = PS.lander_fingerprint(_here, base, _sy)
+    _fp = _selftest_fingerprint(a.root, base)
     if os.environ.get('LANDING_SELFTEST') != 'force' and PS.selftest_passed(_fp):
         print('=' * 102)
         print('PRE-TRANSACTION SELF-TEST — STANDING PROOF (S13/S7): lander + base + season are '
@@ -411,9 +406,28 @@ def cmd_spec_template(a):
     return 0
 
 
+def _selftest_fingerprint(root, base):
+    """The key a self-test pass is saved under: the lander code, the base, the season."""
+    from tools.landing import proofstash as PS
+    try:
+        sy = json.load(open(os.path.join(root, 'data', 'season_state.json'))).get('season_year')
+    except Exception:
+        sy = None
+    return PS.lander_fingerprint(os.path.dirname(os.path.abspath(__file__)), base, sy)
+
+
 def cmd_selftest(a):
     from tools.landing import selftest as SELF
-    return SELF.main(root=a.root, keep=a.keep, only=a.only, evidence_dir=a.evidence, base=a.base)
+    from tools.landing import proofstash as PS
+    rc = SELF.main(root=a.root, keep=a.keep, only=a.only, evidence_dir=a.evidence, base=a.base)
+    # A FULL standalone pass is the same proof the landing would run, so it is saved under the same
+    # key: run it after changing the lander, ahead of time, and the next landing does not pay for it.
+    if rc == 0 and not a.only and not a.keep:
+        PS.record_selftest_pass(_selftest_fingerprint(a.root, a.base),
+                                {'spec': None, 'base': a.base or 'HEAD', 'transcripts': a.evidence,
+                                 'standalone': True})
+        print('SELF-TEST PASS SAVED: the next landing on this lander + base + season reuses it.')
+    return rc
 
 
 def cmd_packet(a):
