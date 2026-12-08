@@ -139,7 +139,12 @@ def part_b():
         tv = _fixture(tempfile.mkdtemp(), VALID)
         r = _with_env(RL_CONFIG_MODE=mode, RL_REPO=tv, CLAUDE_PROJECT_DIR=None)
         try:
-            ok('reader %s valid -> real value' % label_mode, SR.value('calendar_progress') == 0.58)
+            # THE IN-SEASON MODEL (owner word 2026-12-07, ceb50dc5): mid-season (0 < calendar < 1) the
+            # engine prices the projected complete season, so value() reads 1.0 by design; the file's real
+            # value is true_value(), and projection() reports it.
+            ok('reader %s valid -> real value' % label_mode, SR.true_value('calendar_progress') == 0.58)
+            ok('reader %s mid-season -> projected complete season (1.0)' % label_mode,
+               SR.value('calendar_progress') == 1.0 and SR.projection() == (True, 0.58))
         finally:
             r(); shutil.rmtree(tv, ignore_errors=True)
         for label, body in CORRUPTIONS.items():
