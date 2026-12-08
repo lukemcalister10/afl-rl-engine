@@ -597,6 +597,16 @@ def validate(doc):
     if is_edit:
         bad.extend(_validate_edit(doc))
 
+    # THE STORE MOVES, SO THE RELEASE HISTORY OWES AN ENTRY (2026-12-08). The 2027 seeding act moved
+    # the store with `lineage: null`; no entry was written, the register's tail stopped naming the
+    # live store, and the NEXT act's self-test failed on the broken chain (recorded after the fact in
+    # e45c21d6). A store move out of round is a transition whether or not the board moves.
+    if doc.get('act_kind') in ('lever-landing', 'store-edit') and doc.get('lineage') is None and \
+            'store' in list((doc.get('identities') or {}).get('moves') or ()):
+        bad.append('this act moves the STORE and declares no lineage entry. Every out-of-round store '
+                   'move is recorded in data/release_lineage.json, or the chain breaks for the next '
+                   'act (the 2027 seeding act, 2026-12-07). Add a lineage block citing the owner word.')
+
     if doc.get('act_kind') in ('lever-landing', 'store-edit') and doc.get('column') is None and \
             'board' in list((doc.get('identities') or {}).get('moves') or ()):
         bad.append('this act moves the BOARD out of round and declares no column. The standing owner '

@@ -159,6 +159,9 @@ TARGETS = (
     ("draft_outcomes", os.path.join("ui", "data_aux", "draft_outcomes.js")),   # 2026-11-24: pinned to the
     ("positions_map", os.path.join("ui", "app", "positions_data.js")),        # store / the sheet; both
     # went stale on the 2026-11-23 apply and the next landing's self-test refused the tree for it.
+    ("movers_bundle", os.path.join("ui", "data", "movers.js")),   # 2026-12-08: before a season's first
+    # report the bundle's baseline is an unconsumed seed anchored to the live store; the courier moved
+    # the store and left it naming the old one (movers_ui red until re-anchored by hand).
     ("v0_sidecar", V0_REL),   # 2026-10-14: MD.v0 refuses a sidecar whose store stamp is not the loaded
     # store; the courier moved the store on 2026-10-13 and left this stamp behind (ui_defects red on
     # main until the next landing regenerated it). Restamped here, under the entry-inputs signature.
@@ -942,6 +945,12 @@ def apply(root=None, verbose=True):
         _run([sys.executable, os.path.join(ws, "ui", "tools", "extract_positions.py")], cwd=ws, env={},
              label="extract_positions")
         out("  [T8b] draft_outcomes.js + positions_data.js regenerated from the store and the sheet")
+        _mv = os.path.join(ws, "ui", "data", "movers.js")
+        if os.path.isfile(_mv) and not (_rm.load_bundle(_mv).get("reports")):
+            _rm.rederive_unreported(_mv, ws)
+            out("  [T8c] movers.js re-anchored to the new store (no report yet this season)")
+        else:
+            out("  [T8c] movers.js left as it stands (its baseline is fixed by its reports)")
 
         # T9 overlay validation
         _validate_overlay(ws, plan, out)
