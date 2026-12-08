@@ -387,6 +387,52 @@ def _validate_edit(doc):
     if doc.get('round') is not None:
         bad.append('a store-edit act declares a `round`. It HOLDS the round it finds, exactly as a '
                    'lever landing does.')
+    if doc.get('round_act') is not None:
+        bad.extend(_validate_round_act(doc))
+    return bad
+
+
+def _validate_round_act(doc):
+    """THE ROUND MARKER (P2-1, 2026-12-08): a store-edit act that IS a home-and-away round.
+
+    `tools/ingest scores/R<n>.csv` lands a round through the store-edit transaction. The round is the
+    one store move that is NOT out of round: it advances the calendar N-1 -> N (season_state.json,
+    expected_boot.as_of_round, and the contract through the contract step), it records numbered point
+    N in the histories instead of an out-of-round column, and it earns NO release_lineage entry (the
+    register records out-of-round transitions only; R23 ERRATUM E5). The next out-of-round act bridges
+    the gap with this round's movers report, which names both legs (steps._append_transition).
+
+    ONE declared slot, read by the validator and by the steps that act on it (season_state_rederive,
+    lineage, the ui step's round report), so the exemption cannot be claimed without the behaviour:
+
+        "round_act": {"number": N, "scores": "scores/R<N>.csv", "resolved": "scores/resolved/..json"}
+
+    -> [problems]."""
+    bad = []
+    ra = doc.get('round_act')
+    if not isinstance(ra, dict):
+        return ['round_act must be an object: {"number", "scores", "resolved"}']
+    n = ra.get('number')
+    if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= HOME_AND_AWAY_ROUNDS:
+        bad.append('round_act.number must be a home-and-away round 1..%d (got %r). A finals week '
+                   'HOLDS the calendar and lands with a column and a lineage entry instead.'
+                   % (HOME_AND_AWAY_ROUNDS, n))
+    for k in ('scores', 'resolved'):
+        if not isinstance(ra.get(k), str) or not ra.get(k):
+            bad.append('round_act.%s is required — the round\'s input of record' % k)
+    if doc.get('column') is not None:
+        bad.append('a ROUND declares a column. It earns none: it records numbered point %s in the '
+                   'histories; a column marks a board move OUTSIDE a round (owner rule 2026-07-28).' % n)
+    if doc.get('lineage') is not None:
+        bad.append('a ROUND declares a lineage entry. It earns none: data/release_lineage.json records '
+                   'OUT-OF-ROUND transitions only (R23 ERRATUM E5); the round\'s movers report bridges it.')
+    ids = doc.get('identities') if isinstance(doc.get('identities'), dict) else {}
+    moves = list(ids.get('moves') or ())
+    for k in ('store', 'board', 'as_of_round', 'season_state'):
+        if k not in moves:
+            bad.append('a ROUND moves %r and `identities.moves` does not declare it' % k)
+    if 'as_of_round' in list(ids.get('unmoved') or ()):
+        bad.append('a ROUND declares as_of_round UNMOVED; advancing it is what makes it a round')
     return bad
 
 
@@ -596,19 +642,26 @@ def validate(doc):
         bad.extend(_validate_round(doc))
     if is_edit:
         bad.extend(_validate_edit(doc))
+    # A ROUND (the `round_act` marker) is a store edit IN round: it owes neither the lineage entry nor
+    # the column the two rules below demand of an out-of-round move. Only a store-edit act may carry
+    # the marker, because only that sequence has the steps that act on it.
+    in_round = is_edit and doc.get('round_act') is not None
+    if doc.get('round_act') is not None and not is_edit:
+        bad.append('act_kind %r carries `round_act`. Only a store-edit act lands a round through '
+                   'tools/ingest; a round-advance spec uses `round`.' % doc.get('act_kind'))
 
     # THE STORE MOVES, SO THE RELEASE HISTORY OWES AN ENTRY (2026-12-08). The 2027 seeding act moved
     # the store with `lineage: null`; no entry was written, the register's tail stopped naming the
     # live store, and the NEXT act's self-test failed on the broken chain (recorded after the fact in
     # e45c21d6). A store move out of round is a transition whether or not the board moves.
     if doc.get('act_kind') in ('lever-landing', 'store-edit') and doc.get('lineage') is None and \
-            'store' in list((doc.get('identities') or {}).get('moves') or ()):
+            not in_round and 'store' in list((doc.get('identities') or {}).get('moves') or ()):
         bad.append('this act moves the STORE and declares no lineage entry. Every out-of-round store '
                    'move is recorded in data/release_lineage.json, or the chain breaks for the next '
                    'act (the 2027 seeding act, 2026-12-07). Add a lineage block citing the owner word.')
 
     if doc.get('act_kind') in ('lever-landing', 'store-edit') and doc.get('column') is None and \
-            'board' in list((doc.get('identities') or {}).get('moves') or ()):
+            not in_round and 'board' in list((doc.get('identities') or {}).get('moves') or ()):
         bad.append('this act moves the BOARD out of round and declares no column. The standing owner '
                    'rule of 2026-07-28 writes a column whenever the board moves outside a round; if '
                    'this act is genuinely exempt, say so in column._exempt_because.')

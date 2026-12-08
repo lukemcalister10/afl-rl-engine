@@ -122,7 +122,7 @@ def main():
         s2 = ING.build_spec(week, 'scores/FW3.csv', 'ab' * 32, resolved, edits,
                             'scores/resolved/2026_FW3.json', 'docs/evidence/ingest/2026_FW3',
                             date=first)
-        ok(s1['column']['id'] == 'fw3-finals-week-3-2026',
+        ok(s1['column']['id'] == 'fw3-finals-week-3-%d' % ING.SEASON,
            'the column id is the week and the season only: %s' % s1['column']['id'])
         ok(s1['date'] == '2026-09-24', 'the spec date is the date passed in (the first inputs commit)')
         ok(s1['column']['label'].startswith('24/9 FINALS WEEK 3'),
@@ -141,7 +141,7 @@ def main():
                             'scores/GF.csv', 'cd' * 32, resolved, edits,
                             'scores/resolved/2026_GF.json', 'docs/evidence/ingest/2026_GF',
                             date=first)
-        ok(gf['column']['id'] == 'gf-grand-final-2026', 'the grand final: %s' % gf['column']['id'])
+        ok(gf['column']['id'] == 'gf-grand-final-%d' % ING.SEASON, 'the grand final: %s' % gf['column']['id'])
 
         # the consumers that key on the prefix still resolve the new shape
         import round_movers as RM
@@ -181,6 +181,67 @@ def main():
            'a later commit touching the file does not move it: still the FIRST')
         ok(ING.first_inputs_date('scores/resolved/none.json', repo=root) is None,
            'a file git never saw: no date')
+
+        # ---- 3. HOME-AND-AWAY ROUNDS (P2-1, 2026-12-08) ---------------------------------------
+        S = ING.SEASON
+        ok(ING.round_order_problem(1, 0, 0, S, {}) is None, 'round 1 lands on a round-0 tree')
+        ok('in order' in (ING.round_order_problem(2, 0, 0, S, {}) or ''),
+           'round 2 on a round-0 tree is refused (the out-of-order guard)')
+        ok('already on the board' in (ING.round_order_problem(1, 1, 1, S, {'1': {}}) or ''),
+           'round 1 on a round-1 tree is refused (already landed)')
+        ok('not a home-and-away round' in (ING.round_order_problem(25, 24, 24, S, {}) or ''),
+           'R25 is refused — the finals weeks are FW1..GF')
+        ok('disagree' in (ING.round_order_problem(1, 0, 1, S, {}) or ''),
+           'a tree whose season clock and expected_boot disagree on the round is refused')
+        ok('season' in (ING.round_order_problem(1, 0, 0, S - 1, {}) or ''),
+           'a season clock of another season is refused')
+
+        store = [
+            {'key': 'billy-wigmore', 'player': 'Billy Wigmore', 'type': 'SPEC', 'afl_club': 'Unlisted'},
+            {'key': 'odd-row', 'player': 'Odd Row', 'type': 'ND', 'afl_club': 'Unlisted'},
+            {'key': 'real-player', 'player': 'Real Player', 'type': 'ND', 'afl_club': 'Carlton'}]
+        probs = ING.unlisted_problems({'billy-wigmore': ('Billy Wigmore', 80),
+                                       'odd-row': ('Odd Row', 50), 'real-player': ('Real Player', 70)}, store)
+        ok(len(probs) == 2 and 'Billy Wigmore' in probs[0] and 'speculative AFFL pick' in probs[0]
+           and not any('Real Player' in p for p in probs),
+           'a score row naming a SPEC / Unlisted row is refused by name; a listed player is not')
+
+        clubs18 = ['C%02d' % i for i in range(18)]
+        ok(ING.round_fixture(clubs18, {'season': S, 'weeks': {}}, 3) == (None, None),
+           'no fixture entry and 18 sides: every club played, nothing declared')
+        cl, why = ING.round_fixture(clubs18[:16], {'season': S, 'weeks': {}}, 13)
+        ok(cl is None and 'BYE ROUND' in (why or ''),
+           '16 sides and no entry stops: a bye round declares the clubs that played')
+        cl, why = ING.round_fixture(clubs18[:16], {'season': S, 'weeks': {'13': {'clubs': clubs18[:16]}}}, 13)
+        ok(cl == sorted(clubs18[:16]) and why is None, 'a declared bye round is honoured')
+        cl, why = ING.round_fixture(clubs18[:16], {'season': S, 'weeks': {'13': {'clubs': clubs18[:14]}}}, 13)
+        ok(cl is None and 'too' in (why or ''), 'a side outside the declared clubs stops')
+        cl, why = ING.round_fixture(clubs18[:16], {'season': S - 1, 'weeks': {'13': {'clubs': clubs18[:16]}}}, 13)
+        ok(cl is None and 'Roll the fixtures file' in (why or ''),
+           'a bye-round entry in last season\'s fixtures file stops')
+
+        note, why = ING.sitter_sheet_problem(set(), [])
+        ok(why is None and 'unchanged' in note, 'the live sitter sheet is unchanged: %s' % note[:70])
+
+        rweek = {'label': 'R1', 'feed': 1, 'name': 'ROUND 1', 'prefix': None, 'round': True}
+        redits = [{'key': 'a-player', 'field': 'scoring[%d].games' % S, 'old': 0, 'new': 1}]
+        rs = ING.build_spec(rweek, 'scores/R1.csv', 'ab' * 32, resolved, redits,
+                            'scores/resolved/%d_R1.json' % S, 'docs/evidence/ingest/%d_R1' % S, date=first)
+        ok(rs['round_act']['number'] == 1 and rs['column'] is None and rs['lineage'] is None,
+           'a round spec carries the round marker, no column and no lineage entry')
+        ok(set(rs['identities']['moves']) == {'store', 'board', 'as_of_round', 'season_state'},
+           'it declares the calendar and the season clock moving')
+        ok(not SP.validate(rs), 'the round spec validates: %s' % SP.validate(rs))
+        ok(any(g['name'] == 'ingest_bounds' for g in rs['gates']), 'it runs the ingest_bounds gate')
+        ok(s1 == ING.build_spec(week, 'scores/FW3.csv', 'ab' * 32, resolved, edits,
+                                'scores/resolved/2026_FW3.json', 'docs/evidence/ingest/2026_FW3',
+                                date=first),
+           'a finals week\'s spec is unchanged by the round path')
+
+        import ingest_bounds as IB
+        ok(IB.limits_for({'feed_round': 1})[0] == 'round' and IB.limits_for({'feed_round': 26}) ==
+           ('finals week', IB.MEDIAN_LIMIT_PCT, IB.SINGLE_LIMIT_PTS, IB.SINGLE_LIMIT_PCT),
+           'ingest_bounds: a round takes the round limits, a finals week its own (unchanged)')
 
         print('  ' + '-' * 70)
         print('INGEST TESTS: %s' % ('ALL %d PASS' % n if not fails else '%d FAIL / %d' % (fails, n)))

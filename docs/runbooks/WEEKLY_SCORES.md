@@ -1,13 +1,40 @@
 # WEEKLY SCORES — one command
 
-This is the whole procedure for a finals week (FW1–FW4, GF). It replaces the finals-week runbook
-(`docs/evidence/finals_fw1_2026-08-30/RUNBOOK_finals_week.md`, kept as history) and the
-prereg / arming / predicted-movers / lander-self-test steps it required. Owner ruling 2026-09-24.
+This is the whole procedure for a home-and-away round (R1–R24) and a finals week (FW1–FW4, GF). It
+replaces the finals-week runbook (`docs/evidence/finals_fw1_2026-08-30/RUNBOOK_finals_week.md`, kept
+as history) and the prereg / arming / predicted-movers / lander-self-test steps it required. Owner
+ruling 2026-09-24; rounds added on the owner's go-ahead of 2026-12-08 (P2-1).
 
+    tools/ingest scores/R1.csv
     tools/ingest scores/FW3.csv
 
 That's it. The week comes from the file name (`--week FW3` overrides). The owner sending the file is
 the go-ahead; nothing else needs arming.
+
+## A home-and-away round (R<n>.csv)
+
+Everything below applies, plus what makes it a round:
+
+- **In order.** Round n lands only when the season stands at round n-1 (season_state.json and
+  expected_boot.json agree), and only once.
+- **The calendar advances.** Inside the landing, before the build, the season clock and
+  `expected_boot.as_of_round` move n-1 → n (derived at n from the edited store by
+  `season_state.derive`); the contract follows at the contract step. The board is priced at round n.
+- **Its own point, no column, no lineage entry.** Round n is recorded in the value / rank /
+  positional-rank histories, and its weekly movers report is written
+  (`engine/rl_after/ingestion/movers/movers_R<n>.json/.csv` and the `ui/data/movers.js` entry). The
+  next out-of-round act's lineage entry is bridged by that report.
+- **Byes.** A round with no `scores/fixtures.json` entry is one where all 18 clubs played; if the
+  scores field fewer sides, the run stops and asks for the round's entry (`weeks["<n>"] =
+  {"label": "R<n>", "clubs": [...]}`). The tool never writes a round's fixture.
+- **The sitter sheet.** The round runs on an UNCHANGED sheet (the round lane is the only writer of
+  `data/sheet_pins.json`). While the sheet describes an earlier season (SITTER_2026 today) no round
+  can contradict it; if it describes the live season and a listed player is injured=Y there, the run
+  stops and says to land that round with `tools/land round`.
+- **Speculative picks.** A score row that resolves to a SPEC / "Unlisted" row is refused by name
+  (finals weeks too): sign him to his AFL club with a store edit first.
+- **Bounds.** `tools/ingest_bounds.py` uses round limits measured on 2026 R21-R24 (non-player median
+  ≤ 3%, any one ≤ max(500 pts, 50%)); finals weeks keep theirs.
 
 ## What it does, in order
 

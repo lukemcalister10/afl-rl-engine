@@ -27,9 +27,21 @@ WHAT IT STILL DOES, BECAUSE IT CHANGES WHAT THE OWNER RECEIVES:
   * every existing gate still runs, and the transaction still puts every file back exactly as it was
     if anything fails.
 
-WHAT IT DOES NOT DO: advance the calendar. A finals week is football that does not advance the ladder
-(the calendar holds at round 24, owner law 2026-09-02). Home-and-away rounds DO advance it and are not
-handled here yet; the next one is 2027 round 1, which first needs the season rollover.
+FINALS WEEKS AND ROUNDS. A finals week (FW1..GF) is football that does not advance the ladder (the
+calendar holds at round 24, owner law 2026-09-02): it lands with an out-of-round column and a lineage
+entry. A HOME-AND-AWAY ROUND (scores/R<n>.csv, P2-1, owner go-ahead 2026-12-08) DOES advance it: the
+spec carries the `round_act` marker, the store-edit transaction advances the season clock and
+expected_boot.as_of_round n-1 -> n (derived at n before the build), records numbered point n in the
+histories instead of a column, writes the round's weekly movers report (movers_R<n>.json/.csv and the
+bundle entry), and earns no lineage entry (the next out-of-round act is bridged by that report). A
+round lands only on the round before it, and only on an UNCHANGED sitter sheet: a round that needs a
+sheet re-cut goes through `tools/land round` (the pin file's sole writer, RULEBOOK P13), and this tool
+says so when it applies. A bye round declares the clubs that played in scores/fixtures.json; a round
+with no entry is one where every club played, and the tool stops if the scores say otherwise.
+
+NO SPECULATIVE PICK PLAYS. A score row that resolves to a speculative AFFL pick (store type SPEC,
+afl_club "Unlisted") is refused by name: he is signed to an AFL club by a store edit first. (His entry
+price is 0, and a game on that row takes the engine's log of it.)
 
 THE UNDO IS GIT. The scores and the resolved list are committed first (so a failed run leaves nothing
 half-done and a re-run is safe), then the landing commits its own result. `git revert` undoes a week.
@@ -82,6 +94,14 @@ FINALS_SIDES = {25: 4, 26: 8, 27: 4, 28: 4, 29: 2}
 #: afl_club; fewer is a player the store still has at a former club (a mover), not a club that
 #: played. The threshold is the one this tool has printed under since 2026-09-24.
 SIDE_MIN_LISTED = 3
+#: the AFL's clubs. A home-and-away round with no fixtures.json entry is one where all of them played.
+AFL_CLUBS = 18
+#: the store's mark for a speculative AFFL pick not yet on an AFL list (type SPEC, entry price 0).
+UNLISTED_CLUB = 'Unlisted'
+SEASON_STATE_REL = 'data/season_state.json'
+SHEET_PINS_REL = 'data/sheet_pins.json'
+RL_MODEL_REL = 'engine/rl_after/rl_model.py'
+HOME_AND_AWAY_ROUNDS = 24
 
 
 def say(msg=''):
@@ -177,8 +197,7 @@ def resolve_week(path, week_arg):
     import round_movers as RM
     label = (week_arg or os.path.splitext(os.path.basename(path))[0]).upper()
     if re.fullmatch(r'R\d+', label):
-        die('%s is a home-and-away round. Rounds ADVANCE the calendar, which this path does not do '
-            'yet; the next one is 2027 round 1, after the season rollover.' % label)
+        return resolve_round(int(label[1:]))
     if label not in WEEK_ALIASES:
         die('cannot tell which week %r is. Name the file FW3.csv / FW4.csv / GF.csv, or pass '
             '--week FW3.' % os.path.basename(path))
@@ -197,6 +216,38 @@ def resolve_week(path, week_arg):
             % (name.title(), missing))
     return {'label': 'GF' if feed == 29 else label, 'feed': feed, 'name': name,
             'prefix': prefix[0]}
+
+
+def round_order_problem(n, as_of_round, boot_round, season_year, reports):
+    """-> None if home-and-away round `n` may land now, else the reason it may not. Pure.
+    THE ONE OUT-OF-ORDER GUARD (P2-1): a round lands on the round before it — as_of_round + 1 in the
+    season clock AND in the manifest — in the live season, and only once."""
+    if not 1 <= n <= HOME_AND_AWAY_ROUNDS:
+        return ('R%d is not a home-and-away round (1-%d). The finals weeks are FW1.csv .. GF.csv.'
+                % (n, HOME_AND_AWAY_ROUNDS))
+    if int(season_year) != SEASON:
+        return ('the season clock is the %s season and this tool lands %d rounds'
+                % (season_year, SEASON))
+    if int(as_of_round) != int(boot_round):
+        return ('the season clock (round %s) and expected_boot (round %s) disagree; nothing lands on '
+                'a tree that does not know its own round' % (as_of_round, boot_round))
+    if str(n) in reports or n <= int(as_of_round):
+        return 'round %d is already on the board (the season stands at round %s). Nothing to do.' % (
+            n, as_of_round)
+    if n != int(as_of_round) + 1:
+        return ('round %d cannot land before round %d — the season stands at round %s, and rounds go '
+                'in order (a round lands only on as_of_round + 1).' % (n, int(as_of_round) + 1, as_of_round))
+    return None
+
+
+def resolve_round(n):
+    ss = json.load(io.open(os.path.join(REPO, SEASON_STATE_REL), encoding='utf-8'))
+    boot = json.load(io.open(os.path.join(REPO, BOOT_REL), encoding='utf-8'))
+    why = round_order_problem(n, ss['as_of_round'], boot['as_of_round'], ss['season_year'],
+                              load_movers().get('reports') or {})
+    if why:
+        die(why)
+    return {'label': 'R%d' % n, 'feed': n, 'name': 'ROUND %d' % n, 'prefix': None, 'round': True}
 
 
 # ------------------------------------------------------------------------------ the names
@@ -371,6 +422,86 @@ def write_fixture_clubs(path, feed, sides, movers, resolved_rel):
     return True
 
 
+def unlisted_problems(resolved, store):
+    """-> one problem per score row that resolves to a SPECULATIVE AFFL pick (store type SPEC, or
+    afl_club "Unlisted"). Such a row is on no AFL list, so he cannot have played; his entry price is
+    0, and a game on his row takes the engine's log of it and stops the whole build. He is signed to
+    an AFL club by a store edit first. Pure."""
+    by_key = {p['key']: p for p in store if p.get('key')}
+    out = []
+    for key in sorted(resolved):
+        row = by_key.get(key) or {}
+        if row.get('type') == 'SPEC' or row.get('afl_club') == UNLISTED_CLUB:
+            out.append('%-22s resolves to %s, a speculative AFFL pick (type %s, afl_club %s) who is on '
+                       'no AFL list. Sign him to his AFL club with a store edit first, or take him out '
+                       'of the file.' % (resolved[key][0], key, row.get('type'), row.get('afl_club')))
+    return out
+
+
+def round_fixture(sides, fixtures_doc, n):
+    """-> (clubs_played or None, problem or None) for home-and-away round `n`. Pure.
+
+    THE BYE-ROUND RULE (P2-1 point 4): a round with no scores/fixtures.json entry is one where every
+    club played, which is what round_movers.fixture_clubs reads it as — so a round whose scores field
+    fewer than all 18 sides and carries no entry would mark every player at a resting club as a DNP,
+    and stops here. A bye round DECLARES the clubs that played (weeks["<n>"] = {"label": "R<n>",
+    "clubs": [...]}, in a fixtures file of this season), and every derived side must be one of them."""
+    weeks = (fixtures_doc or {}).get('weeks') or {}
+    wk = weeks.get(str(int(n)))
+    if wk is None:
+        if len(sides) != AFL_CLUBS:
+            return None, ('round %d fields %d sides (%s), not all %d clubs, and %s declares no entry for '
+                          'it. A BYE ROUND declares the clubs that played — add weeks["%d"] = '
+                          '{"label": "R%d", "clubs": [...]} — or the players at the resting clubs '
+                          'would be recorded as DNPs. If every club did play, the scores file is short.'
+                          % (n, len(sides), ', '.join(sides), AFL_CLUBS, FIXTURES_REL, n, n))
+        return None, None
+    if str((fixtures_doc or {}).get('season')) != str(SEASON):
+        return None, ('%s declares round %d but describes the %s season. Roll the fixtures file to %d '
+                      'before declaring a %d bye round.' % (FIXTURES_REL, n, fixtures_doc.get('season'),
+                                                            SEASON, SEASON))
+    clubs = list(wk.get('clubs') or [])
+    if not clubs:
+        return None, 'round %d is declared in %s with an empty club list' % (n, FIXTURES_REL)
+    outside = [s for s in sides if s not in clubs]
+    if outside:
+        return None, ('round %d declares clubs %s, but the scores field sides for %s too'
+                      % (n, clubs, outside))
+    return sorted(clubs), None
+
+
+def sitter_sheet_problem(resolved_keys, store, repo=REPO):
+    """-> (note, problem or None). THE SITTER SHEET ON A ROUND (P2-1 point 7). The round lane re-cuts
+    the owner's injury sheet and is the only writer of data/sheet_pins.json (RULEBOOK P13), so this
+    path runs a round on an UNCHANGED sheet only. The sheet describes rl_model.SITTER_SEASON; while
+    that is not the live season, no round can contradict it. When it is, a player who plays while the
+    sheet carries him injured=Y needs a re-cut (ORDER 41/42 refuse the build otherwise), and the
+    round goes through `tools/land round` instead."""
+    pins = json.load(io.open(os.path.join(repo, SHEET_PINS_REL), encoding='utf-8'))
+    sheet = os.path.join(repo, pins['sheet_path'])
+    if md5(sheet) != pins['sheet_md5']:
+        return '', ('%s does not match its pin in %s; the sheet is changed outside the round lane. '
+                    'A round that needs a sheet re-cut goes through `tools/land round`.'
+                    % (pins['sheet_path'], SHEET_PINS_REL))
+    m = re.search(r'^SITTER_SEASON\s*=\s*(\d+)', io.open(os.path.join(repo, RL_MODEL_REL),
+                                                          encoding='utf-8').read(), re.M)
+    sitter = int(m.group(1)) if m else None
+    note = ('%s unchanged (pinned); it describes the %s season' % (pins['sheet_path'], sitter))
+    if sitter != SEASON:
+        return note + ', so this %d round cannot contradict it and owes no re-cut' % SEASON, None
+    by_key = {p['key']: p for p in store if p.get('key')}
+    with io.open(sheet, encoding='utf-8') as fh:
+        injured = {_norm(r.get('player')) for r in csv.DictReader(fh)
+                   if str(r.get('injured') or '').strip().upper() == 'Y'}
+    hit = sorted(k for k in resolved_keys if _norm(by_key[k].get('player')) in injured)
+    if hit:
+        return note, ('%d player(s) in this round are injured=Y on the sitter sheet: %s. The sheet '
+                      'needs a re-cut, and tools/ingest runs rounds on an UNCHANGED sheet only (the '
+                      'round lane is the sole writer of %s). Land this round with `tools/land round`.'
+                      % (len(hit), ', '.join(hit), SHEET_PINS_REL))
+    return note + '; no listed player is injured=Y on it', None
+
+
 # ------------------------------------------------------------------------------ the act
 def first_inputs_date(rel, repo=REPO):
     """The date of the FIRST commit that touched `rel`, or None if it has never been committed.
@@ -386,6 +517,8 @@ def first_inputs_date(rel, repo=REPO):
 
 
 def build_spec(week, csv_rel, csv_sha, resolved, edits, resolved_rel, ev_rel, date=None):
+    if week.get('round'):
+        return build_round_spec(week, csv_rel, csv_sha, resolved, edits, resolved_rel, ev_rel, date)
     from tools.landing import steps as ST
     boot = json.load(io.open(os.path.join(REPO, BOOT_REL), encoding='utf-8'))
     # THE DATE IS THE INPUTS' DATE, NOT TODAY'S (Phase 0.5, 2026-10-13): the column id and label
@@ -436,6 +569,48 @@ def build_spec(week, csv_rel, csv_sha, resolved, edits, resolved_rel, ev_rel, da
     }
 
 
+def build_round_spec(week, csv_rel, csv_sha, resolved, edits, resolved_rel, ev_rel, date=None):
+    """The store-edit spec for a HOME-AND-AWAY ROUND: the `round_act` marker (spec.py), the calendar
+    and the season clock declared moving, no column and no lineage entry (a round is IN round). The
+    date is the first inputs commit's, as for a finals week, so a re-run regenerates it byte-identical."""
+    from tools.landing import steps as ST
+    boot = json.load(io.open(os.path.join(REPO, BOOT_REL), encoding='utf-8'))
+    today = date or datetime.date.today()
+    n, rnd = len(resolved), int(week['feed'])
+    what = '%s — %d players gain one game and a re-averaged %d season row; the calendar advances %d -> %d' % (
+        week['name'].title(), n, SEASON, rnd - 1, rnd)
+    gates = [dict(g) for g in ST.DEFAULT_GATES] + [
+        {'name': 'ingest_bounds', 'argv': ['python3', 'tools/ingest_bounds.py', resolved_rel]}]
+    return {
+        'schema_version': 1,
+        'act_kind': 'store-edit',
+        'act': what.upper(),
+        'date': today.isoformat(),
+        'owner_word': ('Weekly scores supplied by the owner: %s (sha256 %s), ingested with tools/ingest '
+                       'under the owner ruling of 2026-09-24 that weekly data takes its own path, and the '
+                       'owner go-ahead of 2026-12-08 for home-and-away rounds on it (P2-1).'
+                       % (csv_rel, csv_sha[:16])),
+        'authority': 'owner ruling 2026-09-24 (the weekly ingest path); P2-1 go-ahead 2026-12-08',
+        'prereg': {'path': ev_rel + '/NOTE.md', 'board_before': boot['board'],
+                   'board_after': None, 'reference_board': None, 'kill_switch': None},
+        'edit': {'store': edits, 'expected_movers': None,
+                 '_doc_expected_movers': ('not declared: a round of scores is checked by '
+                                          'tools/ingest_bounds.py (a gate) instead of a mover list '
+                                          'that could only be measured by building twice.')},
+        'identities': {'moves': ['store', 'board', 'as_of_round', 'season_state'],
+                       'unmoved': ['engine_head', 'rl_model', 'fv', 'config', 'register']},
+        'round_act': {'number': rnd, 'scores': csv_rel, 'resolved': resolved_rel,
+                      'scores_sha256': csv_sha},
+        'column': None,
+        'lineage': None,
+        'day0_rebase': {'state': 'off'},
+        'evidence_dir': ev_rel,
+        'gates': gates,
+        'commit_message': '%s applied (tools/ingest) — %d players, %d store edits, as_of_round %d -> %d'
+                          % (week['name'].title(), n, len(edits), rnd - 1, rnd),
+    }
+
+
 def WEEK_CARRIERS(CA):
     """The two files a week's movers point writes that `land edit` never declared. FW2 got past this
     only because its bank (values_r26.json) had been committed by hand during a failed flight; FW3's
@@ -448,7 +623,14 @@ def WEEK_CARRIERS(CA):
                  'the retro control report: which rows the newest bank and the live board disagree on'))
 
 
-def run_landing(spec_path, ev_dir):
+def ROUND_CARRIERS(CA):
+    """The files a ROUND writes beyond a finals week's: its weekly movers report (writer 4r) —
+    movers_R<n>.json/.csv, CREATED, so a glob, exactly as the round lane carries them."""
+    return (CA.G('engine/rl_after/ingestion/movers/*', 'steps._round_report (writer 4r) / round_movers',
+                 "the round's weekly movers report, movers_R<n>.json and .csv"),)
+
+
+def run_landing(spec_path, ev_dir, week=None):
     """The lander's own step functions, driven without the self-test and the claims echo. Every file
     is put back exactly as it was if any step fails."""
     from tools.landing import cli as CLI, spec as SP, steps as ST, txn as TX, carriers as CA
@@ -458,8 +640,10 @@ def run_landing(spec_path, ev_dir):
                               report=os.path.join(ev_dir, 'REPORT.json'),
                               log=os.path.join(ev_dir, 'FLIGHT.log'), keep_work=False)
     pf = CLI._run_cheap_preflight(a, doc)
-    ctx = TX.Ctx(REPO, doc, TX.Options(), builder=TX.RealBuilder(),
-                 carriers=CA.EDIT_CARRIERS + WEEK_CARRIERS(CA))
+    carriers = CA.EDIT_CARRIERS + WEEK_CARRIERS(CA)
+    if (week or {}).get('round'):
+        carriers = carriers + ROUND_CARRIERS(CA)
+    ctx = TX.Ctx(REPO, doc, TX.Options(), builder=TX.RealBuilder(), carriers=carriers)
     seq = tuple(s for s in ST.EDIT_SEQUENCE if s[0] != 'claims')
     # PREFLIGHT.json rides the landing's own commit (cli._arm_late_filers); the call after the
     # close is the fallback for an abort and a no-op on a landed run.
@@ -562,8 +746,13 @@ def main():
     say('WEEKLY INGEST — %s' % (os.path.relpath(src, REPO) if src.startswith(REPO + os.sep) else src))
     check_environment(need_build=not a.check, src=src)
     week = resolve_week(src, a.week)
-    say('  week          %s (feed round %d; the calendar holds at 24)' % (week['name'].title(),
-                                                                          week['feed']))
+    is_round = bool(week.get('round'))
+    if is_round:
+        say('  round         %s of %d (the calendar advances %d -> %d)'
+            % (week['name'].title(), SEASON, week['feed'] - 1, week['feed']))
+    else:
+        say('  week          %s (feed round %d; the calendar holds at 24)' % (week['name'].title(),
+                                                                              week['feed']))
     import footywire_parser as FP
     parsed = FP.parse_round_file(src)
     store = json.load(io.open(os.path.join(REPO, STORE_REL), encoding='utf-8'))
@@ -578,6 +767,10 @@ def main():
         % (parsed['listed'], len(resolved), ', '.join('%d by %s' % (v, k) for k, v in via.items())))
     if problems:
         die('%d name(s) need a decision:\n  %s' % (len(problems), '\n  '.join(problems)))
+    unlisted = unlisted_problems(resolved, store)
+    if unlisted:
+        die('%d score row(s) name a speculative AFFL pick, who cannot have played:\n  %s'
+            % (len(unlisted), '\n  '.join(unlisted)))
     edits, eproblems = compute_edits(resolved, store)
     if eproblems:
         die('\n  '.join(eproblems))
@@ -587,8 +780,21 @@ def main():
         die(str(e))
     by_key = {p['key']: p for p in store if p.get('key')}
     counts = collections.Counter(by_key[k].get('afl_club') for k in resolved)
-    say('  clubs         ' + ', '.join('%s %d' % (c, counts[c]) for c in sides)
-        + '  (%d sides; written to %s)' % (len(sides), FIXTURES_REL))
+    if is_round:
+        fixtures_doc = json.load(io.open(os.path.join(REPO, FIXTURES_REL), encoding='utf-8'))
+        declared, fproblem = round_fixture(sides, fixtures_doc, week['feed'])
+        if fproblem:
+            die(fproblem)
+        say('  clubs         ' + ', '.join('%s %d' % (c, counts[c]) for c in sides)
+            + '  (%d sides; %s)' % (len(sides), 'every club played — no fixture entry needed'
+                                    if declared is None else 'a bye round, declared in ' + FIXTURES_REL))
+        note, sproblem = sitter_sheet_problem(set(resolved), store)
+        if sproblem:
+            die(sproblem)
+        say('  sitter sheet  ' + note)
+    else:
+        say('  clubs         ' + ', '.join('%s %d' % (c, counts[c]) for c in sides)
+            + '  (%d sides; written to %s)' % (len(sides), FIXTURES_REL))
     if movers:
         say('  also          %s — store club differs from the side they played for; harmless'
             % ', '.join('%s (%s)' % kc for kc in movers))
@@ -620,7 +826,12 @@ def main():
         '# %s — weekly ingest\n\nScores: `%s`. Resolved list: `%s`. Applied by `tools/ingest` under '
         'the owner ruling of 2026-09-24. Checked by `tools/ingest_bounds.py` and the standing gates; '
         'no predicted board and no predicted movers — a week of football is supposed to move them.\n'
-        % (week['name'].title(), csv_rel, resolved_rel))
+        % (week['name'].title(), csv_rel, resolved_rel)
+        + ('' if not is_round else
+           '\nA home-and-away round (P2-1): the season clock and expected_boot.as_of_round advance '
+           '%d -> %d, round %d is recorded in the histories with its weekly movers report, and no '
+           'column or lineage entry is written (a round is in round).\n'
+           % (week['feed'] - 1, week['feed'], week['feed'])))
     spec = build_spec(week, csv_rel, sha256(os.path.join(REPO, csv_rel)), resolved, edits,
                       resolved_rel, ev_rel, date=first_inputs_date(resolved_rel))
     from tools.landing import spec as SP
@@ -632,12 +843,16 @@ def main():
     # THE FIXTURE IS AN INPUT OF THE WEEK and is committed with the other inputs, BEFORE the landing:
     # round_movers reads it from the repo when the finals report is built, and a week that landed
     # without it (FW3, FW4, GF) left the report builder facing an empty club list.
-    try:
-        moved = write_fixture_clubs(os.path.join(REPO, FIXTURES_REL), week['feed'], sides, movers,
-                                    resolved_rel)
-    except ValueError as e:
-        die(str(e))
-    say('  fixture       %s %s' % (FIXTURES_REL, 'written' if moved else 'already carries this week'))
+    # A ROUND WRITES NO FIXTURE: no entry means every club played, and a bye round's entry is the
+    # owner's declaration, checked above (round_fixture), never written by this tool.
+    if not is_round:
+        try:
+            moved = write_fixture_clubs(os.path.join(REPO, FIXTURES_REL), week['feed'], sides,
+                                        movers, resolved_rel)
+        except ValueError as e:
+            die(str(e))
+        say('  fixture       %s %s' % (FIXTURES_REL, 'written' if moved else
+                                       'already carries this week'))
     git('add', csv_rel, resolved_rel, ev_rel, FIXTURES_REL)
     if git('diff', '--cached', '--name-only').strip():
         git('commit', '-q', '-m', '%s scores: the inputs (tools/ingest)' % week['name'].title())
@@ -647,7 +862,7 @@ def main():
 
     say('\nBUILDING — the store edit, one board build, the UI writers, the gates ...')
     reseed_workspace()
-    res = run_landing(spec_path, ev_dir)
+    res = run_landing(spec_path, ev_dir, week)
     # The lander files its record (log, report, preflight) AFTER its own commit. Left untracked, it
     # would make the NEXT week refuse a dirty tree — so it is committed on success, and moved out of
     # the tree on failure (the re-run then starts clean).

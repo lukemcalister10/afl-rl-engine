@@ -402,6 +402,16 @@ if (fs.existsSync(prodPath) && fs.existsSync(transPath) && fs.existsSync(working
   if (archived26 && !(shown.rounds || []).length)
     eq([core.lineage(shown, curApp, trans).ok, core.lineage(shown, curApp, trans).state], [true, "empty"],
        "the live season's bundle displays under the current app as the honest EMPTY state (no " + shown.season + " report yet)");
+  /* THE LIVE SEASON ONCE IT HAS A ROUND (P2-1, 2026-12-08: 2027 round 1 through tools/ingest). The
+     bundle the app displays is the live one, so it is held against the loaded app: `ok` when its newest
+     report produced the loaded board, `bridged` once an out-of-round act has moved the board since.
+     The 2026 archive stays held to its own terminal identity below (NON-VACUITY, `ok`); measuring it
+     against the 2027 app would compare two seasons, which is what the empty branch above avoids too. */
+  else if (archived26)
+    ok(core.lineage(shown, curApp, trans).ok &&
+       ["ok", "bridged"].indexOf(core.lineage(shown, curApp, trans).state) >= 0,
+       "the live " + shown.season + " bundle (rounds " + (shown.rounds || []).join(",") + ") displays under the current app (" +
+       core.lineage(shown, curApp, trans).state + ")");
   else
   eq([core.lineage(prod, curApp, trans).ok, core.lineage(prod, curApp, trans).state], [true, "bridged"],
      "bundle displays under the current app, bridged — the last act to move the board was the 24/8 graham dual correction (out-of-round, owner-approved column), so the latest round report terminates one identity behind the loaded board");

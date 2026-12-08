@@ -1370,7 +1370,11 @@ def season_state_rederive(ctx, store_md5):
                         % SEASON_STATE_REL)
     trailing_newline = (raw == body + b'\n')
 
-    new = SS.derive(int(cur['as_of_round']), _p(ctx, STORE_REL),
+    rnd = round_act_number(ctx.spec)
+    if rnd is not None and int(cur['as_of_round']) != rnd - 1:
+        raise StepError('ROUND %d IS OUT OF ORDER: the season clock stands at round %s, and a round '
+                        'lands only on the round before it (as_of_round + 1).' % (rnd, cur['as_of_round']))
+    new = SS.derive(int(cur['as_of_round']) if rnd is None else rnd, _p(ctx, STORE_REL),
                     season_year=int(cur['season_year']),
                     season_total_rounds=int(cur['season_total_rounds']))
     moved = [k for k in sorted(set(cur) | set(new))
@@ -1378,6 +1382,8 @@ def season_state_rederive(ctx, store_md5):
     ctx.log('season clock  re-derived from the edited store by season_state.derive (the sole deriver)')
     ctx.log('    source_store_md5  %s -> %s' % (str(cur.get('source_store_md5'))[:12],
                                                 str(new.get('source_store_md5'))[:12]))
+    if rnd is not None:
+        return _round_clock_advance(ctx, path, cur, new, moved, rnd, store_md5, trailing_newline)
     held = _finals_exposure_hold(ctx, SS, cur, new, moved, store_md5)
     if held:
         new, moved = held, ['source_store_md5']
@@ -1406,6 +1412,70 @@ def season_state_rederive(ctx, store_md5):
             % len(set(cur) | set(new)))
     return {'source_store_md5': store_md5, 'fields_checked': len(set(cur) | set(new)),
             'exposure_pace': new.get('exposure_pace'),
+            'calendar_progress': new.get('calendar_progress')}
+
+
+def round_act_number(spec):
+    """The home-and-away round a store-edit act lands (its `round_act` marker, spec.py), or None for
+    every out-of-round act. The ONE reader the steps share, so the marker means one thing."""
+    ra = (spec or {}).get('round_act')
+    if spec.get('act_kind') != 'store-edit' or not isinstance(ra, dict):
+        return None
+    return int(ra['number'])
+
+
+#: THE FIELDS A ROUND MAY MOVE IN THE SEASON CLOCK: the round and everything derived from it and from
+#: the store. The derivation policy, the season and its length are not among them.
+ROUND_CLOCK_FIELDS = ('as_of_round', 'calendar_progress', 'exposure_pace', 'exposure_derivation',
+                      'source_store_md5')
+
+
+def _round_clock_advance(ctx, path, cur, new, moved, rnd, store_md5, trailing_newline):
+    """A ROUND ADVANCES THE CALENDAR (P2-1): the season clock N-1 -> N, derived at N by the sole
+    deriver from the edited store, and expected_boot.as_of_round with it — both BEFORE the build, so
+    the board is priced at round N and Guard 5 reads one round in both files. The contract follows
+    from these two at the contract step (restamp_dynamic reads expected_boot's round and this state).
+
+    Only ROUND_CLOCK_FIELDS may move; the policy id, the season and its length are asserted unmoved.
+    expected_boot.json is edited textually (the old `"as_of_round": N-1` must occur exactly once), so
+    every note and byte of whitespace survives, exactly as the pins step edits it."""
+    bad = [k for k in moved if k not in ROUND_CLOCK_FIELDS]
+    if bad:
+        raise StepError('THE ROUND MOVES SEASON-CLOCK FIELDS IT MAY NOT: %s (a round moves only %s)'
+                        % (bad, list(ROUND_CLOCK_FIELDS)))
+    if int(new.get('as_of_round')) != rnd or new.get('source_store_md5') != store_md5:
+        raise StepError('the re-derived clock names round %s / store %s, not round %d / store %s'
+                        % (new.get('as_of_round'), new.get('source_store_md5'), rnd, store_md5))
+    bp = _p(ctx, 'data', 'expected_boot.json')
+    braw = open(bp, encoding='utf-8').read()
+    if int(json.loads(braw).get('as_of_round')) != rnd - 1:
+        raise StepError('expected_boot.as_of_round is %s; round %d lands only on round %d'
+                        % (json.loads(braw).get('as_of_round'), rnd, rnd - 1))
+    old_s, new_s = '"as_of_round": %d,' % (rnd - 1), '"as_of_round": %d,' % rnd
+    if braw.count(old_s) != 1:
+        raise StepError('%r occurs %d times in expected_boot.json; refusing a non-unique textual '
+                        'replacement' % (old_s, braw.count(old_s)))
+    nb = braw.replace(old_s, new_s)
+    before, after = json.loads(braw), json.loads(nb)
+    if sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k)) != ['as_of_round']:
+        raise StepError('the expected_boot round edit moved more than as_of_round')
+
+    tmp = path + '.landing_tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps(new, indent=2) + ('\n' if trailing_newline else ''))
+    os.replace(tmp, path)
+    with open(bp + '.landing_tmp', 'w', encoding='utf-8') as fh:
+        fh.write(nb)
+    os.replace(bp + '.landing_tmp', bp)
+    back, bback = json.load(open(path, encoding='utf-8')), json.load(open(bp, encoding='utf-8'))
+    if int(back['as_of_round']) != rnd or int(bback['as_of_round']) != rnd:
+        raise StepError('the round advance did not take')
+    for k in ROUND_CLOCK_FIELDS[1:4]:
+        ctx.log('    %-17s %s -> %s' % (k, json.dumps(cur.get(k))[:60], json.dumps(new.get(k))[:60]))
+    ctx.log('    ROUND %d: season clock and expected_boot.as_of_round advanced %d -> %d (derived at %d '
+            'by season_state.derive); WRITTEN and re-read.' % (rnd, rnd - 1, rnd, rnd))
+    return {'source_store_md5': store_md5, 'round': rnd, 'as_of_round': [rnd - 1, rnd],
+            'moved': moved, 'exposure_pace': new.get('exposure_pace'),
             'calendar_progress': new.get('calendar_progress')}
 
 
@@ -1924,6 +1994,16 @@ def lineage(ctx):
     out = {'column': None, 'entry': None}
     board_moved = 'board' in (ctx.facts.get('pins') or {}).get('moved', [])
 
+    # A ROUND (spec `round_act`) records numbered point N in the histories — the round's own point —
+    # and earns neither an out-of-round column nor a lineage entry (the validator refuses both).
+    if round_act_number(spec) is not None:
+        if not board_moved:
+            raise StepError('a round that does not move the board has nothing to record')
+        out['round_point'] = _round_point(ctx, round_act_number(spec))
+        ctx.log('no column and no lineage entry: a round is IN round (R23 ERRATUM E5); the next '
+                'out-of-round act is bridged by this round\'s movers report.')
+        return out
+
     if spec.get('column') and board_moved:
         out['column'] = _column(ctx)
     elif spec.get('column'):
@@ -1963,6 +2043,119 @@ def _column(ctx):
                             % (last['board'], board_md5))
         ctx.log('ASSERTED: the newest stored point is this column, naming the live board %s' % board_md5)
     return {'id': col['id'], 'board': board_md5, 'event': ev.get('id') if isinstance(ev, dict) else None}
+
+
+def _round_point(ctx, rnd):
+    """Record ROUND `rnd` in the three histories from the board this landing built — the same writer
+    the armed advance uses (round_history.update_histories, append-only, never overwriting a recorded
+    point). Asserted: point `rnd` is then the NEWEST stored point, so the movers lineage names the board
+    the app serves (the ONE ASSERT; the round's own point carries its board in its report)."""
+    rh = _load(ctx, 'round_history', 'engine/rl_after/ingestion/round_history.py')
+    ooc = _load(ctx, 'out_of_round_column', 'engine/rl_after/ingestion/out_of_round_column.py')
+    ing = _p(ctx, 'engine', 'rl_after', 'ingestion')
+    season = int(json.load(open(_p(ctx, SEASON_STATE_REL), encoding='utf-8'))['season_year'])
+    board = json.load(open(_p(ctx, 'data', 'rl_build', 'rl_app_data.json'), encoding='utf-8'))
+    hists, paths = {}, {}
+    for name, kind, _f in rh.HISTORIES:
+        paths[name] = os.path.join(ing, '%s_history.json' % name)
+        hists[name] = rh.load_history(paths[name], kind, season)
+        if int(hists[name].get('season', season)) != season:
+            raise StepError('%s is the %s record; round %d is season %d'
+                            % (os.path.basename(paths[name]), hists[name].get('season'), rnd, season))
+        if rnd in rh.rounds_recorded(hists[name]):
+            raise StepError('%s already records round %d — a round is recorded once'
+                            % (os.path.basename(paths[name]), rnd))
+    hists = rh.update_histories(hists, season=season, round_n=rnd, prev_board=None, new_board=board)
+    if not ctx.opts.dry_run:
+        for name, _k, _f in rh.HISTORIES:
+            rh.save_history(paths[name], hists[name])
+    pts = ooc.selectable_points(hists['value'])
+    if not pts or pts[-1]['id'] != str(rnd):
+        raise StepError('after recording round %d the newest stored point is %r, not the round'
+                        % (rnd, pts[-1]['id'] if pts else None))
+    ctx.log('round point   %d recorded in the value / rank / positional-rank histories (%d players); '
+            'it is the newest stored point, after %s' % (rnd, len(rh.board_metrics(board)),
+                                                         pts[-2]['id'] if len(pts) > 1 else '(none)'))
+    return {'round': rnd, 'players': len(rh.board_metrics(board)),
+            'previous_point': pts[-2]['id'] if len(pts) > 1 else None}
+
+
+def _round_report(ctx):
+    """THE ROUND'S WEEKLY MOVERS REPORT, written by the act that lands the round (P2-1; the round
+    counterpart of writer 4c). round_movers builds it exactly as the round lane's finaliser does —
+    from the stored points (the point before round N, and N), with the played scores from the round's
+    resolved list — and writes movers_R<N>.json/.csv and the bundle entry (accumulate_bundle, which
+    refuses a conflicting identity). The scores are RECONCILED against the act's own edits first:
+    every listed player's games moved by exactly one and, where the average moved, it moved by
+    exactly his score. The participation follows scores/fixtures.json (no entry: every club played).
+    """
+    rnd = round_act_number(ctx.spec)
+    ra = ctx.spec['round_act']
+    rm = _load(ctx, 'round_movers', 'engine/rl_after/ingestion/round_movers.py')
+    season = int(json.load(open(_p(ctx, SEASON_STATE_REL), encoding='utf-8'))['season_year'])
+    res = json.load(open(_p(ctx, ra['resolved']), encoding='utf-8'))
+    if int(res.get('season')) != season or int(res.get('feed_round')) != rnd:
+        raise StepError('%s is season %s round %s; this act lands season %d round %d'
+                        % (ra['resolved'], res.get('season'), res.get('feed_round'), season, rnd))
+    played = {p['key']: p['score'] for p in res['players']}
+    ed = {}
+    for e in (ctx.spec.get('edit') or {}).get('store') or ():
+        ed[(e.get('key'), e.get('field'))] = e
+    gk, ak = 'scoring[%d].games' % season, 'scoring[%d].avg' % season
+    bad = []
+    for k, sc in sorted(played.items()):
+        g = ed.get((k, gk))
+        if not g or int(g['new']) != int(g['old']) + 1:
+            bad.append('%s: no games +1 edit' % k)
+            continue
+        a = ed.get((k, ak))
+        if a is not None and abs(g['new'] * a['new'] - g['old'] * a['old'] - float(sc)) > 0.6:
+            bad.append('%s: the average moved by %.2f, not by his score %s'
+                       % (k, g['new'] * a['new'] - g['old'] * a['old'], sc))
+    extra = sorted(k for (k, f) in ed if f == gk and k not in played)
+    if extra:
+        bad.append('games edited for players not in the resolved list: %s' % extra[:8])
+    if bad:
+        raise StepError('THE ROUND\'S SCORES DO NOT RECONCILE WITH THE EDITS THAT APPLIED THEM:\n  %s'
+                        % '\n  '.join(bad[:12]))
+    store_before = (ctx.snapshot.identities() or {}).get(STORE_REL)
+    boot = json.load(open(_p(ctx, 'data', 'expected_boot.json'), encoding='utf-8'))
+    evidence = {'store_md5_before': store_before, 'store_md5_after': boot['store'],
+                'board_md5_before': ctx.facts['base']['expected_boot']['board'],
+                'board_md5_after': boot['board'],
+                'txn_id': 'txn_ingest_%d_r%d' % (season, rnd)}
+    if evidence['store_md5_after'] != md5(_p(ctx, STORE_REL)) or \
+            evidence['board_md5_after'] != md5(_p(ctx, 'data', 'rl_build', 'rl_app_data.json')):
+        raise StepError('expected_boot does not name the live store/board; the report would not either')
+    ctx.log('WRITER 4r/8: the round\'s weekly movers report (round_movers.build_report, compared from '
+            'the point before round %d)' % rnd)
+    try:
+        rep = rm.build_report(ctx.root, rnd, played=played, evidence=evidence,
+                              generated_at=ctx.spec.get('date'),
+                              from_point=rm.previous_point(ctx.root, rnd))
+    except Exception as _e:                                    # noqa: BLE001 - reported, not swallowed
+        raise StepError('the round report could not be built: %s: %s' % (type(_e).__name__, _e))
+    if rep['views']['played_count'] != len(played):
+        raise StepError('%d players are listed but the report marks %d played'
+                        % (len(played), rep['views']['played_count']))
+    conflict, why = rm.movers_conflict(ctx.root, rnd, rep)
+    if conflict:
+        raise StepError('the round report conflicts with one already recorded: %s' % why)
+    if not ctx.opts.dry_run:
+        jp = rm.write_report_json(ctx.root, rnd, rep)
+        cp = rm.write_report_csv(ctx.root, rnd, rep)
+        br = rm.accumulate_bundle(_p(ctx, 'ui', 'data', 'movers.js'), rep, repo_root=ctx.root)
+        if br.get('overwrite_conflict') or not br.get('wrote'):
+            raise StepError('the movers bundle refused round %d: %s' % (rnd, br))
+        ctx.log('  %s, %s and the bundle entry written' % (os.path.relpath(jp, ctx.root),
+                                                           os.path.basename(cp)))
+    ctx.log('  round %d: %d players, %d played, %d DNP, %d unrecorded; from %s (board %s) to board %s'
+            % (rnd, rep['player_count'], rep['views']['played_count'], rep['views']['dnp_count'],
+               rep['views']['unrecorded_count'], rep['previous_round'],
+               str(evidence['board_md5_before'])[:8], str(evidence['board_md5_after'])[:8]))
+    return {'round': rnd, 'player_count': rep['player_count'],
+            'played': rep['views']['played_count'], 'dnp': rep['views']['dnp_count'],
+            'previous_round': rep['previous_round']}
 
 
 def _git_show_md5(ctx, commit, rel):
@@ -2781,6 +2974,12 @@ def ui(ctx):
             ctx.log('  retro series now %s .. %s — the week this act lands is its last point'
                     % (_got2[0], _got2[-1]))
 
+    # ---- WRITER 4r: THE ROUND'S WEEKLY REPORT (P2-1) — where 4c runs, for a round act ------------
+    # A round landed by tools/ingest (spec `round_act`) owes its weekly movers report exactly as the
+    # finals week owes 4c's: the movers page and movers.test.js derive the live season's expected
+    # rounds from the manifest's as_of_round, which this act has just advanced.
+    _round_rep = _round_report(ctx) if round_act_number(ctx.spec) is not None else None
+
     # ---- WRITER 5: the ownership mirror, re-pinned to the board and store this landing lands ------
     # THE SAME LAW AGAIN, ONE CARRIER ALONG, AND THE SAME THREE-PART PATTERN writers 3 and 4 use:
     # run the writer UNCONDITIONALLY, run the writer's OWN checker, then assert the reader's own
@@ -3088,7 +3287,7 @@ def ui(ctx):
             "mirror is pinned to it rather than to the store it replaced, and the pick surface is "
             "stamped to it rather than to the board before it." % boot['board'])
     return {'writers': 7, 'bundle_md5': md5(bundle), 'public_md5': md5(public),
-            'embedded_board': st.get('board_md5'),
+            'embedded_board': st.get('board_md5'), 'round_report': _round_rep,
             'mirror_md5': md5(mirror), 'mirror_moved': md5(mirror) != mirror_before,
             'register_entries': len(lin_reg or []),
             'movers_md5': md5(movers), 'movers_moved': md5(movers) != movers_before,
