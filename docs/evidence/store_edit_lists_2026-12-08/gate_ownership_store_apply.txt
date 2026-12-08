@@ -1,0 +1,158 @@
+$ python3 ui/tests/ownership_store_apply.test.py
+
+
+#283 — ownership store apply (store side)
+------------------------------------------------------------------------
+  [PASS] the LIVE tree is six-way store-coherent on d6eceb22
+  [PASS] serializer identity: dumps(loads(store)) == store bytes (2083997 bytes, one line)
+  [PASS] store `key` is globally unique — 2739 of 2739 rows, no collisions
+  [PASS] NAME-TWIN HAZARD IS REAL: 5 board players share a normalised name with another store row (anthony long, harrison jones, sam butler, tom lynch, will hayes)
+  [PASS] ...and one of them (Sam Butler) is IN the 2026-07-29 change set — so a name->store join would have been a coin flip that still counted 18
+  [PASS] preflight on the live tree reads the live store
+  [PASS] off-board sheet row 'Ben Camporeale' resolves to exactly one RETIRED store row (['ben-camporeale'])
+  [PASS] off-board sheet row 'Lucas Camporeale' resolves to exactly one RETIRED store row (['lucas-camporeale'])
+  [PASS] off-board sheet row 'Adam Saad' resolves to exactly one RETIRED store row (['adam-saad'])
+  [PASS] off-board sheet row 'Harry Charleson' resolves to exactly one RETIRED store row (['harry-charleson'])
+  [PASS] off-board sheet row 'Zachary Williams' resolves to exactly one RETIRED store row (['zachary-williams'])
+  [PASS] off-board sheet row 'Noah Howes' resolves to exactly one RETIRED store row (['noah-howes'])
+  [PASS] off-board sheet row 'Nikolas Cox' resolves to exactly one RETIRED store row (['nikolas-cox'])
+  [PASS] off-board sheet row 'Kayle Gerreyn' resolves to exactly one RETIRED store row (['kayle-gerreyn'])
+  [PASS] off-board sheet row 'Saad El-Hawli' resolves to exactly one RETIRED store row (['saad-el-hawli'])
+  [PASS] off-board sheet row 'Ollie Murphy' resolves to exactly one RETIRED store row (['ollie-murphy'])
+  [PASS] off-board sheet row 'George Stevens' resolves to exactly one RETIRED store row (['george-stevens'])
+  [PASS] off-board sheet row 'Conor Stone' resolves to exactly one RETIRED store row (['conor-stone'])
+  [PASS] off-board sheet row 'Flynn Perez' resolves to exactly one RETIRED store row (['flynn-perez'])
+  [PASS] off-board sheet row 'Henry Hustwaite' resolves to exactly one RETIRED store row (['henry-hustwaite'])
+  [PASS] off-board sheet row 'Kalani White' resolves to exactly one RETIRED store row (['kalani-white'])
+  [PASS] off-board sheet row 'Cooper Harvey' resolves to exactly one RETIRED store row (['cooper-harvey'])
+  [PASS] off-board sheet row 'Tyler Sonsie' resolves to exactly one RETIRED store row (['tyler-sonsie'])
+  [PASS] off-board sheet row 'Jack Carroll' resolves to exactly one RETIRED store row (['jack-carroll'])
+  [PASS] off-board sheet row 'Dane Rampe' resolves to exactly one RETIRED store row (['dane-rampe'])
+  [PASS] off-board sheet row 'Lachlan Smith' resolves to exactly one RETIRED store row (['lachlan-smith'])
+  [PASS] off-board sheet row 'Harvey Gallagher' resolves to exactly one RETIRED store row (['harvey-gallagher'])
+  [PASS] off-board sheet row 'Harry Schoenberg' resolves to exactly one RETIRED store row (['harry-schoenberg'])
+  [PASS] off-board sheet row 'Adam Treloar' resolves to exactly one RETIRED store row (['adam-treloar'])
+  [PASS] off-board sheet row 'Aidan Johnson' resolves to exactly one RETIRED store row (['aidan-johnson'])
+  [PASS] off-board sheet row 'Andy Moniz-Wakefield' resolves to exactly one RETIRED store row (['andy-moniz-wakefield'])
+  [PASS] off-board sheet row 'Asher Eastham' resolves to exactly one RETIRED store row (['asher-eastham'])
+  [PASS] off-board sheet row 'Bailey Scott' resolves to exactly one RETIRED store row (['bailey-scott'])
+  [PASS] off-board sheet row 'Benny Barrett' resolves to exactly one RETIRED store row (['benny-barrett'])
+  [PASS] off-board sheet row 'Bobby Hill' resolves to exactly one RETIRED store row (['bobby-hill'])
+  [PASS] off-board sheet row 'Brayden George' resolves to exactly one RETIRED store row (['brayden-george'])
+  [PASS] off-board sheet row 'Caleb Graham' resolves to exactly one RETIRED store row (['caleb-graham'])
+  [PASS] off-board sheet row 'Callum Coleman-Jones' resolves to exactly one RETIRED store row (['callum-coleman-jones'])
+  [PASS] off-board sheet row 'Chayce Jones' resolves to exactly one RETIRED store row (['chayce-jones'])
+  [PASS] off-board sheet row 'Clay Hall' resolves to exactly one RETIRED store row (['clay-hall'])
+  [PASS] off-board sheet row 'Cody Anderson' resolves to exactly one RETIRED store row (['cody-anderson'])
+  [PASS] off-board sheet row 'Cooper Bell' resolves to exactly one RETIRED store row (['cooper-bell'])
+  [PASS] off-board sheet row 'Dion Prestia' resolves to exactly one RETIRED store row (['dion-prestia'])
+  [PASS] off-board sheet row 'Dougal Howard' resolves to exactly one RETIRED store row (['dougal-howard'])
+  [PASS] off-board sheet row 'Elijah Hollands' resolves to exactly one RETIRED store row (['elijah-hollands'])
+  [PASS] off-board sheet row 'Flynn Young' resolves to exactly one RETIRED store row (['flynn-young'])
+  [PASS] off-board sheet row 'Harry Barnett' resolves to exactly one RETIRED store row (['harry-barnett'])
+  [PASS] off-board sheet row 'Harvey Johnston' resolves to exactly one RETIRED store row (['harvey-johnston'])
+  [PASS] off-board sheet row 'Iliro Smit' resolves to exactly one RETIRED store row (['iliro-smit'])
+  [PASS] off-board sheet row 'Jack Henderson' resolves to exactly one RETIRED store row (['jack-henderson'])
+  [PASS] off-board sheet row 'Jack Williams' resolves to exactly one RETIRED store row (['jack-williams'])
+  [PASS] off-board sheet row 'Jackson Mead' resolves to exactly one RETIRED store row (['jackson-mead'])
+  [PASS] off-board sheet row 'Jacob Moss' resolves to exactly one RETIRED store row (['jacob-moss'])
+  [PASS] off-board sheet row 'Jade Gresham' resolves to exactly one RETIRED store row (['jade-gresham'])
+  [PASS] off-board sheet row 'Jaime Uhr-Henry' resolves to exactly one RETIRED store row (['jaime-uhr-henry'])
+  [PASS] off-board sheet row 'Jake Kolodjashnij' resolves to exactly one RETIRED store row (['jake-kolodjashnij'])
+  [PASS] off-board sheet row 'Jake Melksham' resolves to exactly one RETIRED store row (['jake-melksham'])
+  [PASS] off-board sheet row 'Jakob Ryan' resolves to exactly one RETIRED store row (['jakob-ryan'])
+  [PASS] off-board sheet row 'James Blanck' resolves to exactly one RETIRED store row (['james-blanck'])
+  [PASS] off-board sheet row 'James Trezise' resolves to exactly one RETIRED store row (['james-trezise'])
+  [PASS] off-board sheet row 'Jamie Cripps' resolves to exactly one RETIRED store row (['jamie-cripps'])
+  [PASS] off-board sheet row 'Jed Bews' resolves to exactly one RETIRED store row (['jed-bews'])
+  [PASS] off-board sheet row 'Joel Cochran' resolves to exactly one RETIRED store row (['joel-cochran'])
+  [PASS] off-board sheet row 'Jordan Boyd' resolves to exactly one RETIRED store row (['jordan-boyd'])
+  [PASS] off-board sheet row 'Kaleb Smith' resolves to exactly one RETIRED store row (['kaleb-smith'])
+  [PASS] off-board sheet row 'Keighton Matofai-Forbes' resolves to exactly one RETIRED store row (['keighton-matofai-forbes'])
+  [PASS] off-board sheet row 'Lachie Sullivan' resolves to exactly one RETIRED store row (['lachie-sullivan'])
+  [PASS] off-board sheet row 'Lachlan Fogarty' resolves to exactly one RETIRED store row (['lachlan-fogarty'])
+  [PASS] off-board sheet row 'Lachlan McNeil' resolves to exactly one RETIRED store row (['lachlan-mcneil'])
+  [PASS] off-board sheet row 'Lachlan Sholl' resolves to exactly one RETIRED store row (['lachlan-sholl'])
+  [PASS] off-board sheet row 'Lewis Young' resolves to exactly one RETIRED store row (['lewis-young'])
+  [PASS] off-board sheet row 'Liam Fawcett' resolves to exactly one RETIRED store row (['liam-fawcett'])
+  [PASS] off-board sheet row 'Liam McMahon' resolves to exactly one RETIRED store row (['liam-mcmahon'])
+  [PASS] off-board sheet row 'Luke Beecken' resolves to exactly one RETIRED store row (['luke-beecken'])
+  [PASS] off-board sheet row 'Luke Urquhart' resolves to exactly one RETIRED store row (['luke-urquhart'])
+  [PASS] off-board sheet row 'Mani Liddy' resolves to exactly one RETIRED store row (['mani-liddy'])
+  [PASS] off-board sheet row 'Matt Duffy' resolves to exactly one RETIRED store row (['matt-duffy'])
+  [PASS] off-board sheet row 'Matt Guelfi' resolves to exactly one RETIRED store row (['matt-guelfi'])
+  [PASS] off-board sheet row 'Matt Owies' resolves to exactly one RETIRED store row (['matt-owies'])
+  [PASS] off-board sheet row 'Mitch Podhajski' resolves to exactly one RETIRED store row (['mitch-podhajski'])
+  [PASS] off-board sheet row 'Nathan Broad' resolves to exactly one RETIRED store row (['nathan-broad'])
+  [PASS] off-board sheet row 'Nicholas Coffield' resolves to exactly one RETIRED store row (['nicholas-coffield'])
+  [PASS] off-board sheet row 'Nicholas Holman' resolves to exactly one RETIRED store row (['nicholas-holman'])
+  [PASS] off-board sheet row 'Oliver Hayes-Brown' resolves to exactly one RETIRED store row (['oliver-hayes-brown'])
+  [PASS] off-board sheet row 'Ollie Lord' resolves to exactly one RETIRED store row (['ollie-lord'])
+  [PASS] off-board sheet row 'Oskar Baker' resolves to exactly one RETIRED store row (['oskar-baker'])
+  [PASS] off-board sheet row 'Paddy Dow' resolves to exactly one RETIRED store row (['paddy-dow'])
+  [PASS] off-board sheet row 'Patrick Said' resolves to exactly one RETIRED store row (['patrick-said'])
+  [PASS] off-board sheet row 'Rhys Stanley' resolves to exactly one RETIRED store row (['rhys-stanley'])
+  [PASS] off-board sheet row 'Riley Onley' resolves to exactly one RETIRED store row (['riley-onley'])
+  [PASS] off-board sheet row 'Robert Hansen' resolves to exactly one RETIRED store row (['robert-hansen'])
+  [PASS] off-board sheet row 'Ryan Gardner' resolves to exactly one RETIRED store row (['ryan-gardner'])
+  [PASS] off-board sheet row 'Ryda Luke' resolves to exactly one RETIRED store row (['ryda-luke'])
+  [PASS] off-board sheet row 'Sam Sturt' resolves to exactly one RETIRED store row (['sam-sturt'])
+  [PASS] off-board sheet row 'Sam Switkowski' resolves to exactly one RETIRED store row (['sam-switkowski'])
+  [PASS] off-board sheet row 'Steele Sidebottom' resolves to exactly one RETIRED store row (['steele-sidebottom'])
+  [PASS] off-board sheet row 'Taylor Walker' resolves to exactly one RETIRED store row (['taylor-walker'])
+  [PASS] off-board sheet row 'Thomas Liberatore' resolves to exactly one RETIRED store row (['thomas-liberatore'])
+  [PASS] off-board sheet row 'Tom Anastasopoulos' resolves to exactly one RETIRED store row (['thomas-anastasopoulos'])
+  [PASS] off-board sheet row 'Tom Edwards' resolves to exactly one RETIRED store row (['tom-edwards'])
+  [PASS] off-board sheet row 'Tom McDonald' resolves to exactly one RETIRED store row (['tom-mcdonald'])
+  [PASS] off-board sheet row 'Tyler Brockman' resolves to exactly one RETIRED store row (['tyler-brockman'])
+  [PASS] off-board sheet row 'Tyler Welsh' resolves to exactly one RETIRED store row (['tyler-welsh'])
+  [PASS] off-board sheet row 'Tyson Stengle' resolves to exactly one RETIRED store row (['tyson-stengle'])
+  [PASS] off-board sheet row 'Will Brodie' resolves to exactly one RETIRED store row (['will-brodie'])
+  [PASS] off-board sheet row 'Will Lorenz' resolves to exactly one RETIRED store row (['will-lorenz'])
+  [PASS] off-board sheet row 'Xavier Walsh' resolves to exactly one RETIRED store row (['xavier-walsh'])
+  [PASS] off-board sheet row 'Zac Fisher' resolves to exactly one RETIRED store row (['zac-fisher'])
+  [PASS] off-board sheet row 'Zac Walker' resolves to exactly one RETIRED store row (['zac-walker'])
+  [PASS] the affl_team plan equals the independently derived (sheet != store) set — 0 pending
+  [PASS] the afl_club plan equals the independently derived (sheet != store) set — 0 pending
+  [PASS] every planned move onto a row that LACKS the field is recorded as an addition, and no other is (0 addition(s))
+  [PASS] the store md5 budges iff a planned move exists in either field
+  [PASS] Plan.planned attributes every move to one of the two couriered fields and no third
+  [PASS] every #283 entry records a DISTINCT store transition (n=10; a re-run appends no duplicate)
+  [PASS] the entry records the real transition and its own three statements of it agree
+  [PASS] the #283 entry declares NO landing board — a store-only move is a pointer note to the boundary reader, never a board-boundary record
+  [PASS] ...and records the board as the INVARIANT it is: unmoved across the transition (no engine build)
+  [PASS] the derived boundary labels are UNMOVED by the append — reader and shipped bundle in step
+  [PASS] the #271 Addendum 17 boundary still names ITS OWN ruling id — not overwritten by #283
+  [PASS] #283 claims NO boundary label at all — it moved the store, not the board
+  [PASS] the immutable present-lens baseline (06d8af60) did not move — round_movers reads it every round
+  [PASS] release_lineage and the movers_transition mirror are byte-identical
+  [PASS] the store carries ONE free-agent spelling, the owner's: {'Free Agents': 161}
+  [PASS] canonicalising on the way IN would rewrite 0 rows — none, since the owner standardised; the exact-byte law stays the rule, not the demonstration
+  [PASS] the store-diff proof REJECTS an unplanned affl_team move
+  [PASS] the store-diff proof REJECTS a diff that touches a NON-ownership field
+  [PASS] the store-diff proof REJECTS a dropped store row
+  [PASS] NON-VACUITY the other way: an identical store passes the diff proof with 0 moves
+  [PASS] P3 REFUSES to write onto an incoherent base (expected_boot.store perturbed)
+  [PASS] P3 REFUSES when the board's Guard-2 source stamp disagrees with the store
+  [PASS] V5 the join HALTS on an unmatched player name, naming him
+  [PASS] V5 the join HALTS on an AMBIGUOUS board name rather than taking the first match
+  [PASS] P6 HALTS on an unknown club spelling — an unknown club would split silently in the UI
+  [PASS] P5 HALTS when an ACTIVE BOARD PLAYER is not on the sheet, naming him (Mark Keane)
+  [PASS] a RETIRED store row on the sheet (xavier-ivisic) is admitted, resolved off the board to its one store row
+  [PASS] ...its affl_team is PLANNED as an ADDITION (the row lacked the field)
+  [PASS] ...and its BLANK AFL Club adds nothing — blank means unchanged, and an absent field stays absent
+  [PASS] the staged row carries affl_team as its LAST field, every other field in place
+  [PASS] the T2 diff proof PASSES with the addition declared (1 substitutions)
+  [PASS] ...and REFUSES the same bytes when the addition is NOT declared
+  [PASS] fields_written names the addition for the register entry (affl_team (1 rows, 1 added))
+  [PASS] P5 narrows an off-board name to the AUTHORED store row and halts on its shape (Sam Butler, sam-butler-1 not retired)
+  [PASS] P5 HALTS on an off-board name that matches MORE THAN ONE unowned store row (Alwyn Davey)
+  [PASS] P5 HALTS when an off-board sheet row resolves to a store row that is NOT retired
+  [PASS] P4 HALTS when the sheet names a player twice
+  [PASS] the two-field diff proof REJECTS an added field nobody planned
+  [PASS] ...and REJECTS adding a NON-couriered field even when 'planned'
+  [PASS] P8 HALTS on serializer drift rather than silently reformatting 2,651 rows
+------------------------------------------------------------------------
+149/149 passed
+
+[exit 0]

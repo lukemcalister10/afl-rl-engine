@@ -1,0 +1,78 @@
+$ python3 session_2026-07-21/final_integration/tests/season_state_fenced_test.py
+
+=== FENCED SEASON-STATE READ TESTS (fenced HALT vs dev fallback) ===
+
+(A) season_state.read_value + accessors
+  PASS unfenced missing-file -> fallback 0.58
+  PASS unfenced malformed -> fallback 0.58
+  PASS unfenced missing-key -> fallback 0.58
+  PASS unfenced non-numeric -> fallback 0.58
+  PASS unfenced non-finite -> fallback 0.58
+  PASS fenced bake valid -> real value 0.58
+  PASS fenced bake missing-file -> HALT
+  PASS fenced bake malformed -> HALT
+  PASS fenced bake missing-key -> HALT
+  PASS fenced bake non-numeric -> HALT
+  PASS fenced bake non-finite -> HALT
+  PASS fenced bake unresolved-root -> HALT
+  PASS fenced gate valid -> real value 0.58
+  PASS fenced gate missing-file -> HALT
+  PASS fenced gate malformed -> HALT
+  PASS fenced gate missing-key -> HALT
+  PASS fenced gate non-numeric -> HALT
+  PASS fenced gate non-finite -> HALT
+  PASS fenced gate unresolved-root -> HALT
+  PASS fenced canonical valid -> real value 0.58
+  PASS fenced canonical missing-file -> HALT
+  PASS fenced canonical malformed -> HALT
+  PASS fenced canonical missing-key -> HALT
+  PASS fenced canonical non-numeric -> HALT
+  PASS fenced canonical non-finite -> HALT
+  PASS fenced canonical unresolved-root -> HALT
+
+(B) the single engine reader engine/rl_after/season_read.py (no fallback, any mode)
+  PASS rl_model imports season_read.value as _season_val
+  PASS rl_model carries no private _season_val and no fallback literal
+  PASS _merged_recover imports season_read.value as _season_val
+  PASS _merged_recover carries no private _season_val and no fallback literal
+  PASS conditional_prior imports season_read.value as _season_val
+  PASS conditional_prior carries no private _season_val and no fallback literal
+  PASS reader unfenced valid -> real value
+  PASS reader unfenced mid-season -> projected complete season (1.0)
+  PASS reader unfenced missing-file -> HALT
+  PASS reader unfenced malformed -> HALT
+  PASS reader unfenced missing-key -> HALT
+  PASS reader unfenced non-numeric -> HALT
+  PASS reader unfenced non-finite -> HALT
+  PASS reader unfenced unresolved-root -> HALT
+  PASS reader bake valid -> real value
+  PASS reader bake mid-season -> projected complete season (1.0)
+  PASS reader bake missing-file -> HALT
+  PASS reader bake malformed -> HALT
+  PASS reader bake missing-key -> HALT
+  PASS reader bake non-numeric -> HALT
+  PASS reader bake non-finite -> HALT
+  PASS reader bake unresolved-root -> HALT
+  PASS reader gate valid -> real value
+  PASS reader gate mid-season -> projected complete season (1.0)
+  PASS reader gate missing-file -> HALT
+  PASS reader gate malformed -> HALT
+  PASS reader gate missing-key -> HALT
+  PASS reader gate non-numeric -> HALT
+  PASS reader gate non-finite -> HALT
+  PASS reader gate unresolved-root -> HALT
+  PASS reader canonical valid -> real value
+  PASS reader canonical mid-season -> projected complete season (1.0)
+  PASS reader canonical missing-file -> HALT
+  PASS reader canonical malformed -> HALT
+  PASS reader canonical missing-key -> HALT
+  PASS reader canonical non-numeric -> HALT
+  PASS reader canonical non-finite -> HALT
+  PASS reader canonical unresolved-root -> HALT
+
+(C) rejection occurs before any board is written (gate build; workspace-gated)
+  PASS gate build halts before board write (workspace present)
+
+RESULT: 65/65 PASS
+
+[exit 0]

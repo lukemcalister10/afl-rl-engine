@@ -17,6 +17,15 @@
       "label": "06/12 player card: value by year from the draft (no value moves; owner word)",
       "registered_at": "2026-12-06",
       "seq": 1
+    },
+    {
+      "after_round": 0,
+      "board": "ea0320235038fdb09a65ad199673116f",
+      "id": "stevens-08-12",
+      "kind": "out_of_round",
+      "label": "08/12 George Stevens delisted (owner word)",
+      "registered_at": "2026-12-08",
+      "seq": 2
     }
   ],
   "kind": "weekly_value_history",
@@ -24,6 +33,7 @@
     "aaron-cadman": {
       "by_round": {
         "season-2027-04-12": 2277,
+        "stevens-08-12": 2277,
         "value-by-year-06-12": 2277
       },
       "name": "Aaron Cadman",
@@ -32,6 +42,7 @@
     "aaron-naughton": {
       "by_round": {
         "season-2027-04-12": 1586,
+        "stevens-08-12": 1585,
         "value-by-year-06-12": 1586
       },
       "name": "Aaron Naughton",
@@ -40,6 +51,7 @@
     "adam-cerra": {
       "by_round": {
         "season-2027-04-12": 1245,
+        "stevens-08-12": 1245,
         "value-by-year-06-12": 1245
       },
       "name": "Adam Cerra",
@@ -48,6 +60,7 @@
     "adam-sweid": {
       "by_round": {
         "season-2027-04-12": 250,
+        "stevens-08-12": 250,
         "value-by-year-06-12": 250
       },
       "name": "Adam Sweid",
@@ -56,6 +69,7 @@
     "aidan-corr": {
       "by_round": {
         "season-2027-04-12": 16,
+        "stevens-08-12": 16,
         "value-by-year-06-12": 16
       },
       "name": "Aidan Corr",
@@ -64,6 +78,7 @@
     "aidan-mccartney": {
       "by_round": {
         "season-2027-04-12": 215,
+        "stevens-08-12": 215,
         "value-by-year-06-12": 215
       },
       "name": "Aidan McCartney",
@@ -72,6 +87,7 @@
     "aidan-schubert": {
       "by_round": {
         "season-2027-04-12": 527,
+        "stevens-08-12": 527,
         "value-by-year-06-12": 527
       },
       "name": "Aidan Schubert",
@@ -80,6 +96,7 @@
     "aiden-riddle": {
       "by_round": {
         "season-2027-04-12": 260,
+        "stevens-08-12": 260,
         "value-by-year-06-12": 260
       },
       "name": "Aiden Riddle",
@@ -88,6 +105,7 @@
     "albert-macgowan": {
       "by_round": {
         "season-2027-04-12": 212,
+        "stevens-08-12": 212,
         "value-by-year-06-12": 212
       },
       "name": "Albert MacGowan",
@@ -96,6 +114,7 @@
     "alex-davies": {
       "by_round": {
         "season-2027-04-12": 429,
+        "stevens-08-12": 429,
         "value-by-year-06-12": 429
       },
       "name": "Alex Davies",
@@ -104,6 +123,7 @@
     "alex-dodson": {
       "by_round": {
         "season-2027-04-12": 144,
+        "stevens-08-12": 144,
         "value-by-year-06-12": 144
       },
       "name": "Alex Dodson",
@@ -112,6 +132,7 @@
     "alex-mirkov": {
       "by_round": {
         "season-2027-04-12": 80,
+        "stevens-08-12": 80,
         "value-by-year-06-12": 80
       },
       "name": "Alex Mirkov",
@@ -120,6 +141,7 @@
     "alex-neal-bullen": {
       "by_round": {
         "season-2027-04-12": 419,
+        "stevens-08-12": 419,
         "value-by-year-06-12": 419
       },
       "name": "Alex Neal-Bullen",
@@ -128,6 +150,7 @@
     "alex-pearce": {
       "by_round": {
         "season-2027-04-12": 15,
+        "stevens-08-12": 15,
         "value-by-year-06-12": 15
       },
       "name": "Alex Pearce",
@@ -136,6 +159,7 @@
     "alex-van-wyk": {
       "by_round": {
         "season-2027-04-12": 423,
+        "stevens-08-12": 423,
         "value-by-year-06-12": 423
       },
       "name": "Alex Van Wyk",
@@ -144,6 +168,7 @@
     "aliir-aliir": {
       "by_round": {
         "season-2027-04-12": 833,
+        "stevens-08-12": 833,
         "value-by-year-06-12": 833
       },
       "name": "Aliir Aliir",
@@ -152,6 +177,7 @@
     "alix-tauru": {
       "by_round": {
         "season-2027-04-12": 703,
+        "stevens-08-12": 703,
         "value-by-year-06-12": 703
       },
       "name": "Alix Tauru",
@@ -160,6 +186,7 @@
     "andrew-brayshaw": {
       "by_round": {
         "season-2027-04-12": 2857,
+        "stevens-08-12": 2857,
         "value-by-year-06-12": 2857
       },
       "name": "Andrew Brayshaw",
@@ -168,6 +195,7 @@
     "andrew-mcgrath": {
       "by_round": {
         "season-2027-04-12": 1163,
+        "stevens-08-12": 1163,
         "value-by-year-06-12": 1163
       },
       "name": "Andrew McGrath",
@@ -176,6 +204,7 @@
     "andrio-sousa": {
       "by_round": {
         "season-2027-04-12": 355,
+        "stevens-08-12": 355,
         "value-by-year-06-12": 355
       },
       "name": "Andrio Sousa",
@@ -184,6 +213,7 @@
     "angus-anderson": {
       "by_round": {
         "season-2027-04-12": 277,
+        "stevens-08-12": 277,
         "value-by-year-06-12": 277
       },
       "name": "Angus Anderson",
@@ -192,6 +222,7 @@
     "angus-clarke": {
       "by_round": {
         "season-2027-04-12": 622,
+        "stevens-08-12": 622,
         "value-by-year-06-12": 622
       },
       "name": "Angus Clarke",
@@ -200,6 +231,7 @@
     "angus-hastie": {
       "by_round": {
         "season-2027-04-12": 194,
+        "stevens-08-12": 194,
         "value-by-year-06-12": 194
       },
       "name": "Angus Hastie",
@@ -208,6 +240,7 @@
     "angus-sheldrick": {
       "by_round": {
         "season-2027-04-12": 752,
+        "stevens-08-12": 752,
         "value-by-year-06-12": 752
       },
       "name": "Angus Sheldrick",
@@ -216,6 +249,7 @@
     "angus-white": {
       "by_round": {
         "season-2027-04-12": 357,
+        "stevens-08-12": 357,
         "value-by-year-06-12": 357
       },
       "name": "Angus White",
@@ -224,6 +258,7 @@
     "anthony-caminiti": {
       "by_round": {
         "season-2027-04-12": 888,
+        "stevens-08-12": 888,
         "value-by-year-06-12": 888
       },
       "name": "Anthony Caminiti",
@@ -232,6 +267,7 @@
     "anthony-long-1": {
       "by_round": {
         "season-2027-04-12": 264,
+        "stevens-08-12": 264,
         "value-by-year-06-12": 264
       },
       "name": "Anthony Long",
@@ -240,6 +276,7 @@
     "archer-day-wicks": {
       "by_round": {
         "season-2027-04-12": 375,
+        "stevens-08-12": 375,
         "value-by-year-06-12": 375
       },
       "name": "Archer Day-Wicks",
@@ -248,6 +285,7 @@
     "archer-reid": {
       "by_round": {
         "season-2027-04-12": 421,
+        "stevens-08-12": 421,
         "value-by-year-06-12": 421
       },
       "name": "Archer Reid",
@@ -256,6 +294,7 @@
     "archie-elliott": {
       "by_round": {
         "season-2027-04-12": 616,
+        "stevens-08-12": 616,
         "value-by-year-06-12": 616
       },
       "name": "Archie Elliott",
@@ -264,6 +303,7 @@
     "archie-ludowyke": {
       "by_round": {
         "season-2027-04-12": 223,
+        "stevens-08-12": 223,
         "value-by-year-06-12": 223
       },
       "name": "Archie Ludowyke",
@@ -272,6 +312,7 @@
     "archie-may": {
       "by_round": {
         "season-2027-04-12": 391,
+        "stevens-08-12": 391,
         "value-by-year-06-12": 391
       },
       "name": "Archie May",
@@ -280,6 +321,7 @@
     "archie-perkins": {
       "by_round": {
         "season-2027-04-12": 288,
+        "stevens-08-12": 288,
         "value-by-year-06-12": 288
       },
       "name": "Archie Perkins",
@@ -288,6 +330,7 @@
     "archie-roberts": {
       "by_round": {
         "season-2027-04-12": 4030,
+        "stevens-08-12": 4029,
         "value-by-year-06-12": 4030
       },
       "name": "Archie Roberts",
@@ -296,6 +339,7 @@
     "archie-spencer": {
       "by_round": {
         "season-2027-04-12": 455,
+        "stevens-08-12": 455,
         "value-by-year-06-12": 455
       },
       "name": "Archie Spencer",
@@ -304,6 +348,7 @@
     "archie-van-dyk": {
       "by_round": {
         "season-2027-04-12": 814,
+        "stevens-08-12": 814,
         "value-by-year-06-12": 814
       },
       "name": "Archie Van Dyk",
@@ -312,6 +357,7 @@
     "arki-butler": {
       "by_round": {
         "season-2027-04-12": 1923,
+        "stevens-08-12": 1923,
         "value-by-year-06-12": 1923
       },
       "name": "Arki Butler",
@@ -320,6 +366,7 @@
     "arthur-jones": {
       "by_round": {
         "season-2027-04-12": 308,
+        "stevens-08-12": 308,
         "value-by-year-06-12": 308
       },
       "name": "Arthur Jones",
@@ -328,6 +375,7 @@
     "ashton-moir": {
       "by_round": {
         "season-2027-04-12": 239,
+        "stevens-08-12": 239,
         "value-by-year-06-12": 239
       },
       "name": "Ashton Moir",
@@ -336,6 +384,7 @@
     "avery-thomas": {
       "by_round": {
         "season-2027-04-12": 250,
+        "stevens-08-12": 250,
         "value-by-year-06-12": 250
       },
       "name": "Avery Thomas",
@@ -344,6 +393,7 @@
     "bailey-banfield": {
       "by_round": {
         "season-2027-04-12": 14,
+        "stevens-08-12": 14,
         "value-by-year-06-12": 14
       },
       "name": "Bailey Banfield",
@@ -352,6 +402,7 @@
     "bailey-dale": {
       "by_round": {
         "season-2027-04-12": 1955,
+        "stevens-08-12": 1955,
         "value-by-year-06-12": 1955
       },
       "name": "Bailey Dale",
@@ -360,6 +411,7 @@
     "bailey-humphrey": {
       "by_round": {
         "season-2027-04-12": 2521,
+        "stevens-08-12": 2521,
         "value-by-year-06-12": 2521
       },
       "name": "Bailey Humphrey",
@@ -368,6 +420,7 @@
     "bailey-laurie": {
       "by_round": {
         "season-2027-04-12": 116,
+        "stevens-08-12": 116,
         "value-by-year-06-12": 116
       },
       "name": "Bailey Laurie",
@@ -376,6 +429,7 @@
     "bailey-macdonald": {
       "by_round": {
         "season-2027-04-12": 130,
+        "stevens-08-12": 130,
         "value-by-year-06-12": 130
       },
       "name": "Bailey Macdonald",
@@ -384,6 +438,7 @@
     "bailey-smith": {
       "by_round": {
         "season-2027-04-12": 6311,
+        "stevens-08-12": 6311,
         "value-by-year-06-12": 6311
       },
       "name": "Bailey Smith",
@@ -392,6 +447,7 @@
     "bailey-williams-wb": {
       "by_round": {
         "season-2027-04-12": 661,
+        "stevens-08-12": 661,
         "value-by-year-06-12": 661
       },
       "name": "Bailey Williams",
@@ -400,6 +456,7 @@
     "bailey-williams-wc": {
       "by_round": {
         "season-2027-04-12": 2210,
+        "stevens-08-12": 2210,
         "value-by-year-06-12": 2210
       },
       "name": "Bailey J. Williams",
@@ -408,6 +465,7 @@
     "balyn-o-brien": {
       "by_round": {
         "season-2027-04-12": 259,
+        "stevens-08-12": 259,
         "value-by-year-06-12": 259
       },
       "name": "Balyn O'Brien",
@@ -416,6 +474,7 @@
     "bayley-fritsch": {
       "by_round": {
         "season-2027-04-12": 276,
+        "stevens-08-12": 276,
         "value-by-year-06-12": 276
       },
       "name": "Bayley Fritsch",
@@ -424,6 +483,7 @@
     "beau-addinsall": {
       "by_round": {
         "season-2027-04-12": 1276,
+        "stevens-08-12": 1276,
         "value-by-year-06-12": 1276
       },
       "name": "Beau Addinsall",
@@ -432,6 +492,7 @@
     "beau-mccreery": {
       "by_round": {
         "season-2027-04-12": 239,
+        "stevens-08-12": 239,
         "value-by-year-06-12": 239
       },
       "name": "Beau McCreery",
@@ -440,6 +501,7 @@
     "ben-ainsworth": {
       "by_round": {
         "season-2027-04-12": 403,
+        "stevens-08-12": 403,
         "value-by-year-06-12": 403
       },
       "name": "Ben Ainsworth",
@@ -448,6 +510,7 @@
     "ben-forster": {
       "by_round": {
         "season-2027-04-12": 350,
+        "stevens-08-12": 350,
         "value-by-year-06-12": 350
       },
       "name": "Ben Forster",
@@ -456,6 +519,7 @@
     "ben-jepson": {
       "by_round": {
         "season-2027-04-12": 64,
+        "stevens-08-12": 64,
         "value-by-year-06-12": 64
       },
       "name": "Ben Jepson",
@@ -464,6 +528,7 @@
     "ben-keays": {
       "by_round": {
         "season-2027-04-12": 390,
+        "stevens-08-12": 390,
         "value-by-year-06-12": 390
       },
       "name": "Ben Keays",
@@ -472,6 +537,7 @@
     "ben-king": {
       "by_round": {
         "season-2027-04-12": 254,
+        "stevens-08-12": 254,
         "value-by-year-06-12": 254
       },
       "name": "Ben King",
@@ -480,6 +546,7 @@
     "ben-long": {
       "by_round": {
         "season-2027-04-12": 16,
+        "stevens-08-12": 16,
         "value-by-year-06-12": 16
       },
       "name": "Ben Long",
@@ -488,6 +555,7 @@
     "ben-mckay": {
       "by_round": {
         "season-2027-04-12": 40,
+        "stevens-08-12": 40,
         "value-by-year-06-12": 40
       },
       "name": "Ben McKay",
@@ -496,6 +564,7 @@
     "ben-miller": {
       "by_round": {
         "season-2027-04-12": 1089,
+        "stevens-08-12": 1089,
         "value-by-year-06-12": 1089
       },
       "name": "Ben Miller",
@@ -504,6 +573,7 @@
     "ben-murphy": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Ben Murphy",
@@ -512,6 +582,7 @@
     "benji-van-rooyen": {
       "by_round": {
         "season-2027-04-12": 1057,
+        "stevens-08-12": 1057,
         "value-by-year-06-12": 1057
       },
       "name": "Benji van Rooyen",
@@ -520,6 +591,7 @@
     "billy-cootee": {
       "by_round": {
         "season-2027-04-12": 204,
+        "stevens-08-12": 204,
         "value-by-year-06-12": 204
       },
       "name": "Billy Cootee",
@@ -528,6 +600,7 @@
     "billy-dowling": {
       "by_round": {
         "season-2027-04-12": 170,
+        "stevens-08-12": 170,
         "value-by-year-06-12": 170
       },
       "name": "Billy Dowling",
@@ -536,6 +609,7 @@
     "billy-frampton": {
       "by_round": {
         "season-2027-04-12": 67,
+        "stevens-08-12": 67,
         "value-by-year-06-12": 67
       },
       "name": "Billy Frampton",
@@ -544,6 +618,7 @@
     "billy-wigmore": {
       "by_round": {
         "season-2027-04-12": 0,
+        "stevens-08-12": 0,
         "value-by-year-06-12": 0
       },
       "name": "Billy Wigmore",
@@ -552,6 +627,7 @@
     "billy-wilson": {
       "by_round": {
         "season-2027-04-12": 1029,
+        "stevens-08-12": 1029,
         "value-by-year-06-12": 1029
       },
       "name": "Billy Wilson",
@@ -560,6 +636,7 @@
     "blake-acres": {
       "by_round": {
         "season-2027-04-12": 81,
+        "stevens-08-12": 81,
         "value-by-year-06-12": 81
       },
       "name": "Blake Acres",
@@ -568,6 +645,7 @@
     "blake-hardwick": {
       "by_round": {
         "season-2027-04-12": 577,
+        "stevens-08-12": 577,
         "value-by-year-06-12": 577
       },
       "name": "Blake Hardwick",
@@ -576,6 +654,7 @@
     "blake-howes": {
       "by_round": {
         "season-2027-04-12": 307,
+        "stevens-08-12": 306,
         "value-by-year-06-12": 307
       },
       "name": "Blake Howes",
@@ -584,6 +663,7 @@
     "blake-justice": {
       "by_round": {
         "season-2027-04-12": 264,
+        "stevens-08-12": 264,
         "value-by-year-06-12": 264
       },
       "name": "Blake Justice",
@@ -592,6 +672,7 @@
     "blake-thredgold": {
       "by_round": {
         "season-2027-04-12": 372,
+        "stevens-08-12": 372,
         "value-by-year-06-12": 372
       },
       "name": "Blake Thredgold",
@@ -600,6 +681,7 @@
     "bo-allan": {
       "by_round": {
         "season-2027-04-12": 667,
+        "stevens-08-12": 667,
         "value-by-year-06-12": 667
       },
       "name": "Bo Allan",
@@ -608,6 +690,7 @@
     "bodhi-uwland": {
       "by_round": {
         "season-2027-04-12": 4334,
+        "stevens-08-12": 4333,
         "value-by-year-06-12": 4334
       },
       "name": "Bodhi Uwland",
@@ -616,6 +699,7 @@
     "bodie-ryan": {
       "by_round": {
         "season-2027-04-12": 109,
+        "stevens-08-12": 109,
         "value-by-year-06-12": 109
       },
       "name": "Bodie Ryan",
@@ -624,6 +708,7 @@
     "boston-dowling": {
       "by_round": {
         "season-2027-04-12": 372,
+        "stevens-08-12": 372,
         "value-by-year-06-12": 372
       },
       "name": "Boston Dowling",
@@ -632,6 +717,7 @@
     "bradley-close": {
       "by_round": {
         "season-2027-04-12": 28,
+        "stevens-08-12": 28,
         "value-by-year-06-12": 28
       },
       "name": "Bradley Close",
@@ -640,6 +726,7 @@
     "bradley-hill": {
       "by_round": {
         "season-2027-04-12": 1116,
+        "stevens-08-12": 1115,
         "value-by-year-06-12": 1116
       },
       "name": "Bradley Hill",
@@ -648,6 +735,7 @@
     "brady-hough": {
       "by_round": {
         "season-2027-04-12": 369,
+        "stevens-08-12": 369,
         "value-by-year-06-12": 369
       },
       "name": "Brady Hough",
@@ -656,6 +744,7 @@
     "brady-wright": {
       "by_round": {
         "season-2027-04-12": 373,
+        "stevens-08-12": 373,
         "value-by-year-06-12": 373
       },
       "name": "Brady Wright",
@@ -664,6 +753,7 @@
     "braeden-campbell": {
       "by_round": {
         "season-2027-04-12": 610,
+        "stevens-08-12": 610,
         "value-by-year-06-12": 610
       },
       "name": "Braeden Campbell",
@@ -672,6 +762,7 @@
     "brandon-leary": {
       "by_round": {
         "season-2027-04-12": 0,
+        "stevens-08-12": 0,
         "value-by-year-06-12": 0
       },
       "name": "Brandon Leary",
@@ -680,6 +771,7 @@
     "brandon-starcevich": {
       "by_round": {
         "season-2027-04-12": 24,
+        "stevens-08-12": 24,
         "value-by-year-06-12": 24
       },
       "name": "Brandon Starcevich",
@@ -688,6 +780,7 @@
     "brandon-walker": {
       "by_round": {
         "season-2027-04-12": 55,
+        "stevens-08-12": 55,
         "value-by-year-06-12": 55
       },
       "name": "Brandon Walker",
@@ -696,6 +789,7 @@
     "brandon-zerk-thatcher": {
       "by_round": {
         "season-2027-04-12": 82,
+        "stevens-08-12": 82,
         "value-by-year-06-12": 82
       },
       "name": "Brandon Zerk-Thatcher",
@@ -704,6 +798,7 @@
     "brayden-cook": {
       "by_round": {
         "season-2027-04-12": 685,
+        "stevens-08-12": 685,
         "value-by-year-06-12": 685
       },
       "name": "Brayden Cook",
@@ -712,6 +807,7 @@
     "brayden-fiorini": {
       "by_round": {
         "season-2027-04-12": 664,
+        "stevens-08-12": 664,
         "value-by-year-06-12": 664
       },
       "name": "Brayden Fiorini",
@@ -720,6 +816,7 @@
     "brayden-maynard": {
       "by_round": {
         "season-2027-04-12": 579,
+        "stevens-08-12": 579,
         "value-by-year-06-12": 579
       },
       "name": "Brayden Maynard",
@@ -728,6 +825,7 @@
     "brennan-cox": {
       "by_round": {
         "season-2027-04-12": 236,
+        "stevens-08-12": 236,
         "value-by-year-06-12": 236
       },
       "name": "Brennan Cox",
@@ -736,6 +834,7 @@
     "brent-daniels": {
       "by_round": {
         "season-2027-04-12": 1284,
+        "stevens-08-12": 1284,
         "value-by-year-06-12": 1284
       },
       "name": "Brent Daniels",
@@ -744,6 +843,7 @@
     "brodie-grundy": {
       "by_round": {
         "season-2027-04-12": 4082,
+        "stevens-08-12": 4082,
         "value-by-year-06-12": 4082
       },
       "name": "Brodie Grundy",
@@ -752,6 +852,7 @@
     "brodie-kemp": {
       "by_round": {
         "season-2027-04-12": 722,
+        "stevens-08-12": 722,
         "value-by-year-06-12": 722
       },
       "name": "Brodie Kemp",
@@ -760,6 +861,7 @@
     "brody-mihocek": {
       "by_round": {
         "season-2027-04-12": 44,
+        "stevens-08-12": 44,
         "value-by-year-06-12": 44
       },
       "name": "Brody Mihocek",
@@ -768,6 +870,7 @@
     "bruce-reville": {
       "by_round": {
         "season-2027-04-12": 83,
+        "stevens-08-12": 83,
         "value-by-year-06-12": 83
       },
       "name": "Bruce Reville",
@@ -776,6 +879,7 @@
     "buku-khamis": {
       "by_round": {
         "season-2027-04-12": 142,
+        "stevens-08-12": 142,
         "value-by-year-06-12": 142
       },
       "name": "Buku Khamis",
@@ -784,6 +888,7 @@
     "caiden-cleary": {
       "by_round": {
         "season-2027-04-12": 493,
+        "stevens-08-12": 493,
         "value-by-year-06-12": 493
       },
       "name": "Caiden Cleary",
@@ -792,6 +897,7 @@
     "caleb-daniel": {
       "by_round": {
         "season-2027-04-12": 1314,
+        "stevens-08-12": 1314,
         "value-by-year-06-12": 1314
       },
       "name": "Caleb Daniel",
@@ -800,6 +906,7 @@
     "caleb-lewis": {
       "by_round": {
         "season-2027-04-12": 150,
+        "stevens-08-12": 150,
         "value-by-year-06-12": 150
       },
       "name": "Caleb Lewis",
@@ -808,6 +915,7 @@
     "caleb-may": {
       "by_round": {
         "season-2027-04-12": 254,
+        "stevens-08-12": 254,
         "value-by-year-06-12": 254
       },
       "name": "Caleb May",
@@ -816,6 +924,7 @@
     "caleb-serong": {
       "by_round": {
         "season-2027-04-12": 4494,
+        "stevens-08-12": 4493,
         "value-by-year-06-12": 4494
       },
       "name": "Caleb Serong",
@@ -824,6 +933,7 @@
     "caleb-windsor": {
       "by_round": {
         "season-2027-04-12": 1236,
+        "stevens-08-12": 1236,
         "value-by-year-06-12": 1236
       },
       "name": "Caleb Windsor",
@@ -832,6 +942,7 @@
     "callum-ah-chee": {
       "by_round": {
         "season-2027-04-12": 33,
+        "stevens-08-12": 33,
         "value-by-year-06-12": 33
       },
       "name": "Callum Ah Chee",
@@ -840,6 +951,7 @@
     "callum-brown-ire": {
       "by_round": {
         "season-2027-04-12": 45,
+        "stevens-08-12": 45,
         "value-by-year-06-12": 45
       },
       "name": "Callum M. Brown",
@@ -848,6 +960,7 @@
     "callum-mills": {
       "by_round": {
         "season-2027-04-12": 2094,
+        "stevens-08-12": 2094,
         "value-by-year-06-12": 2094
       },
       "name": "Callum Mills",
@@ -856,6 +969,7 @@
     "callum-wilkie": {
       "by_round": {
         "season-2027-04-12": 3792,
+        "stevens-08-12": 3792,
         "value-by-year-06-12": 3792
       },
       "name": "Callum Wilkie",
@@ -864,6 +978,7 @@
     "calsher-dear": {
       "by_round": {
         "season-2027-04-12": 601,
+        "stevens-08-12": 601,
         "value-by-year-06-12": 601
       },
       "name": "Calsher Dear",
@@ -872,6 +987,7 @@
     "cameron-mackenzie": {
       "by_round": {
         "season-2027-04-12": 1695,
+        "stevens-08-12": 1695,
         "value-by-year-06-12": 1695
       },
       "name": "Cameron Mackenzie",
@@ -880,6 +996,7 @@
     "cameron-maynard": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Cameron Maynard",
@@ -888,6 +1005,7 @@
     "cameron-nairn": {
       "by_round": {
         "season-2027-04-12": 502,
+        "stevens-08-12": 502,
         "value-by-year-06-12": 502
       },
       "name": "Cameron Nairn",
@@ -896,6 +1014,7 @@
     "cameron-rayner": {
       "by_round": {
         "season-2027-04-12": 884,
+        "stevens-08-12": 884,
         "value-by-year-06-12": 884
       },
       "name": "Cameron Rayner",
@@ -904,6 +1023,7 @@
     "cameron-zurhaar": {
       "by_round": {
         "season-2027-04-12": 331,
+        "stevens-08-12": 331,
         "value-by-year-06-12": 331
       },
       "name": "Cameron Zurhaar",
@@ -912,6 +1032,7 @@
     "campbell-chesser": {
       "by_round": {
         "season-2027-04-12": 168,
+        "stevens-08-12": 168,
         "value-by-year-06-12": 168
       },
       "name": "Campbell Chesser",
@@ -920,6 +1041,7 @@
     "campbell-gray": {
       "by_round": {
         "season-2027-04-12": 293,
+        "stevens-08-12": 293,
         "value-by-year-06-12": 293
       },
       "name": "Campbell Gray",
@@ -928,6 +1050,7 @@
     "campbell-lake": {
       "by_round": {
         "season-2027-04-12": 242,
+        "stevens-08-12": 242,
         "value-by-year-06-12": 242
       },
       "name": "Campbell Lake",
@@ -936,6 +1059,7 @@
     "caylen-murray": {
       "by_round": {
         "season-2027-04-12": 1430,
+        "stevens-08-12": 1430,
         "value-by-year-06-12": 1430
       },
       "name": "Caylen Murray",
@@ -944,6 +1068,7 @@
     "chad-warner": {
       "by_round": {
         "season-2027-04-12": 3918,
+        "stevens-08-12": 3918,
         "value-by-year-06-12": 3918
       },
       "name": "Chad Warner",
@@ -952,6 +1077,7 @@
     "changkuoth-jiath": {
       "by_round": {
         "season-2027-04-12": 69,
+        "stevens-08-12": 69,
         "value-by-year-06-12": 69
       },
       "name": "Changkuoth Jiath",
@@ -960,6 +1086,7 @@
     "charlie-ballard": {
       "by_round": {
         "season-2027-04-12": 98,
+        "stevens-08-12": 98,
         "value-by-year-06-12": 98
       },
       "name": "Charlie Ballard",
@@ -968,6 +1095,7 @@
     "charlie-banfield": {
       "by_round": {
         "season-2027-04-12": 509,
+        "stevens-08-12": 509,
         "value-by-year-06-12": 509
       },
       "name": "Charlie Banfield",
@@ -976,6 +1104,7 @@
     "charlie-cameron": {
       "by_round": {
         "season-2027-04-12": 218,
+        "stevens-08-12": 218,
         "value-by-year-06-12": 218
       },
       "name": "Charlie Cameron",
@@ -984,6 +1113,7 @@
     "charlie-comben": {
       "by_round": {
         "season-2027-04-12": 712,
+        "stevens-08-12": 712,
         "value-by-year-06-12": 712
       },
       "name": "Charlie Comben",
@@ -992,6 +1122,7 @@
     "charlie-curnow": {
       "by_round": {
         "season-2027-04-12": 1378,
+        "stevens-08-12": 1378,
         "value-by-year-06-12": 1378
       },
       "name": "Charlie Curnow",
@@ -1000,6 +1131,7 @@
     "charlie-edwards": {
       "by_round": {
         "season-2027-04-12": 515,
+        "stevens-08-12": 515,
         "value-by-year-06-12": 515
       },
       "name": "Charlie Edwards",
@@ -1008,6 +1140,7 @@
     "charlie-nicholls": {
       "by_round": {
         "season-2027-04-12": 341,
+        "stevens-08-12": 341,
         "value-by-year-06-12": 341
       },
       "name": "Charlie Nicholls",
@@ -1016,6 +1149,7 @@
     "charlie-robbins": {
       "by_round": {
         "season-2027-04-12": 212,
+        "stevens-08-12": 212,
         "value-by-year-06-12": 212
       },
       "name": "Charlie Robbins",
@@ -1024,6 +1158,7 @@
     "charlie-spargo": {
       "by_round": {
         "season-2027-04-12": 30,
+        "stevens-08-12": 30,
         "value-by-year-06-12": 30
       },
       "name": "Charlie Spargo",
@@ -1032,6 +1167,7 @@
     "charlie-west": {
       "by_round": {
         "season-2027-04-12": 342,
+        "stevens-08-12": 342,
         "value-by-year-06-12": 342
       },
       "name": "Charlie West",
@@ -1040,6 +1176,7 @@
     "chris-scerri": {
       "by_round": {
         "season-2027-04-12": 289,
+        "stevens-08-12": 289,
         "value-by-year-06-12": 289
       },
       "name": "Chris Scerri",
@@ -1048,6 +1185,7 @@
     "christian-moraes": {
       "by_round": {
         "season-2027-04-12": 713,
+        "stevens-08-12": 713,
         "value-by-year-06-12": 713
       },
       "name": "Christian Moraes",
@@ -1056,6 +1194,7 @@
     "christian-petracca": {
       "by_round": {
         "season-2027-04-12": 1846,
+        "stevens-08-12": 1846,
         "value-by-year-06-12": 1846
       },
       "name": "Christian Petracca",
@@ -1064,6 +1203,7 @@
     "christian-salem": {
       "by_round": {
         "season-2027-04-12": 84,
+        "stevens-08-12": 84,
         "value-by-year-06-12": 84
       },
       "name": "Christian Salem",
@@ -1072,6 +1212,7 @@
     "cillian-bourke": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Cillian Bourke",
@@ -1080,6 +1221,7 @@
     "cillian-burke": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Cillian Burke",
@@ -1088,6 +1230,7 @@
     "clancy-snell": {
       "by_round": {
         "season-2027-04-12": 651,
+        "stevens-08-12": 651,
         "value-by-year-06-12": 651
       },
       "name": "Clancy Snell",
@@ -1096,6 +1239,7 @@
     "clayton-oliver": {
       "by_round": {
         "season-2027-04-12": 2359,
+        "stevens-08-12": 2359,
         "value-by-year-06-12": 2359
       },
       "name": "Clayton Oliver",
@@ -1104,6 +1248,7 @@
     "cody-angove": {
       "by_round": {
         "season-2027-04-12": 433,
+        "stevens-08-12": 433,
         "value-by-year-06-12": 433
       },
       "name": "Cody Angove",
@@ -1112,6 +1257,7 @@
     "cody-curtin": {
       "by_round": {
         "season-2027-04-12": 352,
+        "stevens-08-12": 352,
         "value-by-year-06-12": 352
       },
       "name": "Cody Curtin",
@@ -1120,6 +1266,7 @@
     "cody-lee": {
       "by_round": {
         "season-2027-04-12": 160,
+        "stevens-08-12": 160,
         "value-by-year-06-12": 160
       },
       "name": "Cody Lee",
@@ -1128,6 +1275,7 @@
     "cody-templeton": {
       "by_round": {
         "season-2027-04-12": 207,
+        "stevens-08-12": 207,
         "value-by-year-06-12": 207
       },
       "name": "Cody Templeton",
@@ -1136,6 +1284,7 @@
     "cody-walker": {
       "by_round": {
         "season-2027-04-12": 2587,
+        "stevens-08-12": 2587,
         "value-by-year-06-12": 2587
       },
       "name": "Cody Walker",
@@ -1144,6 +1293,7 @@
     "cody-weightman": {
       "by_round": {
         "season-2027-04-12": 126,
+        "stevens-08-12": 126,
         "value-by-year-06-12": 126
       },
       "name": "Cody Weightman",
@@ -1152,6 +1302,7 @@
     "colby-mckercher": {
       "by_round": {
         "season-2027-04-12": 4633,
+        "stevens-08-12": 4633,
         "value-by-year-06-12": 4633
       },
       "name": "Colby McKercher",
@@ -1160,6 +1311,7 @@
     "connor-budarick": {
       "by_round": {
         "season-2027-04-12": 145,
+        "stevens-08-12": 145,
         "value-by-year-06-12": 145
       },
       "name": "Connor Budarick",
@@ -1168,6 +1320,7 @@
     "connor-idun": {
       "by_round": {
         "season-2027-04-12": 2533,
+        "stevens-08-12": 2533,
         "value-by-year-06-12": 2533
       },
       "name": "Connor Idun",
@@ -1176,6 +1329,7 @@
     "connor-macdonald": {
       "by_round": {
         "season-2027-04-12": 3158,
+        "stevens-08-12": 3158,
         "value-by-year-06-12": 3158
       },
       "name": "Connor MacDonald",
@@ -1184,6 +1338,7 @@
     "connor-o-sullivan": {
       "by_round": {
         "season-2027-04-12": 2766,
+        "stevens-08-12": 2766,
         "value-by-year-06-12": 2766
       },
       "name": "Connor O'Sullivan",
@@ -1192,6 +1347,7 @@
     "connor-rozee": {
       "by_round": {
         "season-2027-04-12": 3345,
+        "stevens-08-12": 3345,
         "value-by-year-06-12": 3345
       },
       "name": "Connor Rozee",
@@ -1200,6 +1356,7 @@
     "conor-mckenna": {
       "by_round": {
         "season-2027-04-12": 9,
+        "stevens-08-12": 9,
         "value-by-year-06-12": 9
       },
       "name": "Conor McKenna",
@@ -1208,6 +1365,7 @@
     "conor-nash": {
       "by_round": {
         "season-2027-04-12": 333,
+        "stevens-08-12": 333,
         "value-by-year-06-12": 333
       },
       "name": "Conor Nash",
@@ -1216,6 +1374,7 @@
     "cooper-craig-peters": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Cooper Craig-Peters",
@@ -1224,6 +1383,7 @@
     "cooper-duff-tytler": {
       "by_round": {
         "season-2027-04-12": 1848,
+        "stevens-08-12": 1848,
         "value-by-year-06-12": 1848
       },
       "name": "Cooper Duff-Tytler",
@@ -1232,6 +1392,7 @@
     "cooper-hodge": {
       "by_round": {
         "season-2027-04-12": 222,
+        "stevens-08-12": 222,
         "value-by-year-06-12": 222
       },
       "name": "Cooper Hodge",
@@ -1240,6 +1401,7 @@
     "cooper-hynes": {
       "by_round": {
         "season-2027-04-12": 1244,
+        "stevens-08-12": 1244,
         "value-by-year-06-12": 1244
       },
       "name": "Cooper Hynes",
@@ -1248,6 +1410,7 @@
     "cooper-lord": {
       "by_round": {
         "season-2027-04-12": 1272,
+        "stevens-08-12": 1272,
         "value-by-year-06-12": 1272
       },
       "name": "Cooper Lord",
@@ -1256,6 +1419,7 @@
     "cooper-sharman": {
       "by_round": {
         "season-2027-04-12": 501,
+        "stevens-08-12": 501,
         "value-by-year-06-12": 501
       },
       "name": "Cooper Sharman",
@@ -1264,6 +1428,7 @@
     "cooper-simpson": {
       "by_round": {
         "season-2027-04-12": 210,
+        "stevens-08-12": 210,
         "value-by-year-06-12": 210
       },
       "name": "Cooper Simpson",
@@ -1272,6 +1437,7 @@
     "cooper-trembath": {
       "by_round": {
         "season-2027-04-12": 1754,
+        "stevens-08-12": 1754,
         "value-by-year-06-12": 1754
       },
       "name": "Cooper Trembath",
@@ -1280,6 +1446,7 @@
     "corey-durdin": {
       "by_round": {
         "season-2027-04-12": 93,
+        "stevens-08-12": 93,
         "value-by-year-06-12": 93
       },
       "name": "Corey Durdin",
@@ -1288,6 +1455,7 @@
     "corey-wagner": {
       "by_round": {
         "season-2027-04-12": 60,
+        "stevens-08-12": 60,
         "value-by-year-06-12": 60
       },
       "name": "Corey Wagner",
@@ -1296,6 +1464,7 @@
     "corey-warner": {
       "by_round": {
         "season-2027-04-12": 108,
+        "stevens-08-12": 108,
         "value-by-year-06-12": 108
       },
       "name": "Corey Warner",
@@ -1304,6 +1473,7 @@
     "dan-houston": {
       "by_round": {
         "season-2027-04-12": 1122,
+        "stevens-08-12": 1122,
         "value-by-year-06-12": 1122
       },
       "name": "Dan Houston",
@@ -1312,6 +1482,7 @@
     "daniel-annable": {
       "by_round": {
         "season-2027-04-12": 1305,
+        "stevens-08-12": 1305,
         "value-by-year-06-12": 1305
       },
       "name": "Daniel Annable",
@@ -1320,6 +1491,7 @@
     "daniel-butler": {
       "by_round": {
         "season-2027-04-12": 4,
+        "stevens-08-12": 4,
         "value-by-year-06-12": 4
       },
       "name": "Daniel Butler",
@@ -1328,6 +1500,7 @@
     "daniel-curtin": {
       "by_round": {
         "season-2027-04-12": 2503,
+        "stevens-08-12": 2503,
         "value-by-year-06-12": 2503
       },
       "name": "Daniel Curtin",
@@ -1336,6 +1509,7 @@
     "daniel-mcstay": {
       "by_round": {
         "season-2027-04-12": 362,
+        "stevens-08-12": 362,
         "value-by-year-06-12": 362
       },
       "name": "Daniel McStay",
@@ -1344,6 +1518,7 @@
     "daniel-rioli": {
       "by_round": {
         "season-2027-04-12": 742,
+        "stevens-08-12": 742,
         "value-by-year-06-12": 742
       },
       "name": "Daniel Rioli",
@@ -1352,6 +1527,7 @@
     "daniel-turner": {
       "by_round": {
         "season-2027-04-12": 1848,
+        "stevens-08-12": 1848,
         "value-by-year-06-12": 1848
       },
       "name": "Daniel Turner",
@@ -1360,6 +1536,7 @@
     "dante-visentini": {
       "by_round": {
         "season-2027-04-12": 729,
+        "stevens-08-12": 729,
         "value-by-year-06-12": 729
       },
       "name": "Dante Visentini",
@@ -1368,6 +1545,7 @@
     "darcy-byrne-jones": {
       "by_round": {
         "season-2027-04-12": 296,
+        "stevens-08-12": 296,
         "value-by-year-06-12": 296
       },
       "name": "Darcy Byrne-Jones",
@@ -1376,6 +1554,7 @@
     "darcy-cameron": {
       "by_round": {
         "season-2027-04-12": 1640,
+        "stevens-08-12": 1640,
         "value-by-year-06-12": 1640
       },
       "name": "Darcy Cameron",
@@ -1384,6 +1563,7 @@
     "darcy-fogarty": {
       "by_round": {
         "season-2027-04-12": 809,
+        "stevens-08-12": 809,
         "value-by-year-06-12": 809
       },
       "name": "Darcy Fogarty",
@@ -1392,6 +1572,7 @@
     "darcy-fort": {
       "by_round": {
         "season-2027-04-12": 73,
+        "stevens-08-12": 73,
         "value-by-year-06-12": 73
       },
       "name": "Darcy Fort",
@@ -1400,6 +1581,7 @@
     "darcy-gardiner": {
       "by_round": {
         "season-2027-04-12": 13,
+        "stevens-08-12": 13,
         "value-by-year-06-12": 13
       },
       "name": "Darcy Gardiner",
@@ -1408,6 +1590,7 @@
     "darcy-jones": {
       "by_round": {
         "season-2027-04-12": 1571,
+        "stevens-08-12": 1571,
         "value-by-year-06-12": 1571
       },
       "name": "Darcy Jones",
@@ -1416,6 +1599,7 @@
     "darcy-moore": {
       "by_round": {
         "season-2027-04-12": 200,
+        "stevens-08-12": 200,
         "value-by-year-06-12": 200
       },
       "name": "Darcy Moore",
@@ -1424,6 +1608,7 @@
     "darcy-parish": {
       "by_round": {
         "season-2027-04-12": 651,
+        "stevens-08-12": 651,
         "value-by-year-06-12": 651
       },
       "name": "Darcy Parish",
@@ -1432,6 +1617,7 @@
     "darcy-wilmot": {
       "by_round": {
         "season-2027-04-12": 3018,
+        "stevens-08-12": 3017,
         "value-by-year-06-12": 3018
       },
       "name": "Darcy Wilmot",
@@ -1440,6 +1626,7 @@
     "darcy-wilson": {
       "by_round": {
         "season-2027-04-12": 2921,
+        "stevens-08-12": 2921,
         "value-by-year-06-12": 2921
       },
       "name": "Darcy Wilson",
@@ -1448,6 +1635,7 @@
     "darragh-joyce": {
       "by_round": {
         "season-2027-04-12": 6,
+        "stevens-08-12": 6,
         "value-by-year-06-12": 6
       },
       "name": "Darragh Joyce",
@@ -1456,6 +1644,7 @@
     "dayne-zorko": {
       "by_round": {
         "season-2027-04-12": 998,
+        "stevens-08-12": 998,
         "value-by-year-06-12": 998
       },
       "name": "Dayne Zorko",
@@ -1464,6 +1653,7 @@
     "deven-robertson": {
       "by_round": {
         "season-2027-04-12": 103,
+        "stevens-08-12": 103,
         "value-by-year-06-12": 103
       },
       "name": "Deven Robertson",
@@ -1472,6 +1662,7 @@
     "dominic-bedendo": {
       "by_round": {
         "season-2027-04-12": 48,
+        "stevens-08-12": 48,
         "value-by-year-06-12": 48
       },
       "name": "Dominic Bedendo",
@@ -1480,6 +1671,7 @@
     "dougie-cochrane": {
       "by_round": {
         "season-2027-04-12": 2820,
+        "stevens-08-12": 2820,
         "value-by-year-06-12": 2820
       },
       "name": "Dougie Cochrane",
@@ -1488,6 +1680,7 @@
     "dylan-moore": {
       "by_round": {
         "season-2027-04-12": 1420,
+        "stevens-08-12": 1420,
         "value-by-year-06-12": 1420
       },
       "name": "Dylan Moore",
@@ -1496,6 +1689,7 @@
     "dylan-patterson": {
       "by_round": {
         "season-2027-04-12": 1197,
+        "stevens-08-12": 1197,
         "value-by-year-06-12": 1197
       },
       "name": "Dylan Patterson",
@@ -1504,6 +1698,7 @@
     "dylan-stephens": {
       "by_round": {
         "season-2027-04-12": 655,
+        "stevens-08-12": 655,
         "value-by-year-06-12": 655
       },
       "name": "Dylan Stephens",
@@ -1512,6 +1707,7 @@
     "dyson-sharp": {
       "by_round": {
         "season-2027-04-12": 3195,
+        "stevens-08-12": 3195,
         "value-by-year-06-12": 3195
       },
       "name": "Dyson Sharp",
@@ -1520,6 +1716,7 @@
     "eamonn-armstrong": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Eamonn Armstrong",
@@ -1528,6 +1725,7 @@
     "ed-langdon": {
       "by_round": {
         "season-2027-04-12": 214,
+        "stevens-08-12": 214,
         "value-by-year-06-12": 214
       },
       "name": "Ed Langdon",
@@ -1536,6 +1734,7 @@
     "ed-richards": {
       "by_round": {
         "season-2027-04-12": 4230,
+        "stevens-08-12": 4230,
         "value-by-year-06-12": 4230
       },
       "name": "Ed Richards",
@@ -1544,6 +1743,7 @@
     "edward-allan": {
       "by_round": {
         "season-2027-04-12": 849,
+        "stevens-08-12": 849,
         "value-by-year-06-12": 849
       },
       "name": "Edward Allan",
@@ -1552,6 +1752,7 @@
     "elijah-hewett": {
       "by_round": {
         "season-2027-04-12": 603,
+        "stevens-08-12": 603,
         "value-by-year-06-12": 603
       },
       "name": "Elijah Hewett",
@@ -1560,6 +1761,7 @@
     "elijah-tsatas": {
       "by_round": {
         "season-2027-04-12": 880,
+        "stevens-08-12": 880,
         "value-by-year-06-12": 880
       },
       "name": "Elijah Tsatas",
@@ -1568,6 +1770,7 @@
     "elliot-himmelberg": {
       "by_round": {
         "season-2027-04-12": 110,
+        "stevens-08-12": 110,
         "value-by-year-06-12": 110
       },
       "name": "Elliott Himmelberg",
@@ -1576,6 +1779,7 @@
     "elliot-yeo": {
       "by_round": {
         "season-2027-04-12": 61,
+        "stevens-08-12": 61,
         "value-by-year-06-12": 61
       },
       "name": "Elliot Yeo",
@@ -1584,6 +1788,7 @@
     "eric-hipwood": {
       "by_round": {
         "season-2027-04-12": 75,
+        "stevens-08-12": 75,
         "value-by-year-06-12": 75
       },
       "name": "Eric Hipwood",
@@ -1592,6 +1797,7 @@
     "errol-gulden": {
       "by_round": {
         "season-2027-04-12": 8085,
+        "stevens-08-12": 8084,
         "value-by-year-06-12": 8085
       },
       "name": "Errol Gulden",
@@ -1600,6 +1806,7 @@
     "esava-ratugolea": {
       "by_round": {
         "season-2027-04-12": 224,
+        "stevens-08-12": 224,
         "value-by-year-06-12": 224
       },
       "name": "Esava Ratugolea",
@@ -1608,6 +1815,7 @@
     "ethan-drever": {
       "by_round": {
         "season-2027-04-12": 2938,
+        "stevens-08-12": 2938,
         "value-by-year-06-12": 2938
       },
       "name": "Ethan Drever",
@@ -1616,6 +1824,7 @@
     "ethan-herbert": {
       "by_round": {
         "season-2027-04-12": 397,
+        "stevens-08-12": 397,
         "value-by-year-06-12": 397
       },
       "name": "Ethan Herbert",
@@ -1624,6 +1833,7 @@
     "ethan-matthews": {
       "by_round": {
         "season-2027-04-12": 1839,
+        "stevens-08-12": 1839,
         "value-by-year-06-12": 1839
       },
       "name": "Ethan Matthews",
@@ -1632,6 +1842,7 @@
     "ethan-read": {
       "by_round": {
         "season-2027-04-12": 587,
+        "stevens-08-12": 587,
         "value-by-year-06-12": 587
       },
       "name": "Ethan Read",
@@ -1640,6 +1851,7 @@
     "evan-boyle": {
       "by_round": {
         "season-2027-04-12": 87,
+        "stevens-08-12": 87,
         "value-by-year-06-12": 87
       },
       "name": "Evan Boyle",
@@ -1648,6 +1860,7 @@
     "ewan-mackinlay": {
       "by_round": {
         "season-2027-04-12": 134,
+        "stevens-08-12": 134,
         "value-by-year-06-12": 134
       },
       "name": "Ewan Mackinlay",
@@ -1656,6 +1869,7 @@
     "finlay-macrae": {
       "by_round": {
         "season-2027-04-12": 50,
+        "stevens-08-12": 50,
         "value-by-year-06-12": 50
       },
       "name": "Finlay Macrae",
@@ -1664,6 +1878,7 @@
     "finlay-yeo": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Finlay Yeo",
@@ -1672,6 +1887,7 @@
     "finn-callaghan": {
       "by_round": {
         "season-2027-04-12": 5716,
+        "stevens-08-12": 5716,
         "value-by-year-06-12": 5716
       },
       "name": "Finn Callaghan",
@@ -1680,6 +1896,7 @@
     "finn-maginness": {
       "by_round": {
         "season-2027-04-12": 77,
+        "stevens-08-12": 77,
         "value-by-year-06-12": 77
       },
       "name": "Finn Maginness",
@@ -1688,6 +1905,7 @@
     "finn-o-sullivan": {
       "by_round": {
         "season-2027-04-12": 2880,
+        "stevens-08-12": 2880,
         "value-by-year-06-12": 2880
       },
       "name": "Finn O'Sullivan",
@@ -1696,6 +1914,7 @@
     "finnbar-maley": {
       "by_round": {
         "season-2027-04-12": 182,
+        "stevens-08-12": 182,
         "value-by-year-06-12": 182
       },
       "name": "Finnbar Maley",
@@ -1704,6 +1923,7 @@
     "finnbarr-roarty": {
       "by_round": {
         "season-2027-04-12": 53,
+        "stevens-08-12": 53,
         "value-by-year-06-12": 53
       },
       "name": "Finnbarr Roarty",
@@ -1712,6 +1932,7 @@
     "finnegan-davis": {
       "by_round": {
         "season-2027-04-12": 78,
+        "stevens-08-12": 78,
         "value-by-year-06-12": 78
       },
       "name": "Finnegan Davis",
@@ -1720,6 +1941,7 @@
     "flynn-riley": {
       "by_round": {
         "season-2027-04-12": 405,
+        "stevens-08-12": 405,
         "value-by-year-06-12": 405
       },
       "name": "Flynn Riley",
@@ -1728,6 +1950,7 @@
     "francis-evans": {
       "by_round": {
         "season-2027-04-12": 848,
+        "stevens-08-12": 848,
         "value-by-year-06-12": 848
       },
       "name": "Francis Evans",
@@ -1736,6 +1959,7 @@
     "fred-rodriguez": {
       "by_round": {
         "season-2027-04-12": 91,
+        "stevens-08-12": 91,
         "value-by-year-06-12": 91
       },
       "name": "Fred Rodriguez",
@@ -1744,6 +1968,7 @@
     "gabriel-patterson": {
       "by_round": {
         "season-2027-04-12": 394,
+        "stevens-08-12": 394,
         "value-by-year-06-12": 394
       },
       "name": "Gabriel Patterson",
@@ -1752,6 +1977,7 @@
     "george-dimer": {
       "by_round": {
         "season-2027-04-12": 594,
+        "stevens-08-12": 594,
         "value-by-year-06-12": 594
       },
       "name": "George Dimer",
@@ -1760,6 +1986,7 @@
     "george-gale": {
       "by_round": {
         "season-2027-04-12": 805,
+        "stevens-08-12": 805,
         "value-by-year-06-12": 805
       },
       "name": "George Gale",
@@ -1768,6 +1995,7 @@
     "george-hewett": {
       "by_round": {
         "season-2027-04-12": 1910,
+        "stevens-08-12": 1910,
         "value-by-year-06-12": 1910
       },
       "name": "George Hewett",
@@ -1784,6 +2012,7 @@
     "george-wardlaw": {
       "by_round": {
         "season-2027-04-12": 3258,
+        "stevens-08-12": 3258,
         "value-by-year-06-12": 3258
       },
       "name": "George Wardlaw",
@@ -1792,6 +2021,7 @@
     "griffin-logue": {
       "by_round": {
         "season-2027-04-12": 132,
+        "stevens-08-12": 132,
         "value-by-year-06-12": 132
       },
       "name": "Griffin Logue",
@@ -1800,6 +2030,7 @@
     "gryan-miers": {
       "by_round": {
         "season-2027-04-12": 1798,
+        "stevens-08-12": 1798,
         "value-by-year-06-12": 1798
       },
       "name": "Gryan Miers",
@@ -1808,6 +2039,7 @@
     "gus-kennedy": {
       "by_round": {
         "season-2027-04-12": 454,
+        "stevens-08-12": 454,
         "value-by-year-06-12": 454
       },
       "name": "Gus Kennedy",
@@ -1816,6 +2048,7 @@
     "gus-teixeira": {
       "by_round": {
         "season-2027-04-12": 1207,
+        "stevens-08-12": 1207,
         "value-by-year-06-12": 1207
       },
       "name": "Gus Teixeira",
@@ -1824,6 +2057,7 @@
     "hamish-davis": {
       "by_round": {
         "season-2027-04-12": 710,
+        "stevens-08-12": 709,
         "value-by-year-06-12": 710
       },
       "name": "Hamish Davis",
@@ -1832,6 +2066,7 @@
     "harley-barker": {
       "by_round": {
         "season-2027-04-12": 484,
+        "stevens-08-12": 484,
         "value-by-year-06-12": 484
       },
       "name": "Harley Barker",
@@ -1840,6 +2075,7 @@
     "harley-reid": {
       "by_round": {
         "season-2027-04-12": 4091,
+        "stevens-08-12": 4090,
         "value-by-year-06-12": 4091
       },
       "name": "Harley Reid",
@@ -1848,6 +2084,7 @@
     "harper-banfield": {
       "by_round": {
         "season-2027-04-12": 129,
+        "stevens-08-12": 129,
         "value-by-year-06-12": 129
       },
       "name": "Harper Banfield",
@@ -1856,6 +2093,7 @@
     "harris-andrews": {
       "by_round": {
         "season-2027-04-12": 1690,
+        "stevens-08-12": 1690,
         "value-by-year-06-12": 1690
       },
       "name": "Harris Andrews",
@@ -1864,6 +2102,7 @@
     "harrison-coe": {
       "by_round": {
         "season-2027-04-12": 254,
+        "stevens-08-12": 254,
         "value-by-year-06-12": 254
       },
       "name": "Harrison Coe",
@@ -1872,6 +2111,7 @@
     "harrison-himmelberg": {
       "by_round": {
         "season-2027-04-12": 234,
+        "stevens-08-12": 234,
         "value-by-year-06-12": 234
       },
       "name": "Harrison Himmelberg",
@@ -1880,6 +2120,7 @@
     "harrison-jones": {
       "by_round": {
         "season-2027-04-12": 157,
+        "stevens-08-12": 157,
         "value-by-year-06-12": 157
       },
       "name": "Harrison Jones",
@@ -1888,6 +2129,7 @@
     "harrison-oliver": {
       "by_round": {
         "season-2027-04-12": 362,
+        "stevens-08-12": 362,
         "value-by-year-06-12": 362
       },
       "name": "Harrison Oliver",
@@ -1896,6 +2138,7 @@
     "harrison-petty": {
       "by_round": {
         "season-2027-04-12": 397,
+        "stevens-08-12": 397,
         "value-by-year-06-12": 397
       },
       "name": "Harrison Petty",
@@ -1904,6 +2147,7 @@
     "harrison-ramm": {
       "by_round": {
         "season-2027-04-12": 339,
+        "stevens-08-12": 339,
         "value-by-year-06-12": 339
       },
       "name": "Harrison Ramm",
@@ -1912,6 +2156,7 @@
     "harry-armstrong": {
       "by_round": {
         "season-2027-04-12": 529,
+        "stevens-08-12": 529,
         "value-by-year-06-12": 529
       },
       "name": "Harry Armstrong",
@@ -1920,6 +2165,7 @@
     "harry-cunningham": {
       "by_round": {
         "season-2027-04-12": 3,
+        "stevens-08-12": 3,
         "value-by-year-06-12": 3
       },
       "name": "Harry Cunningham",
@@ -1928,6 +2174,7 @@
     "harry-dean": {
       "by_round": {
         "season-2027-04-12": 2777,
+        "stevens-08-12": 2777,
         "value-by-year-06-12": 2777
       },
       "name": "Harry Dean",
@@ -1936,6 +2183,7 @@
     "harry-demattia": {
       "by_round": {
         "season-2027-04-12": 342,
+        "stevens-08-12": 342,
         "value-by-year-06-12": 342
       },
       "name": "Harry DeMattia",
@@ -1944,6 +2192,7 @@
     "harry-edwards": {
       "by_round": {
         "season-2027-04-12": 163,
+        "stevens-08-12": 163,
         "value-by-year-06-12": 163
       },
       "name": "Harry Edwards",
@@ -1952,6 +2201,7 @@
     "harry-franz": {
       "by_round": {
         "season-2027-04-12": 375,
+        "stevens-08-12": 375,
         "value-by-year-06-12": 375
       },
       "name": "Harry Franz",
@@ -1960,6 +2210,7 @@
     "harry-kyle": {
       "by_round": {
         "season-2027-04-12": 844,
+        "stevens-08-12": 844,
         "value-by-year-06-12": 844
       },
       "name": "Harry Kyle",
@@ -1968,6 +2219,7 @@
     "harry-mckay": {
       "by_round": {
         "season-2027-04-12": 1745,
+        "stevens-08-12": 1745,
         "value-by-year-06-12": 1745
       },
       "name": "Harry McKay",
@@ -1976,6 +2228,7 @@
     "harry-morrison": {
       "by_round": {
         "season-2027-04-12": 59,
+        "stevens-08-12": 59,
         "value-by-year-06-12": 59
       },
       "name": "Harry Morrison",
@@ -1984,6 +2237,7 @@
     "harry-o-farrell": {
       "by_round": {
         "season-2027-04-12": 474,
+        "stevens-08-12": 474,
         "value-by-year-06-12": 474
       },
       "name": "Harry O'Farrell",
@@ -1992,6 +2246,7 @@
     "harry-perryman": {
       "by_round": {
         "season-2027-04-12": 121,
+        "stevens-08-12": 121,
         "value-by-year-06-12": 121
       },
       "name": "Harry Perryman",
@@ -2000,6 +2255,7 @@
     "harry-rowston": {
       "by_round": {
         "season-2027-04-12": 525,
+        "stevens-08-12": 525,
         "value-by-year-06-12": 525
       },
       "name": "Harry Rowston",
@@ -2008,6 +2264,7 @@
     "harry-sharp": {
       "by_round": {
         "season-2027-04-12": 106,
+        "stevens-08-12": 106,
         "value-by-year-06-12": 106
       },
       "name": "Harry Sharp",
@@ -2016,6 +2273,7 @@
     "harry-sheezel": {
       "by_round": {
         "season-2027-04-12": 11434,
+        "stevens-08-12": 11434,
         "value-by-year-06-12": 11434
       },
       "name": "Harry Sheezel",
@@ -2024,6 +2282,7 @@
     "harry-van-hattum": {
       "by_round": {
         "season-2027-04-12": 1350,
+        "stevens-08-12": 1350,
         "value-by-year-06-12": 1350
       },
       "name": "Harry van Hattum",
@@ -2032,6 +2291,7 @@
     "harvey-harrison": {
       "by_round": {
         "season-2027-04-12": 90,
+        "stevens-08-12": 90,
         "value-by-year-06-12": 90
       },
       "name": "Harvey Harrison",
@@ -2040,6 +2300,7 @@
     "harvey-langford": {
       "by_round": {
         "season-2027-04-12": 1996,
+        "stevens-08-12": 1996,
         "value-by-year-06-12": 1996
       },
       "name": "Harvey Langford",
@@ -2048,6 +2309,7 @@
     "harvey-spawton-guy": {
       "by_round": {
         "season-2027-04-12": 527,
+        "stevens-08-12": 527,
         "value-by-year-06-12": 527
       },
       "name": "Harvey Spawton-Guy",
@@ -2056,6 +2318,7 @@
     "harvey-thomas": {
       "by_round": {
         "season-2027-04-12": 1912,
+        "stevens-08-12": 1912,
         "value-by-year-06-12": 1912
       },
       "name": "Harvey Thomas",
@@ -2064,6 +2327,7 @@
     "harvie-cooke": {
       "by_round": {
         "season-2027-04-12": 681,
+        "stevens-08-12": 681,
         "value-by-year-06-12": 681
       },
       "name": "Harvie Cooke",
@@ -2072,6 +2336,7 @@
     "hayden-mclean": {
       "by_round": {
         "season-2027-04-12": 298,
+        "stevens-08-12": 298,
         "value-by-year-06-12": 298
       },
       "name": "Hayden McLean",
@@ -2080,6 +2345,7 @@
     "hayden-young": {
       "by_round": {
         "season-2027-04-12": 2005,
+        "stevens-08-12": 2005,
         "value-by-year-06-12": 2005
       },
       "name": "Hayden Young",
@@ -2088,6 +2354,7 @@
     "heath-chapman": {
       "by_round": {
         "season-2027-04-12": 434,
+        "stevens-08-12": 434,
         "value-by-year-06-12": 434
       },
       "name": "Heath Chapman",
@@ -2096,6 +2363,7 @@
     "heath-mellody": {
       "by_round": {
         "season-2027-04-12": 1931,
+        "stevens-08-12": 1931,
         "value-by-year-06-12": 1931
       },
       "name": "Heath Mellody",
@@ -2104,6 +2372,7 @@
     "henry-smith": {
       "by_round": {
         "season-2027-04-12": 134,
+        "stevens-08-12": 134,
         "value-by-year-06-12": 134
       },
       "name": "Henry Smith",
@@ -2112,6 +2381,7 @@
     "hudson-o-keeffe": {
       "by_round": {
         "season-2027-04-12": 47,
+        "stevens-08-12": 47,
         "value-by-year-06-12": 47
       },
       "name": "Hudson O'Keeffe",
@@ -2120,6 +2390,7 @@
     "hugh-bond": {
       "by_round": {
         "season-2027-04-12": 138,
+        "stevens-08-12": 138,
         "value-by-year-06-12": 138
       },
       "name": "Hugh Bond",
@@ -2128,6 +2399,7 @@
     "hugh-boxshall": {
       "by_round": {
         "season-2027-04-12": 827,
+        "stevens-08-12": 827,
         "value-by-year-06-12": 827
       },
       "name": "Hugh Boxshall",
@@ -2136,6 +2408,7 @@
     "hugh-davies": {
       "by_round": {
         "season-2027-04-12": 187,
+        "stevens-08-12": 187,
         "value-by-year-06-12": 187
       },
       "name": "Hugh Davies",
@@ -2144,6 +2417,7 @@
     "hugh-mccluggage": {
       "by_round": {
         "season-2027-04-12": 1535,
+        "stevens-08-12": 1535,
         "value-by-year-06-12": 1535
       },
       "name": "Hugh McCluggage",
@@ -2152,6 +2426,7 @@
     "hugo-garcia": {
       "by_round": {
         "season-2027-04-12": 3000,
+        "stevens-08-12": 3000,
         "value-by-year-06-12": 3000
       },
       "name": "Hugo Garcia",
@@ -2160,6 +2435,7 @@
     "hugo-hall-kahan": {
       "by_round": {
         "season-2027-04-12": 637,
+        "stevens-08-12": 637,
         "value-by-year-06-12": 637
       },
       "name": "Hugo Hall-Kahan",
@@ -2168,6 +2444,7 @@
     "hugo-mikunda": {
       "by_round": {
         "season-2027-04-12": 133,
+        "stevens-08-12": 133,
         "value-by-year-06-12": 133
       },
       "name": "Hugo Mikunda",
@@ -2176,6 +2453,7 @@
     "hugo-ralphsmith": {
       "by_round": {
         "season-2027-04-12": 177,
+        "stevens-08-12": 177,
         "value-by-year-06-12": 177
       },
       "name": "Hugo Ralphsmith",
@@ -2184,6 +2462,7 @@
     "hunter-clark": {
       "by_round": {
         "season-2027-04-12": 73,
+        "stevens-08-12": 73,
         "value-by-year-06-12": 73
       },
       "name": "Hunter Clark",
@@ -2192,6 +2471,7 @@
     "hunter-holmes": {
       "by_round": {
         "season-2027-04-12": 337,
+        "stevens-08-12": 337,
         "value-by-year-06-12": 337
       },
       "name": "Hunter Holmes",
@@ -2200,6 +2480,7 @@
     "hussien-el-achkar": {
       "by_round": {
         "season-2027-04-12": 432,
+        "stevens-08-12": 432,
         "value-by-year-06-12": 432
       },
       "name": "Hussien El Achkar",
@@ -2208,6 +2489,7 @@
     "indy-cotton": {
       "by_round": {
         "season-2027-04-12": 46,
+        "stevens-08-12": 46,
         "value-by-year-06-12": 46
       },
       "name": "Indy Cotton",
@@ -2216,6 +2498,7 @@
     "isaac-cumming": {
       "by_round": {
         "season-2027-04-12": 68,
+        "stevens-08-12": 68,
         "value-by-year-06-12": 68
       },
       "name": "Isaac Cumming",
@@ -2224,6 +2507,7 @@
     "isaac-heeney": {
       "by_round": {
         "season-2027-04-12": 3956,
+        "stevens-08-12": 3956,
         "value-by-year-06-12": 3956
       },
       "name": "Isaac Heeney",
@@ -2232,6 +2516,7 @@
     "isaac-kako": {
       "by_round": {
         "season-2027-04-12": 863,
+        "stevens-08-12": 863,
         "value-by-year-06-12": 863
       },
       "name": "Isaac Kako",
@@ -2240,6 +2525,7 @@
     "isaac-keeler": {
       "by_round": {
         "season-2027-04-12": 182,
+        "stevens-08-12": 182,
         "value-by-year-06-12": 182
       },
       "name": "Isaac Keeler",
@@ -2248,6 +2534,7 @@
     "isaac-quaynor": {
       "by_round": {
         "season-2027-04-12": 678,
+        "stevens-08-12": 678,
         "value-by-year-06-12": 678
       },
       "name": "Isaac Quaynor",
@@ -2256,6 +2543,7 @@
     "isaiah-dudley": {
       "by_round": {
         "season-2027-04-12": 217,
+        "stevens-08-12": 217,
         "value-by-year-06-12": 217
       },
       "name": "Isaiah Dudley",
@@ -2264,6 +2552,7 @@
     "izak-rankine": {
       "by_round": {
         "season-2027-04-12": 5053,
+        "stevens-08-12": 5053,
         "value-by-year-06-12": 5053
       },
       "name": "Izak Rankine",
@@ -2272,6 +2561,7 @@
     "jack-bowes": {
       "by_round": {
         "season-2027-04-12": 76,
+        "stevens-08-12": 76,
         "value-by-year-06-12": 76
       },
       "name": "Jack Bowes",
@@ -2280,6 +2570,7 @@
     "jack-buckley": {
       "by_round": {
         "season-2027-04-12": 616,
+        "stevens-08-12": 616,
         "value-by-year-06-12": 616
       },
       "name": "Jack Buckley",
@@ -2288,6 +2579,7 @@
     "jack-buller": {
       "by_round": {
         "season-2027-04-12": 107,
+        "stevens-08-12": 107,
         "value-by-year-06-12": 107
       },
       "name": "Jack Buller",
@@ -2296,6 +2588,7 @@
     "jack-crisp": {
       "by_round": {
         "season-2027-04-12": 369,
+        "stevens-08-12": 369,
         "value-by-year-06-12": 369
       },
       "name": "Jack Crisp",
@@ -2304,6 +2597,7 @@
     "jack-dalton": {
       "by_round": {
         "season-2027-04-12": 477,
+        "stevens-08-12": 477,
         "value-by-year-06-12": 477
       },
       "name": "Jack Dalton",
@@ -2312,6 +2606,7 @@
     "jack-darling": {
       "by_round": {
         "season-2027-04-12": 126,
+        "stevens-08-12": 126,
         "value-by-year-06-12": 126
       },
       "name": "Jack Darling",
@@ -2320,6 +2615,7 @@
     "jack-ginnivan": {
       "by_round": {
         "season-2027-04-12": 2156,
+        "stevens-08-12": 2156,
         "value-by-year-06-12": 2156
       },
       "name": "Jack Ginnivan",
@@ -2328,6 +2624,7 @@
     "jack-graham": {
       "by_round": {
         "season-2027-04-12": 809,
+        "stevens-08-12": 809,
         "value-by-year-06-12": 809
       },
       "name": "Jack Graham",
@@ -2336,6 +2633,7 @@
     "jack-gunston": {
       "by_round": {
         "season-2027-04-12": 675,
+        "stevens-08-12": 675,
         "value-by-year-06-12": 675
       },
       "name": "Jack Gunston",
@@ -2344,6 +2642,7 @@
     "jack-henry": {
       "by_round": {
         "season-2027-04-12": 190,
+        "stevens-08-12": 190,
         "value-by-year-06-12": 190
       },
       "name": "Jack Henry",
@@ -2352,6 +2651,7 @@
     "jack-higgins": {
       "by_round": {
         "season-2027-04-12": 120,
+        "stevens-08-12": 120,
         "value-by-year-06-12": 120
       },
       "name": "Jack Higgins",
@@ -2360,6 +2660,7 @@
     "jack-hutchinson": {
       "by_round": {
         "season-2027-04-12": 108,
+        "stevens-08-12": 108,
         "value-by-year-06-12": 108
       },
       "name": "Jack Hutchinson",
@@ -2368,6 +2669,7 @@
     "jack-ison": {
       "by_round": {
         "season-2027-04-12": 476,
+        "stevens-08-12": 476,
         "value-by-year-06-12": 476
       },
       "name": "Jack Ison",
@@ -2376,6 +2678,7 @@
     "jack-lukosius": {
       "by_round": {
         "season-2027-04-12": 581,
+        "stevens-08-12": 581,
         "value-by-year-06-12": 581
       },
       "name": "Jack Lukosius",
@@ -2384,6 +2687,7 @@
     "jack-martin": {
       "by_round": {
         "season-2027-04-12": 13,
+        "stevens-08-12": 13,
         "value-by-year-06-12": 13
       },
       "name": "Jack Martin",
@@ -2392,6 +2696,7 @@
     "jack-ough": {
       "by_round": {
         "season-2027-04-12": 298,
+        "stevens-08-12": 298,
         "value-by-year-06-12": 298
       },
       "name": "Jack Ough",
@@ -2400,6 +2705,7 @@
     "jack-payne": {
       "by_round": {
         "season-2027-04-12": 258,
+        "stevens-08-12": 258,
         "value-by-year-06-12": 258
       },
       "name": "Jack Payne",
@@ -2408,6 +2714,7 @@
     "jack-pickett": {
       "by_round": {
         "season-2027-04-12": 603,
+        "stevens-08-12": 603,
         "value-by-year-06-12": 603
       },
       "name": "Jack Pickett",
@@ -2416,6 +2723,7 @@
     "jack-riding": {
       "by_round": {
         "season-2027-04-12": 323,
+        "stevens-08-12": 323,
         "value-by-year-06-12": 323
       },
       "name": "Jack Riding",
@@ -2424,6 +2732,7 @@
     "jack-ross": {
       "by_round": {
         "season-2027-04-12": 2187,
+        "stevens-08-12": 2187,
         "value-by-year-06-12": 2187
       },
       "name": "Jack Ross",
@@ -2432,6 +2741,7 @@
     "jack-scrimshaw": {
       "by_round": {
         "season-2027-04-12": 171,
+        "stevens-08-12": 171,
         "value-by-year-06-12": 171
       },
       "name": "Jack Scrimshaw",
@@ -2440,6 +2750,7 @@
     "jack-silvagni": {
       "by_round": {
         "season-2027-04-12": 722,
+        "stevens-08-12": 722,
         "value-by-year-06-12": 722
       },
       "name": "Jack Silvagni",
@@ -2448,6 +2759,7 @@
     "jack-sinclair": {
       "by_round": {
         "season-2027-04-12": 3326,
+        "stevens-08-12": 3326,
         "value-by-year-06-12": 3326
       },
       "name": "Jack Sinclair",
@@ -2456,6 +2768,7 @@
     "jack-steele": {
       "by_round": {
         "season-2027-04-12": 1163,
+        "stevens-08-12": 1163,
         "value-by-year-06-12": 1163
       },
       "name": "Jack Steele",
@@ -2464,6 +2777,7 @@
     "jack-viney": {
       "by_round": {
         "season-2027-04-12": 504,
+        "stevens-08-12": 504,
         "value-by-year-06-12": 504
       },
       "name": "Jack Viney",
@@ -2472,6 +2786,7 @@
     "jack-watkins": {
       "by_round": {
         "season-2027-04-12": 69,
+        "stevens-08-12": 69,
         "value-by-year-06-12": 69
       },
       "name": "Jack Watkins",
@@ -2480,6 +2795,7 @@
     "jack-whitlock": {
       "by_round": {
         "season-2027-04-12": 1042,
+        "stevens-08-12": 1042,
         "value-by-year-06-12": 1042
       },
       "name": "Jack Whitlock",
@@ -2488,6 +2804,7 @@
     "jackson-archer": {
       "by_round": {
         "season-2027-04-12": 30,
+        "stevens-08-12": 30,
         "value-by-year-06-12": 30
       },
       "name": "Jackson Archer",
@@ -2496,6 +2813,7 @@
     "jackson-macrae": {
       "by_round": {
         "season-2027-04-12": 133,
+        "stevens-08-12": 133,
         "value-by-year-06-12": 133
       },
       "name": "Jackson Macrae",
@@ -2504,6 +2822,7 @@
     "jackson-phillips": {
       "by_round": {
         "season-2027-04-12": 712,
+        "stevens-08-12": 712,
         "value-by-year-06-12": 712
       },
       "name": "Jackson Phillips",
@@ -2512,6 +2831,7 @@
     "jackson-watkins": {
       "by_round": {
         "season-2027-04-12": 556,
+        "stevens-08-12": 556,
         "value-by-year-06-12": 556
       },
       "name": "Jackson Watkins",
@@ -2520,6 +2840,7 @@
     "jacob-farrow": {
       "by_round": {
         "season-2027-04-12": 2134,
+        "stevens-08-12": 2134,
         "value-by-year-06-12": 2134
       },
       "name": "Jacob Farrow",
@@ -2528,6 +2849,7 @@
     "jacob-hopper": {
       "by_round": {
         "season-2027-04-12": 107,
+        "stevens-08-12": 107,
         "value-by-year-06-12": 107
       },
       "name": "Jacob Hopper",
@@ -2536,6 +2858,7 @@
     "jacob-konstanty": {
       "by_round": {
         "season-2027-04-12": 195,
+        "stevens-08-12": 195,
         "value-by-year-06-12": 195
       },
       "name": "Jacob Konstanty",
@@ -2544,6 +2867,7 @@
     "jacob-marron": {
       "by_round": {
         "season-2027-04-12": 204,
+        "stevens-08-12": 204,
         "value-by-year-06-12": 204
       },
       "name": "Jacob Marron",
@@ -2552,6 +2876,7 @@
     "jacob-molier": {
       "by_round": {
         "season-2027-04-12": 177,
+        "stevens-08-12": 177,
         "value-by-year-06-12": 177
       },
       "name": "Jacob Molier",
@@ -2560,6 +2885,7 @@
     "jacob-newton": {
       "by_round": {
         "season-2027-04-12": 192,
+        "stevens-08-12": 192,
         "value-by-year-06-12": 192
       },
       "name": "Jacob Newton",
@@ -2568,6 +2894,7 @@
     "jacob-van-rooyen": {
       "by_round": {
         "season-2027-04-12": 1951,
+        "stevens-08-12": 1951,
         "value-by-year-06-12": 1951
       },
       "name": "Jacob Van Rooyen",
@@ -2576,6 +2903,7 @@
     "jacob-wehr": {
       "by_round": {
         "season-2027-04-12": 10,
+        "stevens-08-12": 10,
         "value-by-year-06-12": 10
       },
       "name": "Jacob Wehr",
@@ -2584,6 +2912,7 @@
     "jacob-weitering": {
       "by_round": {
         "season-2027-04-12": 1286,
+        "stevens-08-12": 1286,
         "value-by-year-06-12": 1286
       },
       "name": "Jacob Weitering",
@@ -2592,6 +2921,7 @@
     "jaeger-o-meara": {
       "by_round": {
         "season-2027-04-12": 11,
+        "stevens-08-12": 11,
         "value-by-year-06-12": 11
       },
       "name": "Jaeger O'Meara",
@@ -2600,6 +2930,7 @@
     "jagga-smith": {
       "by_round": {
         "season-2027-04-12": 5023,
+        "stevens-08-12": 5023,
         "value-by-year-06-12": 5023
       },
       "name": "Jagga Smith",
@@ -2608,6 +2939,7 @@
     "jai-culley": {
       "by_round": {
         "season-2027-04-12": 225,
+        "stevens-08-12": 225,
         "value-by-year-06-12": 225
       },
       "name": "Jai Culley",
@@ -2616,6 +2948,7 @@
     "jai-leach": {
       "by_round": {
         "season-2027-04-12": 160,
+        "stevens-08-12": 160,
         "value-by-year-06-12": 160
       },
       "name": "Jai Leach",
@@ -2624,6 +2957,7 @@
     "jai-murray": {
       "by_round": {
         "season-2027-04-12": 1126,
+        "stevens-08-12": 1126,
         "value-by-year-06-12": 1126
       },
       "name": "Jai Murray",
@@ -2632,6 +2966,7 @@
     "jai-newcombe": {
       "by_round": {
         "season-2027-04-12": 4719,
+        "stevens-08-12": 4719,
         "value-by-year-06-12": 4719
       },
       "name": "Jai Newcombe",
@@ -2640,6 +2975,7 @@
     "jai-saxena": {
       "by_round": {
         "season-2027-04-12": 23,
+        "stevens-08-12": 23,
         "value-by-year-06-12": 23
       },
       "name": "Jai Saxena",
@@ -2648,6 +2984,7 @@
     "jai-serong": {
       "by_round": {
         "season-2027-04-12": 971,
+        "stevens-08-12": 971,
         "value-by-year-06-12": 971
       },
       "name": "Jai Serong",
@@ -2656,6 +2993,7 @@
     "jake-bowey": {
       "by_round": {
         "season-2027-04-12": 4244,
+        "stevens-08-12": 4244,
         "value-by-year-06-12": 4244
       },
       "name": "Jake Bowey",
@@ -2664,6 +3002,7 @@
     "jake-eime": {
       "by_round": {
         "season-2027-04-12": 1188,
+        "stevens-08-12": 1188,
         "value-by-year-06-12": 1188
       },
       "name": "Jake Eime",
@@ -2672,6 +3011,7 @@
     "jake-lever": {
       "by_round": {
         "season-2027-04-12": 217,
+        "stevens-08-12": 217,
         "value-by-year-06-12": 217
       },
       "name": "Jake Lever",
@@ -2680,6 +3020,7 @@
     "jake-lloyd": {
       "by_round": {
         "season-2027-04-12": 368,
+        "stevens-08-12": 368,
         "value-by-year-06-12": 368
       },
       "name": "Jake Lloyd",
@@ -2688,6 +3029,7 @@
     "jake-medved": {
       "by_round": {
         "season-2027-04-12": 166,
+        "stevens-08-12": 166,
         "value-by-year-06-12": 166
       },
       "name": "Jake Medved",
@@ -2696,6 +3038,7 @@
     "jake-miles-wrency": {
       "by_round": {
         "season-2027-04-12": 91,
+        "stevens-08-12": 91,
         "value-by-year-06-12": 91
       },
       "name": "Jake Miles-Wrency",
@@ -2704,6 +3047,7 @@
     "jake-riccardi": {
       "by_round": {
         "season-2027-04-12": 282,
+        "stevens-08-12": 282,
         "value-by-year-06-12": 282
       },
       "name": "Jake Riccardi",
@@ -2712,6 +3056,7 @@
     "jake-rogers": {
       "by_round": {
         "season-2027-04-12": 347,
+        "stevens-08-12": 347,
         "value-by-year-06-12": 347
       },
       "name": "Jake Rogers",
@@ -2720,6 +3065,7 @@
     "jake-soligo": {
       "by_round": {
         "season-2027-04-12": 1799,
+        "stevens-08-12": 1799,
         "value-by-year-06-12": 1799
       },
       "name": "Jake Soligo",
@@ -2728,6 +3074,7 @@
     "jake-soutar": {
       "by_round": {
         "season-2027-04-12": 554,
+        "stevens-08-12": 554,
         "value-by-year-06-12": 554
       },
       "name": "Jake Soutar",
@@ -2736,6 +3083,7 @@
     "jake-stringer": {
       "by_round": {
         "season-2027-04-12": 109,
+        "stevens-08-12": 109,
         "value-by-year-06-12": 109
       },
       "name": "Jake Stringer",
@@ -2744,6 +3092,7 @@
     "jake-waterman": {
       "by_round": {
         "season-2027-04-12": 1086,
+        "stevens-08-12": 1086,
         "value-by-year-06-12": 1086
       },
       "name": "Jake Waterman",
@@ -2752,6 +3101,7 @@
     "jamarra-ugle-hagan": {
       "by_round": {
         "season-2027-04-12": 178,
+        "stevens-08-12": 178,
         "value-by-year-06-12": 178
       },
       "name": "Jamarra Ugle-Hagan",
@@ -2760,6 +3110,7 @@
     "james-barrat": {
       "by_round": {
         "season-2027-04-12": 332,
+        "stevens-08-12": 332,
         "value-by-year-06-12": 332
       },
       "name": "James Barrat",
@@ -2768,6 +3119,7 @@
     "james-bell": {
       "by_round": {
         "season-2027-04-12": 6,
+        "stevens-08-12": 6,
         "value-by-year-06-12": 6
       },
       "name": "James Bell",
@@ -2776,6 +3128,7 @@
     "james-borlase": {
       "by_round": {
         "season-2027-04-12": 349,
+        "stevens-08-12": 349,
         "value-by-year-06-12": 349
       },
       "name": "James Borlase",
@@ -2784,6 +3137,7 @@
     "james-jordon": {
       "by_round": {
         "season-2027-04-12": 209,
+        "stevens-08-12": 209,
         "value-by-year-06-12": 209
       },
       "name": "James Jordon",
@@ -2792,6 +3146,7 @@
     "james-leake": {
       "by_round": {
         "season-2027-04-12": 609,
+        "stevens-08-12": 609,
         "value-by-year-06-12": 609
       },
       "name": "James Leake",
@@ -2800,6 +3155,7 @@
     "james-o-donnell": {
       "by_round": {
         "season-2027-04-12": 611,
+        "stevens-08-12": 611,
         "value-by-year-06-12": 611
       },
       "name": "James O'Donnell",
@@ -2808,6 +3164,7 @@
     "james-peatling": {
       "by_round": {
         "season-2027-04-12": 1078,
+        "stevens-08-12": 1078,
         "value-by-year-06-12": 1078
       },
       "name": "James Peatling",
@@ -2816,6 +3173,7 @@
     "james-rowbottom": {
       "by_round": {
         "season-2027-04-12": 1291,
+        "stevens-08-12": 1291,
         "value-by-year-06-12": 1291
       },
       "name": "James Rowbottom",
@@ -2824,6 +3182,7 @@
     "james-sicily": {
       "by_round": {
         "season-2027-04-12": 1260,
+        "stevens-08-12": 1260,
         "value-by-year-06-12": 1260
       },
       "name": "James Sicily",
@@ -2832,6 +3191,7 @@
     "james-tunstill": {
       "by_round": {
         "season-2027-04-12": 156,
+        "stevens-08-12": 156,
         "value-by-year-06-12": 156
       },
       "name": "James Tunstill",
@@ -2840,6 +3200,7 @@
     "james-worpel": {
       "by_round": {
         "season-2027-04-12": 393,
+        "stevens-08-12": 393,
         "value-by-year-06-12": 393
       },
       "name": "James Worpel",
@@ -2848,6 +3209,7 @@
     "jamie-elliott": {
       "by_round": {
         "season-2027-04-12": 21,
+        "stevens-08-12": 21,
         "value-by-year-06-12": 21
       },
       "name": "Jamie Elliott",
@@ -2856,6 +3218,7 @@
     "jaren-carr": {
       "by_round": {
         "season-2027-04-12": 31,
+        "stevens-08-12": 31,
         "value-by-year-06-12": 31
       },
       "name": "Jaren Carr",
@@ -2864,6 +3227,7 @@
     "jarman-impey": {
       "by_round": {
         "season-2027-04-12": 654,
+        "stevens-08-12": 654,
         "value-by-year-06-12": 654
       },
       "name": "Jarman Impey",
@@ -2872,6 +3236,7 @@
     "jarrod-berry": {
       "by_round": {
         "season-2027-04-12": 363,
+        "stevens-08-12": 363,
         "value-by-year-06-12": 363
       },
       "name": "Jarrod Berry",
@@ -2880,6 +3245,7 @@
     "jarrod-witts": {
       "by_round": {
         "season-2027-04-12": 204,
+        "stevens-08-12": 204,
         "value-by-year-06-12": 204
       },
       "name": "Jarrod Witts",
@@ -2888,6 +3254,7 @@
     "jase-burgoyne": {
       "by_round": {
         "season-2027-04-12": 2776,
+        "stevens-08-12": 2776,
         "value-by-year-06-12": 2776
       },
       "name": "Jase Burgoyne",
@@ -2896,6 +3263,7 @@
     "jason-horne-francis": {
       "by_round": {
         "season-2027-04-12": 5524,
+        "stevens-08-12": 5524,
         "value-by-year-06-12": 5524
       },
       "name": "Jason Horne-Francis",
@@ -2904,6 +3272,7 @@
     "jaspa-fletcher": {
       "by_round": {
         "season-2027-04-12": 2630,
+        "stevens-08-12": 2630,
         "value-by-year-06-12": 2630
       },
       "name": "Jaspa Fletcher",
@@ -2912,6 +3281,7 @@
     "jasper-alger": {
       "by_round": {
         "season-2027-04-12": 249,
+        "stevens-08-12": 249,
         "value-by-year-06-12": 249
       },
       "name": "Jasper Alger",
@@ -2920,6 +3290,7 @@
     "jaxon-artemis": {
       "by_round": {
         "season-2027-04-12": 322,
+        "stevens-08-12": 322,
         "value-by-year-06-12": 322
       },
       "name": "Jaxon Artemis",
@@ -2928,6 +3299,7 @@
     "jaxon-prior": {
       "by_round": {
         "season-2027-04-12": 418,
+        "stevens-08-12": 418,
         "value-by-year-06-12": 418
       },
       "name": "Jaxon Prior",
@@ -2936,6 +3308,7 @@
     "jay-polkinghorne": {
       "by_round": {
         "season-2027-04-12": 375,
+        "stevens-08-12": 375,
         "value-by-year-06-12": 375
       },
       "name": "Jay Polkinghorne",
@@ -2944,6 +3317,7 @@
     "jayden-laverde": {
       "by_round": {
         "season-2027-04-12": 266,
+        "stevens-08-12": 266,
         "value-by-year-06-12": 266
       },
       "name": "Jayden Laverde",
@@ -2952,6 +3326,7 @@
     "jayden-nguyen": {
       "by_round": {
         "season-2027-04-12": 270,
+        "stevens-08-12": 270,
         "value-by-year-06-12": 270
       },
       "name": "Jayden Nguyen",
@@ -2960,6 +3335,7 @@
     "jayden-short": {
       "by_round": {
         "season-2027-04-12": 948,
+        "stevens-08-12": 948,
         "value-by-year-06-12": 948
       },
       "name": "Jayden Short",
@@ -2968,6 +3344,7 @@
     "jed-adams": {
       "by_round": {
         "season-2027-04-12": 188,
+        "stevens-08-12": 188,
         "value-by-year-06-12": 188
       },
       "name": "Jed Adams",
@@ -2976,6 +3353,7 @@
     "jed-walter": {
       "by_round": {
         "season-2027-04-12": 1102,
+        "stevens-08-12": 1102,
         "value-by-year-06-12": 1102
       },
       "name": "Jed Walter",
@@ -2984,6 +3362,7 @@
     "jedd-busslinger": {
       "by_round": {
         "season-2027-04-12": 815,
+        "stevens-08-12": 815,
         "value-by-year-06-12": 815
       },
       "name": "Jedd Busslinger",
@@ -2992,6 +3371,7 @@
     "jeremy-cameron": {
       "by_round": {
         "season-2027-04-12": 720,
+        "stevens-08-12": 720,
         "value-by-year-06-12": 720
       },
       "name": "Jeremy Cameron",
@@ -3000,6 +3380,7 @@
     "jeremy-howe": {
       "by_round": {
         "season-2027-04-12": 167,
+        "stevens-08-12": 167,
         "value-by-year-06-12": 167
       },
       "name": "Jeremy Howe",
@@ -3008,6 +3389,7 @@
     "jeremy-sharp": {
       "by_round": {
         "season-2027-04-12": 159,
+        "stevens-08-12": 159,
         "value-by-year-06-12": 159
       },
       "name": "Jeremy Sharp",
@@ -3016,6 +3398,7 @@
     "jesse-dattoli": {
       "by_round": {
         "season-2027-04-12": 510,
+        "stevens-08-12": 510,
         "value-by-year-06-12": 510
       },
       "name": "Jesse Dattoli",
@@ -3024,6 +3407,7 @@
     "jesse-hogan": {
       "by_round": {
         "season-2027-04-12": 346,
+        "stevens-08-12": 346,
         "value-by-year-06-12": 346
       },
       "name": "Jesse Hogan",
@@ -3032,6 +3416,7 @@
     "jesse-mellor": {
       "by_round": {
         "season-2027-04-12": 43,
+        "stevens-08-12": 43,
         "value-by-year-06-12": 43
       },
       "name": "Jesse Mellor",
@@ -3040,6 +3425,7 @@
     "jesse-motlop": {
       "by_round": {
         "season-2027-04-12": 155,
+        "stevens-08-12": 155,
         "value-by-year-06-12": 155
       },
       "name": "Jesse Motlop",
@@ -3048,6 +3434,7 @@
     "jevan-phillipou": {
       "by_round": {
         "season-2027-04-12": 209,
+        "stevens-08-12": 209,
         "value-by-year-06-12": 209
       },
       "name": "Jevan Phillipou",
@@ -3056,6 +3443,7 @@
     "jhye-clark": {
       "by_round": {
         "season-2027-04-12": 754,
+        "stevens-08-12": 754,
         "value-by-year-06-12": 754
       },
       "name": "Jhye Clark",
@@ -3064,6 +3452,7 @@
     "jobe-shanahan": {
       "by_round": {
         "season-2027-04-12": 1341,
+        "stevens-08-12": 1341,
         "value-by-year-06-12": 1341
       },
       "name": "Jobe Shanahan",
@@ -3072,6 +3461,7 @@
     "joe-berry": {
       "by_round": {
         "season-2027-04-12": 1088,
+        "stevens-08-12": 1088,
         "value-by-year-06-12": 1088
       },
       "name": "Joe Berry",
@@ -3080,6 +3470,7 @@
     "joe-pike": {
       "by_round": {
         "season-2027-04-12": 260,
+        "stevens-08-12": 260,
         "value-by-year-06-12": 260
       },
       "name": "Joe Pike",
@@ -3088,6 +3479,7 @@
     "joe-richards": {
       "by_round": {
         "season-2027-04-12": 990,
+        "stevens-08-12": 990,
         "value-by-year-06-12": 990
       },
       "name": "Joe Richards",
@@ -3096,6 +3488,7 @@
     "joel-amartey": {
       "by_round": {
         "season-2027-04-12": 121,
+        "stevens-08-12": 121,
         "value-by-year-06-12": 121
       },
       "name": "Joel Amartey",
@@ -3104,6 +3497,7 @@
     "joel-fitzgerald": {
       "by_round": {
         "season-2027-04-12": 303,
+        "stevens-08-12": 303,
         "value-by-year-06-12": 303
       },
       "name": "Joel Fitzgerald",
@@ -3112,6 +3506,7 @@
     "joel-freijah": {
       "by_round": {
         "season-2027-04-12": 3016,
+        "stevens-08-12": 3016,
         "value-by-year-06-12": 3016
       },
       "name": "Joel Freijah",
@@ -3120,6 +3515,7 @@
     "joel-hamling": {
       "by_round": {
         "season-2027-04-12": 10,
+        "stevens-08-12": 10,
         "value-by-year-06-12": 10
       },
       "name": "Joel Hamling",
@@ -3128,6 +3524,7 @@
     "joel-jeffrey": {
       "by_round": {
         "season-2027-04-12": 1550,
+        "stevens-08-12": 1550,
         "value-by-year-06-12": 1550
       },
       "name": "Joel Jeffrey",
@@ -3136,6 +3533,7 @@
     "john-noble": {
       "by_round": {
         "season-2027-04-12": 2466,
+        "stevens-08-12": 2466,
         "value-by-year-06-12": 2466
       },
       "name": "John Noble",
@@ -3144,6 +3542,7 @@
     "jonty-faull": {
       "by_round": {
         "season-2027-04-12": 643,
+        "stevens-08-12": 643,
         "value-by-year-06-12": 643
       },
       "name": "Jonty Faull",
@@ -3152,6 +3551,7 @@
     "jordan-clark": {
       "by_round": {
         "season-2027-04-12": 3279,
+        "stevens-08-12": 3279,
         "value-by-year-06-12": 3279
       },
       "name": "Jordan Clark",
@@ -3160,6 +3560,7 @@
     "jordan-croft": {
       "by_round": {
         "season-2027-04-12": 514,
+        "stevens-08-12": 514,
         "value-by-year-06-12": 514
       },
       "name": "Jordan Croft",
@@ -3168,6 +3569,7 @@
     "jordan-dawson": {
       "by_round": {
         "season-2027-04-12": 3011,
+        "stevens-08-12": 3011,
         "value-by-year-06-12": 3011
       },
       "name": "Jordan Dawson",
@@ -3176,6 +3578,7 @@
     "jordan-de-goey": {
       "by_round": {
         "season-2027-04-12": 1383,
+        "stevens-08-12": 1383,
         "value-by-year-06-12": 1383
       },
       "name": "Jordan De Goey",
@@ -3184,6 +3587,7 @@
     "jordan-knapp": {
       "by_round": {
         "season-2027-04-12": 609,
+        "stevens-08-12": 609,
         "value-by-year-06-12": 609
       },
       "name": "Jordan Knapp",
@@ -3192,6 +3596,7 @@
     "jordan-ridley": {
       "by_round": {
         "season-2027-04-12": 780,
+        "stevens-08-12": 780,
         "value-by-year-06-12": 780
       },
       "name": "Jordan Ridley",
@@ -3200,6 +3605,7 @@
     "jordon-butts": {
       "by_round": {
         "season-2027-04-12": 51,
+        "stevens-08-12": 51,
         "value-by-year-06-12": 51
       },
       "name": "Jordon Butts",
@@ -3208,6 +3614,7 @@
     "jordon-sweet": {
       "by_round": {
         "season-2027-04-12": 2700,
+        "stevens-08-12": 2699,
         "value-by-year-06-12": 2700
       },
       "name": "Jordon Sweet",
@@ -3216,6 +3623,7 @@
     "josaia-delana": {
       "by_round": {
         "season-2027-04-12": 261,
+        "stevens-08-12": 261,
         "value-by-year-06-12": 261
       },
       "name": "Josaia Delana",
@@ -3224,6 +3632,7 @@
     "joseph-fonti": {
       "by_round": {
         "season-2027-04-12": 519,
+        "stevens-08-12": 519,
         "value-by-year-06-12": 519
       },
       "name": "Joseph Fonti",
@@ -3232,6 +3641,7 @@
     "josh-battle": {
       "by_round": {
         "season-2027-04-12": 1907,
+        "stevens-08-12": 1906,
         "value-by-year-06-12": 1907
       },
       "name": "Josh Battle",
@@ -3240,6 +3650,7 @@
     "josh-daicos": {
       "by_round": {
         "season-2027-04-12": 2226,
+        "stevens-08-12": 2226,
         "value-by-year-06-12": 2226
       },
       "name": "Josh Daicos",
@@ -3248,6 +3659,7 @@
     "josh-dolan": {
       "by_round": {
         "season-2027-04-12": 336,
+        "stevens-08-12": 336,
         "value-by-year-06-12": 336
       },
       "name": "Josh Dolan",
@@ -3256,6 +3668,7 @@
     "josh-draper": {
       "by_round": {
         "season-2027-04-12": 263,
+        "stevens-08-12": 263,
         "value-by-year-06-12": 263
       },
       "name": "Josh Draper",
@@ -3264,6 +3677,7 @@
     "josh-dunkley": {
       "by_round": {
         "season-2027-04-12": 1469,
+        "stevens-08-12": 1469,
         "value-by-year-06-12": 1469
       },
       "name": "Josh Dunkley",
@@ -3272,6 +3686,7 @@
     "josh-edwards": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Josh Edwards",
@@ -3280,6 +3695,7 @@
     "josh-gibcus": {
       "by_round": {
         "season-2027-04-12": 292,
+        "stevens-08-12": 292,
         "value-by-year-06-12": 292
       },
       "name": "Josh Gibcus",
@@ -3288,6 +3704,7 @@
     "josh-goater": {
       "by_round": {
         "season-2027-04-12": 75,
+        "stevens-08-12": 75,
         "value-by-year-06-12": 75
       },
       "name": "Josh Goater",
@@ -3296,6 +3713,7 @@
     "josh-lai": {
       "by_round": {
         "season-2027-04-12": 433,
+        "stevens-08-12": 433,
         "value-by-year-06-12": 433
       },
       "name": "Josh Lai",
@@ -3304,6 +3722,7 @@
     "josh-lindsay": {
       "by_round": {
         "season-2027-04-12": 1592,
+        "stevens-08-12": 1592,
         "value-by-year-06-12": 1592
       },
       "name": "Josh Lindsay",
@@ -3312,6 +3731,7 @@
     "josh-rachele": {
       "by_round": {
         "season-2027-04-12": 1975,
+        "stevens-08-12": 1975,
         "value-by-year-06-12": 1975
       },
       "name": "Josh Rachele",
@@ -3320,6 +3740,7 @@
     "josh-sinn": {
       "by_round": {
         "season-2027-04-12": 205,
+        "stevens-08-12": 205,
         "value-by-year-06-12": 205
       },
       "name": "Josh Sinn",
@@ -3328,6 +3749,7 @@
     "josh-smillie": {
       "by_round": {
         "season-2027-04-12": 933,
+        "stevens-08-12": 933,
         "value-by-year-06-12": 933
       },
       "name": "Josh Smillie",
@@ -3336,6 +3758,7 @@
     "josh-treacy": {
       "by_round": {
         "season-2027-04-12": 5211,
+        "stevens-08-12": 5210,
         "value-by-year-06-12": 5211
       },
       "name": "Josh Treacy",
@@ -3344,6 +3767,7 @@
     "josh-ward": {
       "by_round": {
         "season-2027-04-12": 2962,
+        "stevens-08-12": 2962,
         "value-by-year-06-12": 2962
       },
       "name": "Josh Ward",
@@ -3352,6 +3776,7 @@
     "josh-worrell": {
       "by_round": {
         "season-2027-04-12": 3165,
+        "stevens-08-12": 3165,
         "value-by-year-06-12": 3165
       },
       "name": "Josh Worrell",
@@ -3360,6 +3785,7 @@
     "joshua-kelly": {
       "by_round": {
         "season-2027-04-12": 764,
+        "stevens-08-12": 764,
         "value-by-year-06-12": 764
       },
       "name": "Joshua Kelly",
@@ -3368,6 +3794,7 @@
     "joshua-weddle": {
       "by_round": {
         "season-2027-04-12": 1508,
+        "stevens-08-12": 1508,
         "value-by-year-06-12": 1508
       },
       "name": "Joshua Weddle",
@@ -3376,6 +3803,7 @@
     "judd-mcvee": {
       "by_round": {
         "season-2027-04-12": 277,
+        "stevens-08-12": 277,
         "value-by-year-06-12": 277
       },
       "name": "Judd McVee",
@@ -3384,6 +3812,7 @@
     "judson-clarke": {
       "by_round": {
         "season-2027-04-12": 27,
+        "stevens-08-12": 27,
         "value-by-year-06-12": 27
       },
       "name": "Judson Clarke",
@@ -3392,6 +3821,7 @@
     "justin-mcinerney": {
       "by_round": {
         "season-2027-04-12": 1497,
+        "stevens-08-12": 1497,
         "value-by-year-06-12": 1497
       },
       "name": "Justin McInerney",
@@ -3400,6 +3830,7 @@
     "jy-farrar": {
       "by_round": {
         "season-2027-04-12": 40,
+        "stevens-08-12": 40,
         "value-by-year-06-12": 40
       },
       "name": "Jy Farrar",
@@ -3408,6 +3839,7 @@
     "jy-simpkin": {
       "by_round": {
         "season-2027-04-12": 889,
+        "stevens-08-12": 889,
         "value-by-year-06-12": 889
       },
       "name": "Jy Simpkin",
@@ -3416,6 +3848,7 @@
     "jye-amiss": {
       "by_round": {
         "season-2027-04-12": 1416,
+        "stevens-08-12": 1416,
         "value-by-year-06-12": 1416
       },
       "name": "Jye Amiss",
@@ -3424,6 +3857,7 @@
     "jye-caldwell": {
       "by_round": {
         "season-2027-04-12": 1122,
+        "stevens-08-12": 1122,
         "value-by-year-06-12": 1122
       },
       "name": "Jye Caldwell",
@@ -3432,6 +3866,7 @@
     "kade-chandler": {
       "by_round": {
         "season-2027-04-12": 1161,
+        "stevens-08-12": 1161,
         "value-by-year-06-12": 1161
       },
       "name": "Kade Chandler",
@@ -3440,6 +3875,7 @@
     "kai-lohmann": {
       "by_round": {
         "season-2027-04-12": 1068,
+        "stevens-08-12": 1067,
         "value-by-year-06-12": 1068
       },
       "name": "Kai Lohmann",
@@ -3448,6 +3884,7 @@
     "kai-parker": {
       "by_round": {
         "season-2027-04-12": 255,
+        "stevens-08-12": 255,
         "value-by-year-06-12": 255
       },
       "name": "Kai Parker",
@@ -3456,6 +3893,7 @@
     "kaie-sullivan": {
       "by_round": {
         "season-2027-04-12": 287,
+        "stevens-08-12": 287,
         "value-by-year-06-12": 287
       },
       "name": "Kaie Sullivan",
@@ -3464,6 +3902,7 @@
     "kallan-dawson": {
       "by_round": {
         "season-2027-04-12": 31,
+        "stevens-08-12": 31,
         "value-by-year-06-12": 31
       },
       "name": "Kallan Dawson",
@@ -3472,6 +3911,7 @@
     "kane-farrell": {
       "by_round": {
         "season-2027-04-12": 1381,
+        "stevens-08-12": 1381,
         "value-by-year-06-12": 1381
       },
       "name": "Kane Farrell",
@@ -3480,6 +3920,7 @@
     "kane-johnston": {
       "by_round": {
         "season-2027-04-12": 341,
+        "stevens-08-12": 341,
         "value-by-year-06-12": 341
       },
       "name": "Kane Johnston",
@@ -3488,6 +3929,7 @@
     "kane-mcauliffe": {
       "by_round": {
         "season-2027-04-12": 1112,
+        "stevens-08-12": 1112,
         "value-by-year-06-12": 1112
       },
       "name": "Kane McAuliffe",
@@ -3496,6 +3938,7 @@
     "karl-amon": {
       "by_round": {
         "season-2027-04-12": 273,
+        "stevens-08-12": 273,
         "value-by-year-06-12": 273
       },
       "name": "Karl Amon",
@@ -3504,6 +3947,7 @@
     "karl-worner": {
       "by_round": {
         "season-2027-04-12": 1602,
+        "stevens-08-12": 1602,
         "value-by-year-06-12": 1602
       },
       "name": "Karl Worner",
@@ -3512,6 +3956,7 @@
     "keenan-boi": {
       "by_round": {
         "season-2027-04-12": 207,
+        "stevens-08-12": 207,
         "value-by-year-06-12": 207
       },
       "name": "Keenan Boi",
@@ -3520,6 +3965,7 @@
     "keidean-coleman": {
       "by_round": {
         "season-2027-04-12": 775,
+        "stevens-08-12": 775,
         "value-by-year-06-12": 775
       },
       "name": "Keidean Coleman",
@@ -3528,6 +3974,7 @@
     "khaled-el-souki": {
       "by_round": {
         "season-2027-04-12": 414,
+        "stevens-08-12": 414,
         "value-by-year-06-12": 414
       },
       "name": "Khaled El Souki",
@@ -3536,6 +3983,7 @@
     "kieren-briggs": {
       "by_round": {
         "season-2027-04-12": 2090,
+        "stevens-08-12": 2090,
         "value-by-year-06-12": 2090
       },
       "name": "Kieren Briggs",
@@ -3544,6 +3992,7 @@
     "kobe-mcdonald": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Kobe McDonald",
@@ -3552,6 +4001,7 @@
     "kobe-williams": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Kobe Williams",
@@ -3560,6 +4010,7 @@
     "koby-coulson": {
       "by_round": {
         "season-2027-04-12": 218,
+        "stevens-08-12": 218,
         "value-by-year-06-12": 218
       },
       "name": "Koby Coulson",
@@ -3568,6 +4019,7 @@
     "koby-evans": {
       "by_round": {
         "season-2027-04-12": 199,
+        "stevens-08-12": 199,
         "value-by-year-06-12": 199
       },
       "name": "Koby Evans",
@@ -3576,6 +4028,7 @@
     "koby-lecras": {
       "by_round": {
         "season-2027-04-12": 181,
+        "stevens-08-12": 181,
         "value-by-year-06-12": 181
       },
       "name": "Koby LeCras",
@@ -3584,6 +4037,7 @@
     "kodah-edwards": {
       "by_round": {
         "season-2027-04-12": 675,
+        "stevens-08-12": 675,
         "value-by-year-06-12": 675
       },
       "name": "Kodah Edwards",
@@ -3592,6 +4046,7 @@
     "koltyn-tholstrup": {
       "by_round": {
         "season-2027-04-12": 1617,
+        "stevens-08-12": 1617,
         "value-by-year-06-12": 1617
       },
       "name": "Koltyn Tholstrup",
@@ -3600,6 +4055,7 @@
     "kye-annand": {
       "by_round": {
         "season-2027-04-12": 373,
+        "stevens-08-12": 373,
         "value-by-year-06-12": 373
       },
       "name": "Kye Annand",
@@ -3608,6 +4064,7 @@
     "kye-fincher": {
       "by_round": {
         "season-2027-04-12": 135,
+        "stevens-08-12": 135,
         "value-by-year-06-12": 135
       },
       "name": "Kye Fincher",
@@ -3616,6 +4073,7 @@
     "kyle-langford": {
       "by_round": {
         "season-2027-04-12": 521,
+        "stevens-08-12": 521,
         "value-by-year-06-12": 521
       },
       "name": "Kyle Langford",
@@ -3624,6 +4082,7 @@
     "kysaiah-pickett": {
       "by_round": {
         "season-2027-04-12": 4417,
+        "stevens-08-12": 4417,
         "value-by-year-06-12": 4417
       },
       "name": "Kysaiah Pickett",
@@ -3632,6 +4091,7 @@
     "lachie-jaques": {
       "by_round": {
         "season-2027-04-12": 578,
+        "stevens-08-12": 578,
         "value-by-year-06-12": 578
       },
       "name": "Lachie Jaques",
@@ -3640,6 +4100,7 @@
     "lachie-neale": {
       "by_round": {
         "season-2027-04-12": 1934,
+        "stevens-08-12": 1934,
         "value-by-year-06-12": 1934
       },
       "name": "Lachie Neale",
@@ -3648,6 +4109,7 @@
     "lachie-whitfield": {
       "by_round": {
         "season-2027-04-12": 2328,
+        "stevens-08-12": 2328,
         "value-by-year-06-12": 2328
       },
       "name": "Lachie Whitfield",
@@ -3656,6 +4118,7 @@
     "lachlan-ash": {
       "by_round": {
         "season-2027-04-12": 5692,
+        "stevens-08-12": 5692,
         "value-by-year-06-12": 5692
       },
       "name": "Lachlan Ash",
@@ -3664,6 +4127,7 @@
     "lachlan-blakiston": {
       "by_round": {
         "season-2027-04-12": 78,
+        "stevens-08-12": 78,
         "value-by-year-06-12": 78
       },
       "name": "Lachlan Blakiston",
@@ -3672,6 +4136,7 @@
     "lachlan-bramble": {
       "by_round": {
         "season-2027-04-12": 58,
+        "stevens-08-12": 58,
         "value-by-year-06-12": 58
       },
       "name": "Lachlan Bramble",
@@ -3680,6 +4145,7 @@
     "lachlan-carmichael": {
       "by_round": {
         "season-2027-04-12": 493,
+        "stevens-08-12": 493,
         "value-by-year-06-12": 493
       },
       "name": "Lachlan Carmichael",
@@ -3688,6 +4154,7 @@
     "lachlan-cowan": {
       "by_round": {
         "season-2027-04-12": 639,
+        "stevens-08-12": 639,
         "value-by-year-06-12": 639
       },
       "name": "Lachlan Cowan",
@@ -3696,6 +4163,7 @@
     "lachlan-gulbin": {
       "by_round": {
         "season-2027-04-12": 268,
+        "stevens-08-12": 268,
         "value-by-year-06-12": 268
       },
       "name": "Lachlan Gulbin",
@@ -3704,6 +4172,7 @@
     "lachlan-hicks": {
       "by_round": {
         "season-2027-04-12": 565,
+        "stevens-08-12": 565,
         "value-by-year-06-12": 565
       },
       "name": "Lachlan Hicks",
@@ -3712,6 +4181,7 @@
     "lachlan-jones": {
       "by_round": {
         "season-2027-04-12": 177,
+        "stevens-08-12": 177,
         "value-by-year-06-12": 177
       },
       "name": "Lachlan Jones",
@@ -3720,6 +4190,7 @@
     "lachlan-mcandrew": {
       "by_round": {
         "season-2027-04-12": 1257,
+        "stevens-08-12": 1257,
         "value-by-year-06-12": 1257
       },
       "name": "Lachlan McAndrew",
@@ -3728,6 +4199,7 @@
     "lachlan-schultz": {
       "by_round": {
         "season-2027-04-12": 695,
+        "stevens-08-12": 695,
         "value-by-year-06-12": 695
       },
       "name": "Lachlan Schultz",
@@ -3736,6 +4208,7 @@
     "lachlan-weller": {
       "by_round": {
         "season-2027-04-12": 49,
+        "stevens-08-12": 49,
         "value-by-year-06-12": 49
       },
       "name": "Lachlan Weller",
@@ -3744,6 +4217,7 @@
     "lachy-brewer": {
       "by_round": {
         "season-2027-04-12": 95,
+        "stevens-08-12": 95,
         "value-by-year-06-12": 95
       },
       "name": "Lachy Brewer",
@@ -3752,6 +4226,7 @@
     "lachy-dovaston": {
       "by_round": {
         "season-2027-04-12": 675,
+        "stevens-08-12": 675,
         "value-by-year-06-12": 675
       },
       "name": "Lachy Dovaston",
@@ -3760,6 +4235,7 @@
     "laitham-vandermeer": {
       "by_round": {
         "season-2027-04-12": 19,
+        "stevens-08-12": 19,
         "value-by-year-06-12": 19
       },
       "name": "Laitham Vandermeer",
@@ -3768,6 +4244,7 @@
     "lance-collard": {
       "by_round": {
         "season-2027-04-12": 121,
+        "stevens-08-12": 121,
         "value-by-year-06-12": 121
       },
       "name": "Lance Collard",
@@ -3776,6 +4253,7 @@
     "latrelle-pickett": {
       "by_round": {
         "season-2027-04-12": 516,
+        "stevens-08-12": 516,
         "value-by-year-06-12": 516
       },
       "name": "Latrelle Pickett",
@@ -3784,6 +4262,7 @@
     "lawson-humphries": {
       "by_round": {
         "season-2027-04-12": 1835,
+        "stevens-08-12": 1835,
         "value-by-year-06-12": 1835
       },
       "name": "Lawson Humphries",
@@ -3792,6 +4271,7 @@
     "leek-aleer": {
       "by_round": {
         "season-2027-04-12": 252,
+        "stevens-08-12": 252,
         "value-by-year-06-12": 252
       },
       "name": "Leek Aleer",
@@ -3800,6 +4280,7 @@
     "lennox-hoffman": {
       "by_round": {
         "season-2027-04-12": 111,
+        "stevens-08-12": 111,
         "value-by-year-06-12": 111
       },
       "name": "Lennox Hoffman",
@@ -3808,6 +4289,7 @@
     "leo-lombard": {
       "by_round": {
         "season-2027-04-12": 1840,
+        "stevens-08-12": 1840,
         "value-by-year-06-12": 1840
       },
       "name": "Leo Lombard",
@@ -3816,6 +4298,7 @@
     "leo-steed": {
       "by_round": {
         "season-2027-04-12": 1427,
+        "stevens-08-12": 1427,
         "value-by-year-06-12": 1427
       },
       "name": "Leo Steed",
@@ -3824,6 +4307,7 @@
     "leon-kickett": {
       "by_round": {
         "season-2027-04-12": 86,
+        "stevens-08-12": 86,
         "value-by-year-06-12": 86
       },
       "name": "Leon Kickett",
@@ -3832,6 +4316,7 @@
     "levi-ashcroft": {
       "by_round": {
         "season-2027-04-12": 3697,
+        "stevens-08-12": 3697,
         "value-by-year-06-12": 3697
       },
       "name": "Levi Ashcroft",
@@ -3840,6 +4325,7 @@
     "lewis-hayes": {
       "by_round": {
         "season-2027-04-12": 356,
+        "stevens-08-12": 356,
         "value-by-year-06-12": 356
       },
       "name": "Lewis Hayes",
@@ -3848,6 +4334,7 @@
     "lewis-houndsome": {
       "by_round": {
         "season-2027-04-12": 400,
+        "stevens-08-12": 400,
         "value-by-year-06-12": 400
       },
       "name": "Lewis Houndsome",
@@ -3856,6 +4343,7 @@
     "lewis-melican": {
       "by_round": {
         "season-2027-04-12": 30,
+        "stevens-08-12": 30,
         "value-by-year-06-12": 30
       },
       "name": "Lewis Melican",
@@ -3864,6 +4352,7 @@
     "liam-baker": {
       "by_round": {
         "season-2027-04-12": 505,
+        "stevens-08-12": 505,
         "value-by-year-06-12": 505
       },
       "name": "Liam Baker",
@@ -3872,6 +4361,7 @@
     "liam-duggan": {
       "by_round": {
         "season-2027-04-12": 240,
+        "stevens-08-12": 240,
         "value-by-year-06-12": 240
       },
       "name": "Liam Duggan",
@@ -3880,6 +4370,7 @@
     "liam-henry": {
       "by_round": {
         "season-2027-04-12": 112,
+        "stevens-08-12": 112,
         "value-by-year-06-12": 112
       },
       "name": "Liam Henry",
@@ -3888,6 +4379,7 @@
     "liam-hetherton": {
       "by_round": {
         "season-2027-04-12": 82,
+        "stevens-08-12": 82,
         "value-by-year-06-12": 82
       },
       "name": "Liam Hetherton",
@@ -3896,6 +4388,7 @@
     "liam-jones": {
       "by_round": {
         "season-2027-04-12": 8,
+        "stevens-08-12": 8,
         "value-by-year-06-12": 8
       },
       "name": "Liam Jones",
@@ -3904,6 +4397,7 @@
     "liam-o-connell": {
       "by_round": {
         "season-2027-04-12": 99,
+        "stevens-08-12": 99,
         "value-by-year-06-12": 99
       },
       "name": "Liam O'Connell",
@@ -3912,6 +4406,7 @@
     "liam-puncher": {
       "by_round": {
         "season-2027-04-12": 177,
+        "stevens-08-12": 177,
         "value-by-year-06-12": 177
       },
       "name": "Liam Puncher",
@@ -3920,6 +4415,7 @@
     "liam-reidy": {
       "by_round": {
         "season-2027-04-12": 60,
+        "stevens-08-12": 60,
         "value-by-year-06-12": 60
       },
       "name": "Liam Reidy",
@@ -3928,6 +4424,7 @@
     "liam-ryan": {
       "by_round": {
         "season-2027-04-12": 10,
+        "stevens-08-12": 10,
         "value-by-year-06-12": 10
       },
       "name": "Liam Ryan",
@@ -3936,6 +4433,7 @@
     "liam-stocker": {
       "by_round": {
         "season-2027-04-12": 48,
+        "stevens-08-12": 48,
         "value-by-year-06-12": 48
       },
       "name": "Liam Stocker",
@@ -3944,6 +4442,7 @@
     "lincoln-mccarthy": {
       "by_round": {
         "season-2027-04-12": 11,
+        "stevens-08-12": 11,
         "value-by-year-06-12": 11
       },
       "name": "Lincoln McCarthy",
@@ -3952,6 +4451,7 @@
     "lloyd-meek": {
       "by_round": {
         "season-2027-04-12": 1554,
+        "stevens-08-12": 1554,
         "value-by-year-06-12": 1554
       },
       "name": "Lloyd Meek",
@@ -3960,6 +4460,7 @@
     "lochie-burrows": {
       "by_round": {
         "season-2027-04-12": 875,
+        "stevens-08-12": 875,
         "value-by-year-06-12": 875
       },
       "name": "Lochie Burrows",
@@ -3968,6 +4469,7 @@
     "logan-evans": {
       "by_round": {
         "season-2027-04-12": 1491,
+        "stevens-08-12": 1491,
         "value-by-year-06-12": 1491
       },
       "name": "Logan Evans",
@@ -3976,6 +4478,7 @@
     "logan-mcdonald": {
       "by_round": {
         "season-2027-04-12": 1401,
+        "stevens-08-12": 1401,
         "value-by-year-06-12": 1401
       },
       "name": "Logan McDonald",
@@ -3984,6 +4487,7 @@
     "logan-morris": {
       "by_round": {
         "season-2027-04-12": 3076,
+        "stevens-08-12": 3076,
         "value-by-year-06-12": 3076
       },
       "name": "Logan Morris",
@@ -3992,6 +4496,7 @@
     "logan-smith": {
       "by_round": {
         "season-2027-04-12": 396,
+        "stevens-08-12": 396,
         "value-by-year-06-12": 396
       },
       "name": "Logan Smith",
@@ -4000,6 +4505,7 @@
     "louis-emmett": {
       "by_round": {
         "season-2027-04-12": 696,
+        "stevens-08-12": 696,
         "value-by-year-06-12": 696
       },
       "name": "Louis Emmett",
@@ -4008,6 +4514,7 @@
     "lucca-grego": {
       "by_round": {
         "season-2027-04-12": 65,
+        "stevens-08-12": 65,
         "value-by-year-06-12": 65
       },
       "name": "Lucca Grego",
@@ -4016,6 +4523,7 @@
     "lukas-cooke": {
       "by_round": {
         "season-2027-04-12": 229,
+        "stevens-08-12": 229,
         "value-by-year-06-12": 229
       },
       "name": "Lukas Cooke",
@@ -4024,6 +4532,7 @@
     "luke-cleary": {
       "by_round": {
         "season-2027-04-12": 46,
+        "stevens-08-12": 46,
         "value-by-year-06-12": 46
       },
       "name": "Luke Cleary",
@@ -4032,6 +4541,7 @@
     "luke-davies-uniacke": {
       "by_round": {
         "season-2027-04-12": 3212,
+        "stevens-08-12": 3212,
         "value-by-year-06-12": 3212
       },
       "name": "Luke Davies-Uniacke",
@@ -4040,6 +4550,7 @@
     "luke-jackson": {
       "by_round": {
         "season-2027-04-12": 10777,
+        "stevens-08-12": 10777,
         "value-by-year-06-12": 10777
       },
       "name": "Luke Jackson",
@@ -4048,6 +4559,7 @@
     "luke-kennedy": {
       "by_round": {
         "season-2027-04-12": 341,
+        "stevens-08-12": 341,
         "value-by-year-06-12": 341
       },
       "name": "Luke Kennedy",
@@ -4056,6 +4568,7 @@
     "luke-lloyd": {
       "by_round": {
         "season-2027-04-12": 193,
+        "stevens-08-12": 193,
         "value-by-year-06-12": 193
       },
       "name": "Luke Lloyd",
@@ -4064,6 +4577,7 @@
     "luke-mcdonald": {
       "by_round": {
         "season-2027-04-12": 21,
+        "stevens-08-12": 21,
         "value-by-year-06-12": 21
       },
       "name": "Luke McDonald",
@@ -4072,6 +4586,7 @@
     "luke-nankervis": {
       "by_round": {
         "season-2027-04-12": 497,
+        "stevens-08-12": 497,
         "value-by-year-06-12": 497
       },
       "name": "Luke Nankervis",
@@ -4080,6 +4595,7 @@
     "luke-parker": {
       "by_round": {
         "season-2027-04-12": 1242,
+        "stevens-08-12": 1242,
         "value-by-year-06-12": 1242
       },
       "name": "Luke Parker",
@@ -4088,6 +4604,7 @@
     "luke-pedlar": {
       "by_round": {
         "season-2027-04-12": 143,
+        "stevens-08-12": 143,
         "value-by-year-06-12": 143
       },
       "name": "Luke Pedlar",
@@ -4096,6 +4613,7 @@
     "luke-ryan": {
       "by_round": {
         "season-2027-04-12": 1236,
+        "stevens-08-12": 1236,
         "value-by-year-06-12": 1236
       },
       "name": "Luke Ryan",
@@ -4104,6 +4622,7 @@
     "luke-trainor": {
       "by_round": {
         "season-2027-04-12": 937,
+        "stevens-08-12": 937,
         "value-by-year-06-12": 937
       },
       "name": "Luke Trainor",
@@ -4112,6 +4631,7 @@
     "luker-kentfield": {
       "by_round": {
         "season-2027-04-12": 170,
+        "stevens-08-12": 170,
         "value-by-year-06-12": 170
       },
       "name": "Luker Kentfield",
@@ -4120,6 +4640,7 @@
     "mabior-chol": {
       "by_round": {
         "season-2027-04-12": 180,
+        "stevens-08-12": 180,
         "value-by-year-06-12": 180
       },
       "name": "Mabior Chol",
@@ -4128,6 +4649,7 @@
     "mac-andrew": {
       "by_round": {
         "season-2027-04-12": 4174,
+        "stevens-08-12": 4174,
         "value-by-year-06-12": 4174
       },
       "name": "Mac Andrew",
@@ -4136,6 +4658,7 @@
     "malakai-champion": {
       "by_round": {
         "season-2027-04-12": 183,
+        "stevens-08-12": 183,
         "value-by-year-06-12": 183
       },
       "name": "Malakai Champion",
@@ -4144,6 +4667,7 @@
     "malcolm-rosas": {
       "by_round": {
         "season-2027-04-12": 49,
+        "stevens-08-12": 49,
         "value-by-year-06-12": 49
       },
       "name": "Malcolm Rosas",
@@ -4152,6 +4676,7 @@
     "marc-pittonet": {
       "by_round": {
         "season-2027-04-12": 553,
+        "stevens-08-12": 553,
         "value-by-year-06-12": 553
       },
       "name": "Marc Pittonet",
@@ -4160,6 +4685,7 @@
     "marcus-bontempelli": {
       "by_round": {
         "season-2027-04-12": 3991,
+        "stevens-08-12": 3990,
         "value-by-year-06-12": 3991
       },
       "name": "Marcus Bontempelli",
@@ -4168,6 +4694,7 @@
     "marcus-herbert": {
       "by_round": {
         "season-2027-04-12": 926,
+        "stevens-08-12": 926,
         "value-by-year-06-12": 926
       },
       "name": "Marcus Herbert",
@@ -4176,6 +4703,7 @@
     "marcus-prasad": {
       "by_round": {
         "season-2027-04-12": 201,
+        "stevens-08-12": 201,
         "value-by-year-06-12": 201
       },
       "name": "Marcus Prasad",
@@ -4184,6 +4712,7 @@
     "marcus-windhager": {
       "by_round": {
         "season-2027-04-12": 1889,
+        "stevens-08-12": 1889,
         "value-by-year-06-12": 1889
       },
       "name": "Marcus Windhager",
@@ -4192,6 +4721,7 @@
     "mark-blicavs": {
       "by_round": {
         "season-2027-04-12": 57,
+        "stevens-08-12": 57,
         "value-by-year-06-12": 57
       },
       "name": "Mark Blicavs",
@@ -4200,6 +4730,7 @@
     "mark-keane": {
       "by_round": {
         "season-2027-04-12": 1637,
+        "stevens-08-12": 1637,
         "value-by-year-06-12": 1637
       },
       "name": "Mark Keane",
@@ -4208,6 +4739,7 @@
     "mark-o-connor": {
       "by_round": {
         "season-2027-04-12": 24,
+        "stevens-08-12": 24,
         "value-by-year-06-12": 24
       },
       "name": "Mark O'Connor",
@@ -4216,6 +4748,7 @@
     "marlon-neocleous": {
       "by_round": {
         "season-2027-04-12": 0,
+        "stevens-08-12": 0,
         "value-by-year-06-12": 0
       },
       "name": "Marlon Neocleous",
@@ -4224,6 +4757,7 @@
     "mason-cox": {
       "by_round": {
         "season-2027-04-12": 2,
+        "stevens-08-12": 2,
         "value-by-year-06-12": 2
       },
       "name": "Mason Cox",
@@ -4232,6 +4766,7 @@
     "mason-mcgroder": {
       "by_round": {
         "season-2027-04-12": 365,
+        "stevens-08-12": 365,
         "value-by-year-06-12": 365
       },
       "name": "Mason McGroder",
@@ -4240,6 +4775,7 @@
     "mason-redman": {
       "by_round": {
         "season-2027-04-12": 1020,
+        "stevens-08-12": 1020,
         "value-by-year-06-12": 1020
       },
       "name": "Mason Redman",
@@ -4248,6 +4784,7 @@
     "mason-wood": {
       "by_round": {
         "season-2027-04-12": 89,
+        "stevens-08-12": 89,
         "value-by-year-06-12": 89
       },
       "name": "Mason Wood",
@@ -4256,6 +4793,7 @@
     "massimo-d-ambrosio": {
       "by_round": {
         "season-2027-04-12": 1987,
+        "stevens-08-12": 1986,
         "value-by-year-06-12": 1987
       },
       "name": "Massimo D'Ambrosio",
@@ -4264,6 +4802,7 @@
     "matt-carroll": {
       "by_round": {
         "season-2027-04-12": 666,
+        "stevens-08-12": 666,
         "value-by-year-06-12": 666
       },
       "name": "Matt Carroll",
@@ -4272,6 +4811,7 @@
     "matt-cottrell": {
       "by_round": {
         "season-2027-04-12": 161,
+        "stevens-08-12": 161,
         "value-by-year-06-12": 161
       },
       "name": "Matt Cottrell",
@@ -4280,6 +4820,7 @@
     "matt-hill": {
       "by_round": {
         "season-2027-04-12": 36,
+        "stevens-08-12": 36,
         "value-by-year-06-12": 36
       },
       "name": "Matt Hill",
@@ -4288,6 +4829,7 @@
     "matt-johnson-1": {
       "by_round": {
         "season-2027-04-12": 1161,
+        "stevens-08-12": 1161,
         "value-by-year-06-12": 1161
       },
       "name": "Matt Johnson",
@@ -4296,6 +4838,7 @@
     "matt-rowell": {
       "by_round": {
         "season-2027-04-12": 5157,
+        "stevens-08-12": 5157,
         "value-by-year-06-12": 5157
       },
       "name": "Matt Rowell",
@@ -4304,6 +4847,7 @@
     "matt-whitlock": {
       "by_round": {
         "season-2027-04-12": 298,
+        "stevens-08-12": 298,
         "value-by-year-06-12": 298
       },
       "name": "Matt Whitlock",
@@ -4312,6 +4856,7 @@
     "mattaes-phillipou": {
       "by_round": {
         "season-2027-04-12": 1841,
+        "stevens-08-12": 1841,
         "value-by-year-06-12": 1841
       },
       "name": "Mattaes Phillipou",
@@ -4320,6 +4865,7 @@
     "matthew-flynn": {
       "by_round": {
         "season-2027-04-12": 635,
+        "stevens-08-12": 635,
         "value-by-year-06-12": 635
       },
       "name": "Matthew Flynn",
@@ -4328,6 +4874,7 @@
     "matthew-jefferson": {
       "by_round": {
         "season-2027-04-12": 404,
+        "stevens-08-12": 404,
         "value-by-year-06-12": 404
       },
       "name": "Matthew Jefferson",
@@ -4336,6 +4883,7 @@
     "matthew-kennedy-1": {
       "by_round": {
         "season-2027-04-12": 735,
+        "stevens-08-12": 735,
         "value-by-year-06-12": 735
       },
       "name": "Matthew Kennedy",
@@ -4344,6 +4892,7 @@
     "matthew-leray": {
       "by_round": {
         "season-2027-04-12": 103,
+        "stevens-08-12": 103,
         "value-by-year-06-12": 103
       },
       "name": "Matthew LeRay",
@@ -4352,6 +4901,7 @@
     "matthew-roberts": {
       "by_round": {
         "season-2027-04-12": 1543,
+        "stevens-08-12": 1543,
         "value-by-year-06-12": 1543
       },
       "name": "Matthew Roberts",
@@ -4360,6 +4910,7 @@
     "maurice-rioli-1": {
       "by_round": {
         "season-2027-04-12": 70,
+        "stevens-08-12": 70,
         "value-by-year-06-12": 70
       },
       "name": "Maurice Rioli",
@@ -4368,6 +4919,7 @@
     "max-beattie": {
       "by_round": {
         "season-2027-04-12": 121,
+        "stevens-08-12": 121,
         "value-by-year-06-12": 121
       },
       "name": "Max Beattie",
@@ -4376,6 +4928,7 @@
     "max-downes": {
       "by_round": {
         "season-2027-04-12": 207,
+        "stevens-08-12": 207,
         "value-by-year-06-12": 207
       },
       "name": "Max Downes",
@@ -4384,6 +4937,7 @@
     "max-gawn": {
       "by_round": {
         "season-2027-04-12": 3513,
+        "stevens-08-12": 3513,
         "value-by-year-06-12": 3513
       },
       "name": "Max Gawn",
@@ -4392,6 +4946,7 @@
     "max-gruzewski": {
       "by_round": {
         "season-2027-04-12": 461,
+        "stevens-08-12": 461,
         "value-by-year-06-12": 461
       },
       "name": "Max Gruzewski",
@@ -4400,6 +4955,7 @@
     "max-hall": {
       "by_round": {
         "season-2027-04-12": 2927,
+        "stevens-08-12": 2927,
         "value-by-year-06-12": 2927
       },
       "name": "Max Hall",
@@ -4408,6 +4964,7 @@
     "max-heath": {
       "by_round": {
         "season-2027-04-12": 483,
+        "stevens-08-12": 483,
         "value-by-year-06-12": 483
       },
       "name": "Max Heath",
@@ -4416,6 +4973,7 @@
     "max-holmes": {
       "by_round": {
         "season-2027-04-12": 7836,
+        "stevens-08-12": 7836,
         "value-by-year-06-12": 7836
       },
       "name": "Max Holmes",
@@ -4424,6 +4982,7 @@
     "max-king-stk": {
       "by_round": {
         "season-2027-04-12": 303,
+        "stevens-08-12": 303,
         "value-by-year-06-12": 303
       },
       "name": "Max King",
@@ -4432,6 +4991,7 @@
     "max-king-syd": {
       "by_round": {
         "season-2027-04-12": 131,
+        "stevens-08-12": 131,
         "value-by-year-06-12": 131
       },
       "name": "Maxwell King",
@@ -4440,6 +5000,7 @@
     "max-knobel": {
       "by_round": {
         "season-2027-04-12": 313,
+        "stevens-08-12": 313,
         "value-by-year-06-12": 313
       },
       "name": "Max Knobel",
@@ -4448,6 +5009,7 @@
     "max-kondogiannis": {
       "by_round": {
         "season-2027-04-12": 402,
+        "stevens-08-12": 402,
         "value-by-year-06-12": 402
       },
       "name": "Max Kondogiannis",
@@ -4456,6 +5018,7 @@
     "max-mapley": {
       "by_round": {
         "season-2027-04-12": 254,
+        "stevens-08-12": 254,
         "value-by-year-06-12": 254
       },
       "name": "Max Mapley",
@@ -4464,6 +5027,7 @@
     "max-michalanney": {
       "by_round": {
         "season-2027-04-12": 568,
+        "stevens-08-12": 568,
         "value-by-year-06-12": 568
       },
       "name": "Max Michalanney",
@@ -4472,6 +5036,7 @@
     "max-ramsden": {
       "by_round": {
         "season-2027-04-12": 54,
+        "stevens-08-12": 54,
         "value-by-year-06-12": 54
       },
       "name": "Max Ramsden",
@@ -4480,6 +5045,7 @@
     "memphis-webb": {
       "by_round": {
         "season-2027-04-12": 0,
+        "stevens-08-12": 0,
         "value-by-year-06-12": 0
       },
       "name": "Memphis Webb",
@@ -4488,6 +5054,7 @@
     "michael-frederick": {
       "by_round": {
         "season-2027-04-12": 112,
+        "stevens-08-12": 112,
         "value-by-year-06-12": 112
       },
       "name": "Michael Frederick",
@@ -4496,6 +5063,7 @@
     "michael-sellwood": {
       "by_round": {
         "season-2027-04-12": 306,
+        "stevens-08-12": 306,
         "value-by-year-06-12": 306
       },
       "name": "Michael Sellwood",
@@ -4504,6 +5072,7 @@
     "milan-murdock": {
       "by_round": {
         "season-2027-04-12": 365,
+        "stevens-08-12": 365,
         "value-by-year-06-12": 365
       },
       "name": "Milan Murdock",
@@ -4512,6 +5081,7 @@
     "miles-bergman": {
       "by_round": {
         "season-2027-04-12": 1030,
+        "stevens-08-12": 1030,
         "value-by-year-06-12": 1030
       },
       "name": "Miles Bergman",
@@ -4520,6 +5090,7 @@
     "mitch-georgiades": {
       "by_round": {
         "season-2027-04-12": 1652,
+        "stevens-08-12": 1652,
         "value-by-year-06-12": 1652
       },
       "name": "Mitch Georgiades",
@@ -4528,6 +5099,7 @@
     "mitch-mcgovern": {
       "by_round": {
         "season-2027-04-12": 27,
+        "stevens-08-12": 27,
         "value-by-year-06-12": 27
       },
       "name": "Mitch McGovern",
@@ -4536,6 +5108,7 @@
     "mitch-zadow": {
       "by_round": {
         "season-2027-04-12": 123,
+        "stevens-08-12": 123,
         "value-by-year-06-12": 123
       },
       "name": "Mitch Zadow",
@@ -4544,6 +5117,7 @@
     "mitchell-edwards": {
       "by_round": {
         "season-2027-04-12": 2154,
+        "stevens-08-12": 2153,
         "value-by-year-06-12": 2154
       },
       "name": "Mitchell Edwards",
@@ -4552,6 +5126,7 @@
     "mitchell-harris": {
       "by_round": {
         "season-2027-04-12": 1056,
+        "stevens-08-12": 1056,
         "value-by-year-06-12": 1056
       },
       "name": "Mitchell Harris",
@@ -4560,6 +5135,7 @@
     "mitchell-hinge": {
       "by_round": {
         "season-2027-04-12": 465,
+        "stevens-08-12": 465,
         "value-by-year-06-12": 465
       },
       "name": "Mitchell Hinge",
@@ -4568,6 +5144,7 @@
     "mitchell-knevitt": {
       "by_round": {
         "season-2027-04-12": 238,
+        "stevens-08-12": 238,
         "value-by-year-06-12": 238
       },
       "name": "Mitchell Knevitt",
@@ -4576,6 +5153,7 @@
     "mitchell-lewis": {
       "by_round": {
         "season-2027-04-12": 868,
+        "stevens-08-12": 868,
         "value-by-year-06-12": 868
       },
       "name": "Mitchell Lewis",
@@ -4584,6 +5162,7 @@
     "mitchell-marsh": {
       "by_round": {
         "season-2027-04-12": 534,
+        "stevens-08-12": 534,
         "value-by-year-06-12": 534
       },
       "name": "Mitchell Marsh",
@@ -4592,6 +5171,7 @@
     "mitchito-owens": {
       "by_round": {
         "season-2027-04-12": 2211,
+        "stevens-08-12": 2211,
         "value-by-year-06-12": 2211
       },
       "name": "Mitchito Owens",
@@ -4600,6 +5180,7 @@
     "murphy-reid": {
       "by_round": {
         "season-2027-04-12": 3465,
+        "stevens-08-12": 3465,
         "value-by-year-06-12": 3465
       },
       "name": "Murphy Reid",
@@ -4608,6 +5189,7 @@
     "mykelti-lefau": {
       "by_round": {
         "season-2027-04-12": 117,
+        "stevens-08-12": 117,
         "value-by-year-06-12": 117
       },
       "name": "Mykelti Lefau",
@@ -4616,6 +5198,7 @@
     "nasiah-wanganeen-milera": {
       "by_round": {
         "season-2027-04-12": 9867,
+        "stevens-08-12": 9866,
         "value-by-year-06-12": 9867
       },
       "name": "Nasiah Wanganeen-Milera",
@@ -4624,6 +5207,7 @@
     "nate-caddy": {
       "by_round": {
         "season-2027-04-12": 1775,
+        "stevens-08-12": 1775,
         "value-by-year-06-12": 1775
       },
       "name": "Nate Caddy",
@@ -4632,6 +5216,7 @@
     "nathan-kreuger": {
       "by_round": {
         "season-2027-04-12": 17,
+        "stevens-08-12": 17,
         "value-by-year-06-12": 17
       },
       "name": "Nathan Kreuger",
@@ -4640,6 +5225,7 @@
     "nathan-o-driscoll": {
       "by_round": {
         "season-2027-04-12": 250,
+        "stevens-08-12": 250,
         "value-by-year-06-12": 250
       },
       "name": "Nathan O'Driscoll",
@@ -4648,6 +5234,7 @@
     "nathan-wardius": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Nathan Wardius",
@@ -4656,6 +5243,7 @@
     "ned-bowman": {
       "by_round": {
         "season-2027-04-12": 175,
+        "stevens-08-12": 175,
         "value-by-year-06-12": 175
       },
       "name": "Ned Bowman",
@@ -4664,6 +5252,7 @@
     "ned-long": {
       "by_round": {
         "season-2027-04-12": 1440,
+        "stevens-08-12": 1440,
         "value-by-year-06-12": 1440
       },
       "name": "Ned Long",
@@ -4672,6 +5261,7 @@
     "ned-moyle": {
       "by_round": {
         "season-2027-04-12": 2251,
+        "stevens-08-12": 2251,
         "value-by-year-06-12": 2251
       },
       "name": "Ned Moyle",
@@ -4680,6 +5270,7 @@
     "ned-reeves": {
       "by_round": {
         "season-2027-04-12": 293,
+        "stevens-08-12": 293,
         "value-by-year-06-12": 293
       },
       "name": "Ned Reeves",
@@ -4688,6 +5279,7 @@
     "neil-erasmus": {
       "by_round": {
         "season-2027-04-12": 999,
+        "stevens-08-12": 999,
         "value-by-year-06-12": 999
       },
       "name": "Neil Erasmus",
@@ -4696,6 +5288,7 @@
     "nic-newman": {
       "by_round": {
         "season-2027-04-12": 710,
+        "stevens-08-12": 710,
         "value-by-year-06-12": 710
       },
       "name": "Nic Newman",
@@ -4704,6 +5297,7 @@
     "nicholas-martin": {
       "by_round": {
         "season-2027-04-12": 4114,
+        "stevens-08-12": 4114,
         "value-by-year-06-12": 4114
       },
       "name": "Nicholas Martin",
@@ -4712,6 +5306,7 @@
     "nick-blakey": {
       "by_round": {
         "season-2027-04-12": 4291,
+        "stevens-08-12": 4290,
         "value-by-year-06-12": 4291
       },
       "name": "Nick Blakey",
@@ -4720,6 +5315,7 @@
     "nick-bryan": {
       "by_round": {
         "season-2027-04-12": 749,
+        "stevens-08-12": 749,
         "value-by-year-06-12": 749
       },
       "name": "Nick Bryan",
@@ -4728,6 +5324,7 @@
     "nick-daicos": {
       "by_round": {
         "season-2027-04-12": 11166,
+        "stevens-08-12": 11165,
         "value-by-year-06-12": 11166
       },
       "name": "Nick Daicos",
@@ -4736,6 +5333,7 @@
     "nick-driscoll": {
       "by_round": {
         "season-2027-04-12": 91,
+        "stevens-08-12": 91,
         "value-by-year-06-12": 91
       },
       "name": "Nick Driscoll",
@@ -4744,6 +5342,7 @@
     "nick-haynes": {
       "by_round": {
         "season-2027-04-12": 158,
+        "stevens-08-12": 158,
         "value-by-year-06-12": 158
       },
       "name": "Nick Haynes",
@@ -4752,6 +5351,7 @@
     "nick-larkey": {
       "by_round": {
         "season-2027-04-12": 581,
+        "stevens-08-12": 581,
         "value-by-year-06-12": 581
       },
       "name": "Nick Larkey",
@@ -4760,6 +5360,7 @@
     "nick-madden": {
       "by_round": {
         "season-2027-04-12": 1275,
+        "stevens-08-12": 1275,
         "value-by-year-06-12": 1275
       },
       "name": "Nick Madden",
@@ -4768,6 +5369,7 @@
     "nick-murray": {
       "by_round": {
         "season-2027-04-12": 440,
+        "stevens-08-12": 440,
         "value-by-year-06-12": 440
       },
       "name": "Nick Murray",
@@ -4776,6 +5378,7 @@
     "nick-vlastuin": {
       "by_round": {
         "season-2027-04-12": 109,
+        "stevens-08-12": 109,
         "value-by-year-06-12": 109
       },
       "name": "Nick Vlastuin",
@@ -4784,6 +5387,7 @@
     "nick-watson": {
       "by_round": {
         "season-2027-04-12": 4149,
+        "stevens-08-12": 4149,
         "value-by-year-06-12": 4149
       },
       "name": "Nick Watson",
@@ -4792,6 +5396,7 @@
     "noah-anderson": {
       "by_round": {
         "season-2027-04-12": 5663,
+        "stevens-08-12": 5662,
         "value-by-year-06-12": 5663
       },
       "name": "Noah Anderson",
@@ -4800,6 +5405,7 @@
     "noah-answerth": {
       "by_round": {
         "season-2027-04-12": 16,
+        "stevens-08-12": 16,
         "value-by-year-06-12": 16
       },
       "name": "Noah Answerth",
@@ -4808,6 +5414,7 @@
     "noah-balta": {
       "by_round": {
         "season-2027-04-12": 406,
+        "stevens-08-12": 406,
         "value-by-year-06-12": 406
       },
       "name": "Noah Balta",
@@ -4816,6 +5423,7 @@
     "noah-byrne": {
       "by_round": {
         "season-2027-04-12": 87,
+        "stevens-08-12": 87,
         "value-by-year-06-12": 87
       },
       "name": "Noah Byrne",
@@ -4824,6 +5432,7 @@
     "noah-chamberlain": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Noah Chamberlain",
@@ -4832,6 +5441,7 @@
     "noah-long": {
       "by_round": {
         "season-2027-04-12": 127,
+        "stevens-08-12": 127,
         "value-by-year-06-12": 127
       },
       "name": "Noah Long",
@@ -4840,6 +5450,7 @@
     "noah-mraz": {
       "by_round": {
         "season-2027-04-12": 861,
+        "stevens-08-12": 861,
         "value-by-year-06-12": 861
       },
       "name": "Noah Mraz",
@@ -4848,6 +5459,7 @@
     "noah-roberts-thomson": {
       "by_round": {
         "season-2027-04-12": 254,
+        "stevens-08-12": 254,
         "value-by-year-06-12": 254
       },
       "name": "Noah Roberts-Thomson",
@@ -4856,6 +5468,7 @@
     "noah-williams": {
       "by_round": {
         "season-2027-04-12": 833,
+        "stevens-08-12": 833,
         "value-by-year-06-12": 833
       },
       "name": "Noah Williams",
@@ -4864,6 +5477,7 @@
     "oisin-mullin": {
       "by_round": {
         "season-2027-04-12": 27,
+        "stevens-08-12": 27,
         "value-by-year-06-12": 27
       },
       "name": "Oisin Mullin",
@@ -4872,6 +5486,7 @@
     "oliver-florent": {
       "by_round": {
         "season-2027-04-12": 1128,
+        "stevens-08-12": 1128,
         "value-by-year-06-12": 1128
       },
       "name": "Oliver Florent",
@@ -4880,6 +5495,7 @@
     "oliver-francou": {
       "by_round": {
         "season-2027-04-12": 412,
+        "stevens-08-12": 412,
         "value-by-year-06-12": 412
       },
       "name": "Oliver Francou",
@@ -4888,6 +5504,7 @@
     "oliver-griffin": {
       "by_round": {
         "season-2027-04-12": 88,
+        "stevens-08-12": 88,
         "value-by-year-06-12": 88
       },
       "name": "Oliver Griffin",
@@ -4896,6 +5513,7 @@
     "oliver-hannaford": {
       "by_round": {
         "season-2027-04-12": 249,
+        "stevens-08-12": 249,
         "value-by-year-06-12": 249
       },
       "name": "Oliver Hannaford",
@@ -4904,6 +5522,7 @@
     "oliver-henry": {
       "by_round": {
         "season-2027-04-12": 393,
+        "stevens-08-12": 393,
         "value-by-year-06-12": 393
       },
       "name": "Oliver Henry",
@@ -4912,6 +5531,7 @@
     "oliver-hollands": {
       "by_round": {
         "season-2027-04-12": 1596,
+        "stevens-08-12": 1596,
         "value-by-year-06-12": 1596
       },
       "name": "Oliver Hollands",
@@ -4920,6 +5540,7 @@
     "oliver-wiltshire": {
       "by_round": {
         "season-2027-04-12": 76,
+        "stevens-08-12": 76,
         "value-by-year-06-12": 76
       },
       "name": "Oliver Wiltshire",
@@ -4928,6 +5549,7 @@
     "oliver-wines": {
       "by_round": {
         "season-2027-04-12": 411,
+        "stevens-08-12": 411,
         "value-by-year-06-12": 411
       },
       "name": "Oliver Wines",
@@ -4936,6 +5558,7 @@
     "ollie-dempsey": {
       "by_round": {
         "season-2027-04-12": 2556,
+        "stevens-08-12": 2556,
         "value-by-year-06-12": 2556
       },
       "name": "Ollie Dempsey",
@@ -4944,6 +5567,7 @@
     "ollie-greeves": {
       "by_round": {
         "season-2027-04-12": 344,
+        "stevens-08-12": 344,
         "value-by-year-06-12": 344
       },
       "name": "Ollie Greeves",
@@ -4952,6 +5576,7 @@
     "ollie-purcell": {
       "by_round": {
         "season-2027-04-12": 108,
+        "stevens-08-12": 108,
         "value-by-year-06-12": 108
       },
       "name": "Ollie Purcell",
@@ -4960,6 +5585,7 @@
     "oscar-adams": {
       "by_round": {
         "season-2027-04-12": 154,
+        "stevens-08-12": 154,
         "value-by-year-06-12": 154
       },
       "name": "Oscar Adams",
@@ -4968,6 +5594,7 @@
     "oscar-allen": {
       "by_round": {
         "season-2027-04-12": 153,
+        "stevens-08-12": 153,
         "value-by-year-06-12": 153
       },
       "name": "Oscar Allen",
@@ -4976,6 +5603,7 @@
     "oscar-berry": {
       "by_round": {
         "season-2027-04-12": 54,
+        "stevens-08-12": 54,
         "value-by-year-06-12": 54
       },
       "name": "Oscar Berry",
@@ -4984,6 +5612,7 @@
     "oscar-mcdonald": {
       "by_round": {
         "season-2027-04-12": 103,
+        "stevens-08-12": 103,
         "value-by-year-06-12": 103
       },
       "name": "Oscar McDonald",
@@ -4992,6 +5621,7 @@
     "oscar-ryan": {
       "by_round": {
         "season-2027-04-12": 276,
+        "stevens-08-12": 276,
         "value-by-year-06-12": 276
       },
       "name": "Oscar Ryan",
@@ -5000,6 +5630,7 @@
     "oscar-steene": {
       "by_round": {
         "season-2027-04-12": 412,
+        "stevens-08-12": 412,
         "value-by-year-06-12": 412
       },
       "name": "Oscar Steene",
@@ -5008,6 +5639,7 @@
     "oskar-taylor": {
       "by_round": {
         "season-2027-04-12": 624,
+        "stevens-08-12": 624,
         "value-by-year-06-12": 624
       },
       "name": "Oskar Taylor",
@@ -5016,6 +5648,7 @@
     "paddy-cross": {
       "by_round": {
         "season-2027-04-12": 120,
+        "stevens-08-12": 120,
         "value-by-year-06-12": 120
       },
       "name": "Paddy Cross",
@@ -5024,6 +5657,7 @@
     "patrick-carr": {
       "by_round": {
         "season-2027-04-12": 56,
+        "stevens-08-12": 56,
         "value-by-year-06-12": 56
       },
       "name": "Patrick Carr",
@@ -5032,6 +5666,7 @@
     "patrick-cripps": {
       "by_round": {
         "season-2027-04-12": 1441,
+        "stevens-08-12": 1441,
         "value-by-year-06-12": 1441
       },
       "name": "Patrick Cripps",
@@ -5040,6 +5675,7 @@
     "patrick-dangerfield": {
       "by_round": {
         "season-2027-04-12": 172,
+        "stevens-08-12": 172,
         "value-by-year-06-12": 172
       },
       "name": "Patrick Dangerfield",
@@ -5048,6 +5684,7 @@
     "patrick-lipinski": {
       "by_round": {
         "season-2027-04-12": 732,
+        "stevens-08-12": 732,
         "value-by-year-06-12": 732
       },
       "name": "Patrick Lipinski",
@@ -5056,6 +5693,7 @@
     "patrick-retschko": {
       "by_round": {
         "season-2027-04-12": 874,
+        "stevens-08-12": 874,
         "value-by-year-06-12": 874
       },
       "name": "Patrick Retschko",
@@ -5064,6 +5702,7 @@
     "patrick-snell": {
       "by_round": {
         "season-2027-04-12": 166,
+        "stevens-08-12": 166,
         "value-by-year-06-12": 166
       },
       "name": "Patrick Snell",
@@ -5072,6 +5711,7 @@
     "patrick-voss": {
       "by_round": {
         "season-2027-04-12": 1263,
+        "stevens-08-12": 1263,
         "value-by-year-06-12": 1263
       },
       "name": "Patrick Voss",
@@ -5080,6 +5720,7 @@
     "paul-curtis": {
       "by_round": {
         "season-2027-04-12": 1613,
+        "stevens-08-12": 1613,
         "value-by-year-06-12": 1613
       },
       "name": "Paul Curtis",
@@ -5088,6 +5729,7 @@
     "peter-ladhams": {
       "by_round": {
         "season-2027-04-12": 164,
+        "stevens-08-12": 164,
         "value-by-year-06-12": 164
       },
       "name": "Peter Ladhams",
@@ -5096,6 +5738,7 @@
     "peter-wright": {
       "by_round": {
         "season-2027-04-12": 1336,
+        "stevens-08-12": 1336,
         "value-by-year-06-12": 1336
       },
       "name": "Peter Wright",
@@ -5104,6 +5747,7 @@
     "phoenix-gothard": {
       "by_round": {
         "season-2027-04-12": 1622,
+        "stevens-08-12": 1622,
         "value-by-year-06-12": 1622
       },
       "name": "Phoenix Gothard",
@@ -5112,6 +5756,7 @@
     "reece-torrent": {
       "by_round": {
         "season-2027-04-12": 26,
+        "stevens-08-12": 26,
         "value-by-year-06-12": 26
       },
       "name": "Reece Torrent",
@@ -5120,6 +5765,7 @@
     "reef-mcinnes": {
       "by_round": {
         "season-2027-04-12": 104,
+        "stevens-08-12": 104,
         "value-by-year-06-12": 104
       },
       "name": "Reef McInnes",
@@ -5128,6 +5774,7 @@
     "reilly-o-brien": {
       "by_round": {
         "season-2027-04-12": 1314,
+        "stevens-08-12": 1314,
         "value-by-year-06-12": 1314
       },
       "name": "Reilly O'Brien",
@@ -5136,6 +5783,7 @@
     "reuben-ginbey": {
       "by_round": {
         "season-2027-04-12": 2425,
+        "stevens-08-12": 2425,
         "value-by-year-06-12": 2425
       },
       "name": "Reuben Ginbey",
@@ -5144,6 +5792,7 @@
     "rhett-bazzo": {
       "by_round": {
         "season-2027-04-12": 484,
+        "stevens-08-12": 484,
         "value-by-year-06-12": 484
       },
       "name": "Rhett Bazzo",
@@ -5152,6 +5801,7 @@
     "rhyan-mansell": {
       "by_round": {
         "season-2027-04-12": 57,
+        "stevens-08-12": 57,
         "value-by-year-06-12": 57
       },
       "name": "Rhyan Mansell",
@@ -5160,6 +5810,7 @@
     "rhylee-west": {
       "by_round": {
         "season-2027-04-12": 272,
+        "stevens-08-12": 272,
         "value-by-year-06-12": 272
       },
       "name": "Rhylee West",
@@ -5168,6 +5819,7 @@
     "rhys-unwin": {
       "by_round": {
         "season-2027-04-12": 140,
+        "stevens-08-12": 139,
         "value-by-year-06-12": 140
       },
       "name": "Rhys Unwin",
@@ -5176,6 +5828,7 @@
     "riak-andrew": {
       "by_round": {
         "season-2027-04-12": 259,
+        "stevens-08-12": 259,
         "value-by-year-06-12": 259
       },
       "name": "Riak Andrew",
@@ -5184,6 +5837,7 @@
     "ricky-mentha": {
       "by_round": {
         "season-2027-04-12": 23,
+        "stevens-08-12": 23,
         "value-by-year-06-12": 23
       },
       "name": "Ricky Mentha",
@@ -5192,6 +5846,7 @@
     "riley-bice": {
       "by_round": {
         "season-2027-04-12": 354,
+        "stevens-08-12": 354,
         "value-by-year-06-12": 354
       },
       "name": "Riley Bice",
@@ -5200,6 +5855,7 @@
     "riley-garcia": {
       "by_round": {
         "season-2027-04-12": 85,
+        "stevens-08-12": 85,
         "value-by-year-06-12": 85
       },
       "name": "Riley Garcia",
@@ -5208,6 +5864,7 @@
     "riley-hamilton": {
       "by_round": {
         "season-2027-04-12": 224,
+        "stevens-08-12": 224,
         "value-by-year-06-12": 224
       },
       "name": "Riley Hamilton",
@@ -5216,6 +5873,7 @@
     "riley-hardeman": {
       "by_round": {
         "season-2027-04-12": 405,
+        "stevens-08-12": 405,
         "value-by-year-06-12": 405
       },
       "name": "Riley Hardeman",
@@ -5224,6 +5882,7 @@
     "riley-thilthorpe": {
       "by_round": {
         "season-2027-04-12": 4638,
+        "stevens-08-12": 4638,
         "value-by-year-06-12": 4638
       },
       "name": "Riley Thilthorpe",
@@ -5232,6 +5891,7 @@
     "river-stevens": {
       "by_round": {
         "season-2027-04-12": 44,
+        "stevens-08-12": 44,
         "value-by-year-06-12": 44
       },
       "name": "River Stevens",
@@ -5240,6 +5900,7 @@
     "roan-steele": {
       "by_round": {
         "season-2027-04-12": 88,
+        "stevens-08-12": 88,
         "value-by-year-06-12": 88
       },
       "name": "Roan Steele",
@@ -5248,6 +5909,7 @@
     "rob-monahan": {
       "by_round": {
         "season-2027-04-12": 37,
+        "stevens-08-12": 37,
         "value-by-year-06-12": 37
       },
       "name": "Rob Monahan",
@@ -5256,6 +5918,7 @@
     "rory-laird": {
       "by_round": {
         "season-2027-04-12": 761,
+        "stevens-08-12": 761,
         "value-by-year-06-12": 761
       },
       "name": "Rory Laird",
@@ -5264,6 +5927,7 @@
     "rory-lobb": {
       "by_round": {
         "season-2027-04-12": 309,
+        "stevens-08-12": 309,
         "value-by-year-06-12": 309
       },
       "name": "Rory Lobb",
@@ -5272,6 +5936,7 @@
     "rowan-marshall": {
       "by_round": {
         "season-2027-04-12": 1532,
+        "stevens-08-12": 1532,
         "value-by-year-06-12": 1532
       },
       "name": "Rowan Marshall",
@@ -5280,6 +5945,7 @@
     "ryan-angwin": {
       "by_round": {
         "season-2027-04-12": 500,
+        "stevens-08-12": 500,
         "value-by-year-06-12": 500
       },
       "name": "Ryan Angwin",
@@ -5288,6 +5954,7 @@
     "ryan-byrnes": {
       "by_round": {
         "season-2027-04-12": 142,
+        "stevens-08-12": 142,
         "value-by-year-06-12": 142
       },
       "name": "Ryan Byrnes",
@@ -5296,6 +5963,7 @@
     "ryan-lester": {
       "by_round": {
         "season-2027-04-12": 42,
+        "stevens-08-12": 42,
         "value-by-year-06-12": 42
       },
       "name": "Ryan Lester",
@@ -5304,6 +5972,7 @@
     "ryan-maric": {
       "by_round": {
         "season-2027-04-12": 1433,
+        "stevens-08-12": 1433,
         "value-by-year-06-12": 1433
       },
       "name": "Ryan Maric",
@@ -5312,6 +5981,7 @@
     "ryley-sanders": {
       "by_round": {
         "season-2027-04-12": 3528,
+        "stevens-08-12": 3527,
         "value-by-year-06-12": 3528
       },
       "name": "Ryley Sanders",
@@ -5320,6 +5990,7 @@
     "sam-allen": {
       "by_round": {
         "season-2027-04-12": 423,
+        "stevens-08-12": 423,
         "value-by-year-06-12": 423
       },
       "name": "Sam Allen",
@@ -5328,6 +5999,7 @@
     "sam-banks": {
       "by_round": {
         "season-2027-04-12": 858,
+        "stevens-08-12": 858,
         "value-by-year-06-12": 858
       },
       "name": "Sam Banks",
@@ -5336,6 +6008,7 @@
     "sam-berry": {
       "by_round": {
         "season-2027-04-12": 2997,
+        "stevens-08-12": 2997,
         "value-by-year-06-12": 2997
       },
       "name": "Sam Berry",
@@ -5344,6 +6017,7 @@
     "sam-butler-1": {
       "by_round": {
         "season-2027-04-12": 140,
+        "stevens-08-12": 140,
         "value-by-year-06-12": 140
       },
       "name": "Sam Butler",
@@ -5352,6 +6026,7 @@
     "sam-clohesy": {
       "by_round": {
         "season-2027-04-12": 346,
+        "stevens-08-12": 346,
         "value-by-year-06-12": 346
       },
       "name": "Sam Clohesy",
@@ -5360,6 +6035,7 @@
     "sam-cumming": {
       "by_round": {
         "season-2027-04-12": 2431,
+        "stevens-08-12": 2431,
         "value-by-year-06-12": 2431
       },
       "name": "Sam Cumming",
@@ -5368,6 +6044,7 @@
     "sam-darcy": {
       "by_round": {
         "season-2027-04-12": 5638,
+        "stevens-08-12": 5638,
         "value-by-year-06-12": 5638
       },
       "name": "Sam Darcy",
@@ -5376,6 +6053,7 @@
     "sam-davidson": {
       "by_round": {
         "season-2027-04-12": 83,
+        "stevens-08-12": 83,
         "value-by-year-06-12": 83
       },
       "name": "Sam Davidson",
@@ -5384,6 +6062,7 @@
     "sam-de-koning": {
       "by_round": {
         "season-2027-04-12": 933,
+        "stevens-08-12": 933,
         "value-by-year-06-12": 933
       },
       "name": "Sam De Koning",
@@ -5392,6 +6071,7 @@
     "sam-devers": {
       "by_round": {
         "season-2027-04-12": 170,
+        "stevens-08-12": 170,
         "value-by-year-06-12": 170
       },
       "name": "Sam Devers",
@@ -5400,6 +6080,7 @@
     "sam-draper": {
       "by_round": {
         "season-2027-04-12": 552,
+        "stevens-08-12": 552,
         "value-by-year-06-12": 552
       },
       "name": "Sam Draper",
@@ -5408,6 +6089,7 @@
     "sam-durham": {
       "by_round": {
         "season-2027-04-12": 2351,
+        "stevens-08-12": 2351,
         "value-by-year-06-12": 2351
       },
       "name": "Sam Durham",
@@ -5416,6 +6098,7 @@
     "sam-flanders": {
       "by_round": {
         "season-2027-04-12": 2474,
+        "stevens-08-12": 2474,
         "value-by-year-06-12": 2474
       },
       "name": "Sam Flanders",
@@ -5424,6 +6107,7 @@
     "sam-gayfer": {
       "by_round": {
         "season-2027-04-12": 1006,
+        "stevens-08-12": 1006,
         "value-by-year-06-12": 1006
       },
       "name": "Sam Gayfer",
@@ -5432,6 +6116,7 @@
     "sam-lalor": {
       "by_round": {
         "season-2027-04-12": 3648,
+        "stevens-08-12": 3648,
         "value-by-year-06-12": 3648
       },
       "name": "Sam Lalor",
@@ -5440,6 +6125,7 @@
     "sam-marshall": {
       "by_round": {
         "season-2027-04-12": 580,
+        "stevens-08-12": 580,
         "value-by-year-06-12": 580
       },
       "name": "Sam Marshall",
@@ -5448,6 +6134,7 @@
     "sam-powell-pepper": {
       "by_round": {
         "season-2027-04-12": 230,
+        "stevens-08-12": 230,
         "value-by-year-06-12": 230
       },
       "name": "Sam Powell-Pepper",
@@ -5456,6 +6143,7 @@
     "sam-tassone": {
       "by_round": {
         "season-2027-04-12": 237,
+        "stevens-08-12": 237,
         "value-by-year-06-12": 237
       },
       "name": "Sam Tassone",
@@ -5464,6 +6152,7 @@
     "sam-taylor": {
       "by_round": {
         "season-2027-04-12": 1232,
+        "stevens-08-12": 1232,
         "value-by-year-06-12": 1232
       },
       "name": "Sam Taylor",
@@ -5472,6 +6161,7 @@
     "sam-walsh": {
       "by_round": {
         "season-2027-04-12": 3374,
+        "stevens-08-12": 3373,
         "value-by-year-06-12": 3374
       },
       "name": "Sam Walsh",
@@ -5480,6 +6170,7 @@
     "sam-wicks": {
       "by_round": {
         "season-2027-04-12": 30,
+        "stevens-08-12": 30,
         "value-by-year-06-12": 30
       },
       "name": "Sam Wicks",
@@ -5488,6 +6179,7 @@
     "samson-ryan": {
       "by_round": {
         "season-2027-04-12": 158,
+        "stevens-08-12": 158,
         "value-by-year-06-12": 158
       },
       "name": "Samson Ryan",
@@ -5496,6 +6188,7 @@
     "samuel-collins": {
       "by_round": {
         "season-2027-04-12": 637,
+        "stevens-08-12": 637,
         "value-by-year-06-12": 637
       },
       "name": "Samuel Collins",
@@ -5504,6 +6197,7 @@
     "samuel-grlj": {
       "by_round": {
         "season-2027-04-12": 1830,
+        "stevens-08-12": 1829,
         "value-by-year-06-12": 1830
       },
       "name": "Samuel Grlj",
@@ -5512,6 +6206,7 @@
     "samuel-swadling": {
       "by_round": {
         "season-2027-04-12": 1308,
+        "stevens-08-12": 1308,
         "value-by-year-06-12": 1308
       },
       "name": "Samuel Swadling",
@@ -5520,6 +6215,7 @@
     "sandy-brock": {
       "by_round": {
         "season-2027-04-12": 171,
+        "stevens-08-12": 171,
         "value-by-year-06-12": 171
       },
       "name": "Sandy Brock",
@@ -5528,6 +6224,7 @@
     "scott-pendlebury": {
       "by_round": {
         "season-2027-04-12": 356,
+        "stevens-08-12": 356,
         "value-by-year-06-12": 356
       },
       "name": "Scott Pendlebury",
@@ -5536,6 +6233,7 @@
     "sean-darcy": {
       "by_round": {
         "season-2027-04-12": 796,
+        "stevens-08-12": 796,
         "value-by-year-06-12": 796
       },
       "name": "Sean Darcy",
@@ -5544,6 +6242,7 @@
     "sebastian-marsic": {
       "by_round": {
         "season-2027-04-12": 468,
+        "stevens-08-12": 468,
         "value-by-year-06-12": 468
       },
       "name": "Sebastian Marsic",
@@ -5552,6 +6251,7 @@
     "seth-campbell": {
       "by_round": {
         "season-2027-04-12": 885,
+        "stevens-08-12": 885,
         "value-by-year-06-12": 885
       },
       "name": "Seth Campbell",
@@ -5560,6 +6260,7 @@
     "shadeau-brain": {
       "by_round": {
         "season-2027-04-12": 85,
+        "stevens-08-12": 85,
         "value-by-year-06-12": 85
       },
       "name": "Shadeau Brain",
@@ -5568,6 +6269,7 @@
     "shai-bolton": {
       "by_round": {
         "season-2027-04-12": 2016,
+        "stevens-08-12": 2016,
         "value-by-year-06-12": 2016
       },
       "name": "Shai Bolton",
@@ -5576,6 +6278,7 @@
     "shannon-neale": {
       "by_round": {
         "season-2027-04-12": 2257,
+        "stevens-08-12": 2257,
         "value-by-year-06-12": 2257
       },
       "name": "Shannon Neale",
@@ -5584,6 +6287,7 @@
     "shaun-mannagh": {
       "by_round": {
         "season-2027-04-12": 977,
+        "stevens-08-12": 977,
         "value-by-year-06-12": 977
       },
       "name": "Shaun Mannagh",
@@ -5592,6 +6296,7 @@
     "sid-draper": {
       "by_round": {
         "season-2027-04-12": 942,
+        "stevens-08-12": 942,
         "value-by-year-06-12": 942
       },
       "name": "Sid Draper",
@@ -5600,6 +6305,7 @@
     "sonny-smiler": {
       "by_round": {
         "season-2027-04-12": 100,
+        "stevens-08-12": 100,
         "value-by-year-06-12": 100
       },
       "name": "Sonny Smiler",
@@ -5608,6 +6314,7 @@
     "steely-green": {
       "by_round": {
         "season-2027-04-12": 122,
+        "stevens-08-12": 122,
         "value-by-year-06-12": 122
       },
       "name": "Steely Green",
@@ -5616,6 +6323,7 @@
     "stephen-coniglio": {
       "by_round": {
         "season-2027-04-12": 242,
+        "stevens-08-12": 242,
         "value-by-year-06-12": 242
       },
       "name": "Stephen Coniglio",
@@ -5624,6 +6332,7 @@
     "sullivan-robey": {
       "by_round": {
         "season-2027-04-12": 3193,
+        "stevens-08-12": 3192,
         "value-by-year-06-12": 3193
       },
       "name": "Sullivan Robey",
@@ -5632,6 +6341,7 @@
     "tai-hayes": {
       "by_round": {
         "season-2027-04-12": 143,
+        "stevens-08-12": 143,
         "value-by-year-06-12": 143
       },
       "name": "Tai Hayes",
@@ -5640,6 +6350,7 @@
     "taj-hotton": {
       "by_round": {
         "season-2027-04-12": 2032,
+        "stevens-08-12": 2032,
         "value-by-year-06-12": 2032
       },
       "name": "Taj Hotton",
@@ -5648,6 +6359,7 @@
     "talor-byrne": {
       "by_round": {
         "season-2027-04-12": 633,
+        "stevens-08-12": 633,
         "value-by-year-06-12": 633
       },
       "name": "Talor Byrne",
@@ -5656,6 +6368,7 @@
     "tanner-armstrong": {
       "by_round": {
         "season-2027-04-12": 0,
+        "stevens-08-12": 0,
         "value-by-year-06-12": 0
       },
       "name": "Tanner Armstrong",
@@ -5664,6 +6377,7 @@
     "tanner-bruhn": {
       "by_round": {
         "season-2027-04-12": 2086,
+        "stevens-08-12": 2086,
         "value-by-year-06-12": 2086
       },
       "name": "Tanner Bruhn",
@@ -5672,6 +6386,7 @@
     "taylor-goad": {
       "by_round": {
         "season-2027-04-12": 708,
+        "stevens-08-12": 708,
         "value-by-year-06-12": 708
       },
       "name": "Taylor Goad",
@@ -5680,6 +6395,7 @@
     "tew-jiath": {
       "by_round": {
         "season-2027-04-12": 110,
+        "stevens-08-12": 110,
         "value-by-year-06-12": 110
       },
       "name": "Tew Jiath",
@@ -5688,6 +6404,7 @@
     "thomas-burton": {
       "by_round": {
         "season-2027-04-12": 234,
+        "stevens-08-12": 234,
         "value-by-year-06-12": 234
       },
       "name": "Thomas Burton",
@@ -5696,6 +6413,7 @@
     "thomas-matthews": {
       "by_round": {
         "season-2027-04-12": 228,
+        "stevens-08-12": 228,
         "value-by-year-06-12": 228
       },
       "name": "Thomas Matthews",
@@ -5704,6 +6422,7 @@
     "thomas-sims": {
       "by_round": {
         "season-2027-04-12": 558,
+        "stevens-08-12": 558,
         "value-by-year-06-12": 558
       },
       "name": "Thomas Sims",
@@ -5712,6 +6431,7 @@
     "thomas-stewart": {
       "by_round": {
         "season-2027-04-12": 939,
+        "stevens-08-12": 939,
         "value-by-year-06-12": 939
       },
       "name": "Thomas Stewart",
@@ -5720,6 +6440,7 @@
     "tim-kelly": {
       "by_round": {
         "season-2027-04-12": 711,
+        "stevens-08-12": 711,
         "value-by-year-06-12": 711
       },
       "name": "Tim Kelly",
@@ -5728,6 +6449,7 @@
     "tim-membrey": {
       "by_round": {
         "season-2027-04-12": 113,
+        "stevens-08-12": 113,
         "value-by-year-06-12": 113
       },
       "name": "Tim Membrey",
@@ -5736,6 +6458,7 @@
     "tim-taranto": {
       "by_round": {
         "season-2027-04-12": 2549,
+        "stevens-08-12": 2548,
         "value-by-year-06-12": 2549
       },
       "name": "Tim Taranto",
@@ -5744,6 +6467,7 @@
     "timothy-english": {
       "by_round": {
         "season-2027-04-12": 3409,
+        "stevens-08-12": 3409,
         "value-by-year-06-12": 3409
       },
       "name": "Timothy English",
@@ -5752,6 +6476,7 @@
     "tobie-travaglia": {
       "by_round": {
         "season-2027-04-12": 508,
+        "stevens-08-12": 508,
         "value-by-year-06-12": 508
       },
       "name": "Tobie Travaglia",
@@ -5760,6 +6485,7 @@
     "toby-bedford": {
       "by_round": {
         "season-2027-04-12": 334,
+        "stevens-08-12": 334,
         "value-by-year-06-12": 334
       },
       "name": "Toby Bedford",
@@ -5768,6 +6494,7 @@
     "toby-conway": {
       "by_round": {
         "season-2027-04-12": 458,
+        "stevens-08-12": 458,
         "value-by-year-06-12": 458
       },
       "name": "Toby Conway",
@@ -5776,6 +6503,7 @@
     "toby-greene": {
       "by_round": {
         "season-2027-04-12": 789,
+        "stevens-08-12": 789,
         "value-by-year-06-12": 789
       },
       "name": "Toby Greene",
@@ -5784,6 +6512,7 @@
     "toby-krasna": {
       "by_round": {
         "season-2027-04-12": 1134,
+        "stevens-08-12": 1134,
         "value-by-year-06-12": 1134
       },
       "name": "Toby Krasna",
@@ -5792,6 +6521,7 @@
     "toby-mcmullin": {
       "by_round": {
         "season-2027-04-12": 143,
+        "stevens-08-12": 143,
         "value-by-year-06-12": 143
       },
       "name": "Toby McMullin",
@@ -5800,6 +6530,7 @@
     "toby-murray": {
       "by_round": {
         "season-2027-04-12": 233,
+        "stevens-08-12": 233,
         "value-by-year-06-12": 233
       },
       "name": "Toby Murray",
@@ -5808,6 +6539,7 @@
     "toby-nankervis": {
       "by_round": {
         "season-2027-04-12": 2136,
+        "stevens-08-12": 2136,
         "value-by-year-06-12": 2136
       },
       "name": "Toby Nankervis",
@@ -5816,6 +6548,7 @@
     "toby-pink": {
       "by_round": {
         "season-2027-04-12": 83,
+        "stevens-08-12": 83,
         "value-by-year-06-12": 83
       },
       "name": "Toby Pink",
@@ -5824,6 +6557,7 @@
     "toby-whan": {
       "by_round": {
         "season-2027-04-12": 23,
+        "stevens-08-12": 23,
         "value-by-year-06-12": 23
       },
       "name": "Toby Whan",
@@ -5832,6 +6566,7 @@
     "tobyn-murray": {
       "by_round": {
         "season-2027-04-12": 213,
+        "stevens-08-12": 213,
         "value-by-year-06-12": 213
       },
       "name": "Tobyn Murray",
@@ -5840,6 +6575,7 @@
     "todd-marshall": {
       "by_round": {
         "season-2027-04-12": 104,
+        "stevens-08-12": 104,
         "value-by-year-06-12": 104
       },
       "name": "Todd Marshall",
@@ -5848,6 +6584,7 @@
     "tom-atkins": {
       "by_round": {
         "season-2027-04-12": 282,
+        "stevens-08-12": 282,
         "value-by-year-06-12": 282
       },
       "name": "Tom Atkins",
@@ -5856,6 +6593,7 @@
     "tom-barrass": {
       "by_round": {
         "season-2027-04-12": 46,
+        "stevens-08-12": 46,
         "value-by-year-06-12": 46
       },
       "name": "Tom Barrass",
@@ -5864,6 +6602,7 @@
     "tom-blamires": {
       "by_round": {
         "season-2027-04-12": 147,
+        "stevens-08-12": 147,
         "value-by-year-06-12": 147
       },
       "name": "Tom Blamires",
@@ -5872,6 +6611,7 @@
     "tom-brown": {
       "by_round": {
         "season-2027-04-12": 419,
+        "stevens-08-12": 419,
         "value-by-year-06-12": 419
       },
       "name": "Tom Brown",
@@ -5880,6 +6620,7 @@
     "tom-cochrane": {
       "by_round": {
         "season-2027-04-12": 137,
+        "stevens-08-12": 137,
         "value-by-year-06-12": 137
       },
       "name": "Tom Cochrane",
@@ -5888,6 +6629,7 @@
     "tom-cole": {
       "by_round": {
         "season-2027-04-12": 87,
+        "stevens-08-12": 87,
         "value-by-year-06-12": 87
       },
       "name": "Tom Cole",
@@ -5896,6 +6638,7 @@
     "tom-de-koning": {
       "by_round": {
         "season-2027-04-12": 1696,
+        "stevens-08-12": 1696,
         "value-by-year-06-12": 1696
       },
       "name": "Tom De Koning",
@@ -5904,6 +6647,7 @@
     "tom-doedee": {
       "by_round": {
         "season-2027-04-12": 32,
+        "stevens-08-12": 32,
         "value-by-year-06-12": 32
       },
       "name": "Tom Doedee",
@@ -5912,6 +6656,7 @@
     "tom-green": {
       "by_round": {
         "season-2027-04-12": 5409,
+        "stevens-08-12": 5409,
         "value-by-year-06-12": 5409
       },
       "name": "Tom Green",
@@ -5920,6 +6665,7 @@
     "tom-gross": {
       "by_round": {
         "season-2027-04-12": 423,
+        "stevens-08-12": 423,
         "value-by-year-06-12": 423
       },
       "name": "Tom Gross",
@@ -5928,6 +6674,7 @@
     "tom-hanily": {
       "by_round": {
         "season-2027-04-12": 217,
+        "stevens-08-12": 217,
         "value-by-year-06-12": 217
       },
       "name": "Tom Hanily",
@@ -5936,6 +6683,7 @@
     "tom-lynch-1": {
       "by_round": {
         "season-2027-04-12": 10,
+        "stevens-08-12": 10,
         "value-by-year-06-12": 10
       },
       "name": "Tom Lynch",
@@ -5944,6 +6692,7 @@
     "tom-mccarthy": {
       "by_round": {
         "season-2027-04-12": 1441,
+        "stevens-08-12": 1441,
         "value-by-year-06-12": 1441
       },
       "name": "Tom McCarthy",
@@ -5952,6 +6701,7 @@
     "tom-mccartin": {
       "by_round": {
         "season-2027-04-12": 1505,
+        "stevens-08-12": 1505,
         "value-by-year-06-12": 1505
       },
       "name": "Tom McCartin",
@@ -5960,6 +6710,7 @@
     "tom-papley": {
       "by_round": {
         "season-2027-04-12": 546,
+        "stevens-08-12": 546,
         "value-by-year-06-12": 546
       },
       "name": "Tom Papley",
@@ -5968,6 +6719,7 @@
     "tom-powell": {
       "by_round": {
         "season-2027-04-12": 1907,
+        "stevens-08-12": 1907,
         "value-by-year-06-12": 1907
       },
       "name": "Tom Powell",
@@ -5976,6 +6728,7 @@
     "tom-sparrow": {
       "by_round": {
         "season-2027-04-12": 1199,
+        "stevens-08-12": 1199,
         "value-by-year-06-12": 1199
       },
       "name": "Tom Sparrow",
@@ -5984,6 +6737,7 @@
     "touk-miller": {
       "by_round": {
         "season-2027-04-12": 2527,
+        "stevens-08-12": 2527,
         "value-by-year-06-12": 2527
       },
       "name": "Touk Miller",
@@ -5992,6 +6746,7 @@
     "trent-rivers": {
       "by_round": {
         "season-2027-04-12": 1557,
+        "stevens-08-12": 1557,
         "value-by-year-06-12": 1557
       },
       "name": "Trent Rivers",
@@ -6000,6 +6755,7 @@
     "tristan-xerri": {
       "by_round": {
         "season-2027-04-12": 7410,
+        "stevens-08-12": 7410,
         "value-by-year-06-12": 7410
       },
       "name": "Tristan Xerri",
@@ -6008,6 +6764,7 @@
     "ty-gallop": {
       "by_round": {
         "season-2027-04-12": 1180,
+        "stevens-08-12": 1180,
         "value-by-year-06-12": 1180
       },
       "name": "Ty Gallop",
@@ -6016,6 +6773,7 @@
     "tyan-prindable": {
       "by_round": {
         "season-2027-04-12": 355,
+        "stevens-08-12": 355,
         "value-by-year-06-12": 355
       },
       "name": "Tyan Prindable",
@@ -6024,6 +6782,7 @@
     "tylah-williams": {
       "by_round": {
         "season-2027-04-12": 195,
+        "stevens-08-12": 195,
         "value-by-year-06-12": 195
       },
       "name": "Tylah Williams",
@@ -6032,6 +6791,7 @@
     "tylar-young": {
       "by_round": {
         "season-2027-04-12": 362,
+        "stevens-08-12": 362,
         "value-by-year-06-12": 362
       },
       "name": "Tylar Young",
@@ -6040,6 +6800,7 @@
     "tyler-sellers": {
       "by_round": {
         "season-2027-04-12": 71,
+        "stevens-08-12": 71,
         "value-by-year-06-12": 71
       },
       "name": "Tyler Sellers",
@@ -6048,6 +6809,7 @@
     "tyrell-dewar": {
       "by_round": {
         "season-2027-04-12": 102,
+        "stevens-08-12": 102,
         "value-by-year-06-12": 102
       },
       "name": "Tyrell Dewar",
@@ -6056,6 +6818,7 @@
     "tyson-bradley": {
       "by_round": {
         "season-2027-04-12": 657,
+        "stevens-08-12": 657,
         "value-by-year-06-12": 657
       },
       "name": "Tyson Bradley",
@@ -6064,6 +6827,7 @@
     "vigo-visentini": {
       "by_round": {
         "season-2027-04-12": 273,
+        "stevens-08-12": 273,
         "value-by-year-06-12": 273
       },
       "name": "Vigo Visentini",
@@ -6072,6 +6836,7 @@
     "wade-derksen": {
       "by_round": {
         "season-2027-04-12": 224,
+        "stevens-08-12": 224,
         "value-by-year-06-12": 224
       },
       "name": "Wade Derksen",
@@ -6080,6 +6845,7 @@
     "wayne-milera": {
       "by_round": {
         "season-2027-04-12": 1704,
+        "stevens-08-12": 1704,
         "value-by-year-06-12": 1704
       },
       "name": "Wayne Milera",
@@ -6088,6 +6854,7 @@
     "wil-antrobus": {
       "by_round": {
         "season-2027-04-12": 564,
+        "stevens-08-12": 564,
         "value-by-year-06-12": 564
       },
       "name": "Wil Antrobus",
@@ -6096,6 +6863,7 @@
     "wil-dawson": {
       "by_round": {
         "season-2027-04-12": 396,
+        "stevens-08-12": 396,
         "value-by-year-06-12": 396
       },
       "name": "Wil Dawson",
@@ -6104,6 +6872,7 @@
     "wil-malady": {
       "by_round": {
         "season-2027-04-12": 634,
+        "stevens-08-12": 634,
         "value-by-year-06-12": 634
       },
       "name": "Wil Malady",
@@ -6112,6 +6881,7 @@
     "wil-parker": {
       "by_round": {
         "season-2027-04-12": 67,
+        "stevens-08-12": 67,
         "value-by-year-06-12": 67
       },
       "name": "Wil Parker",
@@ -6120,6 +6890,7 @@
     "wil-powell": {
       "by_round": {
         "season-2027-04-12": 867,
+        "stevens-08-12": 867,
         "value-by-year-06-12": 867
       },
       "name": "Wil Powell",
@@ -6128,6 +6899,7 @@
     "will-ashcroft": {
       "by_round": {
         "season-2027-04-12": 7700,
+        "stevens-08-12": 7700,
         "value-by-year-06-12": 7700
       },
       "name": "Will Ashcroft",
@@ -6136,6 +6908,7 @@
     "will-darcy": {
       "by_round": {
         "season-2027-04-12": 257,
+        "stevens-08-12": 257,
         "value-by-year-06-12": 257
       },
       "name": "Will Darcy",
@@ -6144,6 +6917,7 @@
     "will-day": {
       "by_round": {
         "season-2027-04-12": 1749,
+        "stevens-08-12": 1749,
         "value-by-year-06-12": 1749
       },
       "name": "Will Day",
@@ -6152,6 +6926,7 @@
     "will-edwards": {
       "by_round": {
         "season-2027-04-12": 241,
+        "stevens-08-12": 241,
         "value-by-year-06-12": 241
       },
       "name": "Will Edwards",
@@ -6160,6 +6935,7 @@
     "will-graham": {
       "by_round": {
         "season-2027-04-12": 1356,
+        "stevens-08-12": 1356,
         "value-by-year-06-12": 1356
       },
       "name": "Will Graham",
@@ -6168,6 +6944,7 @@
     "will-green": {
       "by_round": {
         "season-2027-04-12": 724,
+        "stevens-08-12": 724,
         "value-by-year-06-12": 724
       },
       "name": "Will Green",
@@ -6176,6 +6953,7 @@
     "will-hayes-b": {
       "by_round": {
         "season-2027-04-12": 242,
+        "stevens-08-12": 242,
         "value-by-year-06-12": 242
       },
       "name": "Will Hayes",
@@ -6184,6 +6962,7 @@
     "will-hayward": {
       "by_round": {
         "season-2027-04-12": 294,
+        "stevens-08-12": 294,
         "value-by-year-06-12": 294
       },
       "name": "Will Hayward",
@@ -6192,6 +6971,7 @@
     "will-lewis": {
       "by_round": {
         "season-2027-04-12": 106,
+        "stevens-08-12": 106,
         "value-by-year-06-12": 106
       },
       "name": "Will Lewis",
@@ -6200,6 +6980,7 @@
     "will-mclachlan": {
       "by_round": {
         "season-2027-04-12": 105,
+        "stevens-08-12": 105,
         "value-by-year-06-12": 105
       },
       "name": "Will McLachlan",
@@ -6208,6 +6989,7 @@
     "will-setterfield": {
       "by_round": {
         "season-2027-04-12": 1029,
+        "stevens-08-12": 1029,
         "value-by-year-06-12": 1029
       },
       "name": "Will Setterfield",
@@ -6216,6 +6998,7 @@
     "willem-drew": {
       "by_round": {
         "season-2027-04-12": 634,
+        "stevens-08-12": 634,
         "value-by-year-06-12": 634
       },
       "name": "Willem Drew",
@@ -6224,6 +7007,7 @@
     "willem-duursma": {
       "by_round": {
         "season-2027-04-12": 3735,
+        "stevens-08-12": 3735,
         "value-by-year-06-12": 3735
       },
       "name": "Willem Duursma",
@@ -6232,6 +7016,7 @@
     "william-mccabe": {
       "by_round": {
         "season-2027-04-12": 352,
+        "stevens-08-12": 352,
         "value-by-year-06-12": 352
       },
       "name": "William McCabe",
@@ -6240,6 +7025,7 @@
     "xavier-bamert": {
       "by_round": {
         "season-2027-04-12": 423,
+        "stevens-08-12": 423,
         "value-by-year-06-12": 423
       },
       "name": "Xavier Bamert",
@@ -6248,6 +7034,7 @@
     "xavier-duursma": {
       "by_round": {
         "season-2027-04-12": 251,
+        "stevens-08-12": 251,
         "value-by-year-06-12": 251
       },
       "name": "Xavier Duursma",
@@ -6256,6 +7043,7 @@
     "xavier-ladbrook": {
       "by_round": {
         "season-2027-04-12": 461,
+        "stevens-08-12": 461,
         "value-by-year-06-12": 461
       },
       "name": "Xavier Ladbrook",
@@ -6264,6 +7052,7 @@
     "xavier-lindsay": {
       "by_round": {
         "season-2027-04-12": 1439,
+        "stevens-08-12": 1439,
         "value-by-year-06-12": 1439
       },
       "name": "Xavier Lindsay",
@@ -6272,6 +7061,7 @@
     "xavier-o-halloran": {
       "by_round": {
         "season-2027-04-12": 48,
+        "stevens-08-12": 48,
         "value-by-year-06-12": 48
       },
       "name": "Xavier O'Halloran",
@@ -6280,6 +7070,7 @@
     "xavier-taylor": {
       "by_round": {
         "season-2027-04-12": 854,
+        "stevens-08-12": 854,
         "value-by-year-06-12": 854
       },
       "name": "Xavier Taylor",
@@ -6288,6 +7079,7 @@
     "zac-bailey": {
       "by_round": {
         "season-2027-04-12": 3379,
+        "stevens-08-12": 3379,
         "value-by-year-06-12": 3379
       },
       "name": "Zac Bailey",
@@ -6296,6 +7088,7 @@
     "zac-banch": {
       "by_round": {
         "season-2027-04-12": 108,
+        "stevens-08-12": 108,
         "value-by-year-06-12": 108
       },
       "name": "Zac Banch",
@@ -6304,6 +7097,7 @@
     "zac-mccarthy": {
       "by_round": {
         "season-2027-04-12": 149,
+        "stevens-08-12": 149,
         "value-by-year-06-12": 149
       },
       "name": "Zac McCarthy",
@@ -6312,6 +7106,7 @@
     "zac-taylor": {
       "by_round": {
         "season-2027-04-12": 266,
+        "stevens-08-12": 266,
         "value-by-year-06-12": 266
       },
       "name": "Zac Taylor",
@@ -6320,6 +7115,7 @@
     "zach-guthrie": {
       "by_round": {
         "season-2027-04-12": 366,
+        "stevens-08-12": 366,
         "value-by-year-06-12": 366
       },
       "name": "Zach Guthrie",
@@ -6328,6 +7124,7 @@
     "zach-reid": {
       "by_round": {
         "season-2027-04-12": 1365,
+        "stevens-08-12": 1365,
         "value-by-year-06-12": 1365
       },
       "name": "Zach Reid",
@@ -6336,6 +7133,7 @@
     "zach-stevens": {
       "by_round": {
         "season-2027-04-12": 184,
+        "stevens-08-12": 184,
         "value-by-year-06-12": 184
       },
       "name": "Zach Stevens",
@@ -6344,6 +7142,7 @@
     "zachary-merrett": {
       "by_round": {
         "season-2027-04-12": 2526,
+        "stevens-08-12": 2526,
         "value-by-year-06-12": 2526
       },
       "name": "Zachary Merrett",
@@ -6352,6 +7151,7 @@
     "zak-butters": {
       "by_round": {
         "season-2027-04-12": 6698,
+        "stevens-08-12": 6697,
         "value-by-year-06-12": 6698
       },
       "name": "Zak Butters",
@@ -6360,6 +7160,7 @@
     "zak-evans": {
       "by_round": {
         "season-2027-04-12": 113,
+        "stevens-08-12": 113,
         "value-by-year-06-12": 113
       },
       "name": "Zak Evans",
@@ -6368,6 +7169,7 @@
     "zak-johnson": {
       "by_round": {
         "season-2027-04-12": 419,
+        "stevens-08-12": 419,
         "value-by-year-06-12": 419
       },
       "name": "Zak Johnson",
@@ -6376,6 +7178,7 @@
     "zane-duursma": {
       "by_round": {
         "season-2027-04-12": 439,
+        "stevens-08-12": 439,
         "value-by-year-06-12": 439
       },
       "name": "Zane Duursma",
@@ -6384,6 +7187,7 @@
     "zane-peucker": {
       "by_round": {
         "season-2027-04-12": 323,
+        "stevens-08-12": 323,
         "value-by-year-06-12": 323
       },
       "name": "Zane Peucker",
@@ -6392,6 +7196,7 @@
     "zane-zakostelsky": {
       "by_round": {
         "season-2027-04-12": 245,
+        "stevens-08-12": 245,
         "value-by-year-06-12": 245
       },
       "name": "Zane Zakostelsky",
@@ -6400,6 +7205,7 @@
     "zeke-uwland": {
       "by_round": {
         "season-2027-04-12": 1939,
+        "stevens-08-12": 1939,
         "value-by-year-06-12": 1939
       },
       "name": "Zeke Uwland",

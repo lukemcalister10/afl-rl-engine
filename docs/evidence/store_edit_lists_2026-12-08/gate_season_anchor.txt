@@ -1,0 +1,16 @@
+$ python3 session_2026-07-21/final_integration/tests/season_anchor_check.py
+
+=== SEASON-STATE ANCHORS (fixed R14 historical + current round from the manifest) ===
+  PASS R14 anchor: calendar_progress == 0.58 (derived from the fixed historical store) -- 0.58
+  PASS R14 anchor: exposure_pace == 0.545 from the exact anchor store 968de0c7 @ 93bd01af (305 durable, median 12, 12/22) -- 0.545 968de0c7
+  PASS current round: manifest, season_state and contract all stamp round 0 -- expected_boot=0 season_state=0 contract=0
+  PASS current round R0: re-deriving from the live store reproduces the stamped calendar_progress -- derived 0.0 vs stamped 0.0
+  PASS current round R0: re-deriving from the live store reproduces the stamped exposure_pace -- derived 0.0 vs stamped 0.0
+  PASS current round R0: the stamp names the LIVE store (d6eceb22), so the derivation is not from a stale one -- stamped d6eceb22 vs live d6eceb22
+  PASS current round R0: the release contract carries the same derived pair -- contract 0.0/0.0
+  PASS current round R0: the derivation POLICY is the one the artifacts were stamped under -- 39938f68732d
+  PASS current round R0: calendar_progress and exposure_pace are DISTINCT concepts, separately derived (both 0 at round 0, before any round) -- 0.0 vs 0.0
+
+RESULT: 9/9 PASS  (R14 anchor 0.58/0.545 fixed; current round R0 -> calendar 0.0 / exposure 0.0, both re-derived not typed)
+
+[exit 0]
