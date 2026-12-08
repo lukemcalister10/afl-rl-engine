@@ -6,6 +6,9 @@ is trialling with the bulldogs in real AFL. So treat him like Stone and Perez pl
 Treat him like Perez/Stone/Lorenz." and "Process all the changes that aside."
 
 ## The edits
+The three AFFL-side changes are couriered from the sheet by `ui/tools/ownership_store_apply.py` (store a272e1df ->
+8e5962e5, board unmoved), committed before this act. This act is Stevens' delisting only.
+
 - archie-van-dyk: affl_team Geelong Cats -> Fremantle Dockers.
 - kane-johnston: affl_team Adelaide Crows -> Brisbane Lions.
 - will-lorenz: affl_team Free Agents -> Port Adelaide Power (stays retired from the AFL, `_last_listed` 2026, as Stone

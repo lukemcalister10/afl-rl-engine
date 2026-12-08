@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "act_kind": "store-edit",
- "act": "AFFL LIST CORRECTIONS: Van Dyk to Fremantle, Kane Johnston to Brisbane, Will Lorenz to Port Adelaide (off the AFL list, as Stone and Perez), George Stevens delisted (retired, _last_listed 2026; AFFL Geelong). Stevens leaves the active board.",
+ "act": "STEVENS DELISTED: George Stevens (delisted by Geelong; AFFL Geelong Cats, unchanged) is retired with _last_listed 2026, as Stone, Perez and Lorenz. He leaves the active board. (The same day's ownership corrections - Van Dyk, Johnston, Lorenz - were couriered first by ownership_store_apply, board unmoved.)",
  "date": "2026-12-08",
  "owner_word": "Owner, 2026-12-08: \"Van Dyk was drafted to Fremantle. Kane Johnston was drafted to Brisbane on AFFL, should not be on Adelaide. Harley Barker should be at Geelong. Fred Rodriguez should be at West Coast. Lorenz is at Port now, as he is trialling with the bulldogs in real AFL. So treat him like Stone and Perez please. Stevens is at Geelong on AFFL. Treat him like Perez/Stone/Lorenz\" and \"Process all the changes that aside.\"",
  "authority": "owner word on this act",
@@ -14,24 +14,6 @@
  },
  "edit": {
   "store": [
-   {
-    "key": "archie-van-dyk",
-    "field": "affl_team",
-    "old": "Geelong Cats",
-    "new": "Fremantle Dockers"
-   },
-   {
-    "key": "kane-johnston",
-    "field": "affl_team",
-    "old": "Adelaide Crows",
-    "new": "Brisbane Lions"
-   },
-   {
-    "key": "will-lorenz",
-    "field": "affl_team",
-    "old": "Free Agents",
-    "new": "Port Adelaide Power"
-   },
    {
     "key": "george-stevens",
     "field": "_retired",
@@ -63,8 +45,8 @@
   ]
  },
  "column": {
-  "id": "lists-08-12",
-  "label": "08/12 AFFL list corrections; Stevens delisted (owner word)",
+  "id": "stevens-08-12",
+  "label": "08/12 George Stevens delisted (owner word)",
   "after_round": 0
  },
  "lineage": {
