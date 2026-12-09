@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "act_type": "store-edit",
+  "act": "LEARY REMOVED: Brandon Leary (speculative AFFL pick, forcibly delisted; owner: he 'never existed') is retired and leaves the active board.",
+  "date": "2026-12-09",
+  "base_commit": "eeb1dcf6852af9fadb40b66c628d976a130439fe",
+  "owner_word": "Owner, 2026-12-09: \"Corey Wagner, Brandon Leary and George Stevens have been forcibly delisted. For Leary and Stevens, that means they are not AFFL or AFL listed, so can be deactivated from the store. Leary 'never existed'\"",
+  "activation": {
+    "day0_rebase": {
+      "state": "off",
+      "_doc": "off by default; the M1b ruling \u2014 automation never re-bases itself green"
+    }
+  },
+  "claims": [
+    {
+      "kind": "file_md5",
+      "path": "data/rl_build/rl_app_data.json",
+      "value": "0d8bc6f600822cf43d99247e7d241152",
+      "label": "the published board of record"
+    },
+    {
+      "kind": "file_md5",
+      "path": "engine/rl_after/rl_model_data.json",
+      "value": "1ea90f4fe9e34c517b3de44f125913bd",
+      "label": "the store"
+    },
+    {
+      "kind": "json_field",
+      "path": "data/expected_boot.json",
+      "field": "board",
+      "value": "0d8bc6f600822cf43d99247e7d241152",
+      "label": "expected_boot.board"
+    },
+    {
+      "kind": "json_field",
+      "path": "data/expected_boot.json",
+      "field": "engine_head",
+      "value": "0229b4bd26ade1cae3e6ecb0cf55b815",
+      "label": "expected_boot.engine_head"
+    },
+    {
+      "kind": "json_field",
+      "path": "data/expected_boot.json",
+      "field": "as_of_round",
+      "value": 0,
+      "label": "the round, HELD by a store edit"
+    },
+    {
+      "kind": "json_field",
+      "path": "data/release_contract.json",
+      "field": "contract_sha256",
+      "value": "7c16131477194fe3f9fc8a88816732bfc6336f709d520769fd8e1be5109e47a2",
+      "label": "the release seal"
+    },
+    {
+      "kind": "board_count",
+      "path": "data/rl_build/rl_app_data.json",
+      "section": "active",
+      "metric": "rows",
+      "value": 796,
+      "label": "board rows"
+    },
+    {
+      "kind": "gate",
+      "name": "release_manifest_check",
+      "argv": [
+        "python3",
+        "release_manifest_check.py"
+      ],
+      "expect": "PASS",
+      "label": "release_manifest_check",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "release_contract_check",
+      "argv": [
+        "python3",
+        "release_contract.py",
+        "check"
+      ],
+      "expect": "PASS",
+      "label": "release_contract_check",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "acceptance_runner",
+      "argv": [
+        "python3",
+        "-m",
+        "acceptance.runner",
+        "--profile",
+        "in-transaction",
+        "--evidence",
+        "/home/user/afl-rl-engine/docs/evidence/store_edit_leary_2026-12-09/gate_acceptance_runner_evidence"
+      ],
+      "expect": "PASS",
+      "label": "acceptance_runner",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "movers_transition",
+      "argv": [
+        "python3",
+        "engine/rl_after/ingestion/test_movers_transition.py"
+      ],
+      "expect": "PASS",
+      "label": "movers_transition",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "finals_report",
+      "argv": [
+        "python3",
+        "engine/rl_after/ingestion/test_finals_report.py"
+      ],
+      "expect": "PASS",
+      "label": "finals_report",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "board_invariants",
+      "argv": [
+        "python3",
+        "session_2026-07-21/final_integration/tools/invariant_proof.py"
+      ],
+      "expect": "PASS",
+      "label": "board_invariants",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "movers_ui",
+      "argv": [
+        "node",
+        "ui/tests/movers.test.js"
+      ],
+      "expect": "PASS",
+      "label": "movers_ui",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "ui_222_items",
+      "argv": [
+        "node",
+        "ui/tests/ui_222_items.test.mjs"
+      ],
+      "expect": "PASS",
+      "label": "ui_222_items",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "ui_defects_2026_08_21",
+      "argv": [
+        "node",
+        "ui/tests/ui_defects_2026-08-21.test.js"
+      ],
+      "expect": "PASS",
+      "label": "ui_defects_2026_08_21",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "universe",
+      "argv": [
+        "node",
+        "ui/tests/universe.test.js"
+      ],
+      "expect": "PASS",
+      "label": "universe",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "draftday",
+      "argv": [
+        "node",
+        "ui/tests/draftday.test.js"
+      ],
+      "expect": "PASS",
+      "label": "draftday",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "pickvalue",
+      "argv": [
+        "node",
+        "ui/tests/pickvalue.test.js"
+      ],
+      "expect": "PASS",
+      "label": "pickvalue",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "release_seam",
+      "argv": [
+        "node",
+        "ui/tests/release_seam.test.js"
+      ],
+      "expect": "PASS",
+      "label": "release_seam",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "adoption_gate",
+      "argv": [
+        "node",
+        "ui/tests/adoption_gate.test.js"
+      ],
+      "expect": "PASS",
+      "label": "adoption_gate",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "club_totals_parity",
+      "argv": [
+        "node",
+        "ui/tests/club_totals_parity.test.js"
+      ],
+      "expect": "PASS",
+      "label": "club_totals_parity",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "counting_rule",
+      "argv": [
+        "node",
+        "ui/tests/counting_rule.test.js"
+      ],
+      "expect": "PASS",
+      "label": "counting_rule",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "ownership_sidecar",
+      "argv": [
+        "node",
+        "ui/tests/ownership_sidecar.test.js"
+      ],
+      "expect": "PASS",
+      "label": "ownership_sidecar",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "ownership_single_source",
+      "argv": [
+        "node",
+        "ui/tests/ownership_single_source.test.js"
+      ],
+      "expect": "PASS",
+      "label": "ownership_single_source",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "responsive_layout",
+      "argv": [
+        "node",
+        "ui/tests/responsive_layout.test.mjs"
+      ],
+      "expect": "PASS",
+      "label": "responsive_layout",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "extract_seam",
+      "argv": [
+        "python3",
+        "ui/tests/extract_seam.test.py"
+      ],
+      "expect": "PASS",
+      "label": "extract_seam",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "club_curve_provenance",
+      "argv": [
+        "python3",
+        "ui/tests/club_curve_provenance.test.py"
+      ],
+      "expect": "PASS",
+      "label": "club_curve_provenance",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "season_progress",
+      "argv": [
+        "python3",
+        "session_2026-07-21/final_integration/tests/season_progress_test.py"
+      ],
+      "expect": "PASS",
+      "label": "season_progress",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "season_state_fenced",
+      "argv": [
+        "python3",
+        "session_2026-07-21/final_integration/tests/season_state_fenced_test.py"
+      ],
+      "expect": "PASS",
+      "label": "season_state_fenced",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "club_valuation_current",
+      "argv": [
+        "python3",
+        "ui/tests/test_club_valuation_current.py"
+      ],
+      "expect": "PASS",
+      "label": "club_valuation_current",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "ownership_store_apply",
+      "argv": [
+        "python3",
+        "ui/tests/ownership_store_apply.test.py"
+      ],
+      "expect": "PASS",
+      "label": "ownership_store_apply",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "season_anchor",
+      "argv": [
+        "python3",
+        "session_2026-07-21/final_integration/tests/season_anchor_check.py"
+      ],
+      "expect": "PASS",
+      "label": "season_anchor",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "bundle_equality",
+      "argv": [
+        "python3",
+        "tools/probe_bundle_equality.py"
+      ],
+      "expect": "PASS",
+      "label": "bundle_equality",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "weekly_updater",
+      "argv": [
+        "python3",
+        "engine/rl_after/ingestion/test_weekly_updater.py"
+      ],
+      "expect": "PASS",
+      "label": "weekly_updater",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "gate",
+      "name": "catchup_preflight",
+      "argv": [
+        "python3",
+        "engine/rl_after/ingestion/test_catchup_preflight.py"
+      ],
+      "expect": "PASS",
+      "label": "catchup_preflight",
+      "timeout_s": 1800
+    },
+    {
+      "kind": "unmoved",
+      "path": "data/sheet_pins.json",
+      "value": "226b73ff64e6a6967103bfee788848a0",
+      "label": "BYTE-UNMOVED by this store-edit"
+    }
+  ],
+  "_restore_point": {
+    "data/expected_boot.json": "3eec3c3e5675d0b187a42ce7545325d7",
+    "data/release_contract.json": "2cba2bdb5d23405a970d694c06c64f9f",
+    "data/release_lineage.json": "22651cb54fd54319cd0fbe415284621d",
+    "data/rl_build/rl_app_data.json": "ea0320235038fdb09a65ad199673116f",
+    "data/rl_build/rl_app_data.json.srcmd5": "94d4eeafb996284239f0fa8e766b2cc9",
+    "data/season_state.json": "f36a091601a8654b4198b59e2e4314df",
+    "data/sheet_pins.json": "226b73ff64e6a6967103bfee788848a0",
+    "docs/STATE.md": "3bca7bf5c4375e18c03f045fe454c64e",
+    "engine/rl_after/ingestion/pos_rank_history.json": "6174d98b41e2e87fe1114b59d3da8682",
+    "engine/rl_after/ingestion/rank_history.json": "ca4ec9fb4feb7125f04bd26a0a24ca60",
+    "engine/rl_after/ingestion/value_history.json": "3a4c2feb60beea43e63f9807cc50b69d",
+    "engine/rl_after/rl_app_data.json": "ea0320235038fdb09a65ad199673116f",
+    "engine/rl_after/rl_app_data.json.srcmd5": "94d4eeafb996284239f0fa8e766b2cc9",
+    "engine/rl_after/rl_model_data.json": "797c33416913fcc909b2ce70b679ac1f",
+    "ui/app/positions_data.js": "e511dac1a384745ed4001f21d6c3363c",
+    "ui/data/board_view_public.js": "1ce54d16e1feb1d2f552d84d4e0f5f3b",
+    "ui/data/board_view_working.js": "748bc6f314b775243c8a2a61e38b4b5c",
+    "ui/data/club_valuation.js": "24c14b549b1058d38d0f9d59074f44ca",
+    "ui/data/movers.js": "350c07a4502f47951fd03150d35e5b58",
+    "ui/data/movers_transition.js": "a7e30f7cb16a212d097cd17891a12afc",
+    "ui/data/ownership.js": "292717271c8e739e3219cd319e182ffa",
+    "ui/data_aux/draft_outcomes.js": "9b8f7dbbbc6a0d40cd4231d4bf4c44f6",
+    "ui/data_aux/v0.js": "945c0dcc0c557942d0c2e2e1282cfe9c"
+  },
+  "_step_timings_s": {
+    "preflight": 0.04,
+    "store_edit": 0.12,
+    "build_proofs": 518.82,
+    "pins": 0.01,
+    "lineage": 0.2,
+    "contract": 0.07,
+    "ui": 199.56,
+    "state": 0.13,
+    "gates": 95.86
+  },
+  "_landed_by": "tools/landing (`land edit`), THE EDIT VERB, directive 2026-08-24"
+}

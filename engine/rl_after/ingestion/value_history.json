@@ -26,12 +26,22 @@
       "label": "08/12 George Stevens delisted (owner word)",
       "registered_at": "2026-12-08",
       "seq": 2
+    },
+    {
+      "after_round": 0,
+      "board": "0d8bc6f600822cf43d99247e7d241152",
+      "id": "leary-09-12",
+      "kind": "out_of_round",
+      "label": "09/12 Brandon Leary removed (owner word)",
+      "registered_at": "2026-12-09",
+      "seq": 3
     }
   ],
   "kind": "weekly_value_history",
   "players": {
     "aaron-cadman": {
       "by_round": {
+        "leary-09-12": 2276,
         "season-2027-04-12": 2277,
         "stevens-08-12": 2277,
         "value-by-year-06-12": 2277
@@ -41,6 +51,7 @@
     },
     "aaron-naughton": {
       "by_round": {
+        "leary-09-12": 1584,
         "season-2027-04-12": 1586,
         "stevens-08-12": 1585,
         "value-by-year-06-12": 1586
@@ -50,6 +61,7 @@
     },
     "adam-cerra": {
       "by_round": {
+        "leary-09-12": 1245,
         "season-2027-04-12": 1245,
         "stevens-08-12": 1245,
         "value-by-year-06-12": 1245
@@ -59,6 +71,7 @@
     },
     "adam-sweid": {
       "by_round": {
+        "leary-09-12": 250,
         "season-2027-04-12": 250,
         "stevens-08-12": 250,
         "value-by-year-06-12": 250
@@ -68,6 +81,7 @@
     },
     "aidan-corr": {
       "by_round": {
+        "leary-09-12": 16,
         "season-2027-04-12": 16,
         "stevens-08-12": 16,
         "value-by-year-06-12": 16
@@ -77,6 +91,7 @@
     },
     "aidan-mccartney": {
       "by_round": {
+        "leary-09-12": 215,
         "season-2027-04-12": 215,
         "stevens-08-12": 215,
         "value-by-year-06-12": 215
@@ -86,6 +101,7 @@
     },
     "aidan-schubert": {
       "by_round": {
+        "leary-09-12": 527,
         "season-2027-04-12": 527,
         "stevens-08-12": 527,
         "value-by-year-06-12": 527
@@ -95,6 +111,7 @@
     },
     "aiden-riddle": {
       "by_round": {
+        "leary-09-12": 260,
         "season-2027-04-12": 260,
         "stevens-08-12": 260,
         "value-by-year-06-12": 260
@@ -104,6 +121,7 @@
     },
     "albert-macgowan": {
       "by_round": {
+        "leary-09-12": 212,
         "season-2027-04-12": 212,
         "stevens-08-12": 212,
         "value-by-year-06-12": 212
@@ -113,6 +131,7 @@
     },
     "alex-davies": {
       "by_round": {
+        "leary-09-12": 429,
         "season-2027-04-12": 429,
         "stevens-08-12": 429,
         "value-by-year-06-12": 429
@@ -122,6 +141,7 @@
     },
     "alex-dodson": {
       "by_round": {
+        "leary-09-12": 144,
         "season-2027-04-12": 144,
         "stevens-08-12": 144,
         "value-by-year-06-12": 144
@@ -131,6 +151,7 @@
     },
     "alex-mirkov": {
       "by_round": {
+        "leary-09-12": 80,
         "season-2027-04-12": 80,
         "stevens-08-12": 80,
         "value-by-year-06-12": 80
@@ -140,6 +161,7 @@
     },
     "alex-neal-bullen": {
       "by_round": {
+        "leary-09-12": 419,
         "season-2027-04-12": 419,
         "stevens-08-12": 419,
         "value-by-year-06-12": 419
@@ -149,6 +171,7 @@
     },
     "alex-pearce": {
       "by_round": {
+        "leary-09-12": 15,
         "season-2027-04-12": 15,
         "stevens-08-12": 15,
         "value-by-year-06-12": 15
@@ -158,6 +181,7 @@
     },
     "alex-van-wyk": {
       "by_round": {
+        "leary-09-12": 423,
         "season-2027-04-12": 423,
         "stevens-08-12": 423,
         "value-by-year-06-12": 423
@@ -167,6 +191,7 @@
     },
     "aliir-aliir": {
       "by_round": {
+        "leary-09-12": 832,
         "season-2027-04-12": 833,
         "stevens-08-12": 833,
         "value-by-year-06-12": 833
@@ -176,6 +201,7 @@
     },
     "alix-tauru": {
       "by_round": {
+        "leary-09-12": 702,
         "season-2027-04-12": 703,
         "stevens-08-12": 703,
         "value-by-year-06-12": 703
@@ -185,6 +211,7 @@
     },
     "andrew-brayshaw": {
       "by_round": {
+        "leary-09-12": 2856,
         "season-2027-04-12": 2857,
         "stevens-08-12": 2857,
         "value-by-year-06-12": 2857
@@ -194,6 +221,7 @@
     },
     "andrew-mcgrath": {
       "by_round": {
+        "leary-09-12": 1163,
         "season-2027-04-12": 1163,
         "stevens-08-12": 1163,
         "value-by-year-06-12": 1163
@@ -203,6 +231,7 @@
     },
     "andrio-sousa": {
       "by_round": {
+        "leary-09-12": 355,
         "season-2027-04-12": 355,
         "stevens-08-12": 355,
         "value-by-year-06-12": 355
@@ -212,6 +241,7 @@
     },
     "angus-anderson": {
       "by_round": {
+        "leary-09-12": 277,
         "season-2027-04-12": 277,
         "stevens-08-12": 277,
         "value-by-year-06-12": 277
@@ -221,6 +251,7 @@
     },
     "angus-clarke": {
       "by_round": {
+        "leary-09-12": 622,
         "season-2027-04-12": 622,
         "stevens-08-12": 622,
         "value-by-year-06-12": 622
@@ -230,6 +261,7 @@
     },
     "angus-hastie": {
       "by_round": {
+        "leary-09-12": 194,
         "season-2027-04-12": 194,
         "stevens-08-12": 194,
         "value-by-year-06-12": 194
@@ -239,6 +271,7 @@
     },
     "angus-sheldrick": {
       "by_round": {
+        "leary-09-12": 752,
         "season-2027-04-12": 752,
         "stevens-08-12": 752,
         "value-by-year-06-12": 752
@@ -248,6 +281,7 @@
     },
     "angus-white": {
       "by_round": {
+        "leary-09-12": 357,
         "season-2027-04-12": 357,
         "stevens-08-12": 357,
         "value-by-year-06-12": 357
@@ -257,6 +291,7 @@
     },
     "anthony-caminiti": {
       "by_round": {
+        "leary-09-12": 888,
         "season-2027-04-12": 888,
         "stevens-08-12": 888,
         "value-by-year-06-12": 888
@@ -266,6 +301,7 @@
     },
     "anthony-long-1": {
       "by_round": {
+        "leary-09-12": 264,
         "season-2027-04-12": 264,
         "stevens-08-12": 264,
         "value-by-year-06-12": 264
@@ -275,6 +311,7 @@
     },
     "archer-day-wicks": {
       "by_round": {
+        "leary-09-12": 375,
         "season-2027-04-12": 375,
         "stevens-08-12": 375,
         "value-by-year-06-12": 375
@@ -284,6 +321,7 @@
     },
     "archer-reid": {
       "by_round": {
+        "leary-09-12": 421,
         "season-2027-04-12": 421,
         "stevens-08-12": 421,
         "value-by-year-06-12": 421
@@ -293,6 +331,7 @@
     },
     "archie-elliott": {
       "by_round": {
+        "leary-09-12": 616,
         "season-2027-04-12": 616,
         "stevens-08-12": 616,
         "value-by-year-06-12": 616
@@ -302,6 +341,7 @@
     },
     "archie-ludowyke": {
       "by_round": {
+        "leary-09-12": 223,
         "season-2027-04-12": 223,
         "stevens-08-12": 223,
         "value-by-year-06-12": 223
@@ -311,6 +351,7 @@
     },
     "archie-may": {
       "by_round": {
+        "leary-09-12": 391,
         "season-2027-04-12": 391,
         "stevens-08-12": 391,
         "value-by-year-06-12": 391
@@ -320,6 +361,7 @@
     },
     "archie-perkins": {
       "by_round": {
+        "leary-09-12": 288,
         "season-2027-04-12": 288,
         "stevens-08-12": 288,
         "value-by-year-06-12": 288
@@ -329,6 +371,7 @@
     },
     "archie-roberts": {
       "by_round": {
+        "leary-09-12": 4028,
         "season-2027-04-12": 4030,
         "stevens-08-12": 4029,
         "value-by-year-06-12": 4030
@@ -338,6 +381,7 @@
     },
     "archie-spencer": {
       "by_round": {
+        "leary-09-12": 455,
         "season-2027-04-12": 455,
         "stevens-08-12": 455,
         "value-by-year-06-12": 455
@@ -347,6 +391,7 @@
     },
     "archie-van-dyk": {
       "by_round": {
+        "leary-09-12": 814,
         "season-2027-04-12": 814,
         "stevens-08-12": 814,
         "value-by-year-06-12": 814
@@ -356,6 +401,7 @@
     },
     "arki-butler": {
       "by_round": {
+        "leary-09-12": 1923,
         "season-2027-04-12": 1923,
         "stevens-08-12": 1923,
         "value-by-year-06-12": 1923
@@ -365,6 +411,7 @@
     },
     "arthur-jones": {
       "by_round": {
+        "leary-09-12": 308,
         "season-2027-04-12": 308,
         "stevens-08-12": 308,
         "value-by-year-06-12": 308
@@ -374,6 +421,7 @@
     },
     "ashton-moir": {
       "by_round": {
+        "leary-09-12": 239,
         "season-2027-04-12": 239,
         "stevens-08-12": 239,
         "value-by-year-06-12": 239
@@ -383,6 +431,7 @@
     },
     "avery-thomas": {
       "by_round": {
+        "leary-09-12": 250,
         "season-2027-04-12": 250,
         "stevens-08-12": 250,
         "value-by-year-06-12": 250
@@ -392,6 +441,7 @@
     },
     "bailey-banfield": {
       "by_round": {
+        "leary-09-12": 14,
         "season-2027-04-12": 14,
         "stevens-08-12": 14,
         "value-by-year-06-12": 14
@@ -401,6 +451,7 @@
     },
     "bailey-dale": {
       "by_round": {
+        "leary-09-12": 1954,
         "season-2027-04-12": 1955,
         "stevens-08-12": 1955,
         "value-by-year-06-12": 1955
@@ -410,6 +461,7 @@
     },
     "bailey-humphrey": {
       "by_round": {
+        "leary-09-12": 2520,
         "season-2027-04-12": 2521,
         "stevens-08-12": 2521,
         "value-by-year-06-12": 2521
@@ -419,6 +471,7 @@
     },
     "bailey-laurie": {
       "by_round": {
+        "leary-09-12": 116,
         "season-2027-04-12": 116,
         "stevens-08-12": 116,
         "value-by-year-06-12": 116
@@ -428,6 +481,7 @@
     },
     "bailey-macdonald": {
       "by_round": {
+        "leary-09-12": 130,
         "season-2027-04-12": 130,
         "stevens-08-12": 130,
         "value-by-year-06-12": 130
@@ -437,6 +491,7 @@
     },
     "bailey-smith": {
       "by_round": {
+        "leary-09-12": 6309,
         "season-2027-04-12": 6311,
         "stevens-08-12": 6311,
         "value-by-year-06-12": 6311
@@ -446,6 +501,7 @@
     },
     "bailey-williams-wb": {
       "by_round": {
+        "leary-09-12": 661,
         "season-2027-04-12": 661,
         "stevens-08-12": 661,
         "value-by-year-06-12": 661
@@ -455,6 +511,7 @@
     },
     "bailey-williams-wc": {
       "by_round": {
+        "leary-09-12": 2209,
         "season-2027-04-12": 2210,
         "stevens-08-12": 2210,
         "value-by-year-06-12": 2210
@@ -464,6 +521,7 @@
     },
     "balyn-o-brien": {
       "by_round": {
+        "leary-09-12": 259,
         "season-2027-04-12": 259,
         "stevens-08-12": 259,
         "value-by-year-06-12": 259
@@ -473,6 +531,7 @@
     },
     "bayley-fritsch": {
       "by_round": {
+        "leary-09-12": 276,
         "season-2027-04-12": 276,
         "stevens-08-12": 276,
         "value-by-year-06-12": 276
@@ -482,6 +541,7 @@
     },
     "beau-addinsall": {
       "by_round": {
+        "leary-09-12": 1276,
         "season-2027-04-12": 1276,
         "stevens-08-12": 1276,
         "value-by-year-06-12": 1276
@@ -491,6 +551,7 @@
     },
     "beau-mccreery": {
       "by_round": {
+        "leary-09-12": 239,
         "season-2027-04-12": 239,
         "stevens-08-12": 239,
         "value-by-year-06-12": 239
@@ -500,6 +561,7 @@
     },
     "ben-ainsworth": {
       "by_round": {
+        "leary-09-12": 403,
         "season-2027-04-12": 403,
         "stevens-08-12": 403,
         "value-by-year-06-12": 403
@@ -509,6 +571,7 @@
     },
     "ben-forster": {
       "by_round": {
+        "leary-09-12": 350,
         "season-2027-04-12": 350,
         "stevens-08-12": 350,
         "value-by-year-06-12": 350
@@ -518,6 +581,7 @@
     },
     "ben-jepson": {
       "by_round": {
+        "leary-09-12": 64,
         "season-2027-04-12": 64,
         "stevens-08-12": 64,
         "value-by-year-06-12": 64
@@ -527,6 +591,7 @@
     },
     "ben-keays": {
       "by_round": {
+        "leary-09-12": 390,
         "season-2027-04-12": 390,
         "stevens-08-12": 390,
         "value-by-year-06-12": 390
@@ -536,6 +601,7 @@
     },
     "ben-king": {
       "by_round": {
+        "leary-09-12": 254,
         "season-2027-04-12": 254,
         "stevens-08-12": 254,
         "value-by-year-06-12": 254
@@ -545,6 +611,7 @@
     },
     "ben-long": {
       "by_round": {
+        "leary-09-12": 16,
         "season-2027-04-12": 16,
         "stevens-08-12": 16,
         "value-by-year-06-12": 16
@@ -554,6 +621,7 @@
     },
     "ben-mckay": {
       "by_round": {
+        "leary-09-12": 40,
         "season-2027-04-12": 40,
         "stevens-08-12": 40,
         "value-by-year-06-12": 40
@@ -563,6 +631,7 @@
     },
     "ben-miller": {
       "by_round": {
+        "leary-09-12": 1089,
         "season-2027-04-12": 1089,
         "stevens-08-12": 1089,
         "value-by-year-06-12": 1089
@@ -572,6 +641,7 @@
     },
     "ben-murphy": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -581,6 +651,7 @@
     },
     "benji-van-rooyen": {
       "by_round": {
+        "leary-09-12": 1057,
         "season-2027-04-12": 1057,
         "stevens-08-12": 1057,
         "value-by-year-06-12": 1057
@@ -590,6 +661,7 @@
     },
     "billy-cootee": {
       "by_round": {
+        "leary-09-12": 204,
         "season-2027-04-12": 204,
         "stevens-08-12": 204,
         "value-by-year-06-12": 204
@@ -599,6 +671,7 @@
     },
     "billy-dowling": {
       "by_round": {
+        "leary-09-12": 170,
         "season-2027-04-12": 170,
         "stevens-08-12": 170,
         "value-by-year-06-12": 170
@@ -608,6 +681,7 @@
     },
     "billy-frampton": {
       "by_round": {
+        "leary-09-12": 67,
         "season-2027-04-12": 67,
         "stevens-08-12": 67,
         "value-by-year-06-12": 67
@@ -617,6 +691,7 @@
     },
     "billy-wigmore": {
       "by_round": {
+        "leary-09-12": 0,
         "season-2027-04-12": 0,
         "stevens-08-12": 0,
         "value-by-year-06-12": 0
@@ -626,6 +701,7 @@
     },
     "billy-wilson": {
       "by_round": {
+        "leary-09-12": 1029,
         "season-2027-04-12": 1029,
         "stevens-08-12": 1029,
         "value-by-year-06-12": 1029
@@ -635,6 +711,7 @@
     },
     "blake-acres": {
       "by_round": {
+        "leary-09-12": 81,
         "season-2027-04-12": 81,
         "stevens-08-12": 81,
         "value-by-year-06-12": 81
@@ -644,6 +721,7 @@
     },
     "blake-hardwick": {
       "by_round": {
+        "leary-09-12": 577,
         "season-2027-04-12": 577,
         "stevens-08-12": 577,
         "value-by-year-06-12": 577
@@ -653,6 +731,7 @@
     },
     "blake-howes": {
       "by_round": {
+        "leary-09-12": 306,
         "season-2027-04-12": 307,
         "stevens-08-12": 306,
         "value-by-year-06-12": 307
@@ -662,6 +741,7 @@
     },
     "blake-justice": {
       "by_round": {
+        "leary-09-12": 264,
         "season-2027-04-12": 264,
         "stevens-08-12": 264,
         "value-by-year-06-12": 264
@@ -671,6 +751,7 @@
     },
     "blake-thredgold": {
       "by_round": {
+        "leary-09-12": 372,
         "season-2027-04-12": 372,
         "stevens-08-12": 372,
         "value-by-year-06-12": 372
@@ -680,6 +761,7 @@
     },
     "bo-allan": {
       "by_round": {
+        "leary-09-12": 666,
         "season-2027-04-12": 667,
         "stevens-08-12": 667,
         "value-by-year-06-12": 667
@@ -689,6 +771,7 @@
     },
     "bodhi-uwland": {
       "by_round": {
+        "leary-09-12": 4332,
         "season-2027-04-12": 4334,
         "stevens-08-12": 4333,
         "value-by-year-06-12": 4334
@@ -698,6 +781,7 @@
     },
     "bodie-ryan": {
       "by_round": {
+        "leary-09-12": 109,
         "season-2027-04-12": 109,
         "stevens-08-12": 109,
         "value-by-year-06-12": 109
@@ -707,6 +791,7 @@
     },
     "boston-dowling": {
       "by_round": {
+        "leary-09-12": 372,
         "season-2027-04-12": 372,
         "stevens-08-12": 372,
         "value-by-year-06-12": 372
@@ -716,6 +801,7 @@
     },
     "bradley-close": {
       "by_round": {
+        "leary-09-12": 28,
         "season-2027-04-12": 28,
         "stevens-08-12": 28,
         "value-by-year-06-12": 28
@@ -725,6 +811,7 @@
     },
     "bradley-hill": {
       "by_round": {
+        "leary-09-12": 1115,
         "season-2027-04-12": 1116,
         "stevens-08-12": 1115,
         "value-by-year-06-12": 1116
@@ -734,6 +821,7 @@
     },
     "brady-hough": {
       "by_round": {
+        "leary-09-12": 369,
         "season-2027-04-12": 369,
         "stevens-08-12": 369,
         "value-by-year-06-12": 369
@@ -743,6 +831,7 @@
     },
     "brady-wright": {
       "by_round": {
+        "leary-09-12": 373,
         "season-2027-04-12": 373,
         "stevens-08-12": 373,
         "value-by-year-06-12": 373
@@ -752,6 +841,7 @@
     },
     "braeden-campbell": {
       "by_round": {
+        "leary-09-12": 610,
         "season-2027-04-12": 610,
         "stevens-08-12": 610,
         "value-by-year-06-12": 610
@@ -770,6 +860,7 @@
     },
     "brandon-starcevich": {
       "by_round": {
+        "leary-09-12": 24,
         "season-2027-04-12": 24,
         "stevens-08-12": 24,
         "value-by-year-06-12": 24
@@ -779,6 +870,7 @@
     },
     "brandon-walker": {
       "by_round": {
+        "leary-09-12": 55,
         "season-2027-04-12": 55,
         "stevens-08-12": 55,
         "value-by-year-06-12": 55
@@ -788,6 +880,7 @@
     },
     "brandon-zerk-thatcher": {
       "by_round": {
+        "leary-09-12": 82,
         "season-2027-04-12": 82,
         "stevens-08-12": 82,
         "value-by-year-06-12": 82
@@ -797,6 +890,7 @@
     },
     "brayden-cook": {
       "by_round": {
+        "leary-09-12": 685,
         "season-2027-04-12": 685,
         "stevens-08-12": 685,
         "value-by-year-06-12": 685
@@ -806,6 +900,7 @@
     },
     "brayden-fiorini": {
       "by_round": {
+        "leary-09-12": 664,
         "season-2027-04-12": 664,
         "stevens-08-12": 664,
         "value-by-year-06-12": 664
@@ -815,6 +910,7 @@
     },
     "brayden-maynard": {
       "by_round": {
+        "leary-09-12": 579,
         "season-2027-04-12": 579,
         "stevens-08-12": 579,
         "value-by-year-06-12": 579
@@ -824,6 +920,7 @@
     },
     "brennan-cox": {
       "by_round": {
+        "leary-09-12": 236,
         "season-2027-04-12": 236,
         "stevens-08-12": 236,
         "value-by-year-06-12": 236
@@ -833,6 +930,7 @@
     },
     "brent-daniels": {
       "by_round": {
+        "leary-09-12": 1283,
         "season-2027-04-12": 1284,
         "stevens-08-12": 1284,
         "value-by-year-06-12": 1284
@@ -842,6 +940,7 @@
     },
     "brodie-grundy": {
       "by_round": {
+        "leary-09-12": 4081,
         "season-2027-04-12": 4082,
         "stevens-08-12": 4082,
         "value-by-year-06-12": 4082
@@ -851,6 +950,7 @@
     },
     "brodie-kemp": {
       "by_round": {
+        "leary-09-12": 722,
         "season-2027-04-12": 722,
         "stevens-08-12": 722,
         "value-by-year-06-12": 722
@@ -860,6 +960,7 @@
     },
     "brody-mihocek": {
       "by_round": {
+        "leary-09-12": 44,
         "season-2027-04-12": 44,
         "stevens-08-12": 44,
         "value-by-year-06-12": 44
@@ -869,6 +970,7 @@
     },
     "bruce-reville": {
       "by_round": {
+        "leary-09-12": 83,
         "season-2027-04-12": 83,
         "stevens-08-12": 83,
         "value-by-year-06-12": 83
@@ -878,6 +980,7 @@
     },
     "buku-khamis": {
       "by_round": {
+        "leary-09-12": 142,
         "season-2027-04-12": 142,
         "stevens-08-12": 142,
         "value-by-year-06-12": 142
@@ -887,6 +990,7 @@
     },
     "caiden-cleary": {
       "by_round": {
+        "leary-09-12": 493,
         "season-2027-04-12": 493,
         "stevens-08-12": 493,
         "value-by-year-06-12": 493
@@ -896,6 +1000,7 @@
     },
     "caleb-daniel": {
       "by_round": {
+        "leary-09-12": 1314,
         "season-2027-04-12": 1314,
         "stevens-08-12": 1314,
         "value-by-year-06-12": 1314
@@ -905,6 +1010,7 @@
     },
     "caleb-lewis": {
       "by_round": {
+        "leary-09-12": 150,
         "season-2027-04-12": 150,
         "stevens-08-12": 150,
         "value-by-year-06-12": 150
@@ -914,6 +1020,7 @@
     },
     "caleb-may": {
       "by_round": {
+        "leary-09-12": 254,
         "season-2027-04-12": 254,
         "stevens-08-12": 254,
         "value-by-year-06-12": 254
@@ -923,6 +1030,7 @@
     },
     "caleb-serong": {
       "by_round": {
+        "leary-09-12": 4492,
         "season-2027-04-12": 4494,
         "stevens-08-12": 4493,
         "value-by-year-06-12": 4494
@@ -932,6 +1040,7 @@
     },
     "caleb-windsor": {
       "by_round": {
+        "leary-09-12": 1236,
         "season-2027-04-12": 1236,
         "stevens-08-12": 1236,
         "value-by-year-06-12": 1236
@@ -941,6 +1050,7 @@
     },
     "callum-ah-chee": {
       "by_round": {
+        "leary-09-12": 33,
         "season-2027-04-12": 33,
         "stevens-08-12": 33,
         "value-by-year-06-12": 33
@@ -950,6 +1060,7 @@
     },
     "callum-brown-ire": {
       "by_round": {
+        "leary-09-12": 45,
         "season-2027-04-12": 45,
         "stevens-08-12": 45,
         "value-by-year-06-12": 45
@@ -959,6 +1070,7 @@
     },
     "callum-mills": {
       "by_round": {
+        "leary-09-12": 2094,
         "season-2027-04-12": 2094,
         "stevens-08-12": 2094,
         "value-by-year-06-12": 2094
@@ -968,6 +1080,7 @@
     },
     "callum-wilkie": {
       "by_round": {
+        "leary-09-12": 3791,
         "season-2027-04-12": 3792,
         "stevens-08-12": 3792,
         "value-by-year-06-12": 3792
@@ -977,6 +1090,7 @@
     },
     "calsher-dear": {
       "by_round": {
+        "leary-09-12": 601,
         "season-2027-04-12": 601,
         "stevens-08-12": 601,
         "value-by-year-06-12": 601
@@ -986,6 +1100,7 @@
     },
     "cameron-mackenzie": {
       "by_round": {
+        "leary-09-12": 1695,
         "season-2027-04-12": 1695,
         "stevens-08-12": 1695,
         "value-by-year-06-12": 1695
@@ -995,6 +1110,7 @@
     },
     "cameron-maynard": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -1004,6 +1120,7 @@
     },
     "cameron-nairn": {
       "by_round": {
+        "leary-09-12": 502,
         "season-2027-04-12": 502,
         "stevens-08-12": 502,
         "value-by-year-06-12": 502
@@ -1013,6 +1130,7 @@
     },
     "cameron-rayner": {
       "by_round": {
+        "leary-09-12": 884,
         "season-2027-04-12": 884,
         "stevens-08-12": 884,
         "value-by-year-06-12": 884
@@ -1022,6 +1140,7 @@
     },
     "cameron-zurhaar": {
       "by_round": {
+        "leary-09-12": 330,
         "season-2027-04-12": 331,
         "stevens-08-12": 331,
         "value-by-year-06-12": 331
@@ -1031,6 +1150,7 @@
     },
     "campbell-chesser": {
       "by_round": {
+        "leary-09-12": 168,
         "season-2027-04-12": 168,
         "stevens-08-12": 168,
         "value-by-year-06-12": 168
@@ -1040,6 +1160,7 @@
     },
     "campbell-gray": {
       "by_round": {
+        "leary-09-12": 293,
         "season-2027-04-12": 293,
         "stevens-08-12": 293,
         "value-by-year-06-12": 293
@@ -1049,6 +1170,7 @@
     },
     "campbell-lake": {
       "by_round": {
+        "leary-09-12": 242,
         "season-2027-04-12": 242,
         "stevens-08-12": 242,
         "value-by-year-06-12": 242
@@ -1058,6 +1180,7 @@
     },
     "caylen-murray": {
       "by_round": {
+        "leary-09-12": 1430,
         "season-2027-04-12": 1430,
         "stevens-08-12": 1430,
         "value-by-year-06-12": 1430
@@ -1067,6 +1190,7 @@
     },
     "chad-warner": {
       "by_round": {
+        "leary-09-12": 3917,
         "season-2027-04-12": 3918,
         "stevens-08-12": 3918,
         "value-by-year-06-12": 3918
@@ -1076,6 +1200,7 @@
     },
     "changkuoth-jiath": {
       "by_round": {
+        "leary-09-12": 69,
         "season-2027-04-12": 69,
         "stevens-08-12": 69,
         "value-by-year-06-12": 69
@@ -1085,6 +1210,7 @@
     },
     "charlie-ballard": {
       "by_round": {
+        "leary-09-12": 98,
         "season-2027-04-12": 98,
         "stevens-08-12": 98,
         "value-by-year-06-12": 98
@@ -1094,6 +1220,7 @@
     },
     "charlie-banfield": {
       "by_round": {
+        "leary-09-12": 509,
         "season-2027-04-12": 509,
         "stevens-08-12": 509,
         "value-by-year-06-12": 509
@@ -1103,6 +1230,7 @@
     },
     "charlie-cameron": {
       "by_round": {
+        "leary-09-12": 218,
         "season-2027-04-12": 218,
         "stevens-08-12": 218,
         "value-by-year-06-12": 218
@@ -1112,6 +1240,7 @@
     },
     "charlie-comben": {
       "by_round": {
+        "leary-09-12": 712,
         "season-2027-04-12": 712,
         "stevens-08-12": 712,
         "value-by-year-06-12": 712
@@ -1121,6 +1250,7 @@
     },
     "charlie-curnow": {
       "by_round": {
+        "leary-09-12": 1378,
         "season-2027-04-12": 1378,
         "stevens-08-12": 1378,
         "value-by-year-06-12": 1378
@@ -1130,6 +1260,7 @@
     },
     "charlie-edwards": {
       "by_round": {
+        "leary-09-12": 515,
         "season-2027-04-12": 515,
         "stevens-08-12": 515,
         "value-by-year-06-12": 515
@@ -1139,6 +1270,7 @@
     },
     "charlie-nicholls": {
       "by_round": {
+        "leary-09-12": 341,
         "season-2027-04-12": 341,
         "stevens-08-12": 341,
         "value-by-year-06-12": 341
@@ -1148,6 +1280,7 @@
     },
     "charlie-robbins": {
       "by_round": {
+        "leary-09-12": 212,
         "season-2027-04-12": 212,
         "stevens-08-12": 212,
         "value-by-year-06-12": 212
@@ -1157,6 +1290,7 @@
     },
     "charlie-spargo": {
       "by_round": {
+        "leary-09-12": 30,
         "season-2027-04-12": 30,
         "stevens-08-12": 30,
         "value-by-year-06-12": 30
@@ -1166,6 +1300,7 @@
     },
     "charlie-west": {
       "by_round": {
+        "leary-09-12": 342,
         "season-2027-04-12": 342,
         "stevens-08-12": 342,
         "value-by-year-06-12": 342
@@ -1175,6 +1310,7 @@
     },
     "chris-scerri": {
       "by_round": {
+        "leary-09-12": 289,
         "season-2027-04-12": 289,
         "stevens-08-12": 289,
         "value-by-year-06-12": 289
@@ -1184,6 +1320,7 @@
     },
     "christian-moraes": {
       "by_round": {
+        "leary-09-12": 713,
         "season-2027-04-12": 713,
         "stevens-08-12": 713,
         "value-by-year-06-12": 713
@@ -1193,6 +1330,7 @@
     },
     "christian-petracca": {
       "by_round": {
+        "leary-09-12": 1845,
         "season-2027-04-12": 1846,
         "stevens-08-12": 1846,
         "value-by-year-06-12": 1846
@@ -1202,6 +1340,7 @@
     },
     "christian-salem": {
       "by_round": {
+        "leary-09-12": 84,
         "season-2027-04-12": 84,
         "stevens-08-12": 84,
         "value-by-year-06-12": 84
@@ -1211,6 +1350,7 @@
     },
     "cillian-bourke": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -1220,6 +1360,7 @@
     },
     "cillian-burke": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -1229,6 +1370,7 @@
     },
     "clancy-snell": {
       "by_round": {
+        "leary-09-12": 651,
         "season-2027-04-12": 651,
         "stevens-08-12": 651,
         "value-by-year-06-12": 651
@@ -1238,6 +1380,7 @@
     },
     "clayton-oliver": {
       "by_round": {
+        "leary-09-12": 2358,
         "season-2027-04-12": 2359,
         "stevens-08-12": 2359,
         "value-by-year-06-12": 2359
@@ -1247,6 +1390,7 @@
     },
     "cody-angove": {
       "by_round": {
+        "leary-09-12": 433,
         "season-2027-04-12": 433,
         "stevens-08-12": 433,
         "value-by-year-06-12": 433
@@ -1256,6 +1400,7 @@
     },
     "cody-curtin": {
       "by_round": {
+        "leary-09-12": 352,
         "season-2027-04-12": 352,
         "stevens-08-12": 352,
         "value-by-year-06-12": 352
@@ -1265,6 +1410,7 @@
     },
     "cody-lee": {
       "by_round": {
+        "leary-09-12": 160,
         "season-2027-04-12": 160,
         "stevens-08-12": 160,
         "value-by-year-06-12": 160
@@ -1274,6 +1420,7 @@
     },
     "cody-templeton": {
       "by_round": {
+        "leary-09-12": 207,
         "season-2027-04-12": 207,
         "stevens-08-12": 207,
         "value-by-year-06-12": 207
@@ -1283,6 +1430,7 @@
     },
     "cody-walker": {
       "by_round": {
+        "leary-09-12": 2587,
         "season-2027-04-12": 2587,
         "stevens-08-12": 2587,
         "value-by-year-06-12": 2587
@@ -1292,6 +1440,7 @@
     },
     "cody-weightman": {
       "by_round": {
+        "leary-09-12": 126,
         "season-2027-04-12": 126,
         "stevens-08-12": 126,
         "value-by-year-06-12": 126
@@ -1301,6 +1450,7 @@
     },
     "colby-mckercher": {
       "by_round": {
+        "leary-09-12": 4632,
         "season-2027-04-12": 4633,
         "stevens-08-12": 4633,
         "value-by-year-06-12": 4633
@@ -1310,6 +1460,7 @@
     },
     "connor-budarick": {
       "by_round": {
+        "leary-09-12": 145,
         "season-2027-04-12": 145,
         "stevens-08-12": 145,
         "value-by-year-06-12": 145
@@ -1319,6 +1470,7 @@
     },
     "connor-idun": {
       "by_round": {
+        "leary-09-12": 2532,
         "season-2027-04-12": 2533,
         "stevens-08-12": 2533,
         "value-by-year-06-12": 2533
@@ -1328,6 +1480,7 @@
     },
     "connor-macdonald": {
       "by_round": {
+        "leary-09-12": 3157,
         "season-2027-04-12": 3158,
         "stevens-08-12": 3158,
         "value-by-year-06-12": 3158
@@ -1337,6 +1490,7 @@
     },
     "connor-o-sullivan": {
       "by_round": {
+        "leary-09-12": 2765,
         "season-2027-04-12": 2766,
         "stevens-08-12": 2766,
         "value-by-year-06-12": 2766
@@ -1346,6 +1500,7 @@
     },
     "connor-rozee": {
       "by_round": {
+        "leary-09-12": 3344,
         "season-2027-04-12": 3345,
         "stevens-08-12": 3345,
         "value-by-year-06-12": 3345
@@ -1355,6 +1510,7 @@
     },
     "conor-mckenna": {
       "by_round": {
+        "leary-09-12": 9,
         "season-2027-04-12": 9,
         "stevens-08-12": 9,
         "value-by-year-06-12": 9
@@ -1364,6 +1520,7 @@
     },
     "conor-nash": {
       "by_round": {
+        "leary-09-12": 333,
         "season-2027-04-12": 333,
         "stevens-08-12": 333,
         "value-by-year-06-12": 333
@@ -1373,6 +1530,7 @@
     },
     "cooper-craig-peters": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -1382,6 +1540,7 @@
     },
     "cooper-duff-tytler": {
       "by_round": {
+        "leary-09-12": 1847,
         "season-2027-04-12": 1848,
         "stevens-08-12": 1848,
         "value-by-year-06-12": 1848
@@ -1391,6 +1550,7 @@
     },
     "cooper-hodge": {
       "by_round": {
+        "leary-09-12": 222,
         "season-2027-04-12": 222,
         "stevens-08-12": 222,
         "value-by-year-06-12": 222
@@ -1400,6 +1560,7 @@
     },
     "cooper-hynes": {
       "by_round": {
+        "leary-09-12": 1244,
         "season-2027-04-12": 1244,
         "stevens-08-12": 1244,
         "value-by-year-06-12": 1244
@@ -1409,6 +1570,7 @@
     },
     "cooper-lord": {
       "by_round": {
+        "leary-09-12": 1272,
         "season-2027-04-12": 1272,
         "stevens-08-12": 1272,
         "value-by-year-06-12": 1272
@@ -1418,6 +1580,7 @@
     },
     "cooper-sharman": {
       "by_round": {
+        "leary-09-12": 501,
         "season-2027-04-12": 501,
         "stevens-08-12": 501,
         "value-by-year-06-12": 501
@@ -1427,6 +1590,7 @@
     },
     "cooper-simpson": {
       "by_round": {
+        "leary-09-12": 210,
         "season-2027-04-12": 210,
         "stevens-08-12": 210,
         "value-by-year-06-12": 210
@@ -1436,6 +1600,7 @@
     },
     "cooper-trembath": {
       "by_round": {
+        "leary-09-12": 1754,
         "season-2027-04-12": 1754,
         "stevens-08-12": 1754,
         "value-by-year-06-12": 1754
@@ -1445,6 +1610,7 @@
     },
     "corey-durdin": {
       "by_round": {
+        "leary-09-12": 93,
         "season-2027-04-12": 93,
         "stevens-08-12": 93,
         "value-by-year-06-12": 93
@@ -1454,6 +1620,7 @@
     },
     "corey-wagner": {
       "by_round": {
+        "leary-09-12": 60,
         "season-2027-04-12": 60,
         "stevens-08-12": 60,
         "value-by-year-06-12": 60
@@ -1463,6 +1630,7 @@
     },
     "corey-warner": {
       "by_round": {
+        "leary-09-12": 108,
         "season-2027-04-12": 108,
         "stevens-08-12": 108,
         "value-by-year-06-12": 108
@@ -1472,6 +1640,7 @@
     },
     "dan-houston": {
       "by_round": {
+        "leary-09-12": 1122,
         "season-2027-04-12": 1122,
         "stevens-08-12": 1122,
         "value-by-year-06-12": 1122
@@ -1481,6 +1650,7 @@
     },
     "daniel-annable": {
       "by_round": {
+        "leary-09-12": 1305,
         "season-2027-04-12": 1305,
         "stevens-08-12": 1305,
         "value-by-year-06-12": 1305
@@ -1490,6 +1660,7 @@
     },
     "daniel-butler": {
       "by_round": {
+        "leary-09-12": 4,
         "season-2027-04-12": 4,
         "stevens-08-12": 4,
         "value-by-year-06-12": 4
@@ -1499,6 +1670,7 @@
     },
     "daniel-curtin": {
       "by_round": {
+        "leary-09-12": 2502,
         "season-2027-04-12": 2503,
         "stevens-08-12": 2503,
         "value-by-year-06-12": 2503
@@ -1508,6 +1680,7 @@
     },
     "daniel-mcstay": {
       "by_round": {
+        "leary-09-12": 362,
         "season-2027-04-12": 362,
         "stevens-08-12": 362,
         "value-by-year-06-12": 362
@@ -1517,6 +1690,7 @@
     },
     "daniel-rioli": {
       "by_round": {
+        "leary-09-12": 742,
         "season-2027-04-12": 742,
         "stevens-08-12": 742,
         "value-by-year-06-12": 742
@@ -1526,6 +1700,7 @@
     },
     "daniel-turner": {
       "by_round": {
+        "leary-09-12": 1847,
         "season-2027-04-12": 1848,
         "stevens-08-12": 1848,
         "value-by-year-06-12": 1848
@@ -1535,6 +1710,7 @@
     },
     "dante-visentini": {
       "by_round": {
+        "leary-09-12": 729,
         "season-2027-04-12": 729,
         "stevens-08-12": 729,
         "value-by-year-06-12": 729
@@ -1544,6 +1720,7 @@
     },
     "darcy-byrne-jones": {
       "by_round": {
+        "leary-09-12": 296,
         "season-2027-04-12": 296,
         "stevens-08-12": 296,
         "value-by-year-06-12": 296
@@ -1553,6 +1730,7 @@
     },
     "darcy-cameron": {
       "by_round": {
+        "leary-09-12": 1640,
         "season-2027-04-12": 1640,
         "stevens-08-12": 1640,
         "value-by-year-06-12": 1640
@@ -1562,6 +1740,7 @@
     },
     "darcy-fogarty": {
       "by_round": {
+        "leary-09-12": 808,
         "season-2027-04-12": 809,
         "stevens-08-12": 809,
         "value-by-year-06-12": 809
@@ -1571,6 +1750,7 @@
     },
     "darcy-fort": {
       "by_round": {
+        "leary-09-12": 73,
         "season-2027-04-12": 73,
         "stevens-08-12": 73,
         "value-by-year-06-12": 73
@@ -1580,6 +1760,7 @@
     },
     "darcy-gardiner": {
       "by_round": {
+        "leary-09-12": 13,
         "season-2027-04-12": 13,
         "stevens-08-12": 13,
         "value-by-year-06-12": 13
@@ -1589,6 +1770,7 @@
     },
     "darcy-jones": {
       "by_round": {
+        "leary-09-12": 1570,
         "season-2027-04-12": 1571,
         "stevens-08-12": 1571,
         "value-by-year-06-12": 1571
@@ -1598,6 +1780,7 @@
     },
     "darcy-moore": {
       "by_round": {
+        "leary-09-12": 200,
         "season-2027-04-12": 200,
         "stevens-08-12": 200,
         "value-by-year-06-12": 200
@@ -1607,6 +1790,7 @@
     },
     "darcy-parish": {
       "by_round": {
+        "leary-09-12": 650,
         "season-2027-04-12": 651,
         "stevens-08-12": 651,
         "value-by-year-06-12": 651
@@ -1616,6 +1800,7 @@
     },
     "darcy-wilmot": {
       "by_round": {
+        "leary-09-12": 3017,
         "season-2027-04-12": 3018,
         "stevens-08-12": 3017,
         "value-by-year-06-12": 3018
@@ -1625,6 +1810,7 @@
     },
     "darcy-wilson": {
       "by_round": {
+        "leary-09-12": 2920,
         "season-2027-04-12": 2921,
         "stevens-08-12": 2921,
         "value-by-year-06-12": 2921
@@ -1634,6 +1820,7 @@
     },
     "darragh-joyce": {
       "by_round": {
+        "leary-09-12": 6,
         "season-2027-04-12": 6,
         "stevens-08-12": 6,
         "value-by-year-06-12": 6
@@ -1643,6 +1830,7 @@
     },
     "dayne-zorko": {
       "by_round": {
+        "leary-09-12": 997,
         "season-2027-04-12": 998,
         "stevens-08-12": 998,
         "value-by-year-06-12": 998
@@ -1652,6 +1840,7 @@
     },
     "deven-robertson": {
       "by_round": {
+        "leary-09-12": 103,
         "season-2027-04-12": 103,
         "stevens-08-12": 103,
         "value-by-year-06-12": 103
@@ -1661,6 +1850,7 @@
     },
     "dominic-bedendo": {
       "by_round": {
+        "leary-09-12": 48,
         "season-2027-04-12": 48,
         "stevens-08-12": 48,
         "value-by-year-06-12": 48
@@ -1670,6 +1860,7 @@
     },
     "dougie-cochrane": {
       "by_round": {
+        "leary-09-12": 2820,
         "season-2027-04-12": 2820,
         "stevens-08-12": 2820,
         "value-by-year-06-12": 2820
@@ -1679,6 +1870,7 @@
     },
     "dylan-moore": {
       "by_round": {
+        "leary-09-12": 1419,
         "season-2027-04-12": 1420,
         "stevens-08-12": 1420,
         "value-by-year-06-12": 1420
@@ -1688,6 +1880,7 @@
     },
     "dylan-patterson": {
       "by_round": {
+        "leary-09-12": 1196,
         "season-2027-04-12": 1197,
         "stevens-08-12": 1197,
         "value-by-year-06-12": 1197
@@ -1697,6 +1890,7 @@
     },
     "dylan-stephens": {
       "by_round": {
+        "leary-09-12": 655,
         "season-2027-04-12": 655,
         "stevens-08-12": 655,
         "value-by-year-06-12": 655
@@ -1706,6 +1900,7 @@
     },
     "dyson-sharp": {
       "by_round": {
+        "leary-09-12": 3194,
         "season-2027-04-12": 3195,
         "stevens-08-12": 3195,
         "value-by-year-06-12": 3195
@@ -1715,6 +1910,7 @@
     },
     "eamonn-armstrong": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -1724,6 +1920,7 @@
     },
     "ed-langdon": {
       "by_round": {
+        "leary-09-12": 213,
         "season-2027-04-12": 214,
         "stevens-08-12": 214,
         "value-by-year-06-12": 214
@@ -1733,6 +1930,7 @@
     },
     "ed-richards": {
       "by_round": {
+        "leary-09-12": 4229,
         "season-2027-04-12": 4230,
         "stevens-08-12": 4230,
         "value-by-year-06-12": 4230
@@ -1742,6 +1940,7 @@
     },
     "edward-allan": {
       "by_round": {
+        "leary-09-12": 848,
         "season-2027-04-12": 849,
         "stevens-08-12": 849,
         "value-by-year-06-12": 849
@@ -1751,6 +1950,7 @@
     },
     "elijah-hewett": {
       "by_round": {
+        "leary-09-12": 603,
         "season-2027-04-12": 603,
         "stevens-08-12": 603,
         "value-by-year-06-12": 603
@@ -1760,6 +1960,7 @@
     },
     "elijah-tsatas": {
       "by_round": {
+        "leary-09-12": 879,
         "season-2027-04-12": 880,
         "stevens-08-12": 880,
         "value-by-year-06-12": 880
@@ -1769,6 +1970,7 @@
     },
     "elliot-himmelberg": {
       "by_round": {
+        "leary-09-12": 110,
         "season-2027-04-12": 110,
         "stevens-08-12": 110,
         "value-by-year-06-12": 110
@@ -1778,6 +1980,7 @@
     },
     "elliot-yeo": {
       "by_round": {
+        "leary-09-12": 61,
         "season-2027-04-12": 61,
         "stevens-08-12": 61,
         "value-by-year-06-12": 61
@@ -1787,6 +1990,7 @@
     },
     "eric-hipwood": {
       "by_round": {
+        "leary-09-12": 75,
         "season-2027-04-12": 75,
         "stevens-08-12": 75,
         "value-by-year-06-12": 75
@@ -1796,6 +2000,7 @@
     },
     "errol-gulden": {
       "by_round": {
+        "leary-09-12": 8082,
         "season-2027-04-12": 8085,
         "stevens-08-12": 8084,
         "value-by-year-06-12": 8085
@@ -1805,6 +2010,7 @@
     },
     "esava-ratugolea": {
       "by_round": {
+        "leary-09-12": 224,
         "season-2027-04-12": 224,
         "stevens-08-12": 224,
         "value-by-year-06-12": 224
@@ -1814,6 +2020,7 @@
     },
     "ethan-drever": {
       "by_round": {
+        "leary-09-12": 2938,
         "season-2027-04-12": 2938,
         "stevens-08-12": 2938,
         "value-by-year-06-12": 2938
@@ -1823,6 +2030,7 @@
     },
     "ethan-herbert": {
       "by_round": {
+        "leary-09-12": 397,
         "season-2027-04-12": 397,
         "stevens-08-12": 397,
         "value-by-year-06-12": 397
@@ -1832,6 +2040,7 @@
     },
     "ethan-matthews": {
       "by_round": {
+        "leary-09-12": 1839,
         "season-2027-04-12": 1839,
         "stevens-08-12": 1839,
         "value-by-year-06-12": 1839
@@ -1841,6 +2050,7 @@
     },
     "ethan-read": {
       "by_round": {
+        "leary-09-12": 587,
         "season-2027-04-12": 587,
         "stevens-08-12": 587,
         "value-by-year-06-12": 587
@@ -1850,6 +2060,7 @@
     },
     "evan-boyle": {
       "by_round": {
+        "leary-09-12": 87,
         "season-2027-04-12": 87,
         "stevens-08-12": 87,
         "value-by-year-06-12": 87
@@ -1859,6 +2070,7 @@
     },
     "ewan-mackinlay": {
       "by_round": {
+        "leary-09-12": 134,
         "season-2027-04-12": 134,
         "stevens-08-12": 134,
         "value-by-year-06-12": 134
@@ -1868,6 +2080,7 @@
     },
     "finlay-macrae": {
       "by_round": {
+        "leary-09-12": 50,
         "season-2027-04-12": 50,
         "stevens-08-12": 50,
         "value-by-year-06-12": 50
@@ -1877,6 +2090,7 @@
     },
     "finlay-yeo": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -1886,6 +2100,7 @@
     },
     "finn-callaghan": {
       "by_round": {
+        "leary-09-12": 5715,
         "season-2027-04-12": 5716,
         "stevens-08-12": 5716,
         "value-by-year-06-12": 5716
@@ -1895,6 +2110,7 @@
     },
     "finn-maginness": {
       "by_round": {
+        "leary-09-12": 77,
         "season-2027-04-12": 77,
         "stevens-08-12": 77,
         "value-by-year-06-12": 77
@@ -1904,6 +2120,7 @@
     },
     "finn-o-sullivan": {
       "by_round": {
+        "leary-09-12": 2879,
         "season-2027-04-12": 2880,
         "stevens-08-12": 2880,
         "value-by-year-06-12": 2880
@@ -1913,6 +2130,7 @@
     },
     "finnbar-maley": {
       "by_round": {
+        "leary-09-12": 182,
         "season-2027-04-12": 182,
         "stevens-08-12": 182,
         "value-by-year-06-12": 182
@@ -1922,6 +2140,7 @@
     },
     "finnbarr-roarty": {
       "by_round": {
+        "leary-09-12": 53,
         "season-2027-04-12": 53,
         "stevens-08-12": 53,
         "value-by-year-06-12": 53
@@ -1931,6 +2150,7 @@
     },
     "finnegan-davis": {
       "by_round": {
+        "leary-09-12": 78,
         "season-2027-04-12": 78,
         "stevens-08-12": 78,
         "value-by-year-06-12": 78
@@ -1940,6 +2160,7 @@
     },
     "flynn-riley": {
       "by_round": {
+        "leary-09-12": 405,
         "season-2027-04-12": 405,
         "stevens-08-12": 405,
         "value-by-year-06-12": 405
@@ -1949,6 +2170,7 @@
     },
     "francis-evans": {
       "by_round": {
+        "leary-09-12": 848,
         "season-2027-04-12": 848,
         "stevens-08-12": 848,
         "value-by-year-06-12": 848
@@ -1958,6 +2180,7 @@
     },
     "fred-rodriguez": {
       "by_round": {
+        "leary-09-12": 91,
         "season-2027-04-12": 91,
         "stevens-08-12": 91,
         "value-by-year-06-12": 91
@@ -1967,6 +2190,7 @@
     },
     "gabriel-patterson": {
       "by_round": {
+        "leary-09-12": 394,
         "season-2027-04-12": 394,
         "stevens-08-12": 394,
         "value-by-year-06-12": 394
@@ -1976,6 +2200,7 @@
     },
     "george-dimer": {
       "by_round": {
+        "leary-09-12": 594,
         "season-2027-04-12": 594,
         "stevens-08-12": 594,
         "value-by-year-06-12": 594
@@ -1985,6 +2210,7 @@
     },
     "george-gale": {
       "by_round": {
+        "leary-09-12": 805,
         "season-2027-04-12": 805,
         "stevens-08-12": 805,
         "value-by-year-06-12": 805
@@ -1994,6 +2220,7 @@
     },
     "george-hewett": {
       "by_round": {
+        "leary-09-12": 1909,
         "season-2027-04-12": 1910,
         "stevens-08-12": 1910,
         "value-by-year-06-12": 1910
@@ -2011,6 +2238,7 @@
     },
     "george-wardlaw": {
       "by_round": {
+        "leary-09-12": 3257,
         "season-2027-04-12": 3258,
         "stevens-08-12": 3258,
         "value-by-year-06-12": 3258
@@ -2020,6 +2248,7 @@
     },
     "griffin-logue": {
       "by_round": {
+        "leary-09-12": 132,
         "season-2027-04-12": 132,
         "stevens-08-12": 132,
         "value-by-year-06-12": 132
@@ -2029,6 +2258,7 @@
     },
     "gryan-miers": {
       "by_round": {
+        "leary-09-12": 1798,
         "season-2027-04-12": 1798,
         "stevens-08-12": 1798,
         "value-by-year-06-12": 1798
@@ -2038,6 +2268,7 @@
     },
     "gus-kennedy": {
       "by_round": {
+        "leary-09-12": 454,
         "season-2027-04-12": 454,
         "stevens-08-12": 454,
         "value-by-year-06-12": 454
@@ -2047,6 +2278,7 @@
     },
     "gus-teixeira": {
       "by_round": {
+        "leary-09-12": 1207,
         "season-2027-04-12": 1207,
         "stevens-08-12": 1207,
         "value-by-year-06-12": 1207
@@ -2056,6 +2288,7 @@
     },
     "hamish-davis": {
       "by_round": {
+        "leary-09-12": 709,
         "season-2027-04-12": 710,
         "stevens-08-12": 709,
         "value-by-year-06-12": 710
@@ -2065,6 +2298,7 @@
     },
     "harley-barker": {
       "by_round": {
+        "leary-09-12": 484,
         "season-2027-04-12": 484,
         "stevens-08-12": 484,
         "value-by-year-06-12": 484
@@ -2074,6 +2308,7 @@
     },
     "harley-reid": {
       "by_round": {
+        "leary-09-12": 4089,
         "season-2027-04-12": 4091,
         "stevens-08-12": 4090,
         "value-by-year-06-12": 4091
@@ -2083,6 +2318,7 @@
     },
     "harper-banfield": {
       "by_round": {
+        "leary-09-12": 129,
         "season-2027-04-12": 129,
         "stevens-08-12": 129,
         "value-by-year-06-12": 129
@@ -2092,6 +2328,7 @@
     },
     "harris-andrews": {
       "by_round": {
+        "leary-09-12": 1690,
         "season-2027-04-12": 1690,
         "stevens-08-12": 1690,
         "value-by-year-06-12": 1690
@@ -2101,6 +2338,7 @@
     },
     "harrison-coe": {
       "by_round": {
+        "leary-09-12": 254,
         "season-2027-04-12": 254,
         "stevens-08-12": 254,
         "value-by-year-06-12": 254
@@ -2110,6 +2348,7 @@
     },
     "harrison-himmelberg": {
       "by_round": {
+        "leary-09-12": 234,
         "season-2027-04-12": 234,
         "stevens-08-12": 234,
         "value-by-year-06-12": 234
@@ -2119,6 +2358,7 @@
     },
     "harrison-jones": {
       "by_round": {
+        "leary-09-12": 157,
         "season-2027-04-12": 157,
         "stevens-08-12": 157,
         "value-by-year-06-12": 157
@@ -2128,6 +2368,7 @@
     },
     "harrison-oliver": {
       "by_round": {
+        "leary-09-12": 362,
         "season-2027-04-12": 362,
         "stevens-08-12": 362,
         "value-by-year-06-12": 362
@@ -2137,6 +2378,7 @@
     },
     "harrison-petty": {
       "by_round": {
+        "leary-09-12": 397,
         "season-2027-04-12": 397,
         "stevens-08-12": 397,
         "value-by-year-06-12": 397
@@ -2146,6 +2388,7 @@
     },
     "harrison-ramm": {
       "by_round": {
+        "leary-09-12": 339,
         "season-2027-04-12": 339,
         "stevens-08-12": 339,
         "value-by-year-06-12": 339
@@ -2155,6 +2398,7 @@
     },
     "harry-armstrong": {
       "by_round": {
+        "leary-09-12": 529,
         "season-2027-04-12": 529,
         "stevens-08-12": 529,
         "value-by-year-06-12": 529
@@ -2164,6 +2408,7 @@
     },
     "harry-cunningham": {
       "by_round": {
+        "leary-09-12": 3,
         "season-2027-04-12": 3,
         "stevens-08-12": 3,
         "value-by-year-06-12": 3
@@ -2173,6 +2418,7 @@
     },
     "harry-dean": {
       "by_round": {
+        "leary-09-12": 2777,
         "season-2027-04-12": 2777,
         "stevens-08-12": 2777,
         "value-by-year-06-12": 2777
@@ -2182,6 +2428,7 @@
     },
     "harry-demattia": {
       "by_round": {
+        "leary-09-12": 342,
         "season-2027-04-12": 342,
         "stevens-08-12": 342,
         "value-by-year-06-12": 342
@@ -2191,6 +2438,7 @@
     },
     "harry-edwards": {
       "by_round": {
+        "leary-09-12": 163,
         "season-2027-04-12": 163,
         "stevens-08-12": 163,
         "value-by-year-06-12": 163
@@ -2200,6 +2448,7 @@
     },
     "harry-franz": {
       "by_round": {
+        "leary-09-12": 375,
         "season-2027-04-12": 375,
         "stevens-08-12": 375,
         "value-by-year-06-12": 375
@@ -2209,6 +2458,7 @@
     },
     "harry-kyle": {
       "by_round": {
+        "leary-09-12": 844,
         "season-2027-04-12": 844,
         "stevens-08-12": 844,
         "value-by-year-06-12": 844
@@ -2218,6 +2468,7 @@
     },
     "harry-mckay": {
       "by_round": {
+        "leary-09-12": 1743,
         "season-2027-04-12": 1745,
         "stevens-08-12": 1745,
         "value-by-year-06-12": 1745
@@ -2227,6 +2478,7 @@
     },
     "harry-morrison": {
       "by_round": {
+        "leary-09-12": 59,
         "season-2027-04-12": 59,
         "stevens-08-12": 59,
         "value-by-year-06-12": 59
@@ -2236,6 +2488,7 @@
     },
     "harry-o-farrell": {
       "by_round": {
+        "leary-09-12": 474,
         "season-2027-04-12": 474,
         "stevens-08-12": 474,
         "value-by-year-06-12": 474
@@ -2245,6 +2498,7 @@
     },
     "harry-perryman": {
       "by_round": {
+        "leary-09-12": 120,
         "season-2027-04-12": 121,
         "stevens-08-12": 121,
         "value-by-year-06-12": 121
@@ -2254,6 +2508,7 @@
     },
     "harry-rowston": {
       "by_round": {
+        "leary-09-12": 525,
         "season-2027-04-12": 525,
         "stevens-08-12": 525,
         "value-by-year-06-12": 525
@@ -2263,6 +2518,7 @@
     },
     "harry-sharp": {
       "by_round": {
+        "leary-09-12": 106,
         "season-2027-04-12": 106,
         "stevens-08-12": 106,
         "value-by-year-06-12": 106
@@ -2272,6 +2528,7 @@
     },
     "harry-sheezel": {
       "by_round": {
+        "leary-09-12": 11431,
         "season-2027-04-12": 11434,
         "stevens-08-12": 11434,
         "value-by-year-06-12": 11434
@@ -2281,6 +2538,7 @@
     },
     "harry-van-hattum": {
       "by_round": {
+        "leary-09-12": 1350,
         "season-2027-04-12": 1350,
         "stevens-08-12": 1350,
         "value-by-year-06-12": 1350
@@ -2290,6 +2548,7 @@
     },
     "harvey-harrison": {
       "by_round": {
+        "leary-09-12": 90,
         "season-2027-04-12": 90,
         "stevens-08-12": 90,
         "value-by-year-06-12": 90
@@ -2299,6 +2558,7 @@
     },
     "harvey-langford": {
       "by_round": {
+        "leary-09-12": 1996,
         "season-2027-04-12": 1996,
         "stevens-08-12": 1996,
         "value-by-year-06-12": 1996
@@ -2308,6 +2568,7 @@
     },
     "harvey-spawton-guy": {
       "by_round": {
+        "leary-09-12": 527,
         "season-2027-04-12": 527,
         "stevens-08-12": 527,
         "value-by-year-06-12": 527
@@ -2317,6 +2578,7 @@
     },
     "harvey-thomas": {
       "by_round": {
+        "leary-09-12": 1912,
         "season-2027-04-12": 1912,
         "stevens-08-12": 1912,
         "value-by-year-06-12": 1912
@@ -2326,6 +2588,7 @@
     },
     "harvie-cooke": {
       "by_round": {
+        "leary-09-12": 681,
         "season-2027-04-12": 681,
         "stevens-08-12": 681,
         "value-by-year-06-12": 681
@@ -2335,6 +2598,7 @@
     },
     "hayden-mclean": {
       "by_round": {
+        "leary-09-12": 298,
         "season-2027-04-12": 298,
         "stevens-08-12": 298,
         "value-by-year-06-12": 298
@@ -2344,6 +2608,7 @@
     },
     "hayden-young": {
       "by_round": {
+        "leary-09-12": 2005,
         "season-2027-04-12": 2005,
         "stevens-08-12": 2005,
         "value-by-year-06-12": 2005
@@ -2353,6 +2618,7 @@
     },
     "heath-chapman": {
       "by_round": {
+        "leary-09-12": 434,
         "season-2027-04-12": 434,
         "stevens-08-12": 434,
         "value-by-year-06-12": 434
@@ -2362,6 +2628,7 @@
     },
     "heath-mellody": {
       "by_round": {
+        "leary-09-12": 1931,
         "season-2027-04-12": 1931,
         "stevens-08-12": 1931,
         "value-by-year-06-12": 1931
@@ -2371,6 +2638,7 @@
     },
     "henry-smith": {
       "by_round": {
+        "leary-09-12": 134,
         "season-2027-04-12": 134,
         "stevens-08-12": 134,
         "value-by-year-06-12": 134
@@ -2380,6 +2648,7 @@
     },
     "hudson-o-keeffe": {
       "by_round": {
+        "leary-09-12": 47,
         "season-2027-04-12": 47,
         "stevens-08-12": 47,
         "value-by-year-06-12": 47
@@ -2389,6 +2658,7 @@
     },
     "hugh-bond": {
       "by_round": {
+        "leary-09-12": 138,
         "season-2027-04-12": 138,
         "stevens-08-12": 138,
         "value-by-year-06-12": 138
@@ -2398,6 +2668,7 @@
     },
     "hugh-boxshall": {
       "by_round": {
+        "leary-09-12": 826,
         "season-2027-04-12": 827,
         "stevens-08-12": 827,
         "value-by-year-06-12": 827
@@ -2407,6 +2678,7 @@
     },
     "hugh-davies": {
       "by_round": {
+        "leary-09-12": 187,
         "season-2027-04-12": 187,
         "stevens-08-12": 187,
         "value-by-year-06-12": 187
@@ -2416,6 +2688,7 @@
     },
     "hugh-mccluggage": {
       "by_round": {
+        "leary-09-12": 1534,
         "season-2027-04-12": 1535,
         "stevens-08-12": 1535,
         "value-by-year-06-12": 1535
@@ -2425,6 +2698,7 @@
     },
     "hugo-garcia": {
       "by_round": {
+        "leary-09-12": 2999,
         "season-2027-04-12": 3000,
         "stevens-08-12": 3000,
         "value-by-year-06-12": 3000
@@ -2434,6 +2708,7 @@
     },
     "hugo-hall-kahan": {
       "by_round": {
+        "leary-09-12": 636,
         "season-2027-04-12": 637,
         "stevens-08-12": 637,
         "value-by-year-06-12": 637
@@ -2443,6 +2718,7 @@
     },
     "hugo-mikunda": {
       "by_round": {
+        "leary-09-12": 133,
         "season-2027-04-12": 133,
         "stevens-08-12": 133,
         "value-by-year-06-12": 133
@@ -2452,6 +2728,7 @@
     },
     "hugo-ralphsmith": {
       "by_round": {
+        "leary-09-12": 177,
         "season-2027-04-12": 177,
         "stevens-08-12": 177,
         "value-by-year-06-12": 177
@@ -2461,6 +2738,7 @@
     },
     "hunter-clark": {
       "by_round": {
+        "leary-09-12": 73,
         "season-2027-04-12": 73,
         "stevens-08-12": 73,
         "value-by-year-06-12": 73
@@ -2470,6 +2748,7 @@
     },
     "hunter-holmes": {
       "by_round": {
+        "leary-09-12": 337,
         "season-2027-04-12": 337,
         "stevens-08-12": 337,
         "value-by-year-06-12": 337
@@ -2479,6 +2758,7 @@
     },
     "hussien-el-achkar": {
       "by_round": {
+        "leary-09-12": 432,
         "season-2027-04-12": 432,
         "stevens-08-12": 432,
         "value-by-year-06-12": 432
@@ -2488,6 +2768,7 @@
     },
     "indy-cotton": {
       "by_round": {
+        "leary-09-12": 46,
         "season-2027-04-12": 46,
         "stevens-08-12": 46,
         "value-by-year-06-12": 46
@@ -2497,6 +2778,7 @@
     },
     "isaac-cumming": {
       "by_round": {
+        "leary-09-12": 68,
         "season-2027-04-12": 68,
         "stevens-08-12": 68,
         "value-by-year-06-12": 68
@@ -2506,6 +2788,7 @@
     },
     "isaac-heeney": {
       "by_round": {
+        "leary-09-12": 3955,
         "season-2027-04-12": 3956,
         "stevens-08-12": 3956,
         "value-by-year-06-12": 3956
@@ -2515,6 +2798,7 @@
     },
     "isaac-kako": {
       "by_round": {
+        "leary-09-12": 863,
         "season-2027-04-12": 863,
         "stevens-08-12": 863,
         "value-by-year-06-12": 863
@@ -2524,6 +2808,7 @@
     },
     "isaac-keeler": {
       "by_round": {
+        "leary-09-12": 182,
         "season-2027-04-12": 182,
         "stevens-08-12": 182,
         "value-by-year-06-12": 182
@@ -2533,6 +2818,7 @@
     },
     "isaac-quaynor": {
       "by_round": {
+        "leary-09-12": 678,
         "season-2027-04-12": 678,
         "stevens-08-12": 678,
         "value-by-year-06-12": 678
@@ -2542,6 +2828,7 @@
     },
     "isaiah-dudley": {
       "by_round": {
+        "leary-09-12": 217,
         "season-2027-04-12": 217,
         "stevens-08-12": 217,
         "value-by-year-06-12": 217
@@ -2551,6 +2838,7 @@
     },
     "izak-rankine": {
       "by_round": {
+        "leary-09-12": 5051,
         "season-2027-04-12": 5053,
         "stevens-08-12": 5053,
         "value-by-year-06-12": 5053
@@ -2560,6 +2848,7 @@
     },
     "jack-bowes": {
       "by_round": {
+        "leary-09-12": 76,
         "season-2027-04-12": 76,
         "stevens-08-12": 76,
         "value-by-year-06-12": 76
@@ -2569,6 +2858,7 @@
     },
     "jack-buckley": {
       "by_round": {
+        "leary-09-12": 616,
         "season-2027-04-12": 616,
         "stevens-08-12": 616,
         "value-by-year-06-12": 616
@@ -2578,6 +2868,7 @@
     },
     "jack-buller": {
       "by_round": {
+        "leary-09-12": 107,
         "season-2027-04-12": 107,
         "stevens-08-12": 107,
         "value-by-year-06-12": 107
@@ -2587,6 +2878,7 @@
     },
     "jack-crisp": {
       "by_round": {
+        "leary-09-12": 369,
         "season-2027-04-12": 369,
         "stevens-08-12": 369,
         "value-by-year-06-12": 369
@@ -2596,6 +2888,7 @@
     },
     "jack-dalton": {
       "by_round": {
+        "leary-09-12": 476,
         "season-2027-04-12": 477,
         "stevens-08-12": 477,
         "value-by-year-06-12": 477
@@ -2605,6 +2898,7 @@
     },
     "jack-darling": {
       "by_round": {
+        "leary-09-12": 126,
         "season-2027-04-12": 126,
         "stevens-08-12": 126,
         "value-by-year-06-12": 126
@@ -2614,6 +2908,7 @@
     },
     "jack-ginnivan": {
       "by_round": {
+        "leary-09-12": 2155,
         "season-2027-04-12": 2156,
         "stevens-08-12": 2156,
         "value-by-year-06-12": 2156
@@ -2623,6 +2918,7 @@
     },
     "jack-graham": {
       "by_round": {
+        "leary-09-12": 809,
         "season-2027-04-12": 809,
         "stevens-08-12": 809,
         "value-by-year-06-12": 809
@@ -2632,6 +2928,7 @@
     },
     "jack-gunston": {
       "by_round": {
+        "leary-09-12": 674,
         "season-2027-04-12": 675,
         "stevens-08-12": 675,
         "value-by-year-06-12": 675
@@ -2641,6 +2938,7 @@
     },
     "jack-henry": {
       "by_round": {
+        "leary-09-12": 190,
         "season-2027-04-12": 190,
         "stevens-08-12": 190,
         "value-by-year-06-12": 190
@@ -2650,6 +2948,7 @@
     },
     "jack-higgins": {
       "by_round": {
+        "leary-09-12": 120,
         "season-2027-04-12": 120,
         "stevens-08-12": 120,
         "value-by-year-06-12": 120
@@ -2659,6 +2958,7 @@
     },
     "jack-hutchinson": {
       "by_round": {
+        "leary-09-12": 108,
         "season-2027-04-12": 108,
         "stevens-08-12": 108,
         "value-by-year-06-12": 108
@@ -2668,6 +2968,7 @@
     },
     "jack-ison": {
       "by_round": {
+        "leary-09-12": 476,
         "season-2027-04-12": 476,
         "stevens-08-12": 476,
         "value-by-year-06-12": 476
@@ -2677,6 +2978,7 @@
     },
     "jack-lukosius": {
       "by_round": {
+        "leary-09-12": 581,
         "season-2027-04-12": 581,
         "stevens-08-12": 581,
         "value-by-year-06-12": 581
@@ -2686,6 +2988,7 @@
     },
     "jack-martin": {
       "by_round": {
+        "leary-09-12": 13,
         "season-2027-04-12": 13,
         "stevens-08-12": 13,
         "value-by-year-06-12": 13
@@ -2695,6 +2998,7 @@
     },
     "jack-ough": {
       "by_round": {
+        "leary-09-12": 298,
         "season-2027-04-12": 298,
         "stevens-08-12": 298,
         "value-by-year-06-12": 298
@@ -2704,6 +3008,7 @@
     },
     "jack-payne": {
       "by_round": {
+        "leary-09-12": 258,
         "season-2027-04-12": 258,
         "stevens-08-12": 258,
         "value-by-year-06-12": 258
@@ -2713,6 +3018,7 @@
     },
     "jack-pickett": {
       "by_round": {
+        "leary-09-12": 603,
         "season-2027-04-12": 603,
         "stevens-08-12": 603,
         "value-by-year-06-12": 603
@@ -2722,6 +3028,7 @@
     },
     "jack-riding": {
       "by_round": {
+        "leary-09-12": 323,
         "season-2027-04-12": 323,
         "stevens-08-12": 323,
         "value-by-year-06-12": 323
@@ -2731,6 +3038,7 @@
     },
     "jack-ross": {
       "by_round": {
+        "leary-09-12": 2186,
         "season-2027-04-12": 2187,
         "stevens-08-12": 2187,
         "value-by-year-06-12": 2187
@@ -2740,6 +3048,7 @@
     },
     "jack-scrimshaw": {
       "by_round": {
+        "leary-09-12": 171,
         "season-2027-04-12": 171,
         "stevens-08-12": 171,
         "value-by-year-06-12": 171
@@ -2749,6 +3058,7 @@
     },
     "jack-silvagni": {
       "by_round": {
+        "leary-09-12": 722,
         "season-2027-04-12": 722,
         "stevens-08-12": 722,
         "value-by-year-06-12": 722
@@ -2758,6 +3068,7 @@
     },
     "jack-sinclair": {
       "by_round": {
+        "leary-09-12": 3325,
         "season-2027-04-12": 3326,
         "stevens-08-12": 3326,
         "value-by-year-06-12": 3326
@@ -2767,6 +3078,7 @@
     },
     "jack-steele": {
       "by_round": {
+        "leary-09-12": 1163,
         "season-2027-04-12": 1163,
         "stevens-08-12": 1163,
         "value-by-year-06-12": 1163
@@ -2776,6 +3088,7 @@
     },
     "jack-viney": {
       "by_round": {
+        "leary-09-12": 504,
         "season-2027-04-12": 504,
         "stevens-08-12": 504,
         "value-by-year-06-12": 504
@@ -2785,6 +3098,7 @@
     },
     "jack-watkins": {
       "by_round": {
+        "leary-09-12": 69,
         "season-2027-04-12": 69,
         "stevens-08-12": 69,
         "value-by-year-06-12": 69
@@ -2794,6 +3108,7 @@
     },
     "jack-whitlock": {
       "by_round": {
+        "leary-09-12": 1042,
         "season-2027-04-12": 1042,
         "stevens-08-12": 1042,
         "value-by-year-06-12": 1042
@@ -2803,6 +3118,7 @@
     },
     "jackson-archer": {
       "by_round": {
+        "leary-09-12": 30,
         "season-2027-04-12": 30,
         "stevens-08-12": 30,
         "value-by-year-06-12": 30
@@ -2812,6 +3128,7 @@
     },
     "jackson-macrae": {
       "by_round": {
+        "leary-09-12": 133,
         "season-2027-04-12": 133,
         "stevens-08-12": 133,
         "value-by-year-06-12": 133
@@ -2821,6 +3138,7 @@
     },
     "jackson-phillips": {
       "by_round": {
+        "leary-09-12": 712,
         "season-2027-04-12": 712,
         "stevens-08-12": 712,
         "value-by-year-06-12": 712
@@ -2830,6 +3148,7 @@
     },
     "jackson-watkins": {
       "by_round": {
+        "leary-09-12": 556,
         "season-2027-04-12": 556,
         "stevens-08-12": 556,
         "value-by-year-06-12": 556
@@ -2839,6 +3158,7 @@
     },
     "jacob-farrow": {
       "by_round": {
+        "leary-09-12": 2134,
         "season-2027-04-12": 2134,
         "stevens-08-12": 2134,
         "value-by-year-06-12": 2134
@@ -2848,6 +3168,7 @@
     },
     "jacob-hopper": {
       "by_round": {
+        "leary-09-12": 107,
         "season-2027-04-12": 107,
         "stevens-08-12": 107,
         "value-by-year-06-12": 107
@@ -2857,6 +3178,7 @@
     },
     "jacob-konstanty": {
       "by_round": {
+        "leary-09-12": 195,
         "season-2027-04-12": 195,
         "stevens-08-12": 195,
         "value-by-year-06-12": 195
@@ -2866,6 +3188,7 @@
     },
     "jacob-marron": {
       "by_round": {
+        "leary-09-12": 204,
         "season-2027-04-12": 204,
         "stevens-08-12": 204,
         "value-by-year-06-12": 204
@@ -2875,6 +3198,7 @@
     },
     "jacob-molier": {
       "by_round": {
+        "leary-09-12": 177,
         "season-2027-04-12": 177,
         "stevens-08-12": 177,
         "value-by-year-06-12": 177
@@ -2884,6 +3208,7 @@
     },
     "jacob-newton": {
       "by_round": {
+        "leary-09-12": 192,
         "season-2027-04-12": 192,
         "stevens-08-12": 192,
         "value-by-year-06-12": 192
@@ -2893,6 +3218,7 @@
     },
     "jacob-van-rooyen": {
       "by_round": {
+        "leary-09-12": 1950,
         "season-2027-04-12": 1951,
         "stevens-08-12": 1951,
         "value-by-year-06-12": 1951
@@ -2902,6 +3228,7 @@
     },
     "jacob-wehr": {
       "by_round": {
+        "leary-09-12": 10,
         "season-2027-04-12": 10,
         "stevens-08-12": 10,
         "value-by-year-06-12": 10
@@ -2911,6 +3238,7 @@
     },
     "jacob-weitering": {
       "by_round": {
+        "leary-09-12": 1286,
         "season-2027-04-12": 1286,
         "stevens-08-12": 1286,
         "value-by-year-06-12": 1286
@@ -2920,6 +3248,7 @@
     },
     "jaeger-o-meara": {
       "by_round": {
+        "leary-09-12": 11,
         "season-2027-04-12": 11,
         "stevens-08-12": 11,
         "value-by-year-06-12": 11
@@ -2929,6 +3258,7 @@
     },
     "jagga-smith": {
       "by_round": {
+        "leary-09-12": 5021,
         "season-2027-04-12": 5023,
         "stevens-08-12": 5023,
         "value-by-year-06-12": 5023
@@ -2938,6 +3268,7 @@
     },
     "jai-culley": {
       "by_round": {
+        "leary-09-12": 225,
         "season-2027-04-12": 225,
         "stevens-08-12": 225,
         "value-by-year-06-12": 225
@@ -2947,6 +3278,7 @@
     },
     "jai-leach": {
       "by_round": {
+        "leary-09-12": 160,
         "season-2027-04-12": 160,
         "stevens-08-12": 160,
         "value-by-year-06-12": 160
@@ -2956,6 +3288,7 @@
     },
     "jai-murray": {
       "by_round": {
+        "leary-09-12": 1126,
         "season-2027-04-12": 1126,
         "stevens-08-12": 1126,
         "value-by-year-06-12": 1126
@@ -2965,6 +3298,7 @@
     },
     "jai-newcombe": {
       "by_round": {
+        "leary-09-12": 4718,
         "season-2027-04-12": 4719,
         "stevens-08-12": 4719,
         "value-by-year-06-12": 4719
@@ -2974,6 +3308,7 @@
     },
     "jai-saxena": {
       "by_round": {
+        "leary-09-12": 23,
         "season-2027-04-12": 23,
         "stevens-08-12": 23,
         "value-by-year-06-12": 23
@@ -2983,6 +3318,7 @@
     },
     "jai-serong": {
       "by_round": {
+        "leary-09-12": 971,
         "season-2027-04-12": 971,
         "stevens-08-12": 971,
         "value-by-year-06-12": 971
@@ -2992,6 +3328,7 @@
     },
     "jake-bowey": {
       "by_round": {
+        "leary-09-12": 4243,
         "season-2027-04-12": 4244,
         "stevens-08-12": 4244,
         "value-by-year-06-12": 4244
@@ -3001,6 +3338,7 @@
     },
     "jake-eime": {
       "by_round": {
+        "leary-09-12": 1188,
         "season-2027-04-12": 1188,
         "stevens-08-12": 1188,
         "value-by-year-06-12": 1188
@@ -3010,6 +3348,7 @@
     },
     "jake-lever": {
       "by_round": {
+        "leary-09-12": 217,
         "season-2027-04-12": 217,
         "stevens-08-12": 217,
         "value-by-year-06-12": 217
@@ -3019,6 +3358,7 @@
     },
     "jake-lloyd": {
       "by_round": {
+        "leary-09-12": 368,
         "season-2027-04-12": 368,
         "stevens-08-12": 368,
         "value-by-year-06-12": 368
@@ -3028,6 +3368,7 @@
     },
     "jake-medved": {
       "by_round": {
+        "leary-09-12": 166,
         "season-2027-04-12": 166,
         "stevens-08-12": 166,
         "value-by-year-06-12": 166
@@ -3037,6 +3378,7 @@
     },
     "jake-miles-wrency": {
       "by_round": {
+        "leary-09-12": 91,
         "season-2027-04-12": 91,
         "stevens-08-12": 91,
         "value-by-year-06-12": 91
@@ -3046,6 +3388,7 @@
     },
     "jake-riccardi": {
       "by_round": {
+        "leary-09-12": 282,
         "season-2027-04-12": 282,
         "stevens-08-12": 282,
         "value-by-year-06-12": 282
@@ -3055,6 +3398,7 @@
     },
     "jake-rogers": {
       "by_round": {
+        "leary-09-12": 347,
         "season-2027-04-12": 347,
         "stevens-08-12": 347,
         "value-by-year-06-12": 347
@@ -3064,6 +3408,7 @@
     },
     "jake-soligo": {
       "by_round": {
+        "leary-09-12": 1798,
         "season-2027-04-12": 1799,
         "stevens-08-12": 1799,
         "value-by-year-06-12": 1799
@@ -3073,6 +3418,7 @@
     },
     "jake-soutar": {
       "by_round": {
+        "leary-09-12": 554,
         "season-2027-04-12": 554,
         "stevens-08-12": 554,
         "value-by-year-06-12": 554
@@ -3082,6 +3428,7 @@
     },
     "jake-stringer": {
       "by_round": {
+        "leary-09-12": 109,
         "season-2027-04-12": 109,
         "stevens-08-12": 109,
         "value-by-year-06-12": 109
@@ -3091,6 +3438,7 @@
     },
     "jake-waterman": {
       "by_round": {
+        "leary-09-12": 1086,
         "season-2027-04-12": 1086,
         "stevens-08-12": 1086,
         "value-by-year-06-12": 1086
@@ -3100,6 +3448,7 @@
     },
     "jamarra-ugle-hagan": {
       "by_round": {
+        "leary-09-12": 178,
         "season-2027-04-12": 178,
         "stevens-08-12": 178,
         "value-by-year-06-12": 178
@@ -3109,6 +3458,7 @@
     },
     "james-barrat": {
       "by_round": {
+        "leary-09-12": 332,
         "season-2027-04-12": 332,
         "stevens-08-12": 332,
         "value-by-year-06-12": 332
@@ -3118,6 +3468,7 @@
     },
     "james-bell": {
       "by_round": {
+        "leary-09-12": 6,
         "season-2027-04-12": 6,
         "stevens-08-12": 6,
         "value-by-year-06-12": 6
@@ -3127,6 +3478,7 @@
     },
     "james-borlase": {
       "by_round": {
+        "leary-09-12": 349,
         "season-2027-04-12": 349,
         "stevens-08-12": 349,
         "value-by-year-06-12": 349
@@ -3136,6 +3488,7 @@
     },
     "james-jordon": {
       "by_round": {
+        "leary-09-12": 209,
         "season-2027-04-12": 209,
         "stevens-08-12": 209,
         "value-by-year-06-12": 209
@@ -3145,6 +3498,7 @@
     },
     "james-leake": {
       "by_round": {
+        "leary-09-12": 609,
         "season-2027-04-12": 609,
         "stevens-08-12": 609,
         "value-by-year-06-12": 609
@@ -3154,6 +3508,7 @@
     },
     "james-o-donnell": {
       "by_round": {
+        "leary-09-12": 611,
         "season-2027-04-12": 611,
         "stevens-08-12": 611,
         "value-by-year-06-12": 611
@@ -3163,6 +3518,7 @@
     },
     "james-peatling": {
       "by_round": {
+        "leary-09-12": 1078,
         "season-2027-04-12": 1078,
         "stevens-08-12": 1078,
         "value-by-year-06-12": 1078
@@ -3172,6 +3528,7 @@
     },
     "james-rowbottom": {
       "by_round": {
+        "leary-09-12": 1291,
         "season-2027-04-12": 1291,
         "stevens-08-12": 1291,
         "value-by-year-06-12": 1291
@@ -3181,6 +3538,7 @@
     },
     "james-sicily": {
       "by_round": {
+        "leary-09-12": 1260,
         "season-2027-04-12": 1260,
         "stevens-08-12": 1260,
         "value-by-year-06-12": 1260
@@ -3190,6 +3548,7 @@
     },
     "james-tunstill": {
       "by_round": {
+        "leary-09-12": 156,
         "season-2027-04-12": 156,
         "stevens-08-12": 156,
         "value-by-year-06-12": 156
@@ -3199,6 +3558,7 @@
     },
     "james-worpel": {
       "by_round": {
+        "leary-09-12": 393,
         "season-2027-04-12": 393,
         "stevens-08-12": 393,
         "value-by-year-06-12": 393
@@ -3208,6 +3568,7 @@
     },
     "jamie-elliott": {
       "by_round": {
+        "leary-09-12": 21,
         "season-2027-04-12": 21,
         "stevens-08-12": 21,
         "value-by-year-06-12": 21
@@ -3217,6 +3578,7 @@
     },
     "jaren-carr": {
       "by_round": {
+        "leary-09-12": 31,
         "season-2027-04-12": 31,
         "stevens-08-12": 31,
         "value-by-year-06-12": 31
@@ -3226,6 +3588,7 @@
     },
     "jarman-impey": {
       "by_round": {
+        "leary-09-12": 654,
         "season-2027-04-12": 654,
         "stevens-08-12": 654,
         "value-by-year-06-12": 654
@@ -3235,6 +3598,7 @@
     },
     "jarrod-berry": {
       "by_round": {
+        "leary-09-12": 363,
         "season-2027-04-12": 363,
         "stevens-08-12": 363,
         "value-by-year-06-12": 363
@@ -3244,6 +3608,7 @@
     },
     "jarrod-witts": {
       "by_round": {
+        "leary-09-12": 204,
         "season-2027-04-12": 204,
         "stevens-08-12": 204,
         "value-by-year-06-12": 204
@@ -3253,6 +3618,7 @@
     },
     "jase-burgoyne": {
       "by_round": {
+        "leary-09-12": 2775,
         "season-2027-04-12": 2776,
         "stevens-08-12": 2776,
         "value-by-year-06-12": 2776
@@ -3262,6 +3628,7 @@
     },
     "jason-horne-francis": {
       "by_round": {
+        "leary-09-12": 5522,
         "season-2027-04-12": 5524,
         "stevens-08-12": 5524,
         "value-by-year-06-12": 5524
@@ -3271,6 +3638,7 @@
     },
     "jaspa-fletcher": {
       "by_round": {
+        "leary-09-12": 2630,
         "season-2027-04-12": 2630,
         "stevens-08-12": 2630,
         "value-by-year-06-12": 2630
@@ -3280,6 +3648,7 @@
     },
     "jasper-alger": {
       "by_round": {
+        "leary-09-12": 249,
         "season-2027-04-12": 249,
         "stevens-08-12": 249,
         "value-by-year-06-12": 249
@@ -3289,6 +3658,7 @@
     },
     "jaxon-artemis": {
       "by_round": {
+        "leary-09-12": 322,
         "season-2027-04-12": 322,
         "stevens-08-12": 322,
         "value-by-year-06-12": 322
@@ -3298,6 +3668,7 @@
     },
     "jaxon-prior": {
       "by_round": {
+        "leary-09-12": 418,
         "season-2027-04-12": 418,
         "stevens-08-12": 418,
         "value-by-year-06-12": 418
@@ -3307,6 +3678,7 @@
     },
     "jay-polkinghorne": {
       "by_round": {
+        "leary-09-12": 375,
         "season-2027-04-12": 375,
         "stevens-08-12": 375,
         "value-by-year-06-12": 375
@@ -3316,6 +3688,7 @@
     },
     "jayden-laverde": {
       "by_round": {
+        "leary-09-12": 266,
         "season-2027-04-12": 266,
         "stevens-08-12": 266,
         "value-by-year-06-12": 266
@@ -3325,6 +3698,7 @@
     },
     "jayden-nguyen": {
       "by_round": {
+        "leary-09-12": 270,
         "season-2027-04-12": 270,
         "stevens-08-12": 270,
         "value-by-year-06-12": 270
@@ -3334,6 +3708,7 @@
     },
     "jayden-short": {
       "by_round": {
+        "leary-09-12": 948,
         "season-2027-04-12": 948,
         "stevens-08-12": 948,
         "value-by-year-06-12": 948
@@ -3343,6 +3718,7 @@
     },
     "jed-adams": {
       "by_round": {
+        "leary-09-12": 188,
         "season-2027-04-12": 188,
         "stevens-08-12": 188,
         "value-by-year-06-12": 188
@@ -3352,6 +3728,7 @@
     },
     "jed-walter": {
       "by_round": {
+        "leary-09-12": 1102,
         "season-2027-04-12": 1102,
         "stevens-08-12": 1102,
         "value-by-year-06-12": 1102
@@ -3361,6 +3738,7 @@
     },
     "jedd-busslinger": {
       "by_round": {
+        "leary-09-12": 814,
         "season-2027-04-12": 815,
         "stevens-08-12": 815,
         "value-by-year-06-12": 815
@@ -3370,6 +3748,7 @@
     },
     "jeremy-cameron": {
       "by_round": {
+        "leary-09-12": 720,
         "season-2027-04-12": 720,
         "stevens-08-12": 720,
         "value-by-year-06-12": 720
@@ -3379,6 +3758,7 @@
     },
     "jeremy-howe": {
       "by_round": {
+        "leary-09-12": 167,
         "season-2027-04-12": 167,
         "stevens-08-12": 167,
         "value-by-year-06-12": 167
@@ -3388,6 +3768,7 @@
     },
     "jeremy-sharp": {
       "by_round": {
+        "leary-09-12": 159,
         "season-2027-04-12": 159,
         "stevens-08-12": 159,
         "value-by-year-06-12": 159
@@ -3397,6 +3778,7 @@
     },
     "jesse-dattoli": {
       "by_round": {
+        "leary-09-12": 509,
         "season-2027-04-12": 510,
         "stevens-08-12": 510,
         "value-by-year-06-12": 510
@@ -3406,6 +3788,7 @@
     },
     "jesse-hogan": {
       "by_round": {
+        "leary-09-12": 345,
         "season-2027-04-12": 346,
         "stevens-08-12": 346,
         "value-by-year-06-12": 346
@@ -3415,6 +3798,7 @@
     },
     "jesse-mellor": {
       "by_round": {
+        "leary-09-12": 43,
         "season-2027-04-12": 43,
         "stevens-08-12": 43,
         "value-by-year-06-12": 43
@@ -3424,6 +3808,7 @@
     },
     "jesse-motlop": {
       "by_round": {
+        "leary-09-12": 155,
         "season-2027-04-12": 155,
         "stevens-08-12": 155,
         "value-by-year-06-12": 155
@@ -3433,6 +3818,7 @@
     },
     "jevan-phillipou": {
       "by_round": {
+        "leary-09-12": 209,
         "season-2027-04-12": 209,
         "stevens-08-12": 209,
         "value-by-year-06-12": 209
@@ -3442,6 +3828,7 @@
     },
     "jhye-clark": {
       "by_round": {
+        "leary-09-12": 754,
         "season-2027-04-12": 754,
         "stevens-08-12": 754,
         "value-by-year-06-12": 754
@@ -3451,6 +3838,7 @@
     },
     "jobe-shanahan": {
       "by_round": {
+        "leary-09-12": 1341,
         "season-2027-04-12": 1341,
         "stevens-08-12": 1341,
         "value-by-year-06-12": 1341
@@ -3460,6 +3848,7 @@
     },
     "joe-berry": {
       "by_round": {
+        "leary-09-12": 1088,
         "season-2027-04-12": 1088,
         "stevens-08-12": 1088,
         "value-by-year-06-12": 1088
@@ -3469,6 +3858,7 @@
     },
     "joe-pike": {
       "by_round": {
+        "leary-09-12": 260,
         "season-2027-04-12": 260,
         "stevens-08-12": 260,
         "value-by-year-06-12": 260
@@ -3478,6 +3868,7 @@
     },
     "joe-richards": {
       "by_round": {
+        "leary-09-12": 989,
         "season-2027-04-12": 990,
         "stevens-08-12": 990,
         "value-by-year-06-12": 990
@@ -3487,6 +3878,7 @@
     },
     "joel-amartey": {
       "by_round": {
+        "leary-09-12": 121,
         "season-2027-04-12": 121,
         "stevens-08-12": 121,
         "value-by-year-06-12": 121
@@ -3496,6 +3888,7 @@
     },
     "joel-fitzgerald": {
       "by_round": {
+        "leary-09-12": 303,
         "season-2027-04-12": 303,
         "stevens-08-12": 303,
         "value-by-year-06-12": 303
@@ -3505,6 +3898,7 @@
     },
     "joel-freijah": {
       "by_round": {
+        "leary-09-12": 3015,
         "season-2027-04-12": 3016,
         "stevens-08-12": 3016,
         "value-by-year-06-12": 3016
@@ -3514,6 +3908,7 @@
     },
     "joel-hamling": {
       "by_round": {
+        "leary-09-12": 10,
         "season-2027-04-12": 10,
         "stevens-08-12": 10,
         "value-by-year-06-12": 10
@@ -3523,6 +3918,7 @@
     },
     "joel-jeffrey": {
       "by_round": {
+        "leary-09-12": 1550,
         "season-2027-04-12": 1550,
         "stevens-08-12": 1550,
         "value-by-year-06-12": 1550
@@ -3532,6 +3928,7 @@
     },
     "john-noble": {
       "by_round": {
+        "leary-09-12": 2465,
         "season-2027-04-12": 2466,
         "stevens-08-12": 2466,
         "value-by-year-06-12": 2466
@@ -3541,6 +3938,7 @@
     },
     "jonty-faull": {
       "by_round": {
+        "leary-09-12": 643,
         "season-2027-04-12": 643,
         "stevens-08-12": 643,
         "value-by-year-06-12": 643
@@ -3550,6 +3948,7 @@
     },
     "jordan-clark": {
       "by_round": {
+        "leary-09-12": 3278,
         "season-2027-04-12": 3279,
         "stevens-08-12": 3279,
         "value-by-year-06-12": 3279
@@ -3559,6 +3958,7 @@
     },
     "jordan-croft": {
       "by_round": {
+        "leary-09-12": 514,
         "season-2027-04-12": 514,
         "stevens-08-12": 514,
         "value-by-year-06-12": 514
@@ -3568,6 +3968,7 @@
     },
     "jordan-dawson": {
       "by_round": {
+        "leary-09-12": 3010,
         "season-2027-04-12": 3011,
         "stevens-08-12": 3011,
         "value-by-year-06-12": 3011
@@ -3577,6 +3978,7 @@
     },
     "jordan-de-goey": {
       "by_round": {
+        "leary-09-12": 1383,
         "season-2027-04-12": 1383,
         "stevens-08-12": 1383,
         "value-by-year-06-12": 1383
@@ -3586,6 +3988,7 @@
     },
     "jordan-knapp": {
       "by_round": {
+        "leary-09-12": 609,
         "season-2027-04-12": 609,
         "stevens-08-12": 609,
         "value-by-year-06-12": 609
@@ -3595,6 +3998,7 @@
     },
     "jordan-ridley": {
       "by_round": {
+        "leary-09-12": 779,
         "season-2027-04-12": 780,
         "stevens-08-12": 780,
         "value-by-year-06-12": 780
@@ -3604,6 +4008,7 @@
     },
     "jordon-butts": {
       "by_round": {
+        "leary-09-12": 51,
         "season-2027-04-12": 51,
         "stevens-08-12": 51,
         "value-by-year-06-12": 51
@@ -3613,6 +4018,7 @@
     },
     "jordon-sweet": {
       "by_round": {
+        "leary-09-12": 2699,
         "season-2027-04-12": 2700,
         "stevens-08-12": 2699,
         "value-by-year-06-12": 2700
@@ -3622,6 +4028,7 @@
     },
     "josaia-delana": {
       "by_round": {
+        "leary-09-12": 261,
         "season-2027-04-12": 261,
         "stevens-08-12": 261,
         "value-by-year-06-12": 261
@@ -3631,6 +4038,7 @@
     },
     "joseph-fonti": {
       "by_round": {
+        "leary-09-12": 519,
         "season-2027-04-12": 519,
         "stevens-08-12": 519,
         "value-by-year-06-12": 519
@@ -3640,6 +4048,7 @@
     },
     "josh-battle": {
       "by_round": {
+        "leary-09-12": 1906,
         "season-2027-04-12": 1907,
         "stevens-08-12": 1906,
         "value-by-year-06-12": 1907
@@ -3649,6 +4058,7 @@
     },
     "josh-daicos": {
       "by_round": {
+        "leary-09-12": 2225,
         "season-2027-04-12": 2226,
         "stevens-08-12": 2226,
         "value-by-year-06-12": 2226
@@ -3658,6 +4068,7 @@
     },
     "josh-dolan": {
       "by_round": {
+        "leary-09-12": 336,
         "season-2027-04-12": 336,
         "stevens-08-12": 336,
         "value-by-year-06-12": 336
@@ -3667,6 +4078,7 @@
     },
     "josh-draper": {
       "by_round": {
+        "leary-09-12": 262,
         "season-2027-04-12": 263,
         "stevens-08-12": 263,
         "value-by-year-06-12": 263
@@ -3676,6 +4088,7 @@
     },
     "josh-dunkley": {
       "by_round": {
+        "leary-09-12": 1469,
         "season-2027-04-12": 1469,
         "stevens-08-12": 1469,
         "value-by-year-06-12": 1469
@@ -3685,6 +4098,7 @@
     },
     "josh-edwards": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -3694,6 +4108,7 @@
     },
     "josh-gibcus": {
       "by_round": {
+        "leary-09-12": 292,
         "season-2027-04-12": 292,
         "stevens-08-12": 292,
         "value-by-year-06-12": 292
@@ -3703,6 +4118,7 @@
     },
     "josh-goater": {
       "by_round": {
+        "leary-09-12": 75,
         "season-2027-04-12": 75,
         "stevens-08-12": 75,
         "value-by-year-06-12": 75
@@ -3712,6 +4128,7 @@
     },
     "josh-lai": {
       "by_round": {
+        "leary-09-12": 433,
         "season-2027-04-12": 433,
         "stevens-08-12": 433,
         "value-by-year-06-12": 433
@@ -3721,6 +4138,7 @@
     },
     "josh-lindsay": {
       "by_round": {
+        "leary-09-12": 1591,
         "season-2027-04-12": 1592,
         "stevens-08-12": 1592,
         "value-by-year-06-12": 1592
@@ -3730,6 +4148,7 @@
     },
     "josh-rachele": {
       "by_round": {
+        "leary-09-12": 1974,
         "season-2027-04-12": 1975,
         "stevens-08-12": 1975,
         "value-by-year-06-12": 1975
@@ -3739,6 +4158,7 @@
     },
     "josh-sinn": {
       "by_round": {
+        "leary-09-12": 205,
         "season-2027-04-12": 205,
         "stevens-08-12": 205,
         "value-by-year-06-12": 205
@@ -3748,6 +4168,7 @@
     },
     "josh-smillie": {
       "by_round": {
+        "leary-09-12": 933,
         "season-2027-04-12": 933,
         "stevens-08-12": 933,
         "value-by-year-06-12": 933
@@ -3757,6 +4178,7 @@
     },
     "josh-treacy": {
       "by_round": {
+        "leary-09-12": 5207,
         "season-2027-04-12": 5211,
         "stevens-08-12": 5210,
         "value-by-year-06-12": 5211
@@ -3766,6 +4188,7 @@
     },
     "josh-ward": {
       "by_round": {
+        "leary-09-12": 2961,
         "season-2027-04-12": 2962,
         "stevens-08-12": 2962,
         "value-by-year-06-12": 2962
@@ -3775,6 +4198,7 @@
     },
     "josh-worrell": {
       "by_round": {
+        "leary-09-12": 3164,
         "season-2027-04-12": 3165,
         "stevens-08-12": 3165,
         "value-by-year-06-12": 3165
@@ -3784,6 +4208,7 @@
     },
     "joshua-kelly": {
       "by_round": {
+        "leary-09-12": 764,
         "season-2027-04-12": 764,
         "stevens-08-12": 764,
         "value-by-year-06-12": 764
@@ -3793,6 +4218,7 @@
     },
     "joshua-weddle": {
       "by_round": {
+        "leary-09-12": 1508,
         "season-2027-04-12": 1508,
         "stevens-08-12": 1508,
         "value-by-year-06-12": 1508
@@ -3802,6 +4228,7 @@
     },
     "judd-mcvee": {
       "by_round": {
+        "leary-09-12": 277,
         "season-2027-04-12": 277,
         "stevens-08-12": 277,
         "value-by-year-06-12": 277
@@ -3811,6 +4238,7 @@
     },
     "judson-clarke": {
       "by_round": {
+        "leary-09-12": 27,
         "season-2027-04-12": 27,
         "stevens-08-12": 27,
         "value-by-year-06-12": 27
@@ -3820,6 +4248,7 @@
     },
     "justin-mcinerney": {
       "by_round": {
+        "leary-09-12": 1497,
         "season-2027-04-12": 1497,
         "stevens-08-12": 1497,
         "value-by-year-06-12": 1497
@@ -3829,6 +4258,7 @@
     },
     "jy-farrar": {
       "by_round": {
+        "leary-09-12": 39,
         "season-2027-04-12": 40,
         "stevens-08-12": 40,
         "value-by-year-06-12": 40
@@ -3838,6 +4268,7 @@
     },
     "jy-simpkin": {
       "by_round": {
+        "leary-09-12": 888,
         "season-2027-04-12": 889,
         "stevens-08-12": 889,
         "value-by-year-06-12": 889
@@ -3847,6 +4278,7 @@
     },
     "jye-amiss": {
       "by_round": {
+        "leary-09-12": 1415,
         "season-2027-04-12": 1416,
         "stevens-08-12": 1416,
         "value-by-year-06-12": 1416
@@ -3856,6 +4288,7 @@
     },
     "jye-caldwell": {
       "by_round": {
+        "leary-09-12": 1122,
         "season-2027-04-12": 1122,
         "stevens-08-12": 1122,
         "value-by-year-06-12": 1122
@@ -3865,6 +4298,7 @@
     },
     "kade-chandler": {
       "by_round": {
+        "leary-09-12": 1161,
         "season-2027-04-12": 1161,
         "stevens-08-12": 1161,
         "value-by-year-06-12": 1161
@@ -3874,6 +4308,7 @@
     },
     "kai-lohmann": {
       "by_round": {
+        "leary-09-12": 1067,
         "season-2027-04-12": 1068,
         "stevens-08-12": 1067,
         "value-by-year-06-12": 1068
@@ -3883,6 +4318,7 @@
     },
     "kai-parker": {
       "by_round": {
+        "leary-09-12": 255,
         "season-2027-04-12": 255,
         "stevens-08-12": 255,
         "value-by-year-06-12": 255
@@ -3892,6 +4328,7 @@
     },
     "kaie-sullivan": {
       "by_round": {
+        "leary-09-12": 287,
         "season-2027-04-12": 287,
         "stevens-08-12": 287,
         "value-by-year-06-12": 287
@@ -3901,6 +4338,7 @@
     },
     "kallan-dawson": {
       "by_round": {
+        "leary-09-12": 31,
         "season-2027-04-12": 31,
         "stevens-08-12": 31,
         "value-by-year-06-12": 31
@@ -3910,6 +4348,7 @@
     },
     "kane-farrell": {
       "by_round": {
+        "leary-09-12": 1381,
         "season-2027-04-12": 1381,
         "stevens-08-12": 1381,
         "value-by-year-06-12": 1381
@@ -3919,6 +4358,7 @@
     },
     "kane-johnston": {
       "by_round": {
+        "leary-09-12": 341,
         "season-2027-04-12": 341,
         "stevens-08-12": 341,
         "value-by-year-06-12": 341
@@ -3928,6 +4368,7 @@
     },
     "kane-mcauliffe": {
       "by_round": {
+        "leary-09-12": 1112,
         "season-2027-04-12": 1112,
         "stevens-08-12": 1112,
         "value-by-year-06-12": 1112
@@ -3937,6 +4378,7 @@
     },
     "karl-amon": {
       "by_round": {
+        "leary-09-12": 273,
         "season-2027-04-12": 273,
         "stevens-08-12": 273,
         "value-by-year-06-12": 273
@@ -3946,6 +4388,7 @@
     },
     "karl-worner": {
       "by_round": {
+        "leary-09-12": 1602,
         "season-2027-04-12": 1602,
         "stevens-08-12": 1602,
         "value-by-year-06-12": 1602
@@ -3955,6 +4398,7 @@
     },
     "keenan-boi": {
       "by_round": {
+        "leary-09-12": 207,
         "season-2027-04-12": 207,
         "stevens-08-12": 207,
         "value-by-year-06-12": 207
@@ -3964,6 +4408,7 @@
     },
     "keidean-coleman": {
       "by_round": {
+        "leary-09-12": 775,
         "season-2027-04-12": 775,
         "stevens-08-12": 775,
         "value-by-year-06-12": 775
@@ -3973,6 +4418,7 @@
     },
     "khaled-el-souki": {
       "by_round": {
+        "leary-09-12": 414,
         "season-2027-04-12": 414,
         "stevens-08-12": 414,
         "value-by-year-06-12": 414
@@ -3982,6 +4428,7 @@
     },
     "kieren-briggs": {
       "by_round": {
+        "leary-09-12": 2089,
         "season-2027-04-12": 2090,
         "stevens-08-12": 2090,
         "value-by-year-06-12": 2090
@@ -3991,6 +4438,7 @@
     },
     "kobe-mcdonald": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -4000,6 +4448,7 @@
     },
     "kobe-williams": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -4009,6 +4458,7 @@
     },
     "koby-coulson": {
       "by_round": {
+        "leary-09-12": 218,
         "season-2027-04-12": 218,
         "stevens-08-12": 218,
         "value-by-year-06-12": 218
@@ -4018,6 +4468,7 @@
     },
     "koby-evans": {
       "by_round": {
+        "leary-09-12": 199,
         "season-2027-04-12": 199,
         "stevens-08-12": 199,
         "value-by-year-06-12": 199
@@ -4027,6 +4478,7 @@
     },
     "koby-lecras": {
       "by_round": {
+        "leary-09-12": 181,
         "season-2027-04-12": 181,
         "stevens-08-12": 181,
         "value-by-year-06-12": 181
@@ -4036,6 +4488,7 @@
     },
     "kodah-edwards": {
       "by_round": {
+        "leary-09-12": 675,
         "season-2027-04-12": 675,
         "stevens-08-12": 675,
         "value-by-year-06-12": 675
@@ -4045,6 +4498,7 @@
     },
     "koltyn-tholstrup": {
       "by_round": {
+        "leary-09-12": 1616,
         "season-2027-04-12": 1617,
         "stevens-08-12": 1617,
         "value-by-year-06-12": 1617
@@ -4054,6 +4508,7 @@
     },
     "kye-annand": {
       "by_round": {
+        "leary-09-12": 373,
         "season-2027-04-12": 373,
         "stevens-08-12": 373,
         "value-by-year-06-12": 373
@@ -4063,6 +4518,7 @@
     },
     "kye-fincher": {
       "by_round": {
+        "leary-09-12": 135,
         "season-2027-04-12": 135,
         "stevens-08-12": 135,
         "value-by-year-06-12": 135
@@ -4072,6 +4528,7 @@
     },
     "kyle-langford": {
       "by_round": {
+        "leary-09-12": 521,
         "season-2027-04-12": 521,
         "stevens-08-12": 521,
         "value-by-year-06-12": 521
@@ -4081,6 +4538,7 @@
     },
     "kysaiah-pickett": {
       "by_round": {
+        "leary-09-12": 4416,
         "season-2027-04-12": 4417,
         "stevens-08-12": 4417,
         "value-by-year-06-12": 4417
@@ -4090,6 +4548,7 @@
     },
     "lachie-jaques": {
       "by_round": {
+        "leary-09-12": 578,
         "season-2027-04-12": 578,
         "stevens-08-12": 578,
         "value-by-year-06-12": 578
@@ -4099,6 +4558,7 @@
     },
     "lachie-neale": {
       "by_round": {
+        "leary-09-12": 1934,
         "season-2027-04-12": 1934,
         "stevens-08-12": 1934,
         "value-by-year-06-12": 1934
@@ -4108,6 +4568,7 @@
     },
     "lachie-whitfield": {
       "by_round": {
+        "leary-09-12": 2327,
         "season-2027-04-12": 2328,
         "stevens-08-12": 2328,
         "value-by-year-06-12": 2328
@@ -4117,6 +4578,7 @@
     },
     "lachlan-ash": {
       "by_round": {
+        "leary-09-12": 5691,
         "season-2027-04-12": 5692,
         "stevens-08-12": 5692,
         "value-by-year-06-12": 5692
@@ -4126,6 +4588,7 @@
     },
     "lachlan-blakiston": {
       "by_round": {
+        "leary-09-12": 78,
         "season-2027-04-12": 78,
         "stevens-08-12": 78,
         "value-by-year-06-12": 78
@@ -4135,6 +4598,7 @@
     },
     "lachlan-bramble": {
       "by_round": {
+        "leary-09-12": 58,
         "season-2027-04-12": 58,
         "stevens-08-12": 58,
         "value-by-year-06-12": 58
@@ -4144,6 +4608,7 @@
     },
     "lachlan-carmichael": {
       "by_round": {
+        "leary-09-12": 493,
         "season-2027-04-12": 493,
         "stevens-08-12": 493,
         "value-by-year-06-12": 493
@@ -4153,6 +4618,7 @@
     },
     "lachlan-cowan": {
       "by_round": {
+        "leary-09-12": 639,
         "season-2027-04-12": 639,
         "stevens-08-12": 639,
         "value-by-year-06-12": 639
@@ -4162,6 +4628,7 @@
     },
     "lachlan-gulbin": {
       "by_round": {
+        "leary-09-12": 268,
         "season-2027-04-12": 268,
         "stevens-08-12": 268,
         "value-by-year-06-12": 268
@@ -4171,6 +4638,7 @@
     },
     "lachlan-hicks": {
       "by_round": {
+        "leary-09-12": 565,
         "season-2027-04-12": 565,
         "stevens-08-12": 565,
         "value-by-year-06-12": 565
@@ -4180,6 +4648,7 @@
     },
     "lachlan-jones": {
       "by_round": {
+        "leary-09-12": 177,
         "season-2027-04-12": 177,
         "stevens-08-12": 177,
         "value-by-year-06-12": 177
@@ -4189,6 +4658,7 @@
     },
     "lachlan-mcandrew": {
       "by_round": {
+        "leary-09-12": 1257,
         "season-2027-04-12": 1257,
         "stevens-08-12": 1257,
         "value-by-year-06-12": 1257
@@ -4198,6 +4668,7 @@
     },
     "lachlan-schultz": {
       "by_round": {
+        "leary-09-12": 695,
         "season-2027-04-12": 695,
         "stevens-08-12": 695,
         "value-by-year-06-12": 695
@@ -4207,6 +4678,7 @@
     },
     "lachlan-weller": {
       "by_round": {
+        "leary-09-12": 49,
         "season-2027-04-12": 49,
         "stevens-08-12": 49,
         "value-by-year-06-12": 49
@@ -4216,6 +4688,7 @@
     },
     "lachy-brewer": {
       "by_round": {
+        "leary-09-12": 95,
         "season-2027-04-12": 95,
         "stevens-08-12": 95,
         "value-by-year-06-12": 95
@@ -4225,6 +4698,7 @@
     },
     "lachy-dovaston": {
       "by_round": {
+        "leary-09-12": 675,
         "season-2027-04-12": 675,
         "stevens-08-12": 675,
         "value-by-year-06-12": 675
@@ -4234,6 +4708,7 @@
     },
     "laitham-vandermeer": {
       "by_round": {
+        "leary-09-12": 19,
         "season-2027-04-12": 19,
         "stevens-08-12": 19,
         "value-by-year-06-12": 19
@@ -4243,6 +4718,7 @@
     },
     "lance-collard": {
       "by_round": {
+        "leary-09-12": 121,
         "season-2027-04-12": 121,
         "stevens-08-12": 121,
         "value-by-year-06-12": 121
@@ -4252,6 +4728,7 @@
     },
     "latrelle-pickett": {
       "by_round": {
+        "leary-09-12": 516,
         "season-2027-04-12": 516,
         "stevens-08-12": 516,
         "value-by-year-06-12": 516
@@ -4261,6 +4738,7 @@
     },
     "lawson-humphries": {
       "by_round": {
+        "leary-09-12": 1834,
         "season-2027-04-12": 1835,
         "stevens-08-12": 1835,
         "value-by-year-06-12": 1835
@@ -4270,6 +4748,7 @@
     },
     "leek-aleer": {
       "by_round": {
+        "leary-09-12": 252,
         "season-2027-04-12": 252,
         "stevens-08-12": 252,
         "value-by-year-06-12": 252
@@ -4279,6 +4758,7 @@
     },
     "lennox-hoffman": {
       "by_round": {
+        "leary-09-12": 111,
         "season-2027-04-12": 111,
         "stevens-08-12": 111,
         "value-by-year-06-12": 111
@@ -4288,6 +4768,7 @@
     },
     "leo-lombard": {
       "by_round": {
+        "leary-09-12": 1839,
         "season-2027-04-12": 1840,
         "stevens-08-12": 1840,
         "value-by-year-06-12": 1840
@@ -4297,6 +4778,7 @@
     },
     "leo-steed": {
       "by_round": {
+        "leary-09-12": 1427,
         "season-2027-04-12": 1427,
         "stevens-08-12": 1427,
         "value-by-year-06-12": 1427
@@ -4306,6 +4788,7 @@
     },
     "leon-kickett": {
       "by_round": {
+        "leary-09-12": 86,
         "season-2027-04-12": 86,
         "stevens-08-12": 86,
         "value-by-year-06-12": 86
@@ -4315,6 +4798,7 @@
     },
     "levi-ashcroft": {
       "by_round": {
+        "leary-09-12": 3696,
         "season-2027-04-12": 3697,
         "stevens-08-12": 3697,
         "value-by-year-06-12": 3697
@@ -4324,6 +4808,7 @@
     },
     "lewis-hayes": {
       "by_round": {
+        "leary-09-12": 356,
         "season-2027-04-12": 356,
         "stevens-08-12": 356,
         "value-by-year-06-12": 356
@@ -4333,6 +4818,7 @@
     },
     "lewis-houndsome": {
       "by_round": {
+        "leary-09-12": 400,
         "season-2027-04-12": 400,
         "stevens-08-12": 400,
         "value-by-year-06-12": 400
@@ -4342,6 +4828,7 @@
     },
     "lewis-melican": {
       "by_round": {
+        "leary-09-12": 30,
         "season-2027-04-12": 30,
         "stevens-08-12": 30,
         "value-by-year-06-12": 30
@@ -4351,6 +4838,7 @@
     },
     "liam-baker": {
       "by_round": {
+        "leary-09-12": 505,
         "season-2027-04-12": 505,
         "stevens-08-12": 505,
         "value-by-year-06-12": 505
@@ -4360,6 +4848,7 @@
     },
     "liam-duggan": {
       "by_round": {
+        "leary-09-12": 240,
         "season-2027-04-12": 240,
         "stevens-08-12": 240,
         "value-by-year-06-12": 240
@@ -4369,6 +4858,7 @@
     },
     "liam-henry": {
       "by_round": {
+        "leary-09-12": 112,
         "season-2027-04-12": 112,
         "stevens-08-12": 112,
         "value-by-year-06-12": 112
@@ -4378,6 +4868,7 @@
     },
     "liam-hetherton": {
       "by_round": {
+        "leary-09-12": 82,
         "season-2027-04-12": 82,
         "stevens-08-12": 82,
         "value-by-year-06-12": 82
@@ -4387,6 +4878,7 @@
     },
     "liam-jones": {
       "by_round": {
+        "leary-09-12": 8,
         "season-2027-04-12": 8,
         "stevens-08-12": 8,
         "value-by-year-06-12": 8
@@ -4396,6 +4888,7 @@
     },
     "liam-o-connell": {
       "by_round": {
+        "leary-09-12": 99,
         "season-2027-04-12": 99,
         "stevens-08-12": 99,
         "value-by-year-06-12": 99
@@ -4405,6 +4898,7 @@
     },
     "liam-puncher": {
       "by_round": {
+        "leary-09-12": 177,
         "season-2027-04-12": 177,
         "stevens-08-12": 177,
         "value-by-year-06-12": 177
@@ -4414,6 +4908,7 @@
     },
     "liam-reidy": {
       "by_round": {
+        "leary-09-12": 60,
         "season-2027-04-12": 60,
         "stevens-08-12": 60,
         "value-by-year-06-12": 60
@@ -4423,6 +4918,7 @@
     },
     "liam-ryan": {
       "by_round": {
+        "leary-09-12": 10,
         "season-2027-04-12": 10,
         "stevens-08-12": 10,
         "value-by-year-06-12": 10
@@ -4432,6 +4928,7 @@
     },
     "liam-stocker": {
       "by_round": {
+        "leary-09-12": 48,
         "season-2027-04-12": 48,
         "stevens-08-12": 48,
         "value-by-year-06-12": 48
@@ -4441,6 +4938,7 @@
     },
     "lincoln-mccarthy": {
       "by_round": {
+        "leary-09-12": 11,
         "season-2027-04-12": 11,
         "stevens-08-12": 11,
         "value-by-year-06-12": 11
@@ -4450,6 +4948,7 @@
     },
     "lloyd-meek": {
       "by_round": {
+        "leary-09-12": 1553,
         "season-2027-04-12": 1554,
         "stevens-08-12": 1554,
         "value-by-year-06-12": 1554
@@ -4459,6 +4958,7 @@
     },
     "lochie-burrows": {
       "by_round": {
+        "leary-09-12": 875,
         "season-2027-04-12": 875,
         "stevens-08-12": 875,
         "value-by-year-06-12": 875
@@ -4468,6 +4968,7 @@
     },
     "logan-evans": {
       "by_round": {
+        "leary-09-12": 1490,
         "season-2027-04-12": 1491,
         "stevens-08-12": 1491,
         "value-by-year-06-12": 1491
@@ -4477,6 +4978,7 @@
     },
     "logan-mcdonald": {
       "by_round": {
+        "leary-09-12": 1400,
         "season-2027-04-12": 1401,
         "stevens-08-12": 1401,
         "value-by-year-06-12": 1401
@@ -4486,6 +4988,7 @@
     },
     "logan-morris": {
       "by_round": {
+        "leary-09-12": 3074,
         "season-2027-04-12": 3076,
         "stevens-08-12": 3076,
         "value-by-year-06-12": 3076
@@ -4495,6 +4998,7 @@
     },
     "logan-smith": {
       "by_round": {
+        "leary-09-12": 396,
         "season-2027-04-12": 396,
         "stevens-08-12": 396,
         "value-by-year-06-12": 396
@@ -4504,6 +5008,7 @@
     },
     "louis-emmett": {
       "by_round": {
+        "leary-09-12": 695,
         "season-2027-04-12": 696,
         "stevens-08-12": 696,
         "value-by-year-06-12": 696
@@ -4513,6 +5018,7 @@
     },
     "lucca-grego": {
       "by_round": {
+        "leary-09-12": 65,
         "season-2027-04-12": 65,
         "stevens-08-12": 65,
         "value-by-year-06-12": 65
@@ -4522,6 +5028,7 @@
     },
     "lukas-cooke": {
       "by_round": {
+        "leary-09-12": 229,
         "season-2027-04-12": 229,
         "stevens-08-12": 229,
         "value-by-year-06-12": 229
@@ -4531,6 +5038,7 @@
     },
     "luke-cleary": {
       "by_round": {
+        "leary-09-12": 46,
         "season-2027-04-12": 46,
         "stevens-08-12": 46,
         "value-by-year-06-12": 46
@@ -4540,6 +5048,7 @@
     },
     "luke-davies-uniacke": {
       "by_round": {
+        "leary-09-12": 3211,
         "season-2027-04-12": 3212,
         "stevens-08-12": 3212,
         "value-by-year-06-12": 3212
@@ -4549,6 +5058,7 @@
     },
     "luke-jackson": {
       "by_round": {
+        "leary-09-12": 10773,
         "season-2027-04-12": 10777,
         "stevens-08-12": 10777,
         "value-by-year-06-12": 10777
@@ -4558,6 +5068,7 @@
     },
     "luke-kennedy": {
       "by_round": {
+        "leary-09-12": 341,
         "season-2027-04-12": 341,
         "stevens-08-12": 341,
         "value-by-year-06-12": 341
@@ -4567,6 +5078,7 @@
     },
     "luke-lloyd": {
       "by_round": {
+        "leary-09-12": 193,
         "season-2027-04-12": 193,
         "stevens-08-12": 193,
         "value-by-year-06-12": 193
@@ -4576,6 +5088,7 @@
     },
     "luke-mcdonald": {
       "by_round": {
+        "leary-09-12": 21,
         "season-2027-04-12": 21,
         "stevens-08-12": 21,
         "value-by-year-06-12": 21
@@ -4585,6 +5098,7 @@
     },
     "luke-nankervis": {
       "by_round": {
+        "leary-09-12": 497,
         "season-2027-04-12": 497,
         "stevens-08-12": 497,
         "value-by-year-06-12": 497
@@ -4594,6 +5108,7 @@
     },
     "luke-parker": {
       "by_round": {
+        "leary-09-12": 1242,
         "season-2027-04-12": 1242,
         "stevens-08-12": 1242,
         "value-by-year-06-12": 1242
@@ -4603,6 +5118,7 @@
     },
     "luke-pedlar": {
       "by_round": {
+        "leary-09-12": 143,
         "season-2027-04-12": 143,
         "stevens-08-12": 143,
         "value-by-year-06-12": 143
@@ -4612,6 +5128,7 @@
     },
     "luke-ryan": {
       "by_round": {
+        "leary-09-12": 1236,
         "season-2027-04-12": 1236,
         "stevens-08-12": 1236,
         "value-by-year-06-12": 1236
@@ -4621,6 +5138,7 @@
     },
     "luke-trainor": {
       "by_round": {
+        "leary-09-12": 937,
         "season-2027-04-12": 937,
         "stevens-08-12": 937,
         "value-by-year-06-12": 937
@@ -4630,6 +5148,7 @@
     },
     "luker-kentfield": {
       "by_round": {
+        "leary-09-12": 170,
         "season-2027-04-12": 170,
         "stevens-08-12": 170,
         "value-by-year-06-12": 170
@@ -4639,6 +5158,7 @@
     },
     "mabior-chol": {
       "by_round": {
+        "leary-09-12": 180,
         "season-2027-04-12": 180,
         "stevens-08-12": 180,
         "value-by-year-06-12": 180
@@ -4648,6 +5168,7 @@
     },
     "mac-andrew": {
       "by_round": {
+        "leary-09-12": 4173,
         "season-2027-04-12": 4174,
         "stevens-08-12": 4174,
         "value-by-year-06-12": 4174
@@ -4657,6 +5178,7 @@
     },
     "malakai-champion": {
       "by_round": {
+        "leary-09-12": 183,
         "season-2027-04-12": 183,
         "stevens-08-12": 183,
         "value-by-year-06-12": 183
@@ -4666,6 +5188,7 @@
     },
     "malcolm-rosas": {
       "by_round": {
+        "leary-09-12": 49,
         "season-2027-04-12": 49,
         "stevens-08-12": 49,
         "value-by-year-06-12": 49
@@ -4675,6 +5198,7 @@
     },
     "marc-pittonet": {
       "by_round": {
+        "leary-09-12": 552,
         "season-2027-04-12": 553,
         "stevens-08-12": 553,
         "value-by-year-06-12": 553
@@ -4684,6 +5208,7 @@
     },
     "marcus-bontempelli": {
       "by_round": {
+        "leary-09-12": 3989,
         "season-2027-04-12": 3991,
         "stevens-08-12": 3990,
         "value-by-year-06-12": 3991
@@ -4693,6 +5218,7 @@
     },
     "marcus-herbert": {
       "by_round": {
+        "leary-09-12": 926,
         "season-2027-04-12": 926,
         "stevens-08-12": 926,
         "value-by-year-06-12": 926
@@ -4702,6 +5228,7 @@
     },
     "marcus-prasad": {
       "by_round": {
+        "leary-09-12": 201,
         "season-2027-04-12": 201,
         "stevens-08-12": 201,
         "value-by-year-06-12": 201
@@ -4711,6 +5238,7 @@
     },
     "marcus-windhager": {
       "by_round": {
+        "leary-09-12": 1889,
         "season-2027-04-12": 1889,
         "stevens-08-12": 1889,
         "value-by-year-06-12": 1889
@@ -4720,6 +5248,7 @@
     },
     "mark-blicavs": {
       "by_round": {
+        "leary-09-12": 57,
         "season-2027-04-12": 57,
         "stevens-08-12": 57,
         "value-by-year-06-12": 57
@@ -4729,6 +5258,7 @@
     },
     "mark-keane": {
       "by_round": {
+        "leary-09-12": 1637,
         "season-2027-04-12": 1637,
         "stevens-08-12": 1637,
         "value-by-year-06-12": 1637
@@ -4738,6 +5268,7 @@
     },
     "mark-o-connor": {
       "by_round": {
+        "leary-09-12": 24,
         "season-2027-04-12": 24,
         "stevens-08-12": 24,
         "value-by-year-06-12": 24
@@ -4747,6 +5278,7 @@
     },
     "marlon-neocleous": {
       "by_round": {
+        "leary-09-12": 0,
         "season-2027-04-12": 0,
         "stevens-08-12": 0,
         "value-by-year-06-12": 0
@@ -4756,6 +5288,7 @@
     },
     "mason-cox": {
       "by_round": {
+        "leary-09-12": 2,
         "season-2027-04-12": 2,
         "stevens-08-12": 2,
         "value-by-year-06-12": 2
@@ -4765,6 +5298,7 @@
     },
     "mason-mcgroder": {
       "by_round": {
+        "leary-09-12": 365,
         "season-2027-04-12": 365,
         "stevens-08-12": 365,
         "value-by-year-06-12": 365
@@ -4774,6 +5308,7 @@
     },
     "mason-redman": {
       "by_round": {
+        "leary-09-12": 1020,
         "season-2027-04-12": 1020,
         "stevens-08-12": 1020,
         "value-by-year-06-12": 1020
@@ -4783,6 +5318,7 @@
     },
     "mason-wood": {
       "by_round": {
+        "leary-09-12": 89,
         "season-2027-04-12": 89,
         "stevens-08-12": 89,
         "value-by-year-06-12": 89
@@ -4792,6 +5328,7 @@
     },
     "massimo-d-ambrosio": {
       "by_round": {
+        "leary-09-12": 1986,
         "season-2027-04-12": 1987,
         "stevens-08-12": 1986,
         "value-by-year-06-12": 1987
@@ -4801,6 +5338,7 @@
     },
     "matt-carroll": {
       "by_round": {
+        "leary-09-12": 666,
         "season-2027-04-12": 666,
         "stevens-08-12": 666,
         "value-by-year-06-12": 666
@@ -4810,6 +5348,7 @@
     },
     "matt-cottrell": {
       "by_round": {
+        "leary-09-12": 161,
         "season-2027-04-12": 161,
         "stevens-08-12": 161,
         "value-by-year-06-12": 161
@@ -4819,6 +5358,7 @@
     },
     "matt-hill": {
       "by_round": {
+        "leary-09-12": 36,
         "season-2027-04-12": 36,
         "stevens-08-12": 36,
         "value-by-year-06-12": 36
@@ -4828,6 +5368,7 @@
     },
     "matt-johnson-1": {
       "by_round": {
+        "leary-09-12": 1161,
         "season-2027-04-12": 1161,
         "stevens-08-12": 1161,
         "value-by-year-06-12": 1161
@@ -4837,6 +5378,7 @@
     },
     "matt-rowell": {
       "by_round": {
+        "leary-09-12": 5156,
         "season-2027-04-12": 5157,
         "stevens-08-12": 5157,
         "value-by-year-06-12": 5157
@@ -4846,6 +5388,7 @@
     },
     "matt-whitlock": {
       "by_round": {
+        "leary-09-12": 298,
         "season-2027-04-12": 298,
         "stevens-08-12": 298,
         "value-by-year-06-12": 298
@@ -4855,6 +5398,7 @@
     },
     "mattaes-phillipou": {
       "by_round": {
+        "leary-09-12": 1840,
         "season-2027-04-12": 1841,
         "stevens-08-12": 1841,
         "value-by-year-06-12": 1841
@@ -4864,6 +5408,7 @@
     },
     "matthew-flynn": {
       "by_round": {
+        "leary-09-12": 634,
         "season-2027-04-12": 635,
         "stevens-08-12": 635,
         "value-by-year-06-12": 635
@@ -4873,6 +5418,7 @@
     },
     "matthew-jefferson": {
       "by_round": {
+        "leary-09-12": 404,
         "season-2027-04-12": 404,
         "stevens-08-12": 404,
         "value-by-year-06-12": 404
@@ -4882,6 +5428,7 @@
     },
     "matthew-kennedy-1": {
       "by_round": {
+        "leary-09-12": 735,
         "season-2027-04-12": 735,
         "stevens-08-12": 735,
         "value-by-year-06-12": 735
@@ -4891,6 +5438,7 @@
     },
     "matthew-leray": {
       "by_round": {
+        "leary-09-12": 103,
         "season-2027-04-12": 103,
         "stevens-08-12": 103,
         "value-by-year-06-12": 103
@@ -4900,6 +5448,7 @@
     },
     "matthew-roberts": {
       "by_round": {
+        "leary-09-12": 1543,
         "season-2027-04-12": 1543,
         "stevens-08-12": 1543,
         "value-by-year-06-12": 1543
@@ -4909,6 +5458,7 @@
     },
     "maurice-rioli-1": {
       "by_round": {
+        "leary-09-12": 70,
         "season-2027-04-12": 70,
         "stevens-08-12": 70,
         "value-by-year-06-12": 70
@@ -4918,6 +5468,7 @@
     },
     "max-beattie": {
       "by_round": {
+        "leary-09-12": 121,
         "season-2027-04-12": 121,
         "stevens-08-12": 121,
         "value-by-year-06-12": 121
@@ -4927,6 +5478,7 @@
     },
     "max-downes": {
       "by_round": {
+        "leary-09-12": 207,
         "season-2027-04-12": 207,
         "stevens-08-12": 207,
         "value-by-year-06-12": 207
@@ -4936,6 +5488,7 @@
     },
     "max-gawn": {
       "by_round": {
+        "leary-09-12": 3512,
         "season-2027-04-12": 3513,
         "stevens-08-12": 3513,
         "value-by-year-06-12": 3513
@@ -4945,6 +5498,7 @@
     },
     "max-gruzewski": {
       "by_round": {
+        "leary-09-12": 461,
         "season-2027-04-12": 461,
         "stevens-08-12": 461,
         "value-by-year-06-12": 461
@@ -4954,6 +5508,7 @@
     },
     "max-hall": {
       "by_round": {
+        "leary-09-12": 2926,
         "season-2027-04-12": 2927,
         "stevens-08-12": 2927,
         "value-by-year-06-12": 2927
@@ -4963,6 +5518,7 @@
     },
     "max-heath": {
       "by_round": {
+        "leary-09-12": 483,
         "season-2027-04-12": 483,
         "stevens-08-12": 483,
         "value-by-year-06-12": 483
@@ -4972,6 +5528,7 @@
     },
     "max-holmes": {
       "by_round": {
+        "leary-09-12": 7833,
         "season-2027-04-12": 7836,
         "stevens-08-12": 7836,
         "value-by-year-06-12": 7836
@@ -4981,6 +5538,7 @@
     },
     "max-king-stk": {
       "by_round": {
+        "leary-09-12": 303,
         "season-2027-04-12": 303,
         "stevens-08-12": 303,
         "value-by-year-06-12": 303
@@ -4990,6 +5548,7 @@
     },
     "max-king-syd": {
       "by_round": {
+        "leary-09-12": 131,
         "season-2027-04-12": 131,
         "stevens-08-12": 131,
         "value-by-year-06-12": 131
@@ -4999,6 +5558,7 @@
     },
     "max-knobel": {
       "by_round": {
+        "leary-09-12": 313,
         "season-2027-04-12": 313,
         "stevens-08-12": 313,
         "value-by-year-06-12": 313
@@ -5008,6 +5568,7 @@
     },
     "max-kondogiannis": {
       "by_round": {
+        "leary-09-12": 402,
         "season-2027-04-12": 402,
         "stevens-08-12": 402,
         "value-by-year-06-12": 402
@@ -5017,6 +5578,7 @@
     },
     "max-mapley": {
       "by_round": {
+        "leary-09-12": 254,
         "season-2027-04-12": 254,
         "stevens-08-12": 254,
         "value-by-year-06-12": 254
@@ -5026,6 +5588,7 @@
     },
     "max-michalanney": {
       "by_round": {
+        "leary-09-12": 568,
         "season-2027-04-12": 568,
         "stevens-08-12": 568,
         "value-by-year-06-12": 568
@@ -5035,6 +5598,7 @@
     },
     "max-ramsden": {
       "by_round": {
+        "leary-09-12": 54,
         "season-2027-04-12": 54,
         "stevens-08-12": 54,
         "value-by-year-06-12": 54
@@ -5044,6 +5608,7 @@
     },
     "memphis-webb": {
       "by_round": {
+        "leary-09-12": 0,
         "season-2027-04-12": 0,
         "stevens-08-12": 0,
         "value-by-year-06-12": 0
@@ -5053,6 +5618,7 @@
     },
     "michael-frederick": {
       "by_round": {
+        "leary-09-12": 112,
         "season-2027-04-12": 112,
         "stevens-08-12": 112,
         "value-by-year-06-12": 112
@@ -5062,6 +5628,7 @@
     },
     "michael-sellwood": {
       "by_round": {
+        "leary-09-12": 306,
         "season-2027-04-12": 306,
         "stevens-08-12": 306,
         "value-by-year-06-12": 306
@@ -5071,6 +5638,7 @@
     },
     "milan-murdock": {
       "by_round": {
+        "leary-09-12": 365,
         "season-2027-04-12": 365,
         "stevens-08-12": 365,
         "value-by-year-06-12": 365
@@ -5080,6 +5648,7 @@
     },
     "miles-bergman": {
       "by_round": {
+        "leary-09-12": 1029,
         "season-2027-04-12": 1030,
         "stevens-08-12": 1030,
         "value-by-year-06-12": 1030
@@ -5089,6 +5658,7 @@
     },
     "mitch-georgiades": {
       "by_round": {
+        "leary-09-12": 1651,
         "season-2027-04-12": 1652,
         "stevens-08-12": 1652,
         "value-by-year-06-12": 1652
@@ -5098,6 +5668,7 @@
     },
     "mitch-mcgovern": {
       "by_round": {
+        "leary-09-12": 27,
         "season-2027-04-12": 27,
         "stevens-08-12": 27,
         "value-by-year-06-12": 27
@@ -5107,6 +5678,7 @@
     },
     "mitch-zadow": {
       "by_round": {
+        "leary-09-12": 123,
         "season-2027-04-12": 123,
         "stevens-08-12": 123,
         "value-by-year-06-12": 123
@@ -5116,6 +5688,7 @@
     },
     "mitchell-edwards": {
       "by_round": {
+        "leary-09-12": 2153,
         "season-2027-04-12": 2154,
         "stevens-08-12": 2153,
         "value-by-year-06-12": 2154
@@ -5125,6 +5698,7 @@
     },
     "mitchell-harris": {
       "by_round": {
+        "leary-09-12": 1056,
         "season-2027-04-12": 1056,
         "stevens-08-12": 1056,
         "value-by-year-06-12": 1056
@@ -5134,6 +5708,7 @@
     },
     "mitchell-hinge": {
       "by_round": {
+        "leary-09-12": 465,
         "season-2027-04-12": 465,
         "stevens-08-12": 465,
         "value-by-year-06-12": 465
@@ -5143,6 +5718,7 @@
     },
     "mitchell-knevitt": {
       "by_round": {
+        "leary-09-12": 238,
         "season-2027-04-12": 238,
         "stevens-08-12": 238,
         "value-by-year-06-12": 238
@@ -5152,6 +5728,7 @@
     },
     "mitchell-lewis": {
       "by_round": {
+        "leary-09-12": 867,
         "season-2027-04-12": 868,
         "stevens-08-12": 868,
         "value-by-year-06-12": 868
@@ -5161,6 +5738,7 @@
     },
     "mitchell-marsh": {
       "by_round": {
+        "leary-09-12": 534,
         "season-2027-04-12": 534,
         "stevens-08-12": 534,
         "value-by-year-06-12": 534
@@ -5170,6 +5748,7 @@
     },
     "mitchito-owens": {
       "by_round": {
+        "leary-09-12": 2209,
         "season-2027-04-12": 2211,
         "stevens-08-12": 2211,
         "value-by-year-06-12": 2211
@@ -5179,6 +5758,7 @@
     },
     "murphy-reid": {
       "by_round": {
+        "leary-09-12": 3464,
         "season-2027-04-12": 3465,
         "stevens-08-12": 3465,
         "value-by-year-06-12": 3465
@@ -5188,6 +5768,7 @@
     },
     "mykelti-lefau": {
       "by_round": {
+        "leary-09-12": 117,
         "season-2027-04-12": 117,
         "stevens-08-12": 117,
         "value-by-year-06-12": 117
@@ -5197,6 +5778,7 @@
     },
     "nasiah-wanganeen-milera": {
       "by_round": {
+        "leary-09-12": 9864,
         "season-2027-04-12": 9867,
         "stevens-08-12": 9866,
         "value-by-year-06-12": 9867
@@ -5206,6 +5788,7 @@
     },
     "nate-caddy": {
       "by_round": {
+        "leary-09-12": 1775,
         "season-2027-04-12": 1775,
         "stevens-08-12": 1775,
         "value-by-year-06-12": 1775
@@ -5215,6 +5798,7 @@
     },
     "nathan-kreuger": {
       "by_round": {
+        "leary-09-12": 17,
         "season-2027-04-12": 17,
         "stevens-08-12": 17,
         "value-by-year-06-12": 17
@@ -5224,6 +5808,7 @@
     },
     "nathan-o-driscoll": {
       "by_round": {
+        "leary-09-12": 250,
         "season-2027-04-12": 250,
         "stevens-08-12": 250,
         "value-by-year-06-12": 250
@@ -5233,6 +5818,7 @@
     },
     "nathan-wardius": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -5242,6 +5828,7 @@
     },
     "ned-bowman": {
       "by_round": {
+        "leary-09-12": 175,
         "season-2027-04-12": 175,
         "stevens-08-12": 175,
         "value-by-year-06-12": 175
@@ -5251,6 +5838,7 @@
     },
     "ned-long": {
       "by_round": {
+        "leary-09-12": 1440,
         "season-2027-04-12": 1440,
         "stevens-08-12": 1440,
         "value-by-year-06-12": 1440
@@ -5260,6 +5848,7 @@
     },
     "ned-moyle": {
       "by_round": {
+        "leary-09-12": 2251,
         "season-2027-04-12": 2251,
         "stevens-08-12": 2251,
         "value-by-year-06-12": 2251
@@ -5269,6 +5858,7 @@
     },
     "ned-reeves": {
       "by_round": {
+        "leary-09-12": 293,
         "season-2027-04-12": 293,
         "stevens-08-12": 293,
         "value-by-year-06-12": 293
@@ -5278,6 +5868,7 @@
     },
     "neil-erasmus": {
       "by_round": {
+        "leary-09-12": 999,
         "season-2027-04-12": 999,
         "stevens-08-12": 999,
         "value-by-year-06-12": 999
@@ -5287,6 +5878,7 @@
     },
     "nic-newman": {
       "by_round": {
+        "leary-09-12": 710,
         "season-2027-04-12": 710,
         "stevens-08-12": 710,
         "value-by-year-06-12": 710
@@ -5296,6 +5888,7 @@
     },
     "nicholas-martin": {
       "by_round": {
+        "leary-09-12": 4112,
         "season-2027-04-12": 4114,
         "stevens-08-12": 4114,
         "value-by-year-06-12": 4114
@@ -5305,6 +5898,7 @@
     },
     "nick-blakey": {
       "by_round": {
+        "leary-09-12": 4289,
         "season-2027-04-12": 4291,
         "stevens-08-12": 4290,
         "value-by-year-06-12": 4291
@@ -5314,6 +5908,7 @@
     },
     "nick-bryan": {
       "by_round": {
+        "leary-09-12": 748,
         "season-2027-04-12": 749,
         "stevens-08-12": 749,
         "value-by-year-06-12": 749
@@ -5323,6 +5918,7 @@
     },
     "nick-daicos": {
       "by_round": {
+        "leary-09-12": 11162,
         "season-2027-04-12": 11166,
         "stevens-08-12": 11165,
         "value-by-year-06-12": 11166
@@ -5332,6 +5928,7 @@
     },
     "nick-driscoll": {
       "by_round": {
+        "leary-09-12": 91,
         "season-2027-04-12": 91,
         "stevens-08-12": 91,
         "value-by-year-06-12": 91
@@ -5341,6 +5938,7 @@
     },
     "nick-haynes": {
       "by_round": {
+        "leary-09-12": 158,
         "season-2027-04-12": 158,
         "stevens-08-12": 158,
         "value-by-year-06-12": 158
@@ -5350,6 +5948,7 @@
     },
     "nick-larkey": {
       "by_round": {
+        "leary-09-12": 581,
         "season-2027-04-12": 581,
         "stevens-08-12": 581,
         "value-by-year-06-12": 581
@@ -5359,6 +5958,7 @@
     },
     "nick-madden": {
       "by_round": {
+        "leary-09-12": 1274,
         "season-2027-04-12": 1275,
         "stevens-08-12": 1275,
         "value-by-year-06-12": 1275
@@ -5368,6 +5968,7 @@
     },
     "nick-murray": {
       "by_round": {
+        "leary-09-12": 440,
         "season-2027-04-12": 440,
         "stevens-08-12": 440,
         "value-by-year-06-12": 440
@@ -5377,6 +5978,7 @@
     },
     "nick-vlastuin": {
       "by_round": {
+        "leary-09-12": 109,
         "season-2027-04-12": 109,
         "stevens-08-12": 109,
         "value-by-year-06-12": 109
@@ -5386,6 +5988,7 @@
     },
     "nick-watson": {
       "by_round": {
+        "leary-09-12": 4147,
         "season-2027-04-12": 4149,
         "stevens-08-12": 4149,
         "value-by-year-06-12": 4149
@@ -5395,6 +5998,7 @@
     },
     "noah-anderson": {
       "by_round": {
+        "leary-09-12": 5661,
         "season-2027-04-12": 5663,
         "stevens-08-12": 5662,
         "value-by-year-06-12": 5663
@@ -5404,6 +6008,7 @@
     },
     "noah-answerth": {
       "by_round": {
+        "leary-09-12": 16,
         "season-2027-04-12": 16,
         "stevens-08-12": 16,
         "value-by-year-06-12": 16
@@ -5413,6 +6018,7 @@
     },
     "noah-balta": {
       "by_round": {
+        "leary-09-12": 406,
         "season-2027-04-12": 406,
         "stevens-08-12": 406,
         "value-by-year-06-12": 406
@@ -5422,6 +6028,7 @@
     },
     "noah-byrne": {
       "by_round": {
+        "leary-09-12": 87,
         "season-2027-04-12": 87,
         "stevens-08-12": 87,
         "value-by-year-06-12": 87
@@ -5431,6 +6038,7 @@
     },
     "noah-chamberlain": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -5440,6 +6048,7 @@
     },
     "noah-long": {
       "by_round": {
+        "leary-09-12": 127,
         "season-2027-04-12": 127,
         "stevens-08-12": 127,
         "value-by-year-06-12": 127
@@ -5449,6 +6058,7 @@
     },
     "noah-mraz": {
       "by_round": {
+        "leary-09-12": 861,
         "season-2027-04-12": 861,
         "stevens-08-12": 861,
         "value-by-year-06-12": 861
@@ -5458,6 +6068,7 @@
     },
     "noah-roberts-thomson": {
       "by_round": {
+        "leary-09-12": 254,
         "season-2027-04-12": 254,
         "stevens-08-12": 254,
         "value-by-year-06-12": 254
@@ -5467,6 +6078,7 @@
     },
     "noah-williams": {
       "by_round": {
+        "leary-09-12": 833,
         "season-2027-04-12": 833,
         "stevens-08-12": 833,
         "value-by-year-06-12": 833
@@ -5476,6 +6088,7 @@
     },
     "oisin-mullin": {
       "by_round": {
+        "leary-09-12": 27,
         "season-2027-04-12": 27,
         "stevens-08-12": 27,
         "value-by-year-06-12": 27
@@ -5485,6 +6098,7 @@
     },
     "oliver-florent": {
       "by_round": {
+        "leary-09-12": 1128,
         "season-2027-04-12": 1128,
         "stevens-08-12": 1128,
         "value-by-year-06-12": 1128
@@ -5494,6 +6108,7 @@
     },
     "oliver-francou": {
       "by_round": {
+        "leary-09-12": 412,
         "season-2027-04-12": 412,
         "stevens-08-12": 412,
         "value-by-year-06-12": 412
@@ -5503,6 +6118,7 @@
     },
     "oliver-griffin": {
       "by_round": {
+        "leary-09-12": 88,
         "season-2027-04-12": 88,
         "stevens-08-12": 88,
         "value-by-year-06-12": 88
@@ -5512,6 +6128,7 @@
     },
     "oliver-hannaford": {
       "by_round": {
+        "leary-09-12": 249,
         "season-2027-04-12": 249,
         "stevens-08-12": 249,
         "value-by-year-06-12": 249
@@ -5521,6 +6138,7 @@
     },
     "oliver-henry": {
       "by_round": {
+        "leary-09-12": 393,
         "season-2027-04-12": 393,
         "stevens-08-12": 393,
         "value-by-year-06-12": 393
@@ -5530,6 +6148,7 @@
     },
     "oliver-hollands": {
       "by_round": {
+        "leary-09-12": 1595,
         "season-2027-04-12": 1596,
         "stevens-08-12": 1596,
         "value-by-year-06-12": 1596
@@ -5539,6 +6158,7 @@
     },
     "oliver-wiltshire": {
       "by_round": {
+        "leary-09-12": 76,
         "season-2027-04-12": 76,
         "stevens-08-12": 76,
         "value-by-year-06-12": 76
@@ -5548,6 +6168,7 @@
     },
     "oliver-wines": {
       "by_round": {
+        "leary-09-12": 411,
         "season-2027-04-12": 411,
         "stevens-08-12": 411,
         "value-by-year-06-12": 411
@@ -5557,6 +6178,7 @@
     },
     "ollie-dempsey": {
       "by_round": {
+        "leary-09-12": 2556,
         "season-2027-04-12": 2556,
         "stevens-08-12": 2556,
         "value-by-year-06-12": 2556
@@ -5566,6 +6188,7 @@
     },
     "ollie-greeves": {
       "by_round": {
+        "leary-09-12": 344,
         "season-2027-04-12": 344,
         "stevens-08-12": 344,
         "value-by-year-06-12": 344
@@ -5575,6 +6198,7 @@
     },
     "ollie-purcell": {
       "by_round": {
+        "leary-09-12": 108,
         "season-2027-04-12": 108,
         "stevens-08-12": 108,
         "value-by-year-06-12": 108
@@ -5584,6 +6208,7 @@
     },
     "oscar-adams": {
       "by_round": {
+        "leary-09-12": 154,
         "season-2027-04-12": 154,
         "stevens-08-12": 154,
         "value-by-year-06-12": 154
@@ -5593,6 +6218,7 @@
     },
     "oscar-allen": {
       "by_round": {
+        "leary-09-12": 152,
         "season-2027-04-12": 153,
         "stevens-08-12": 153,
         "value-by-year-06-12": 153
@@ -5602,6 +6228,7 @@
     },
     "oscar-berry": {
       "by_round": {
+        "leary-09-12": 54,
         "season-2027-04-12": 54,
         "stevens-08-12": 54,
         "value-by-year-06-12": 54
@@ -5611,6 +6238,7 @@
     },
     "oscar-mcdonald": {
       "by_round": {
+        "leary-09-12": 103,
         "season-2027-04-12": 103,
         "stevens-08-12": 103,
         "value-by-year-06-12": 103
@@ -5620,6 +6248,7 @@
     },
     "oscar-ryan": {
       "by_round": {
+        "leary-09-12": 276,
         "season-2027-04-12": 276,
         "stevens-08-12": 276,
         "value-by-year-06-12": 276
@@ -5629,6 +6258,7 @@
     },
     "oscar-steene": {
       "by_round": {
+        "leary-09-12": 412,
         "season-2027-04-12": 412,
         "stevens-08-12": 412,
         "value-by-year-06-12": 412
@@ -5638,6 +6268,7 @@
     },
     "oskar-taylor": {
       "by_round": {
+        "leary-09-12": 624,
         "season-2027-04-12": 624,
         "stevens-08-12": 624,
         "value-by-year-06-12": 624
@@ -5647,6 +6278,7 @@
     },
     "paddy-cross": {
       "by_round": {
+        "leary-09-12": 120,
         "season-2027-04-12": 120,
         "stevens-08-12": 120,
         "value-by-year-06-12": 120
@@ -5656,6 +6288,7 @@
     },
     "patrick-carr": {
       "by_round": {
+        "leary-09-12": 56,
         "season-2027-04-12": 56,
         "stevens-08-12": 56,
         "value-by-year-06-12": 56
@@ -5665,6 +6298,7 @@
     },
     "patrick-cripps": {
       "by_round": {
+        "leary-09-12": 1441,
         "season-2027-04-12": 1441,
         "stevens-08-12": 1441,
         "value-by-year-06-12": 1441
@@ -5674,6 +6308,7 @@
     },
     "patrick-dangerfield": {
       "by_round": {
+        "leary-09-12": 172,
         "season-2027-04-12": 172,
         "stevens-08-12": 172,
         "value-by-year-06-12": 172
@@ -5683,6 +6318,7 @@
     },
     "patrick-lipinski": {
       "by_round": {
+        "leary-09-12": 732,
         "season-2027-04-12": 732,
         "stevens-08-12": 732,
         "value-by-year-06-12": 732
@@ -5692,6 +6328,7 @@
     },
     "patrick-retschko": {
       "by_round": {
+        "leary-09-12": 874,
         "season-2027-04-12": 874,
         "stevens-08-12": 874,
         "value-by-year-06-12": 874
@@ -5701,6 +6338,7 @@
     },
     "patrick-snell": {
       "by_round": {
+        "leary-09-12": 166,
         "season-2027-04-12": 166,
         "stevens-08-12": 166,
         "value-by-year-06-12": 166
@@ -5710,6 +6348,7 @@
     },
     "patrick-voss": {
       "by_round": {
+        "leary-09-12": 1263,
         "season-2027-04-12": 1263,
         "stevens-08-12": 1263,
         "value-by-year-06-12": 1263
@@ -5719,6 +6358,7 @@
     },
     "paul-curtis": {
       "by_round": {
+        "leary-09-12": 1613,
         "season-2027-04-12": 1613,
         "stevens-08-12": 1613,
         "value-by-year-06-12": 1613
@@ -5728,6 +6368,7 @@
     },
     "peter-ladhams": {
       "by_round": {
+        "leary-09-12": 164,
         "season-2027-04-12": 164,
         "stevens-08-12": 164,
         "value-by-year-06-12": 164
@@ -5737,6 +6378,7 @@
     },
     "peter-wright": {
       "by_round": {
+        "leary-09-12": 1335,
         "season-2027-04-12": 1336,
         "stevens-08-12": 1336,
         "value-by-year-06-12": 1336
@@ -5746,6 +6388,7 @@
     },
     "phoenix-gothard": {
       "by_round": {
+        "leary-09-12": 1622,
         "season-2027-04-12": 1622,
         "stevens-08-12": 1622,
         "value-by-year-06-12": 1622
@@ -5755,6 +6398,7 @@
     },
     "reece-torrent": {
       "by_round": {
+        "leary-09-12": 26,
         "season-2027-04-12": 26,
         "stevens-08-12": 26,
         "value-by-year-06-12": 26
@@ -5764,6 +6408,7 @@
     },
     "reef-mcinnes": {
       "by_round": {
+        "leary-09-12": 104,
         "season-2027-04-12": 104,
         "stevens-08-12": 104,
         "value-by-year-06-12": 104
@@ -5773,6 +6418,7 @@
     },
     "reilly-o-brien": {
       "by_round": {
+        "leary-09-12": 1314,
         "season-2027-04-12": 1314,
         "stevens-08-12": 1314,
         "value-by-year-06-12": 1314
@@ -5782,6 +6428,7 @@
     },
     "reuben-ginbey": {
       "by_round": {
+        "leary-09-12": 2425,
         "season-2027-04-12": 2425,
         "stevens-08-12": 2425,
         "value-by-year-06-12": 2425
@@ -5791,6 +6438,7 @@
     },
     "rhett-bazzo": {
       "by_round": {
+        "leary-09-12": 484,
         "season-2027-04-12": 484,
         "stevens-08-12": 484,
         "value-by-year-06-12": 484
@@ -5800,6 +6448,7 @@
     },
     "rhyan-mansell": {
       "by_round": {
+        "leary-09-12": 57,
         "season-2027-04-12": 57,
         "stevens-08-12": 57,
         "value-by-year-06-12": 57
@@ -5809,6 +6458,7 @@
     },
     "rhylee-west": {
       "by_round": {
+        "leary-09-12": 272,
         "season-2027-04-12": 272,
         "stevens-08-12": 272,
         "value-by-year-06-12": 272
@@ -5818,6 +6468,7 @@
     },
     "rhys-unwin": {
       "by_round": {
+        "leary-09-12": 139,
         "season-2027-04-12": 140,
         "stevens-08-12": 139,
         "value-by-year-06-12": 140
@@ -5827,6 +6478,7 @@
     },
     "riak-andrew": {
       "by_round": {
+        "leary-09-12": 259,
         "season-2027-04-12": 259,
         "stevens-08-12": 259,
         "value-by-year-06-12": 259
@@ -5836,6 +6488,7 @@
     },
     "ricky-mentha": {
       "by_round": {
+        "leary-09-12": 23,
         "season-2027-04-12": 23,
         "stevens-08-12": 23,
         "value-by-year-06-12": 23
@@ -5845,6 +6498,7 @@
     },
     "riley-bice": {
       "by_round": {
+        "leary-09-12": 354,
         "season-2027-04-12": 354,
         "stevens-08-12": 354,
         "value-by-year-06-12": 354
@@ -5854,6 +6508,7 @@
     },
     "riley-garcia": {
       "by_round": {
+        "leary-09-12": 85,
         "season-2027-04-12": 85,
         "stevens-08-12": 85,
         "value-by-year-06-12": 85
@@ -5863,6 +6518,7 @@
     },
     "riley-hamilton": {
       "by_round": {
+        "leary-09-12": 224,
         "season-2027-04-12": 224,
         "stevens-08-12": 224,
         "value-by-year-06-12": 224
@@ -5872,6 +6528,7 @@
     },
     "riley-hardeman": {
       "by_round": {
+        "leary-09-12": 405,
         "season-2027-04-12": 405,
         "stevens-08-12": 405,
         "value-by-year-06-12": 405
@@ -5881,6 +6538,7 @@
     },
     "riley-thilthorpe": {
       "by_round": {
+        "leary-09-12": 4635,
         "season-2027-04-12": 4638,
         "stevens-08-12": 4638,
         "value-by-year-06-12": 4638
@@ -5890,6 +6548,7 @@
     },
     "river-stevens": {
       "by_round": {
+        "leary-09-12": 44,
         "season-2027-04-12": 44,
         "stevens-08-12": 44,
         "value-by-year-06-12": 44
@@ -5899,6 +6558,7 @@
     },
     "roan-steele": {
       "by_round": {
+        "leary-09-12": 88,
         "season-2027-04-12": 88,
         "stevens-08-12": 88,
         "value-by-year-06-12": 88
@@ -5908,6 +6568,7 @@
     },
     "rob-monahan": {
       "by_round": {
+        "leary-09-12": 37,
         "season-2027-04-12": 37,
         "stevens-08-12": 37,
         "value-by-year-06-12": 37
@@ -5917,6 +6578,7 @@
     },
     "rory-laird": {
       "by_round": {
+        "leary-09-12": 760,
         "season-2027-04-12": 761,
         "stevens-08-12": 761,
         "value-by-year-06-12": 761
@@ -5926,6 +6588,7 @@
     },
     "rory-lobb": {
       "by_round": {
+        "leary-09-12": 309,
         "season-2027-04-12": 309,
         "stevens-08-12": 309,
         "value-by-year-06-12": 309
@@ -5935,6 +6598,7 @@
     },
     "rowan-marshall": {
       "by_round": {
+        "leary-09-12": 1532,
         "season-2027-04-12": 1532,
         "stevens-08-12": 1532,
         "value-by-year-06-12": 1532
@@ -5944,6 +6608,7 @@
     },
     "ryan-angwin": {
       "by_round": {
+        "leary-09-12": 500,
         "season-2027-04-12": 500,
         "stevens-08-12": 500,
         "value-by-year-06-12": 500
@@ -5953,6 +6618,7 @@
     },
     "ryan-byrnes": {
       "by_round": {
+        "leary-09-12": 142,
         "season-2027-04-12": 142,
         "stevens-08-12": 142,
         "value-by-year-06-12": 142
@@ -5962,6 +6628,7 @@
     },
     "ryan-lester": {
       "by_round": {
+        "leary-09-12": 42,
         "season-2027-04-12": 42,
         "stevens-08-12": 42,
         "value-by-year-06-12": 42
@@ -5971,6 +6638,7 @@
     },
     "ryan-maric": {
       "by_round": {
+        "leary-09-12": 1433,
         "season-2027-04-12": 1433,
         "stevens-08-12": 1433,
         "value-by-year-06-12": 1433
@@ -5980,6 +6648,7 @@
     },
     "ryley-sanders": {
       "by_round": {
+        "leary-09-12": 3527,
         "season-2027-04-12": 3528,
         "stevens-08-12": 3527,
         "value-by-year-06-12": 3528
@@ -5989,6 +6658,7 @@
     },
     "sam-allen": {
       "by_round": {
+        "leary-09-12": 423,
         "season-2027-04-12": 423,
         "stevens-08-12": 423,
         "value-by-year-06-12": 423
@@ -5998,6 +6668,7 @@
     },
     "sam-banks": {
       "by_round": {
+        "leary-09-12": 857,
         "season-2027-04-12": 858,
         "stevens-08-12": 858,
         "value-by-year-06-12": 858
@@ -6007,6 +6678,7 @@
     },
     "sam-berry": {
       "by_round": {
+        "leary-09-12": 2996,
         "season-2027-04-12": 2997,
         "stevens-08-12": 2997,
         "value-by-year-06-12": 2997
@@ -6016,6 +6688,7 @@
     },
     "sam-butler-1": {
       "by_round": {
+        "leary-09-12": 140,
         "season-2027-04-12": 140,
         "stevens-08-12": 140,
         "value-by-year-06-12": 140
@@ -6025,6 +6698,7 @@
     },
     "sam-clohesy": {
       "by_round": {
+        "leary-09-12": 346,
         "season-2027-04-12": 346,
         "stevens-08-12": 346,
         "value-by-year-06-12": 346
@@ -6034,6 +6708,7 @@
     },
     "sam-cumming": {
       "by_round": {
+        "leary-09-12": 2430,
         "season-2027-04-12": 2431,
         "stevens-08-12": 2431,
         "value-by-year-06-12": 2431
@@ -6043,6 +6718,7 @@
     },
     "sam-darcy": {
       "by_round": {
+        "leary-09-12": 5635,
         "season-2027-04-12": 5638,
         "stevens-08-12": 5638,
         "value-by-year-06-12": 5638
@@ -6052,6 +6728,7 @@
     },
     "sam-davidson": {
       "by_round": {
+        "leary-09-12": 83,
         "season-2027-04-12": 83,
         "stevens-08-12": 83,
         "value-by-year-06-12": 83
@@ -6061,6 +6738,7 @@
     },
     "sam-de-koning": {
       "by_round": {
+        "leary-09-12": 933,
         "season-2027-04-12": 933,
         "stevens-08-12": 933,
         "value-by-year-06-12": 933
@@ -6070,6 +6748,7 @@
     },
     "sam-devers": {
       "by_round": {
+        "leary-09-12": 170,
         "season-2027-04-12": 170,
         "stevens-08-12": 170,
         "value-by-year-06-12": 170
@@ -6079,6 +6758,7 @@
     },
     "sam-draper": {
       "by_round": {
+        "leary-09-12": 552,
         "season-2027-04-12": 552,
         "stevens-08-12": 552,
         "value-by-year-06-12": 552
@@ -6088,6 +6768,7 @@
     },
     "sam-durham": {
       "by_round": {
+        "leary-09-12": 2351,
         "season-2027-04-12": 2351,
         "stevens-08-12": 2351,
         "value-by-year-06-12": 2351
@@ -6097,6 +6778,7 @@
     },
     "sam-flanders": {
       "by_round": {
+        "leary-09-12": 2473,
         "season-2027-04-12": 2474,
         "stevens-08-12": 2474,
         "value-by-year-06-12": 2474
@@ -6106,6 +6788,7 @@
     },
     "sam-gayfer": {
       "by_round": {
+        "leary-09-12": 1006,
         "season-2027-04-12": 1006,
         "stevens-08-12": 1006,
         "value-by-year-06-12": 1006
@@ -6115,6 +6798,7 @@
     },
     "sam-lalor": {
       "by_round": {
+        "leary-09-12": 3647,
         "season-2027-04-12": 3648,
         "stevens-08-12": 3648,
         "value-by-year-06-12": 3648
@@ -6124,6 +6808,7 @@
     },
     "sam-marshall": {
       "by_round": {
+        "leary-09-12": 580,
         "season-2027-04-12": 580,
         "stevens-08-12": 580,
         "value-by-year-06-12": 580
@@ -6133,6 +6818,7 @@
     },
     "sam-powell-pepper": {
       "by_round": {
+        "leary-09-12": 230,
         "season-2027-04-12": 230,
         "stevens-08-12": 230,
         "value-by-year-06-12": 230
@@ -6142,6 +6828,7 @@
     },
     "sam-tassone": {
       "by_round": {
+        "leary-09-12": 237,
         "season-2027-04-12": 237,
         "stevens-08-12": 237,
         "value-by-year-06-12": 237
@@ -6151,6 +6838,7 @@
     },
     "sam-taylor": {
       "by_round": {
+        "leary-09-12": 1232,
         "season-2027-04-12": 1232,
         "stevens-08-12": 1232,
         "value-by-year-06-12": 1232
@@ -6160,6 +6848,7 @@
     },
     "sam-walsh": {
       "by_round": {
+        "leary-09-12": 3372,
         "season-2027-04-12": 3374,
         "stevens-08-12": 3373,
         "value-by-year-06-12": 3374
@@ -6169,6 +6858,7 @@
     },
     "sam-wicks": {
       "by_round": {
+        "leary-09-12": 30,
         "season-2027-04-12": 30,
         "stevens-08-12": 30,
         "value-by-year-06-12": 30
@@ -6178,6 +6868,7 @@
     },
     "samson-ryan": {
       "by_round": {
+        "leary-09-12": 158,
         "season-2027-04-12": 158,
         "stevens-08-12": 158,
         "value-by-year-06-12": 158
@@ -6187,6 +6878,7 @@
     },
     "samuel-collins": {
       "by_round": {
+        "leary-09-12": 637,
         "season-2027-04-12": 637,
         "stevens-08-12": 637,
         "value-by-year-06-12": 637
@@ -6196,6 +6888,7 @@
     },
     "samuel-grlj": {
       "by_round": {
+        "leary-09-12": 1829,
         "season-2027-04-12": 1830,
         "stevens-08-12": 1829,
         "value-by-year-06-12": 1830
@@ -6205,6 +6898,7 @@
     },
     "samuel-swadling": {
       "by_round": {
+        "leary-09-12": 1307,
         "season-2027-04-12": 1308,
         "stevens-08-12": 1308,
         "value-by-year-06-12": 1308
@@ -6214,6 +6908,7 @@
     },
     "sandy-brock": {
       "by_round": {
+        "leary-09-12": 171,
         "season-2027-04-12": 171,
         "stevens-08-12": 171,
         "value-by-year-06-12": 171
@@ -6223,6 +6918,7 @@
     },
     "scott-pendlebury": {
       "by_round": {
+        "leary-09-12": 356,
         "season-2027-04-12": 356,
         "stevens-08-12": 356,
         "value-by-year-06-12": 356
@@ -6232,6 +6928,7 @@
     },
     "sean-darcy": {
       "by_round": {
+        "leary-09-12": 795,
         "season-2027-04-12": 796,
         "stevens-08-12": 796,
         "value-by-year-06-12": 796
@@ -6241,6 +6938,7 @@
     },
     "sebastian-marsic": {
       "by_round": {
+        "leary-09-12": 468,
         "season-2027-04-12": 468,
         "stevens-08-12": 468,
         "value-by-year-06-12": 468
@@ -6250,6 +6948,7 @@
     },
     "seth-campbell": {
       "by_round": {
+        "leary-09-12": 884,
         "season-2027-04-12": 885,
         "stevens-08-12": 885,
         "value-by-year-06-12": 885
@@ -6259,6 +6958,7 @@
     },
     "shadeau-brain": {
       "by_round": {
+        "leary-09-12": 85,
         "season-2027-04-12": 85,
         "stevens-08-12": 85,
         "value-by-year-06-12": 85
@@ -6268,6 +6968,7 @@
     },
     "shai-bolton": {
       "by_round": {
+        "leary-09-12": 2016,
         "season-2027-04-12": 2016,
         "stevens-08-12": 2016,
         "value-by-year-06-12": 2016
@@ -6277,6 +6978,7 @@
     },
     "shannon-neale": {
       "by_round": {
+        "leary-09-12": 2255,
         "season-2027-04-12": 2257,
         "stevens-08-12": 2257,
         "value-by-year-06-12": 2257
@@ -6286,6 +6988,7 @@
     },
     "shaun-mannagh": {
       "by_round": {
+        "leary-09-12": 977,
         "season-2027-04-12": 977,
         "stevens-08-12": 977,
         "value-by-year-06-12": 977
@@ -6295,6 +6998,7 @@
     },
     "sid-draper": {
       "by_round": {
+        "leary-09-12": 941,
         "season-2027-04-12": 942,
         "stevens-08-12": 942,
         "value-by-year-06-12": 942
@@ -6304,6 +7008,7 @@
     },
     "sonny-smiler": {
       "by_round": {
+        "leary-09-12": 100,
         "season-2027-04-12": 100,
         "stevens-08-12": 100,
         "value-by-year-06-12": 100
@@ -6313,6 +7018,7 @@
     },
     "steely-green": {
       "by_round": {
+        "leary-09-12": 122,
         "season-2027-04-12": 122,
         "stevens-08-12": 122,
         "value-by-year-06-12": 122
@@ -6322,6 +7028,7 @@
     },
     "stephen-coniglio": {
       "by_round": {
+        "leary-09-12": 242,
         "season-2027-04-12": 242,
         "stevens-08-12": 242,
         "value-by-year-06-12": 242
@@ -6331,6 +7038,7 @@
     },
     "sullivan-robey": {
       "by_round": {
+        "leary-09-12": 3192,
         "season-2027-04-12": 3193,
         "stevens-08-12": 3192,
         "value-by-year-06-12": 3193
@@ -6340,6 +7048,7 @@
     },
     "tai-hayes": {
       "by_round": {
+        "leary-09-12": 143,
         "season-2027-04-12": 143,
         "stevens-08-12": 143,
         "value-by-year-06-12": 143
@@ -6349,6 +7058,7 @@
     },
     "taj-hotton": {
       "by_round": {
+        "leary-09-12": 2032,
         "season-2027-04-12": 2032,
         "stevens-08-12": 2032,
         "value-by-year-06-12": 2032
@@ -6358,6 +7068,7 @@
     },
     "talor-byrne": {
       "by_round": {
+        "leary-09-12": 633,
         "season-2027-04-12": 633,
         "stevens-08-12": 633,
         "value-by-year-06-12": 633
@@ -6367,6 +7078,7 @@
     },
     "tanner-armstrong": {
       "by_round": {
+        "leary-09-12": 0,
         "season-2027-04-12": 0,
         "stevens-08-12": 0,
         "value-by-year-06-12": 0
@@ -6376,6 +7088,7 @@
     },
     "tanner-bruhn": {
       "by_round": {
+        "leary-09-12": 2085,
         "season-2027-04-12": 2086,
         "stevens-08-12": 2086,
         "value-by-year-06-12": 2086
@@ -6385,6 +7098,7 @@
     },
     "taylor-goad": {
       "by_round": {
+        "leary-09-12": 708,
         "season-2027-04-12": 708,
         "stevens-08-12": 708,
         "value-by-year-06-12": 708
@@ -6394,6 +7108,7 @@
     },
     "tew-jiath": {
       "by_round": {
+        "leary-09-12": 110,
         "season-2027-04-12": 110,
         "stevens-08-12": 110,
         "value-by-year-06-12": 110
@@ -6403,6 +7118,7 @@
     },
     "thomas-burton": {
       "by_round": {
+        "leary-09-12": 234,
         "season-2027-04-12": 234,
         "stevens-08-12": 234,
         "value-by-year-06-12": 234
@@ -6412,6 +7128,7 @@
     },
     "thomas-matthews": {
       "by_round": {
+        "leary-09-12": 228,
         "season-2027-04-12": 228,
         "stevens-08-12": 228,
         "value-by-year-06-12": 228
@@ -6421,6 +7138,7 @@
     },
     "thomas-sims": {
       "by_round": {
+        "leary-09-12": 558,
         "season-2027-04-12": 558,
         "stevens-08-12": 558,
         "value-by-year-06-12": 558
@@ -6430,6 +7148,7 @@
     },
     "thomas-stewart": {
       "by_round": {
+        "leary-09-12": 938,
         "season-2027-04-12": 939,
         "stevens-08-12": 939,
         "value-by-year-06-12": 939
@@ -6439,6 +7158,7 @@
     },
     "tim-kelly": {
       "by_round": {
+        "leary-09-12": 711,
         "season-2027-04-12": 711,
         "stevens-08-12": 711,
         "value-by-year-06-12": 711
@@ -6448,6 +7168,7 @@
     },
     "tim-membrey": {
       "by_round": {
+        "leary-09-12": 113,
         "season-2027-04-12": 113,
         "stevens-08-12": 113,
         "value-by-year-06-12": 113
@@ -6457,6 +7178,7 @@
     },
     "tim-taranto": {
       "by_round": {
+        "leary-09-12": 2548,
         "season-2027-04-12": 2549,
         "stevens-08-12": 2548,
         "value-by-year-06-12": 2549
@@ -6466,6 +7188,7 @@
     },
     "timothy-english": {
       "by_round": {
+        "leary-09-12": 3408,
         "season-2027-04-12": 3409,
         "stevens-08-12": 3409,
         "value-by-year-06-12": 3409
@@ -6475,6 +7198,7 @@
     },
     "tobie-travaglia": {
       "by_round": {
+        "leary-09-12": 508,
         "season-2027-04-12": 508,
         "stevens-08-12": 508,
         "value-by-year-06-12": 508
@@ -6484,6 +7208,7 @@
     },
     "toby-bedford": {
       "by_round": {
+        "leary-09-12": 334,
         "season-2027-04-12": 334,
         "stevens-08-12": 334,
         "value-by-year-06-12": 334
@@ -6493,6 +7218,7 @@
     },
     "toby-conway": {
       "by_round": {
+        "leary-09-12": 458,
         "season-2027-04-12": 458,
         "stevens-08-12": 458,
         "value-by-year-06-12": 458
@@ -6502,6 +7228,7 @@
     },
     "toby-greene": {
       "by_round": {
+        "leary-09-12": 789,
         "season-2027-04-12": 789,
         "stevens-08-12": 789,
         "value-by-year-06-12": 789
@@ -6511,6 +7238,7 @@
     },
     "toby-krasna": {
       "by_round": {
+        "leary-09-12": 1134,
         "season-2027-04-12": 1134,
         "stevens-08-12": 1134,
         "value-by-year-06-12": 1134
@@ -6520,6 +7248,7 @@
     },
     "toby-mcmullin": {
       "by_round": {
+        "leary-09-12": 143,
         "season-2027-04-12": 143,
         "stevens-08-12": 143,
         "value-by-year-06-12": 143
@@ -6529,6 +7258,7 @@
     },
     "toby-murray": {
       "by_round": {
+        "leary-09-12": 233,
         "season-2027-04-12": 233,
         "stevens-08-12": 233,
         "value-by-year-06-12": 233
@@ -6538,6 +7268,7 @@
     },
     "toby-nankervis": {
       "by_round": {
+        "leary-09-12": 2135,
         "season-2027-04-12": 2136,
         "stevens-08-12": 2136,
         "value-by-year-06-12": 2136
@@ -6547,6 +7278,7 @@
     },
     "toby-pink": {
       "by_round": {
+        "leary-09-12": 83,
         "season-2027-04-12": 83,
         "stevens-08-12": 83,
         "value-by-year-06-12": 83
@@ -6556,6 +7288,7 @@
     },
     "toby-whan": {
       "by_round": {
+        "leary-09-12": 23,
         "season-2027-04-12": 23,
         "stevens-08-12": 23,
         "value-by-year-06-12": 23
@@ -6565,6 +7298,7 @@
     },
     "tobyn-murray": {
       "by_round": {
+        "leary-09-12": 213,
         "season-2027-04-12": 213,
         "stevens-08-12": 213,
         "value-by-year-06-12": 213
@@ -6574,6 +7308,7 @@
     },
     "todd-marshall": {
       "by_round": {
+        "leary-09-12": 104,
         "season-2027-04-12": 104,
         "stevens-08-12": 104,
         "value-by-year-06-12": 104
@@ -6583,6 +7318,7 @@
     },
     "tom-atkins": {
       "by_round": {
+        "leary-09-12": 282,
         "season-2027-04-12": 282,
         "stevens-08-12": 282,
         "value-by-year-06-12": 282
@@ -6592,6 +7328,7 @@
     },
     "tom-barrass": {
       "by_round": {
+        "leary-09-12": 46,
         "season-2027-04-12": 46,
         "stevens-08-12": 46,
         "value-by-year-06-12": 46
@@ -6601,6 +7338,7 @@
     },
     "tom-blamires": {
       "by_round": {
+        "leary-09-12": 147,
         "season-2027-04-12": 147,
         "stevens-08-12": 147,
         "value-by-year-06-12": 147
@@ -6610,6 +7348,7 @@
     },
     "tom-brown": {
       "by_round": {
+        "leary-09-12": 419,
         "season-2027-04-12": 419,
         "stevens-08-12": 419,
         "value-by-year-06-12": 419
@@ -6619,6 +7358,7 @@
     },
     "tom-cochrane": {
       "by_round": {
+        "leary-09-12": 137,
         "season-2027-04-12": 137,
         "stevens-08-12": 137,
         "value-by-year-06-12": 137
@@ -6628,6 +7368,7 @@
     },
     "tom-cole": {
       "by_round": {
+        "leary-09-12": 87,
         "season-2027-04-12": 87,
         "stevens-08-12": 87,
         "value-by-year-06-12": 87
@@ -6637,6 +7378,7 @@
     },
     "tom-de-koning": {
       "by_round": {
+        "leary-09-12": 1696,
         "season-2027-04-12": 1696,
         "stevens-08-12": 1696,
         "value-by-year-06-12": 1696
@@ -6646,6 +7388,7 @@
     },
     "tom-doedee": {
       "by_round": {
+        "leary-09-12": 32,
         "season-2027-04-12": 32,
         "stevens-08-12": 32,
         "value-by-year-06-12": 32
@@ -6655,6 +7398,7 @@
     },
     "tom-green": {
       "by_round": {
+        "leary-09-12": 5408,
         "season-2027-04-12": 5409,
         "stevens-08-12": 5409,
         "value-by-year-06-12": 5409
@@ -6664,6 +7408,7 @@
     },
     "tom-gross": {
       "by_round": {
+        "leary-09-12": 423,
         "season-2027-04-12": 423,
         "stevens-08-12": 423,
         "value-by-year-06-12": 423
@@ -6673,6 +7418,7 @@
     },
     "tom-hanily": {
       "by_round": {
+        "leary-09-12": 217,
         "season-2027-04-12": 217,
         "stevens-08-12": 217,
         "value-by-year-06-12": 217
@@ -6682,6 +7428,7 @@
     },
     "tom-lynch-1": {
       "by_round": {
+        "leary-09-12": 10,
         "season-2027-04-12": 10,
         "stevens-08-12": 10,
         "value-by-year-06-12": 10
@@ -6691,6 +7438,7 @@
     },
     "tom-mccarthy": {
       "by_round": {
+        "leary-09-12": 1441,
         "season-2027-04-12": 1441,
         "stevens-08-12": 1441,
         "value-by-year-06-12": 1441
@@ -6700,6 +7448,7 @@
     },
     "tom-mccartin": {
       "by_round": {
+        "leary-09-12": 1504,
         "season-2027-04-12": 1505,
         "stevens-08-12": 1505,
         "value-by-year-06-12": 1505
@@ -6709,6 +7458,7 @@
     },
     "tom-papley": {
       "by_round": {
+        "leary-09-12": 546,
         "season-2027-04-12": 546,
         "stevens-08-12": 546,
         "value-by-year-06-12": 546
@@ -6718,6 +7468,7 @@
     },
     "tom-powell": {
       "by_round": {
+        "leary-09-12": 1906,
         "season-2027-04-12": 1907,
         "stevens-08-12": 1907,
         "value-by-year-06-12": 1907
@@ -6727,6 +7478,7 @@
     },
     "tom-sparrow": {
       "by_round": {
+        "leary-09-12": 1199,
         "season-2027-04-12": 1199,
         "stevens-08-12": 1199,
         "value-by-year-06-12": 1199
@@ -6736,6 +7488,7 @@
     },
     "touk-miller": {
       "by_round": {
+        "leary-09-12": 2526,
         "season-2027-04-12": 2527,
         "stevens-08-12": 2527,
         "value-by-year-06-12": 2527
@@ -6745,6 +7498,7 @@
     },
     "trent-rivers": {
       "by_round": {
+        "leary-09-12": 1556,
         "season-2027-04-12": 1557,
         "stevens-08-12": 1557,
         "value-by-year-06-12": 1557
@@ -6754,6 +7508,7 @@
     },
     "tristan-xerri": {
       "by_round": {
+        "leary-09-12": 7408,
         "season-2027-04-12": 7410,
         "stevens-08-12": 7410,
         "value-by-year-06-12": 7410
@@ -6763,6 +7518,7 @@
     },
     "ty-gallop": {
       "by_round": {
+        "leary-09-12": 1180,
         "season-2027-04-12": 1180,
         "stevens-08-12": 1180,
         "value-by-year-06-12": 1180
@@ -6772,6 +7528,7 @@
     },
     "tyan-prindable": {
       "by_round": {
+        "leary-09-12": 355,
         "season-2027-04-12": 355,
         "stevens-08-12": 355,
         "value-by-year-06-12": 355
@@ -6781,6 +7538,7 @@
     },
     "tylah-williams": {
       "by_round": {
+        "leary-09-12": 195,
         "season-2027-04-12": 195,
         "stevens-08-12": 195,
         "value-by-year-06-12": 195
@@ -6790,6 +7548,7 @@
     },
     "tylar-young": {
       "by_round": {
+        "leary-09-12": 362,
         "season-2027-04-12": 362,
         "stevens-08-12": 362,
         "value-by-year-06-12": 362
@@ -6799,6 +7558,7 @@
     },
     "tyler-sellers": {
       "by_round": {
+        "leary-09-12": 71,
         "season-2027-04-12": 71,
         "stevens-08-12": 71,
         "value-by-year-06-12": 71
@@ -6808,6 +7568,7 @@
     },
     "tyrell-dewar": {
       "by_round": {
+        "leary-09-12": 102,
         "season-2027-04-12": 102,
         "stevens-08-12": 102,
         "value-by-year-06-12": 102
@@ -6817,6 +7578,7 @@
     },
     "tyson-bradley": {
       "by_round": {
+        "leary-09-12": 657,
         "season-2027-04-12": 657,
         "stevens-08-12": 657,
         "value-by-year-06-12": 657
@@ -6826,6 +7588,7 @@
     },
     "vigo-visentini": {
       "by_round": {
+        "leary-09-12": 273,
         "season-2027-04-12": 273,
         "stevens-08-12": 273,
         "value-by-year-06-12": 273
@@ -6835,6 +7598,7 @@
     },
     "wade-derksen": {
       "by_round": {
+        "leary-09-12": 224,
         "season-2027-04-12": 224,
         "stevens-08-12": 224,
         "value-by-year-06-12": 224
@@ -6844,6 +7608,7 @@
     },
     "wayne-milera": {
       "by_round": {
+        "leary-09-12": 1704,
         "season-2027-04-12": 1704,
         "stevens-08-12": 1704,
         "value-by-year-06-12": 1704
@@ -6853,6 +7618,7 @@
     },
     "wil-antrobus": {
       "by_round": {
+        "leary-09-12": 564,
         "season-2027-04-12": 564,
         "stevens-08-12": 564,
         "value-by-year-06-12": 564
@@ -6862,6 +7628,7 @@
     },
     "wil-dawson": {
       "by_round": {
+        "leary-09-12": 396,
         "season-2027-04-12": 396,
         "stevens-08-12": 396,
         "value-by-year-06-12": 396
@@ -6871,6 +7638,7 @@
     },
     "wil-malady": {
       "by_round": {
+        "leary-09-12": 634,
         "season-2027-04-12": 634,
         "stevens-08-12": 634,
         "value-by-year-06-12": 634
@@ -6880,6 +7648,7 @@
     },
     "wil-parker": {
       "by_round": {
+        "leary-09-12": 67,
         "season-2027-04-12": 67,
         "stevens-08-12": 67,
         "value-by-year-06-12": 67
@@ -6889,6 +7658,7 @@
     },
     "wil-powell": {
       "by_round": {
+        "leary-09-12": 866,
         "season-2027-04-12": 867,
         "stevens-08-12": 867,
         "value-by-year-06-12": 867
@@ -6898,6 +7668,7 @@
     },
     "will-ashcroft": {
       "by_round": {
+        "leary-09-12": 7698,
         "season-2027-04-12": 7700,
         "stevens-08-12": 7700,
         "value-by-year-06-12": 7700
@@ -6907,6 +7678,7 @@
     },
     "will-darcy": {
       "by_round": {
+        "leary-09-12": 257,
         "season-2027-04-12": 257,
         "stevens-08-12": 257,
         "value-by-year-06-12": 257
@@ -6916,6 +7688,7 @@
     },
     "will-day": {
       "by_round": {
+        "leary-09-12": 1748,
         "season-2027-04-12": 1749,
         "stevens-08-12": 1749,
         "value-by-year-06-12": 1749
@@ -6925,6 +7698,7 @@
     },
     "will-edwards": {
       "by_round": {
+        "leary-09-12": 241,
         "season-2027-04-12": 241,
         "stevens-08-12": 241,
         "value-by-year-06-12": 241
@@ -6934,6 +7708,7 @@
     },
     "will-graham": {
       "by_round": {
+        "leary-09-12": 1356,
         "season-2027-04-12": 1356,
         "stevens-08-12": 1356,
         "value-by-year-06-12": 1356
@@ -6943,6 +7718,7 @@
     },
     "will-green": {
       "by_round": {
+        "leary-09-12": 724,
         "season-2027-04-12": 724,
         "stevens-08-12": 724,
         "value-by-year-06-12": 724
@@ -6952,6 +7728,7 @@
     },
     "will-hayes-b": {
       "by_round": {
+        "leary-09-12": 242,
         "season-2027-04-12": 242,
         "stevens-08-12": 242,
         "value-by-year-06-12": 242
@@ -6961,6 +7738,7 @@
     },
     "will-hayward": {
       "by_round": {
+        "leary-09-12": 294,
         "season-2027-04-12": 294,
         "stevens-08-12": 294,
         "value-by-year-06-12": 294
@@ -6970,6 +7748,7 @@
     },
     "will-lewis": {
       "by_round": {
+        "leary-09-12": 106,
         "season-2027-04-12": 106,
         "stevens-08-12": 106,
         "value-by-year-06-12": 106
@@ -6979,6 +7758,7 @@
     },
     "will-mclachlan": {
       "by_round": {
+        "leary-09-12": 105,
         "season-2027-04-12": 105,
         "stevens-08-12": 105,
         "value-by-year-06-12": 105
@@ -6988,6 +7768,7 @@
     },
     "will-setterfield": {
       "by_round": {
+        "leary-09-12": 1028,
         "season-2027-04-12": 1029,
         "stevens-08-12": 1029,
         "value-by-year-06-12": 1029
@@ -6997,6 +7778,7 @@
     },
     "willem-drew": {
       "by_round": {
+        "leary-09-12": 634,
         "season-2027-04-12": 634,
         "stevens-08-12": 634,
         "value-by-year-06-12": 634
@@ -7006,6 +7788,7 @@
     },
     "willem-duursma": {
       "by_round": {
+        "leary-09-12": 3734,
         "season-2027-04-12": 3735,
         "stevens-08-12": 3735,
         "value-by-year-06-12": 3735
@@ -7015,6 +7798,7 @@
     },
     "william-mccabe": {
       "by_round": {
+        "leary-09-12": 352,
         "season-2027-04-12": 352,
         "stevens-08-12": 352,
         "value-by-year-06-12": 352
@@ -7024,6 +7808,7 @@
     },
     "xavier-bamert": {
       "by_round": {
+        "leary-09-12": 423,
         "season-2027-04-12": 423,
         "stevens-08-12": 423,
         "value-by-year-06-12": 423
@@ -7033,6 +7818,7 @@
     },
     "xavier-duursma": {
       "by_round": {
+        "leary-09-12": 251,
         "season-2027-04-12": 251,
         "stevens-08-12": 251,
         "value-by-year-06-12": 251
@@ -7042,6 +7828,7 @@
     },
     "xavier-ladbrook": {
       "by_round": {
+        "leary-09-12": 461,
         "season-2027-04-12": 461,
         "stevens-08-12": 461,
         "value-by-year-06-12": 461
@@ -7051,6 +7838,7 @@
     },
     "xavier-lindsay": {
       "by_round": {
+        "leary-09-12": 1439,
         "season-2027-04-12": 1439,
         "stevens-08-12": 1439,
         "value-by-year-06-12": 1439
@@ -7060,6 +7848,7 @@
     },
     "xavier-o-halloran": {
       "by_round": {
+        "leary-09-12": 48,
         "season-2027-04-12": 48,
         "stevens-08-12": 48,
         "value-by-year-06-12": 48
@@ -7069,6 +7858,7 @@
     },
     "xavier-taylor": {
       "by_round": {
+        "leary-09-12": 854,
         "season-2027-04-12": 854,
         "stevens-08-12": 854,
         "value-by-year-06-12": 854
@@ -7078,6 +7868,7 @@
     },
     "zac-bailey": {
       "by_round": {
+        "leary-09-12": 3378,
         "season-2027-04-12": 3379,
         "stevens-08-12": 3379,
         "value-by-year-06-12": 3379
@@ -7087,6 +7878,7 @@
     },
     "zac-banch": {
       "by_round": {
+        "leary-09-12": 108,
         "season-2027-04-12": 108,
         "stevens-08-12": 108,
         "value-by-year-06-12": 108
@@ -7096,6 +7888,7 @@
     },
     "zac-mccarthy": {
       "by_round": {
+        "leary-09-12": 149,
         "season-2027-04-12": 149,
         "stevens-08-12": 149,
         "value-by-year-06-12": 149
@@ -7105,6 +7898,7 @@
     },
     "zac-taylor": {
       "by_round": {
+        "leary-09-12": 266,
         "season-2027-04-12": 266,
         "stevens-08-12": 266,
         "value-by-year-06-12": 266
@@ -7114,6 +7908,7 @@
     },
     "zach-guthrie": {
       "by_round": {
+        "leary-09-12": 366,
         "season-2027-04-12": 366,
         "stevens-08-12": 366,
         "value-by-year-06-12": 366
@@ -7123,6 +7918,7 @@
     },
     "zach-reid": {
       "by_round": {
+        "leary-09-12": 1365,
         "season-2027-04-12": 1365,
         "stevens-08-12": 1365,
         "value-by-year-06-12": 1365
@@ -7132,6 +7928,7 @@
     },
     "zach-stevens": {
       "by_round": {
+        "leary-09-12": 184,
         "season-2027-04-12": 184,
         "stevens-08-12": 184,
         "value-by-year-06-12": 184
@@ -7141,6 +7938,7 @@
     },
     "zachary-merrett": {
       "by_round": {
+        "leary-09-12": 2525,
         "season-2027-04-12": 2526,
         "stevens-08-12": 2526,
         "value-by-year-06-12": 2526
@@ -7150,6 +7948,7 @@
     },
     "zak-butters": {
       "by_round": {
+        "leary-09-12": 6695,
         "season-2027-04-12": 6698,
         "stevens-08-12": 6697,
         "value-by-year-06-12": 6698
@@ -7159,6 +7958,7 @@
     },
     "zak-evans": {
       "by_round": {
+        "leary-09-12": 113,
         "season-2027-04-12": 113,
         "stevens-08-12": 113,
         "value-by-year-06-12": 113
@@ -7168,6 +7968,7 @@
     },
     "zak-johnson": {
       "by_round": {
+        "leary-09-12": 419,
         "season-2027-04-12": 419,
         "stevens-08-12": 419,
         "value-by-year-06-12": 419
@@ -7177,6 +7978,7 @@
     },
     "zane-duursma": {
       "by_round": {
+        "leary-09-12": 439,
         "season-2027-04-12": 439,
         "stevens-08-12": 439,
         "value-by-year-06-12": 439
@@ -7186,6 +7988,7 @@
     },
     "zane-peucker": {
       "by_round": {
+        "leary-09-12": 323,
         "season-2027-04-12": 323,
         "stevens-08-12": 323,
         "value-by-year-06-12": 323
@@ -7195,6 +7998,7 @@
     },
     "zane-zakostelsky": {
       "by_round": {
+        "leary-09-12": 245,
         "season-2027-04-12": 245,
         "stevens-08-12": 245,
         "value-by-year-06-12": 245
@@ -7204,6 +8008,7 @@
     },
     "zeke-uwland": {
       "by_round": {
+        "leary-09-12": 1939,
         "season-2027-04-12": 1939,
         "stevens-08-12": 1939,
         "value-by-year-06-12": 1939

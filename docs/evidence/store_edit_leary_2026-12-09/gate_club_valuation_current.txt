@@ -1,0 +1,5 @@
+$ python3 ui/tests/test_club_valuation_current.py
+
+CLUB VALUATION PICKS PASS: 16 teams, 160 picks, PVC 1c3b22d1; no UI code reads the baked totals (they are computed live by MD.clubTotals — see ui/tests/club_totals_parity.test.js)
+
+[exit 0]

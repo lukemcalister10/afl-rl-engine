@@ -19,8 +19,8 @@ measurement made while this file was written, not a claim carried over from the 
 
 | identity | pinned value | carrier | re-hashed from | verdict |
 |---|---|---|---|---|
-| board | `ea0320235038fdb09a65ad199673116f` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
-| store | `d6eceb22a2692af2c75baa1dba56a9c8` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
+| board | `0d8bc6f600822cf43d99247e7d241152` | data/expected_boot.json | data/rl_build/rl_app_data.json | agrees |
+| store | `1ea90f4fe9e34c517b3de44f125913bd` | data/expected_boot.json | engine/rl_after/rl_model_data.json | agrees |
 | engine_head | `0229b4bd26ade1cae3e6ecb0cf55b815` | data/expected_boot.json | engine/rl_after/_merged_recover.py | agrees |
 | rl_model | `160144605bf1788e147e6bc36fcdea3b` | data/expected_boot.json | engine/rl_after/rl_model.py | agrees |
 | balanced_board_md5 | `f4126b629ea4d4135b4c0ad0f1b29508` | data/expected_boot.json | (no in-tree artifact) | not in tree |
@@ -29,7 +29,7 @@ measurement made while this file was written, not a claim carried over from the 
 
 | release fact | value | carrier |
 |---|---|---|
-| contract seal | `8d870797a36075e760b88985d0ae2a3a0192d424e3ab8057ca33a84d4d681cc4` | data/release_contract.json:contract_sha256 |
+| contract seal | `7c16131477194fe3f9fc8a88816732bfc6336f709d520769fd8e1be5109e47a2` | data/release_contract.json:contract_sha256 |
 | config seal | `0c084abb26bd86202578cb243ceba9abbcc86c2120122db053ed8f409bb86e93` | data/release_contract.json:config_sha256 |
 | release version | v2.11-final-rc1-PROVISIONAL | data/release_contract.json:release_version |
 | round (as_of_round) | 0 | data/release_contract.json:as_of_round |
@@ -58,21 +58,21 @@ gate claimed by name (process law P5).
 
 ## LINEAGE TIP
 
-`data/release_lineage.json` — the append-only out-of-round transition register, 51 entries.
+`data/release_lineage.json` — the append-only out-of-round transition register, 53 entries.
 
 | field | value |
 |---|---|
-| column | stevens-08-12 |
+| column | leary-09-12 |
 | after round | 0 |
-| board moved | `6f43b14ab61d53cf87d7bf4b135bb1c8` → `ea0320235038fdb09a65ad199673116f` |
+| board moved | `ea0320235038fdb09a65ad199673116f` → `0d8bc6f600822cf43d99247e7d241152` |
 | identities moved | board, store |
-| owner ruling id | LISTS_2026-12-08 |
+| owner ruling id | LEARY_2026-12-09 |
 
 ## GENERATION STAMP
 
 | field | value |
 |---|---|
-| generated at commit | `0ad2abaa404d38db3670af915078ed22f0051f88` |
+| generated at commit | `eeb1dcf6852af9fadb40b66c628d976a130439fe` |
 | tool | `tools/landing/state.py` |
 | written by | land lever (step `state`) · land round (step `state`) · python3 -m tools.landing.state write |
 | freshness gate | `acceptance::state_file` — regenerates this file on the current tree and compares byte-for-byte |

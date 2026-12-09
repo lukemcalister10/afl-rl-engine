@@ -1,0 +1,48 @@
+$ python3 session_2026-07-21/final_integration/tests/season_progress_test.py
+
+=== SEASON-STATE derivation + engine wiring + behaviour ===
+  PASS (a) R14 anchor: calendar_progress == 0.58 (derived from the fixed historical store) -- 0.58
+  PASS (a) R14 anchor: exposure_pace == 0.545 from the exact anchor store 968de0c7 @ 93bd01af (305 durable, median 12, 12/22) -- 0.545 968de0c7
+  PASS (a) current round: manifest, season_state and contract all stamp round 0 -- expected_boot=0 season_state=0 contract=0
+  PASS (a) current round R0: re-deriving from the live store reproduces the stamped calendar_progress -- derived 0.0 vs stamped 0.0
+  PASS (a) current round R0: re-deriving from the live store reproduces the stamped exposure_pace -- derived 0.0 vs stamped 0.0
+  PASS (a) current round R0: the stamp names the LIVE store (1ea90f4f), so the derivation is not from a stale one -- stamped 1ea90f4f vs live 1ea90f4f
+  PASS (a) current round R0: the release contract carries the same derived pair -- contract 0.0/0.0
+  PASS (a) current round R0: the derivation POLICY is the one the artifacts were stamped under -- 39938f68732d
+  PASS (a) current round R0: calendar_progress and exposure_pace are DISTINCT concepts, separately derived (both 0 at round 0, before any round) -- 0.0 vs 0.0
+  PASS (a) calendar advances R15..R19 -> 0.63/0.67/0.71/0.75/0.79, final -> 1.00 -- {14: 0.58, 15: 0.63, 16: 0.67, 17: 0.71, 18: 0.75, 19: 0.79, 24: 1.0}
+  PASS (b) SEASON_PROG rerouted to season_state (no frozen =0.58 literal)
+  PASS (b) EXPO_F rerouted to exposure_pace; _SFE rerouted to calendar_progress
+  PASS (b) no live RL_M3_FE/RL_EXPO_F env read in rl_model.py
+  PASS (b) no live RL_M3_FE/RL_EXPO_F env read in _merged_recover.py
+  PASS (b) no live RL_M3_FE/RL_EXPO_F env read in conditional_prior.py
+  PASS (b) RL_M3_FE + RL_EXPO_F removed from the manifest (no frozen config twin)
+  PASS (b) immutable derivation policy stamped (season_state_policy_id == policy_id)
+  PASS (c) 6-game sample is partially replaced by prior evidence (s>0) -- s(6)=0.4545
+  PASS (c) >=11-game sample is UNTOUCHED by the exposure lever (s=0) -- s(11)=0.0000 s(12)=0.0000
+  PASS (c) smaller current sample -> MORE prior replacement (monotone s: 6>9>11)
+  PASS (c) 6-game current sample has LESS influence than 12-game (prior retained more: ex(6) < ex(12)) -- ex(6)=0.7932 ex(12)=1.0000
+  PASS (c) damping is direction-symmetric: current-level weight (1-s) < 1 for a small sample, == 1 at >=11
+  PASS (c) calendar_progress and exposure_pace are DISTINCT (not required equal): 0.58 != 0.545
+  PASS (c) exposure lever fires ONLY for the in-progress season (completed seasons byte-inert)
+  PASS (d) RL_SEASON_ROUNDS absent from every valuation-path module (class B, inert)
+  PASS (e) the fully coherent positive fixture PASSES release_contract.verify (baseline)
+  PASS (e) stale contract season_metadata.as_of_round fails closed + halt names as_of_round -- 
+======== RELEASE CONTRACT (gate) REJECTED — BUILD HALTED ========
+  - season_metadata as_of_round 1
+  PASS (e) stale contract season_metadata.season_prog fails closed + halt names season_prog -- 
+======== RELEASE CONTRACT (gate) REJECTED — BUILD HALTED ========
+  - season_metadata season_prog 0
+  PASS (e) stale season_state.json exposure_pace fails closed + halt names exposure -- 
+======== RELEASE CONTRACT (gate) REJECTED — BUILD HALTED ========
+  - season_state.json exposure_pa
+  PASS (e) stale season_state.json calendar_progress fails closed + halt names calendar -- 
+======== RELEASE CONTRACT (gate) REJECTED — BUILD HALTED ========
+  - season_state.json calendar_pr
+  PASS (e) stale season_state.json source_store_md5 fails closed + halt names the store -- 
+======== RELEASE CONTRACT (gate) REJECTED — BUILD HALTED ========
+  - season_state.json source_stor
+
+RESULT: 31/31 PASS  -> ../../../tmp/season_progress_81wtyiab/season_progress_inventory.json
+
+[exit 0]

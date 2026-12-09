@@ -1,0 +1,49 @@
+====================================================================================================
+CLAIMS CHECK — LEARY REMOVED: Brandon Leary (speculative AFFL pick, forcibly delisted; owner: he 'never existed') is retired and leaves the active board.
+  act type   : store-edit
+  date       : 2026-12-09   base: eeb1dcf6852af9fadb40b66c628d976a130439fe
+  owner word : Owner, 2026-12-09: "Corey Wagner, Brandon Leary and George Stevens have been forcibly delisted. For Leary and Stevens, that means they are not AFFL or AFL listed, so can be deactivated from the store. Leary 'never existed'"
+  tree       : /home/user/afl-rl-engine
+====================================================================================================
+  ACTIVATION  day0_rebase                              off
+
+  OK   file_md5     the published board of record                  md5 0d8bc6f600822cf43d99247e7d241152 (claimed 0d8bc6f600822cf43d99247e7d241152)
+  OK   file_md5     the store                                      md5 1ea90f4fe9e34c517b3de44f125913bd (claimed 1ea90f4fe9e34c517b3de44f125913bd)
+  OK   json_field   expected_boot.board                            board = '0d8bc6f600822cf43d99247e7d241152' (claimed '0d8bc6f600822cf43d99247e7d241152')
+  OK   json_field   expected_boot.engine_head                      engine_head = '0229b4bd26ade1cae3e6ecb0cf55b815' (claimed '0229b4bd26ade1cae3e6ecb0cf55b815')
+  OK   json_field   the round, HELD by a store edit                as_of_round = 0 (claimed 0)
+  OK   json_field   the release seal                               contract_sha256 = '7c16131477194fe3f9fc8a88816732bfc6336f709d520769fd8e1be5109e47a2' (claimed '7c16131477194fe3f9fc8a88816732bfc6336f709d520769fd8e1be5109e47a2')
+  OK   board_count  board rows                                     active.rows = 796 (claimed 796)
+  OK   gate         release_manifest_check                         exit 0 (expected PASS)
+  OK   gate         release_contract_check                         exit 0 (expected PASS)
+  OK   gate         acceptance_runner                              exit 0 (expected PASS)
+  OK   gate         movers_transition                              exit 0 (expected PASS)
+  OK   gate         finals_report                                  exit 0 (expected PASS)
+  OK   gate         board_invariants                               exit 0 (expected PASS)
+  OK   gate         movers_ui                                      exit 0 (expected PASS)
+  OK   gate         ui_222_items                                   exit 0 (expected PASS)
+  OK   gate         ui_defects_2026_08_21                          exit 0 (expected PASS)
+  OK   gate         universe                                       exit 0 (expected PASS)
+  OK   gate         draftday                                       exit 0 (expected PASS)
+  OK   gate         pickvalue                                      exit 0 (expected PASS)
+  OK   gate         release_seam                                   exit 0 (expected PASS)
+  OK   gate         adoption_gate                                  exit 0 (expected PASS)
+  OK   gate         club_totals_parity                             exit 0 (expected PASS)
+  OK   gate         counting_rule                                  exit 0 (expected PASS)
+  OK   gate         ownership_sidecar                              exit 0 (expected PASS)
+  OK   gate         ownership_single_source                        exit 0 (expected PASS)
+  OK   gate         responsive_layout                              exit 0 (expected PASS)
+  OK   gate         extract_seam                                   exit 0 (expected PASS)
+  OK   gate         club_curve_provenance                          exit 0 (expected PASS)
+  OK   gate         season_progress                                exit 0 (expected PASS)
+  OK   gate         season_state_fenced                            exit 0 (expected PASS)
+  OK   gate         club_valuation_current                         exit 0 (expected PASS)
+  OK   gate         ownership_store_apply                          exit 0 (expected PASS)
+  OK   gate         season_anchor                                  exit 0 (expected PASS)
+  OK   gate         bundle_equality                                exit 0 (expected PASS)
+  OK   gate         weekly_updater                                 exit 0 (expected PASS)
+  OK   gate         catchup_preflight                              exit 0 (expected PASS)
+  OK   unmoved      BYTE-UNMOVED by this store-edit                md5 226b73ff64e6a6967103bfee788848a0 (claimed 226b73ff64e6a6967103bfee788848a0)
+
+CLAIMS: 37 of 37 verified against the tree; 0 shape problem(s)
+VERDICT: GREEN — every claim recomputed and held
