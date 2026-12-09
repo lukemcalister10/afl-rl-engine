@@ -163,12 +163,15 @@ def main():
         resolved = synthetic_round(store, k=200)
         edits, probs = ING.compute_edits(resolved, store)
         ok(not probs, 'synthetic round edits computed (%d edits on %d players)' % (len(edits), len(resolved)))
-        res_rel = 'scores/resolved/%d_R1.json' % ING.SEASON
+        # THE ROUND IS THE TREE'S NEXT ONE, whatever round the live tree stands at (0 before the
+        # season, 1 after the practice R1, ...), so this suite holds on any in-season tree.
+        N = int(json.load(open(os.path.join(root, 'data/season_state.json')))['as_of_round']) + 1
+        res_rel = 'scores/resolved/%d_R%d.json' % (ING.SEASON, N)
         os.makedirs(os.path.join(root, 'scores', 'resolved'), exist_ok=True)
-        json.dump({'season': ING.SEASON, 'week': 'ROUND 1', 'feed_round': 1,
+        json.dump({'season': ING.SEASON, 'week': 'ROUND %d' % N, 'feed_round': N,
                    'players': [{'key': k, 'listed_as': v[0], 'score': v[1]} for k, v in sorted(resolved.items())]},
                   io.open(os.path.join(root, res_rel), 'w', encoding='utf-8'), indent=1)
-        spec = round_spec(edits, res_rel)
+        spec = round_spec(edits, res_rel, rnd=N)
         store_before, boot_raw = md5(store_p), open(os.path.join(root, 'data/expected_boot.json')).read()
         ss_before = json.load(open(os.path.join(root, 'data/season_state.json')))
         text = open(store_p, encoding='utf-8').read()
@@ -176,13 +179,13 @@ def main():
         open(store_p, 'w', encoding='utf-8').write(new_text)
         store_after = md5(store_p)
 
-        # out of order first: a round 2 on a round-0 tree
-        c2 = ctx_for(root, round_spec(edits, res_rel, rnd=2))
+        # out of order first: round N+1 on a round N-1 tree
+        c2 = ctx_for(root, round_spec(edits, res_rel, rnd=N + 1))
         try:
             ST.season_state_rederive(c2, store_after)
-            ok(False, 'round 2 on a round-0 tree is refused')
+            ok(False, 'round N+1 on a round N-1 tree is refused')
         except ST.StepError as e:
-            ok('OUT OF ORDER' in str(e), 'round 2 on a round-0 tree is refused: %s' % str(e)[:70])
+            ok('OUT OF ORDER' in str(e), 'round %d on a round-%d tree is refused: %s' % (N + 1, N - 1, str(e)[:60]))
         # an out-of-round act whose edit moves the clock is still refused
         c0 = ctx_for(root, dict(spec, round_act=None))
         try:
@@ -197,8 +200,10 @@ def main():
         out = ST.season_state_rederive(c, store_after)
         ss = json.load(open(os.path.join(root, 'data/season_state.json')))
         boot = json.load(open(os.path.join(root, 'data/expected_boot.json')))
-        ok(ss['as_of_round'] == 1 and boot['as_of_round'] == 1, 'season clock and expected_boot advance 0 -> 1')
-        ok(ss['calendar_progress'] == 0.04, 'calendar_progress is derived at round 1: %s' % ss['calendar_progress'])
+        ok(ss['as_of_round'] == N and boot['as_of_round'] == N,
+           'season clock and expected_boot advance %d -> %d' % (N - 1, N))
+        ok(ss['calendar_progress'] == round(N / 24.0 + 1e-9, 2),
+           'calendar_progress is derived at round %d: %s' % (N, ss['calendar_progress']))
         ok(ss['source_store_md5'] == store_after, 'the clock names the edited store')
         ok({k for k in ss if ss[k] != ss_before.get(k)} <= set(ST.ROUND_CLOCK_FIELDS),
            'only the round-clock fields moved in season_state (exposure_pace with them): %s'
@@ -207,63 +212,64 @@ def main():
         ok(sorted(k for k in set(bb) | set(boot) if bb.get(k) != boot.get(k)) == ['as_of_round'],
            'expected_boot: as_of_round and nothing else moved')
         ok(open(os.path.join(root, 'data/expected_boot.json')).read() ==
-           boot_raw.replace('"as_of_round": 0,', '"as_of_round": 1,'),
+           boot_raw.replace('"as_of_round": %d,' % (N - 1), '"as_of_round": %d,' % N),
            '...edited textually, every other byte unchanged')
-        ok(out.get('as_of_round') == [0, 1], 'the step reports the advance')
+        ok(out.get('as_of_round') == [N - 1, N], 'the step reports the advance')
         try:
             ST.season_state_rederive(ctx_for(root, spec), store_after)
             ok(False, 'the same round twice is refused')
         except ST.StepError as e:
-            ok('OUT OF ORDER' in str(e), 'the same round a second time is refused (the clock is at 1)')
+            ok('OUT OF ORDER' in str(e), 'the same round a second time is refused (the clock is at %d)' % N)
 
         # ---- 3. the round point and the report ---------------------------------------------------
         # the board stands in for the built one; pins would have re-pinned expected_boot to it
         boot['store'] = store_after
         json.dump(boot, open(os.path.join(root, 'data/expected_boot.json'), 'w'), indent=1)
-        rp = ST._round_point(c, 1)
+        rp = ST._round_point(c, N)
         ooc = ST._load(c, 'out_of_round_column', 'engine/rl_after/ingestion/out_of_round_column.py')
         vh = json.load(open(os.path.join(root, 'engine/rl_after/ingestion/value_history.json')))
         pts = ooc.selectable_points(vh)
-        ok(pts[-1]['id'] == '1' and rp['previous_point'] == pts[-2]['id'],
-           'round 1 is recorded and is the newest point, after %s' % rp['previous_point'])
-        ok(all(json.load(open(os.path.join(root, 'engine/rl_after/ingestion/%s_history.json' % h)))['rounds'] == [1]
-               for h in ('value', 'rank', 'pos_rank')), 'all three histories record round 1')
+        ok(pts[-1]['id'] == str(N) and rp['previous_point'] == pts[-2]['id'],
+           'round %d is recorded and is the newest point, after %s' % (N, rp['previous_point']))
+        ok(all(json.load(open(os.path.join(root, 'engine/rl_after/ingestion/%s_history.json' % h)))['rounds'][-1] == N
+               for h in ('value', 'rank', 'pos_rank')), 'all three histories record round %d' % N)
         try:
-            ST._round_point(c, 1)
-            ok(False, 'recording round 1 twice is refused')
+            ST._round_point(c, N)
+            ok(False, 'recording the round twice is refused')
         except ST.StepError:
-            ok(True, 'recording round 1 twice is refused')
+            ok(True, 'recording the round twice is refused')
 
         rr = ST._round_report(c)
-        rep = json.load(open(os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R1.json')))
-        ok(os.path.exists(os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R1.csv')),
-           'movers_R1.json and movers_R1.csv written')
+        rep = json.load(open(os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R%d.json' % N)))
+        ok(os.path.exists(os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R%d.csv' % N)),
+           'movers_R%d.json and movers_R%d.csv written' % (N, N))
         ok(rr['played'] == len(resolved) and rep['views']['played_count'] == len(resolved),
            'every listed player is played (%d)' % rr['played'])
         sc = {p['key']: p['score'] for p in rep['players'] if p['played']}
         ok(sc == {k: v[1] for k, v in resolved.items()}, 'each played player carries his score')
-        ok(rep['previous_round'] == rp['previous_point'] and rep['submitted_round'] == 1,
-           'compared from the point before round 1 (%s)' % rep['previous_round'])
+        ok(rep['previous_round'] == rp['previous_point'] and rep['submitted_round'] == N,
+           'compared from the point before round %d (%s)' % (N, rep['previous_round']))
         ok(rep['source_store_md5_before'] == store_before and rep['source_store_md5_after'] == store_after,
            'the report names both store legs (the bridge a later lineage entry reads)')
-        ok(rep['release_identity']['as_of_round'] == 1, 'its release identity is round 1')
+        ok(rep['release_identity']['as_of_round'] == N, 'its release identity is round %d' % N)
         t = open(os.path.join(root, 'ui/data/movers.js')).read()
         b = json.loads(t[t.index('{'):t.rindex('}') + 1])
-        ok(b['rounds'] == [1] and '1' in b['reports'] and b['baseline']['board'] == rep['board_md5_before'],
-           'the bundle carries round 1, its baseline anchored to the report\'s pre-round board')
-        ok(b['points'][-1]['id'] == '1', 'the bundle\'s newest point is round 1')
+        ok(b['rounds'][-1] == N and str(N) in b['reports'] and
+           (N > 1 or b['baseline']['board'] == rep['board_md5_before']),
+           'the bundle carries round %d (a first report anchors the baseline to its pre-round board)' % N)
+        ok(b['points'][-1]['id'] == str(N), 'the bundle\'s newest point is round %d' % N)
         # the same act again is an idempotent replace; a DIFFERENT recorded report is a conflict
         ST._round_report(c)
-        ok(True, 'the same round-1 report again is an idempotent replace')
-        jp = os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R1.json')
+        ok(True, 'the same round report again is an idempotent replace')
+        jp = os.path.join(root, 'engine/rl_after/ingestion/movers/movers_R%d.json' % N)
         other = json.load(open(jp))
         other['txn_id'] = 'txn_some_other_landing'
         json.dump(other, open(jp, 'w'))
         try:
             ST._round_report(c)
-            ok(False, 'a different round-1 report is refused')
+            ok(False, 'a different report for the same round is refused')
         except ST.StepError as e:
-            ok('conflicts' in str(e) or 'refused' in str(e), 'a different round-1 report is refused')
+            ok('conflicts' in str(e) or 'refused' in str(e), 'a different report for the same round is refused')
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
