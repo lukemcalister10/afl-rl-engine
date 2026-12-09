@@ -57,7 +57,7 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       `land round` is kept (P4-4).
 - [ ] The sitter sheet describes 2026; a pinned 2027 sheet makes tools/ingest stop on any injured=Y player who played
       and send the round to `land round` (P2-1 point 7; the pins need a second writer, P4-4).
-- [ ] AFFL list limits (owner 2026-12-08): Brisbane (Jeremy Sharp kept unlodged), Geelong and West Coast (drafted one
+- [x] AFFL list limits (owner 2026-12-08): Brisbane (Jeremy Sharp kept unlodged), Geelong and West Coast (drafted one RESOLVED 2026-12-09: Corey Wagner (BRI) and George Stevens (GEE) to free agents, Brandon Leary (WCE) retired (bd51a01d, 78e231fb); every club now at its expected count.
       too many) each hold one player over the limit; the owner is resolving with the league. Then one ownership courier.
 - [x] Lander gap: a store-edit act whose board does not move may carry `lineage: null`, and then no release-history FIXED d43a0483.
       entry is written, breaking the chain for the next act (found 2026-12-08: the seeding act; recorded after the
