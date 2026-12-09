@@ -6,7 +6,7 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
 ## Now
 - [x] Player card: value by year from the draft (year 0). Landed fd594d07 (board 6f43b14a, no value moves), with the
       AFL-club courier test fix (Ben Camporeale, 32a4b314).
-- [ ] CI has been red on main since the rollover push (d1774541): final-integration failed on round-0 checks (fixed
+- [x] CI has been red on main since the rollover push (d1774541): final-integration failed on round-0 checks (fixed (resolved; CI green through 9c49d950 and c2ce1688)
       in 42d133c5, with invariant_proof's lens years, which the rollover spec's own gate list had left out);
       fv-provenance hit its 30-minute limit (it ran 28-29 min before; the year-by-year pass adds ~7 min per fresh
       CI build). Raise fv-provenance timeout-minutes 30 -> 60 after the card lands; confirm CI green on the push.
@@ -37,25 +37,32 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       never re-valued (they drift otherwise: synthetic mid-season moved 461 players' <=2024 values, Daicos 2024
       10,428 -> 10,270). Covers the card's year table and the -1/-2 lenses. Build it in the 1-4 act with P5-3 and
       item 4; also removes the year-by-year pass from every build (read the record instead of recomputing).
-- [ ] The weekly round path for 2027 (brief P2-1, or prove `land round` still works). Not run since 2026 R24;
+- [x] The weekly round path for 2027 (brief P2-1, or prove `land round` still works). Not run since 2026 R24; DONE 2026-12-09: tools/ingest lands home-and-away rounds (4dca5716..b4933ef3); a synthetic 2027 R1 landed end to end on a copy (branch p2-1-rounds-on-ingest, not merged), 30 gates green.
       tools/ingest.py stops on R files and expects exactly one 2027 row per player. A full practice round before R1.
 
 - [x] Self-test round rehearsal on a 2027 tree: fixed (round 0 read as missing / out of range, no movers report
       before round 1, the synthetic score fixture shaped on retired players). 401af6dd, d16e8bf2. The rehearsal is
       a no-op round: a REAL 2027 round (scores applied, store rows edited) is still unproven until the practice round.
-- [ ] Engine guard: o38_mono takes log(v0 x factor) and crashes the whole build when a row with entry price 0
+- [x] Engine guard: o38_mono takes log(v0 x factor) and crashes the whole build when a row with entry price 0 PARTLY: tools/ingest refuses scores for SPEC/Unlisted rows by name (4dca5716); the engine itself is unguarded.
       has live-season games (the five SPEC picks: Wigmore, Leary, Neocleous, Webb, Armstrong). Cannot happen
       while they are unlisted; guard it so a bad input is named, not a crash.
 
-- [ ] Ownership courier gap (found 2026-12-08): `ui/tools/ownership_store_apply.py apply` moves the store but does not
+- [x] Ownership courier gap (found 2026-12-08): `ui/tools/ownership_store_apply.py apply` moves the store but does not FIXED d43a0483.
       re-anchor ui/data/movers.js when the season has no reports yet, so movers_ui goes red until
       round_movers.rederive_unreported is run by hand (done in the list-corrections commit). Make the courier do it.
+- [ ] 2027 fixtures file before the first bye round: scores/fixtures.json is still 2026's (keyed by bare round), and
+      tools/ingest refuses a bye-round entry from another season. Roll it to 2027 with the AFL fixture's byes.
+- [ ] Files the round lane writes and tools/ingest does not: applied_rounds_ledger.json, finalization state/journal, the
+      day-0 reference, and per-row round movement in board_view_working. Harmless for ingest rounds; matters only while
+      `land round` is kept (P4-4).
+- [ ] The sitter sheet describes 2026; a pinned 2027 sheet makes tools/ingest stop on any injured=Y player who played
+      and send the round to `land round` (P2-1 point 7; the pins need a second writer, P4-4).
 - [ ] AFFL list limits (owner 2026-12-08): Brisbane (Jeremy Sharp kept unlodged), Geelong and West Coast (drafted one
       too many) each hold one player over the limit; the owner is resolving with the league. Then one ownership courier.
-- [ ] Lander gap: a store-edit act whose board does not move may carry `lineage: null`, and then no release-history
+- [x] Lander gap: a store-edit act whose board does not move may carry `lineage: null`, and then no release-history FIXED d43a0483.
       entry is written, breaking the chain for the next act (found 2026-12-08: the seeding act; recorded after the
       fact in e45c21d6). Make spec validation require a lineage block whenever `store` moves.
-- [ ] Rollover runbook steps added by this stretch: before the flip, `tools/record_season_values.py --close <year>`;
+- [x] Rollover runbook steps added by this stretch: before the flip, `tools/record_season_values.py --close <year>`; WRITTEN: docs/runbooks/SEASON_ROLLOVER.md (c2ce1688).
       after the round-0 board lands, `--start`; seed every active player's 0-game row for the new season (with a
       lineage block); check CI after pushing.
 
@@ -78,6 +85,9 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       peak-age stars who drop 15 a game lose 22-60% (Xerri -57%, Rowell -60%); in a world where everyone repeats
       2026 the median player ends -26% and the board total -17% (762k -> 635k); late picks/rookies who play every
       game at 40 a game GAIN (Van Rooyen +32%, Dowling +83%) while a top pick doing the same equals not playing.
+      PRACTICE ROUND 2026-12-09 (synthetic 2027 R1, realistic scores): after one round non-players fell a median 2.5%
+      and players a median 1.5% (Daicos 78 -> -5.6%, Sheezel 106 -> -2.3%). The blend weight grows (8% R1, 44% R6,
+      75% R12), so on that arithmetic the board drifts ~11% by R6 and ~20% by R12 (estimate). Recommended BEFORE R1.
 - [ ] Engine game-count cliffs (complete-season value jagged in games played): Daicos 10,056 / 9,764 / 10,900 at
       22 / 23 / 24 games; Butters falls at 24; Sheezel lower at 3 games than 2 (the 3-game qualifier). The in-season
       blend smooths over +/-1 game, but the cliffs remain at season end and in history; fixing them at source moves
