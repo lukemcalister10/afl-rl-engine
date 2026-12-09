@@ -1,0 +1,60 @@
+{
+ "schema_version": 1,
+ "act_kind": "store-edit",
+ "act": "LEARY REMOVED: Brandon Leary (speculative AFFL pick, forcibly delisted; owner: he 'never existed') is retired and leaves the active board.",
+ "date": "2026-12-09",
+ "owner_word": "Owner, 2026-12-09: \"Corey Wagner, Brandon Leary and George Stevens have been forcibly delisted. For Leary and Stevens, that means they are not AFFL or AFL listed, so can be deactivated from the store. Leary 'never existed'\"",
+ "authority": "owner word on this act",
+ "prereg": {
+  "path": "docs/evidence/store_edit_leary_2026-12-09/NOTE.md",
+  "board_before": "ea0320235038fdb09a65ad199673116f",
+  "board_after": null,
+  "reference_board": null,
+  "kill_switch": null
+ },
+ "edit": {
+  "store": [
+   {
+    "key": "brandon-leary",
+    "field": "_retired",
+    "old": false,
+    "new": true
+   }
+  ],
+  "expected_movers": null
+ },
+ "identities": {
+  "moves": [
+   "store",
+   "board"
+  ],
+  "unmoved": [
+   "engine_head",
+   "rl_model",
+   "fv",
+   "config",
+   "register",
+   "as_of_round"
+  ]
+ },
+ "column": {
+  "id": "leary-09-12",
+  "label": "09/12 Brandon Leary removed (owner word)",
+  "after_round": 0
+ },
+ "lineage": {
+  "doc": "docs/evidence/store_edit_leary_2026-12-09/NOTE.md",
+  "owner_ruling_id": [
+   "LEARY_2026-12-09"
+  ],
+  "owner_ruling": "The owner's forced delisting of a speculative pick.",
+  "authority": "owner word 2026-12-09",
+  "kind": "owner-store-edit",
+  "invariants": {}
+ },
+ "day0_rebase": {
+  "state": "off"
+ },
+ "evidence_dir": "docs/evidence/store_edit_leary_2026-12-09",
+ "gates": null
+}
