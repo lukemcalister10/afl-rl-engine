@@ -512,8 +512,15 @@ footer.foot{margin-top:24px;color:var(--faint);font-size:11px;font-family:var(--
    lines with the FULL name intact: no truncation, no ellipsis, no name-specific <wbr>, no board-data edit,
    no document overflow. Scoped to the smallest phone widths only; >=390px (normal mobile) and desktop keep
    the 16px/.02em name. (Placed after the max-width:560px block so it wins at <=360px by source order.) */
+/* AND ONCE THE SEASON HAS A ROUND (2026-12-08, the synthetic 2027 R1): the movement pill fills with a
+   figure ("▼ −165", 64px) where it had been an em dash (34px), the right-hand column takes the pill's
+   width instead of the value's, and the name column drops from 174px to 158px — Wanganeen-Milera wrapped
+   to 3 lines again (responsive_layout, 320px). Measured against the real CSS at 320px: the pill at
+   11px/6px padding (never wider than a four-figure value) plus the name at 14px keeps him in 2 lines
+   with a movement as wide as "▼ −12,165" (155px name column). Still name-generic, still <=360px only. */
 @media(max-width:360px){
-  .row.working .nm,.row.public .nm{font-size:15px;letter-spacing:0}
+  .row.working .nm,.row.public .nm{font-size:14px;letter-spacing:0}
+  .row.working .pill,.row.public .pill{font-size:11px;padding:3px 6px}
 }
 
 /* club valuation: the wide sortable table scrolls WITHIN its own region at ANY width narrower than the
