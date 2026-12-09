@@ -3023,6 +3023,37 @@
     "fields_written": "affl_team (1 rows)",
     "engine_build": "none \u2014 neither affl_team nor afl_club is read by ev(); affl_team is absent from the board of record and afl_club reaches the UI only as rl_export's `club` at the next build"
    }
+  },
+  {
+   "_doc": "OUT-OF-ROUND OWNERSHIP STORE WRITE (#283). The owner's AFFL ownership CSV is couriered into the store's affl_team (and, since 2026-10-13, its AFL Club column into afl_club); the #232 sidecar becomes a generated mirror rebuilt FROM the store. Appended, not substituted: every prior entry is preserved verbatim. The BOARD DOES NOT MOVE \u2014 affl_team is not in the board of record (128 lensPicks keys, all null; the 804 active rows do not carry it), and afl_club is an identity field no pricing path reads (rl_export ships it as `club`; it catches up at the next build), so this is an identity-only transition with no engine build. Per this register's own law an APPENDED entry is the shape prescribed for an out-of-round move.",
+   "kind": "movers_release_transition",
+   "schema_version": 2,
+   "owner_approved": true,
+   "owner_ruling_id": [
+    "OWNERSHIP_SINGLE_SOURCE_2026-07-30"
+   ],
+   "owner_ruling": "2026-07-30, owner ruling on #283: the store becomes the single source of ownership truth; the ingest writes the CSV's ownership into the store's affl_team (owner authorship by courier), and the #232 sidecar survives as a generated mirror rebuilt FROM the store, never independently authoritative.",
+   "authority": "Luke McAlister (owner) \u2014 sole merge authority; relayed by the seam on #283",
+   "source": {
+    "release_version": "v2.11-final-rc1-PROVISIONAL",
+    "store": "f71d257bbe9b51b0ddb835842e1cff05",
+    "as_of_round": 0
+   },
+   "destination": {
+    "release_version": "v2.11-final-rc1-PROVISIONAL",
+    "store": "1ea90f4fe9e34c517b3de44f125913bd",
+    "as_of_round": 0
+   },
+   "invariants": {
+    "store_moved_by_transition": {
+     "from": "f71d257bbe9b51b0ddb835842e1cff05",
+     "to": "1ea90f4fe9e34c517b3de44f125913bd"
+    },
+    "board_unmoved_by_transition": "0d8bc6f600822cf43d99247e7d241152",
+    "declares_no_landing_board": "this transition moves the STORE only; it is a pointer note to the boundary reader and must never supersede a board-boundary record (round_movers.model_changes)",
+    "fields_written": "affl_team (1 rows)",
+    "engine_build": "none \u2014 neither affl_team nor afl_club is read by ev(); affl_team is absent from the board of record and afl_club reaches the UI only as rl_export's `club` at the next build"
+   }
   }
  ]
 }
