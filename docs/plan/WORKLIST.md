@@ -88,6 +88,18 @@ Briefs referred to are in docs/plan/ (status audited at d1774541, 2026-12-06).
       PRACTICE ROUND 2026-12-09 (synthetic 2027 R1, realistic scores): after one round non-players fell a median 2.5%
       and players a median 1.5% (Daicos 78 -> -5.6%, Sheezel 106 -> -2.3%). The blend weight grows (8% R1, 44% R6,
       75% R12), so on that arithmetic the board drifts ~11% by R6 and ~20% by R12 (estimate). Recommended BEFORE R1.
+- [ ] Dropped veterans rise at the rollover (owner query 2026-12-10). A closed season of under ~10 games counts almost
+      nothing toward form (soft 10-game qualifying bar, built so an injured year doesn't wreck a proven player), and the
+      rules for stalled players (D8 staleness cap, sit-out) only cover players with at most one qualifying season. So a
+      listed, fit veteran who simply wasn't selected is penalised during the season, then regains it when the season
+      closes. Measured: Reilly O'Brien 1060 -> 1314 at the 2027 rollover (2 games in 2026), Brayden Fiorini 438 -> 664,
+      Jack Viney 326 -> 504. Fix options for the owner: treat a short season as negative evidence when the player was
+      listed and not injured (the owner's injury sheet tells the two apart), or carry the in-season availability
+      penalty across the rollover. Value-moving: owner word and movers list first.
+- [ ] Age and surplus for merely-above-replacement veterans (owner query 2026-12-10): Andrew McGrath (SD, 29, 83 avg
+      twice, SD replacement 78.3) at 1163, about pick 13-14, against Bailey Williams (30, 84) 661 and Brayden Maynard
+      (31, 84) 579: the value falls steeply between 29 and 31. Review the small-defender age curve and the surplus
+      credit for players a few points above replacement, with the season-end severity work.
 - [ ] Engine game-count cliffs (complete-season value jagged in games played): Daicos 10,056 / 9,764 / 10,900 at
       22 / 23 / 24 games; Butters falls at 24; Sheezel lower at 3 games than 2 (the 3-game qualifier). The in-season
       blend smooths over +/-1 game, but the cliffs remain at season end and in history; fixing them at source moves
